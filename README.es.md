@@ -38,34 +38,42 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Agregar
 - **Un solo lugar para todo**: pega magnets y enlaces web mezclados, uno por línea. Cada uno se reconoce solo y va a Torrents o a Web.
-- **Archivos `.torrent`**, varios a la vez, desde Archivos o desde "Compartir".
+- **Archivos o enlaces `.torrent`**, varios a la vez, desde Archivos o desde "Compartir".
 - **Resultado en vivo** de cada enlace (agregado, en caché, en cola o error con su motivo) y su progreso en TorBox hasta que está listo.
 - Tocar un **magnet en Safari** abre T-Box directamente.
 - Opción **"solo si ya está en caché"** para no gastar cupos en descargas desde cero.
 - Detección de **sitios compatibles** al pegar un enlace, con aviso si el sitio está caído. Corrige solo algunos enlaces problemáticos (Scribd).
 
 ### Biblioteca
-- **Torrents** y **descargas web** con estado, progreso, velocidad y tiempo restante. Se refresca sola mientras hay algo en curso.
+- **Una sola biblioteca** para torrents y descargas web, con estado, progreso, velocidad y tiempo restante. Se refresca sola mientras hay algo en curso.
+- **Filtros, orden y favoritos**, además de **títulos limpios** ("The Office S03E04" en vez del nombre completo del archivo; se pueden desactivar).
+- **Selección múltiple** para marcar como favoritos, proteger con AirLock, descargar o eliminar varios a la vez.
 - **Barra de actividad** flotante con lo que está bajando en TorBox y al iPhone. Desde ahí puedes eliminar lo detenido o cancelar descargas.
-- Buscar, filtrar (todos, en curso, listos), eliminar y buscar más peers.
+- Buscar (también por hash), eliminar y buscar más peers.
 - **AirLock** (planes pagados): evita que TorBox borre ítems en su limpieza de 30 días sin uso, con un 🔒 en los protegidos.
 
 ### Archivos
 - **Reproducir** MP4/MOV con Picture in Picture y AirPlay. **Abrir en Infuse, VLC o VidHub** para MKV y otros formatos.
 - **Ver** PDF, imágenes, documentos y audio sin guardarlos.
 - **Descargar al iPhone** en segundo plano, aunque cierres la app, a **Archivos › En mi iPhone › T-Box**.
+- **Descargas más rápidas**: los archivos grandes bajan en varias partes a la vez (se puede desactivar). **Pausar y reanudar**, y opción **solo con wifi**.
+- **Progreso en vivo en la Dynamic Island** y en la pantalla bloqueada.
 - **Guardar fotos y videos directo en Fotos**, por ejemplo de Instagram o X.
 - **Descargar todo como .zip** y **descomprimir** automáticamente o a pedido.
 - Copiar o compartir el enlace temporal (no expone tu API key).
 
 ### Compartir
 - **T-Box en el menú Compartir** de cualquier app: envía magnets y enlaces a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)
-- **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
+- **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox, y en páginas de archivos compatibles. Envía uno o elige varios. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
 
 ### Avisos
 - Aviso dentro de la app cuando algo termina.
 - **Notificaciones** cuando termina una descarga al iPhone o algo queda listo en TorBox. Botón **Probar notificación** en Cuenta.
 - Opcional: **avisos instantáneos con [ntfy](https://ntfy.sh)** (experimental), configurados con un toque.
+
+### Actualizaciones
+- **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización**.
+- **Actualizar en Feather** con un toque.
 
 ## Qué funciona en cada plan de TorBox
 
@@ -157,9 +165,6 @@ Sí. El código de referido y los enlaces están en [`TBox/Config.swift`](TBox/C
 
 ## Hoja de ruta
 
-- [x] Biblioteca unificada con cola, orden, filtros y selección múltiple (0.4.0)
-- [x] Descarga rápida en varias partes, Live Activities, velocidad y tiempo restante (0.4.0)
-- [x] Títulos limpios, pausar/reanudar y descargas solo con wifi (0.4.1)
 - [ ] Usenet
 - [ ] Etiqueta "iphone" con descarga automática y límite de velocidad
 - [ ] Widget en la pantalla de inicio y atajos de Siri
