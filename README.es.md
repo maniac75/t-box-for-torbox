@@ -22,17 +22,20 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 ## Capturas
 
 <p align="center">
-  <img src="docs/screenshots/en-torrents.png" width="260" />
-  <img src="docs/screenshots/en-web.png" width="260" />
-  <img src="docs/screenshots/en-share-add.png" width="260" />
+  <img src="docs/screenshots/en-library.png" width="260" />
+  <img src="docs/screenshots/en-multiselect.png" width="260" />
+  <img src="docs/screenshots/en-safari.png" width="260" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/es-detail.png" width="260" />
-  <img src="docs/screenshots/es-file-menu.png" width="260" />
-  <img src="docs/screenshots/es-account.png" width="260" />
+  <img src="docs/screenshots/en-live-activity.png" width="400" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/en-downloads.png" width="260" />
+  <img src="docs/screenshots/en-share-add.png" width="260" />
+  <img src="docs/screenshots/en-account.png" width="260" />
 </p>
 
-*Torrents y descargas web con AirLock, un enlace de YouTube compartido a T-Box, el detalle de un ítem, acciones sobre un archivo y la pestaña Cuenta. Todo el contenido que se ve es libre o de dominio público.*
+*La biblioteca filtrada por favoritos, la selección múltiple, la extensión de Safari en una página de torrents libres, una descarga en la Dynamic Island, las descargas al iPhone, un enlace compartido a T-Box y la pestaña Cuenta. Todo el contenido que se ve es libre o de dominio público.*
 
 ## Funciones
 

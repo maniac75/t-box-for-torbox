@@ -27,17 +27,20 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/en-torrents.png" width="260" />
-  <img src="docs/screenshots/en-web.png" width="260" />
-  <img src="docs/screenshots/en-share-add.png" width="260" />
+  <img src="docs/screenshots/en-library.png" width="260" />
+  <img src="docs/screenshots/en-multiselect.png" width="260" />
+  <img src="docs/screenshots/en-safari.png" width="260" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/en-file-menu.png" width="260" />
-  <img src="docs/screenshots/en-pdf.png" width="260" />
+  <img src="docs/screenshots/en-live-activity.png" width="400" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/en-downloads.png" width="260" />
+  <img src="docs/screenshots/en-share-add.png" width="260" />
   <img src="docs/screenshots/en-account.png" width="260" />
 </p>
 
-*Torrents and web downloads with AirLock, sharing a YouTube link to T-Box, file actions, and the Account tab. All content shown is free or public domain.*
+*The library filtered by favorites, multi-select, the Safari extension on a page of free torrents, a download in the Dynamic Island, downloads to iPhone, sharing a link to T-Box, and the Account tab. All content shown is free or public domain.*
 
 ## Features
 

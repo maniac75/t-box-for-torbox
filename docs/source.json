@@ -2,7 +2,7 @@
   "name": "T-Box",
   "identifier": "io.github.maniac75.tbox.source",
   "subtitle": "Unofficial TorBox client for iPhone",
-  "description": "Unofficial TorBox client for iPhone. Add magnets, .torrent files and web links (YouTube, Mega, Mediafire…), share links from any app, manage torrents, web downloads and the queue (AirLock, rename, delete), download in the background to Files or Photos, play MP4 or open in Infuse/VLC, and get notified when something is ready. Works on every TorBox plan, including Free. English and Spanish. No servers, no analytics.",
+  "description": "Unofficial TorBox client for iPhone. Add magnets, .torrent files and web links (YouTube, Mega, Mediafire…) from the app, the Share sheet or the Safari extension. One library for torrents and web downloads with filters, favorites, multi-select and AirLock. Fast background downloads to Files or Photos with pause/resume and live progress in the Dynamic Island. Play MP4 or open in Infuse, VLC or VidHub, and get notified when something is ready. Works on every TorBox plan, including Free. English and Spanish. No servers, no analytics.",
   "iconURL": "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/TBox/Assets.xcassets/AppIcon.appiconset/icon.png",
   "website": "https://github.com/maniac75/t-box-for-torbox",
   "tintColor": "#30D158",
@@ -15,21 +15,25 @@
       "bundleIdentifier": "io.github.maniac75.tbox",
       "developerName": "maniac75",
       "subtitle": "Unofficial TorBox client for iPhone",
-      "localizedDescription": "Unofficial TorBox client for iPhone. Add magnets, .torrent files and web links (YouTube, Mega, Mediafire…), share links from any app, manage torrents, web downloads and the queue (AirLock, rename, delete), download in the background to Files or Photos, play MP4 or open in Infuse/VLC, and get notified when something is ready. Works on every TorBox plan, including Free. English and Spanish. No servers, no analytics.\n\nNot affiliated with TorBox. Privacy policy: https://github.com/maniac75/t-box-for-torbox/blob/main/PRIVACY.md",
+      "localizedDescription": "Unofficial TorBox client for iPhone. Add magnets, .torrent files and web links (YouTube, Mega, Mediafire…) from the app, the Share sheet or the Safari extension. One library for torrents and web downloads with filters, favorites, multi-select and AirLock. Fast background downloads to Files or Photos with pause/resume and live progress in the Dynamic Island. Play MP4 or open in Infuse, VLC or VidHub, and get notified when something is ready. Works on every TorBox plan, including Free. English and Spanish. No servers, no analytics.\n\nNot affiliated with TorBox. Privacy policy: https://github.com/maniac75/t-box-for-torbox/blob/main/PRIVACY.md",
       "iconURL": "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/TBox/Assets.xcassets/AppIcon.appiconset/icon.png",
       "tintColor": "#30D158",
       "category": "utilities",
       "screenshotURLs": [
-        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-torrents.png",
-        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-web.png",
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-library.png",
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-multiselect.png",
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-safari.png",
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-downloads.png",
         "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-share-add.png",
-        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-file-menu.png"
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-account.png"
       ],
       "screenshots": [
-        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-torrents.png",
-        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-web.png",
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-library.png",
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-multiselect.png",
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-safari.png",
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-downloads.png",
         "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-share-add.png",
-        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-file-menu.png"
+        "https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/screenshots/en-account.png"
       ],
       "versions": [
         {
