@@ -43,7 +43,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
   <img src="docs/screenshots/en-account.png" width="260" />
 </p>
 
-*The library filtered by favorites, multi-select, the Safari extension on a page of free torrents, a download in the Dynamic Island, file actions (play, Infuse, VLC, VidHub, Photos), downloads to iPhone, sharing a link to T-Box, and the Account tab. All content shown is free or public domain.*
+*The library filtered by favorites, multi-select, the Safari extension on a page of free torrents, a download in the Dynamic Island, file actions (play, Infuse, VLC, VidHub, Photos), downloads to iPhone, adding a magnet, and the Account tab. All content shown is free or public domain.*
 
 ## Features
 

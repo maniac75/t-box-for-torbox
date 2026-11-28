@@ -38,7 +38,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
   <img src="docs/screenshots/en-account.png" width="260" />
 </p>
 
-*La biblioteca filtrada por favoritos, la selección múltiple, la extensión de Safari en una página de torrents libres, una descarga en la Dynamic Island, las acciones sobre un archivo (reproducir, Infuse, VLC, VidHub, Fotos), las descargas al iPhone, un enlace compartido a T-Box y la pestaña Cuenta. Todo el contenido que se ve es libre o de dominio público.*
+*La biblioteca filtrada por favoritos, la selección múltiple, la extensión de Safari en una página de torrents libres, una descarga en la Dynamic Island, las acciones sobre un archivo (reproducir, Infuse, VLC, VidHub, Fotos), las descargas al iPhone, agregar un magnet y la pestaña Cuenta. Todo el contenido que se ve es libre o de dominio público.*
 
 ## Funciones
 
