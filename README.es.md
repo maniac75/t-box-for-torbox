@@ -149,10 +149,14 @@ Todos los detalles en la **[Política de privacidad](PRIVACY.es.md)**.
 
 - La API key se guarda en el **llavero del iPhone** y solo se envía a `api.torbox.app`.
 - Sin analítica, sin anuncios, sin servidores propios.
+- Las únicas otras conexiones: **GitHub**, para revisar si hay versión nueva (anónimo, sin cuenta ni key), y **ntfy.sh**, solo si activas los avisos instantáneos.
 - Los enlaces que compartes con otras apps son temporales y no contienen tu key.
 - El diagnóstico exportable (Cuenta › Exportar diagnóstico) **censura la API key** automáticamente.
 
 ## Preguntas frecuentes
+
+**¿Por qué usar esto en vez de la web de TorBox?**
+La web funciona en el iPhone, pero es incómoda. T-Box te deja mandar magnets y enlaces directo desde Safari (con la extensión o con Compartir), descargar en segundo plano a Archivos con pausa y reanudar, seguir el progreso en la Dynamic Island y abrir los archivos en Infuse, VLC o VidHub con un toque.
 
 **¿Por qué no se reproduce un MKV dentro de la app?**
 El reproductor de iOS no abre MKV. Usa **Abrir en Infuse**, **Abrir en VLC** o **Abrir en VidHub** con el reproductor correspondiente instalado. Un reproductor propio para MKV está en la hoja de ruta.

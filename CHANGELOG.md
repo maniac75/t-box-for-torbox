@@ -10,6 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 ### Added
 - "Check for updates" button in Account.
 
+### Docs
+- Privacy policy and README updated: update check every hour, list of connections, and an FAQ on why use the app instead of the website (2026-11-29).
+
 ## [0.5.0] - 2026-11-28
 
 ### Added
