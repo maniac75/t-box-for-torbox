@@ -202,7 +202,7 @@ struct DownloadStatusRow: View {
                 Text(item.detailText)
                     .font(.caption).foregroundStyle(.secondary).monospacedDigit()
             case .done:
-                Label(item.savedTo.map { L("Guardado en ") + $0 } ?? L("Completada"),
+                Label("Completada",
                       systemImage: "checkmark.circle.fill")
                     .font(.caption).foregroundStyle(.green)
             case .savedToPhotos:

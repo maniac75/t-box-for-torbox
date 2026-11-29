@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [Unreleased]
+
+### Removed
+- Leftover code and texts from features replaced in earlier versions (old folder picker, old Torrents/Web tabs).
+
 ## [0.5.1] - 2026-11-28
 
 ### Changed

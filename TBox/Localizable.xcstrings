@@ -11,16 +11,6 @@
         }
       }
     },
-    "%@ · tiempo estimado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · estimated time"
-          }
-        }
-      }
-    },
     "%d al iPhone": {
       "localizations": {
         "en": {
@@ -377,16 +367,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add T-Box referral code"
-          }
-        }
-      }
-    },
-    "Agregar torrent": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add torrent"
           }
         }
       }
@@ -1381,26 +1361,6 @@
         }
       }
     },
-    "Elegir archivo…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose file…"
-          }
-        }
-      }
-    },
-    "Elegir carpeta…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose folder…"
-          }
-        }
-      }
-    },
     "Eliminar": {
       "localizations": {
         "en": {
@@ -1597,16 +1557,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Link fixed for TorBox"
-          }
-        }
-      }
-    },
-    "Enlaces": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Links"
           }
         }
       }
@@ -1831,16 +1781,6 @@
         }
       }
     },
-    "Filtro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filter"
-          }
-        }
-      }
-    },
     "Formato no compatible con Fotos.": {
       "localizations": {
         "en": {
@@ -1861,16 +1801,6 @@
         }
       }
     },
-    "Guardado en ": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved to "
-          }
-        }
-      }
-    },
     "Guardado en Fotos": {
       "localizations": {
         "en": {
@@ -1887,26 +1817,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved in T-Box"
-          }
-        }
-      }
-    },
-    "Guardado en el iPhone": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved on iPhone"
-          }
-        }
-      }
-    },
-    "Guardando en Fotos…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saving to Photos…"
           }
         }
       }
@@ -2011,16 +1921,6 @@
         }
       }
     },
-    "La contraseña es para enlaces protegidos (por ejemplo, algunos de Mega).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The password is for protected links (for example, some Mega links)."
-          }
-        }
-      }
-    },
     "Las estrellas ayudan a que más gente encuentre T-Box en GitHub.": {
       "localizations": {
         "en": {
@@ -2097,16 +1997,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ready"
-          }
-        }
-      }
-    },
-    "Lo que bajes irá a esta carpeta, aunque la app esté cerrada. Puede ser iCloud Drive, En mi iPhone o un disco. Si una nube no acepta el archivo, queda en la carpeta de T-Box.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Downloads go to this folder, even with the app closed. It can be iCloud Drive, On My iPhone or a drive. If a cloud provider rejects the file, it stays in the T-Box folder."
           }
         }
       }
@@ -2281,16 +2171,6 @@
         }
       }
     },
-    "No pude guardar el acceso a esa carpeta. Prueba con otra o deja la carpeta de T-Box.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I couldn't save access to that folder. Try another one or keep the T-Box folder."
-          }
-        }
-      }
-    },
     "No reconocido: ": {
       "localizations": {
         "en": {
@@ -2317,16 +2197,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't add the code."
-          }
-        }
-      }
-    },
-    "No se pudo agregar el enlace.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't add the link."
           }
         }
       }
@@ -2401,16 +2271,6 @@
         }
       }
     },
-    "O un archivo .torrent": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Or a .torrent file"
-          }
-        }
-      }
-    },
     "OK": {
       "localizations": {
         "en": {
@@ -2437,16 +2297,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fetching metadata"
-          }
-        }
-      }
-    },
-    "Opcional. Asocia tu cuenta al código del autor de la app: ambos reciben días extra en tus próximas compras. Solo se envía si lo confirmas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Optional. Links your account to the app author's code: both of you get extra days on your next purchases. Only sent if you confirm."
           }
         }
       }
@@ -2571,16 +2421,6 @@
         }
       }
     },
-    "Pegar del portapapeles": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste from clipboard"
-          }
-        }
-      }
-    },
     "Pidiendo enlace a TorBox…": {
       "localizations": {
         "en": {
@@ -2637,16 +2477,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test notification"
-          }
-        }
-      }
-    },
-    "Puedes pegar varios, uno por línea.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can paste several, one per line."
           }
         }
       }
@@ -2901,32 +2731,12 @@
         }
       }
     },
-    "Si lo activas, TorBox no lo agrega cuando tendría que descargarlo desde cero.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If enabled, TorBox won't add it when it would have to download it from scratch."
-          }
-        }
-      }
-    },
     "Siguiente": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Next"
-          }
-        }
-      }
-    },
-    "Sin descargas web": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No web downloads"
           }
         }
       }
@@ -2947,16 +2757,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No permission to add to Photos (Settings › T-Box › Photos)."
-          }
-        }
-      }
-    },
-    "Sin torrents": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No torrents"
           }
         }
       }
@@ -3037,16 +2837,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "T-Box %@ available"
-          }
-        }
-      }
-    },
-    "T-Box (En mi iPhone)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box (On My iPhone)"
           }
         }
       }
@@ -3171,32 +2961,12 @@
         }
       }
     },
-    "Toca + o abre un magnet desde Safari.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap + or open a magnet link from Safari."
-          }
-        }
-      }
-    },
     "Toca + para agregar un magnet, un archivo .torrent o un enlace web.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tap + to add a magnet, a .torrent file or a web link."
-          }
-        }
-      }
-    },
-    "Toca + y pega un enlace de YouTube, Instagram, X, Mega u otro sitio.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap + and paste a link from YouTube, Instagram, X, Mega or another site."
           }
         }
       }
@@ -3227,16 +2997,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap a failed download to retry it."
-          }
-        }
-      }
-    },
-    "Tocar un magnet en Safari abre la app. Para mandar enlaces desde Instagram, YouTube o Safari, crea un Atajo que abra tbox://add?url=[URL compartida] y actívalo en el menú Compartir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tapping a magnet in Safari opens the app. To send links from Instagram, YouTube or Safari, create a Shortcut that opens tbox://add?url=[shared URL] and enable it in the Share sheet."
           }
         }
       }
@@ -3531,16 +3291,6 @@
         }
       }
     },
-    "Volver a la carpeta de T-Box": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back to the T-Box folder"
-          }
-        }
-      }
-    },
     "Web": {
       "localizations": {
         "en": {
@@ -3561,32 +3311,12 @@
         }
       }
     },
-    "https://…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://…"
-          }
-        }
-      }
-    },
     "iOS tiene bloqueadas las notificaciones de T-Box. Actívalas en Ajustes › Apps › T-Box › Notificaciones.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "iOS is blocking T-Box notifications. Turn them on in Settings › Apps › T-Box › Notifications."
-          }
-        }
-      }
-    },
-    "magnet:?xt=urn:btih:…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "magnet:?xt=urn:btih:…"
           }
         }
       }

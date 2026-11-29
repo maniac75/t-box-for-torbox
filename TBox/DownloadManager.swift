@@ -36,7 +36,6 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         var expected: Int64
         var status: Status
         var toPhotos: Bool = false
-        var savedTo: String?
         var task: URLSessionDownloadTask?
         var url: URL?
         /// Velocidad suavizada en bytes/s (0 mientras no hay medición).
@@ -389,51 +388,21 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             }
             return
         }
-        // Descomprimir (si está activado) y llevar a la carpeta elegida, fuera del hilo de la sesión.
+        // Descomprimir (si está activado), fuera del hilo de la sesión.
         DispatchQueue.global(qos: .utility).async { [weak self] in
             guard let self else { return }
-            var result = dest
             if AppSettings.unzipAfterDownload, dest.pathExtension.lowercased() == "zip",
-               let folder = try? Self.unzip(dest) {
+               (try? Self.unzip(dest)) != nil {
                 try? FileManager.default.removeItem(at: dest)
-                result = folder
             }
-            let saved = Self.moveToChosenFolder(result)
-            self.update(id) { $0.status = .done; $0.savedTo = saved }
+            self.update(id) { $0.status = .done }
             UserDefaults.standard.set(UserDefaults.standard.integer(forKey: "support.completed") + 1, forKey: "support.completed")
             self.reloadLocalFiles()
             Notifier.announce(L("Descarga terminada"), detail: info.name, id: "dl-\(id)")
         }
     }
 
-    // MARK: Carpeta elegida y descompresión
-
-    /// Mueve el archivo a la carpeta que eligió el usuario. Devuelve el nombre de esa carpeta,
-    /// o nil si no hay una elegida o no se pudo (en ese caso el archivo queda en la carpeta de T-Box).
-    @discardableResult
-    static func moveToChosenFolder(_ url: URL) -> String? {
-        guard let folder = AppSettings.resolveDestination() else { return nil }
-        let scoped = folder.startAccessingSecurityScopedResource()
-        defer { if scoped { folder.stopAccessingSecurityScopedResource() } }
-        var target = folder.appendingPathComponent(url.lastPathComponent)
-        var n = 1
-        let base = url.deletingPathExtension().lastPathComponent
-        let ext = url.pathExtension
-        while FileManager.default.fileExists(atPath: target.path) {
-            target = folder.appendingPathComponent(ext.isEmpty ? "\(base) (\(n))" : "\(base) (\(n)).\(ext)")
-            n += 1
-        }
-        var moveError: NSError?
-        var coordError: NSError?
-        NSFileCoordinator().coordinate(writingItemAt: target, options: .forReplacing, error: &coordError) { dst in
-            do { try FileManager.default.moveItem(at: url, to: dst) } catch { moveError = error as NSError }
-        }
-        if let e = moveError ?? coordError {
-            Diagnostics.log("MOVE to chosen folder failed: \(e.localizedDescription)")
-            return nil
-        }
-        return AppSettings.destinationName ?? folder.lastPathComponent
-    }
+    // MARK: Descompresión
 
     /// Descomprime un .zip en una carpeta con su mismo nombre, junto al archivo.
     static func unzip(_ zip: URL) throws -> URL {

@@ -43,9 +43,7 @@ final class AppState: ObservableObject {
 
     /// Copia la key al llavero compartido para que la extensión de Compartir pueda enviar directo.
     private func shareKeyWithExtension(_ key: String) {
-        let ok = SharedKeychain.save(key)
-        UserDefaults.standard.set(ok, forKey: "share.keychainOK")
-        if !ok { Diagnostics.log("SHARE keychain group not available; the share extension will open T-Box instead") }
+        if !SharedKeychain.save(key) { Diagnostics.log("SHARE keychain group not available; the share extension will open T-Box instead") }
     }
 
     var isLoggedIn: Bool { !(apiKey ?? "").isEmpty }

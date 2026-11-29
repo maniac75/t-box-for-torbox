@@ -86,7 +86,6 @@ struct RootView: View {
                     SupportCard { supportAsked = true }
                         .presentationDetents([.height(330)])
                 }
-                .onAppear { AppSettings.setDestination(nil) }
             } else {
                 LoginView()
             }

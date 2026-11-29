@@ -97,51 +97,8 @@ enum AppSettings {
         set { d.set(newValue, forKey: "downloads.unzip") }
     }
 
-    /// Marcador de la carpeta elegida por el usuario (Archivos, iCloud Drive, USB…).
-    static var destinationBookmark: Data? {
-        get { d.data(forKey: "downloads.destination") }
-        set { d.set(newValue, forKey: "downloads.destination") }
-    }
-
-    static var destinationName: String? {
-        get { d.string(forKey: "downloads.destinationName") }
-        set { d.set(newValue, forKey: "downloads.destinationName") }
-    }
-
     static var ntfyTopic: String? {
         get { d.string(forKey: "ntfy.topic") }
         set { d.set(newValue, forKey: "ntfy.topic") }
-    }
-
-    static func resolveDestination() -> URL? {
-        guard let data = destinationBookmark else { return nil }
-        var stale = false
-        guard let url = try? URL(resolvingBookmarkData: data, options: [], relativeTo: nil, bookmarkDataIsStale: &stale) else {
-            return nil
-        }
-        if stale, url.startAccessingSecurityScopedResource() {
-            destinationBookmark = try? url.bookmarkData()
-            url.stopAccessingSecurityScopedResource()
-        }
-        return url
-    }
-
-    @discardableResult
-    static func setDestination(_ url: URL?) -> Bool {
-        guard let url else {
-            destinationBookmark = nil
-            destinationName = nil
-            return true
-        }
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        do {
-            destinationBookmark = try url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
-            destinationName = url.lastPathComponent
-            return true
-        } catch {
-            Diagnostics.log("FOLDER bookmark failed: \(error.localizedDescription)")
-            return false
-        }
     }
 }
