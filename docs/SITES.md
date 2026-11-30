@@ -1,14 +1,14 @@
 # Sites supported by web downloads
 
 Sites TorBox can download from (the **Web** tab in T-Box). *Sitios desde los que TorBox puede descargar (pestaña **Web**).*
-Updated automatically from the TorBox API: 2026-11-23.
+Updated automatically from the TorBox API: 2026-11-30.
 
 - ✅ available · ⚠️ having issues or down right now
 - **Daily limit**: links per day per account (— = no limit).
 - Availability changes; T-Box checks the live status when you paste a link.
 - The 28 adult (18+) sites are at the end, in a collapsed section.
 
-## Video, audio and social networks (51)
+## Video, audio and social networks (52)
 
 | Site | Domains | Status | Daily limit | Note |
 |---|---|:-:|:-:|---|
@@ -63,6 +63,7 @@ Updated automatically from the TorBox API: 2026-11-23.
 | Xiaohongshu | xiaohongshu.com, xhslink.com | ✅ | 100 |  |
 | Yandex Video | video.yandex.ru, yandex.ru, yandex.com | ✅ | 100 |  |
 | YouTube | youtube.com, youtu.be | ✅ | 100 |  |
+| Zoom | zoom.us | ✅ | 100 | Only shared cloud recordings and clips are supported. |
 
 ## File hosts (91)
 
