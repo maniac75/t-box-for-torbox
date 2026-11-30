@@ -2,7 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [0.5.2] - 2026-11-30
+
+### Changed
+- Clearer help text in Add: magnets, links and .torrent files can go together.
 
 ### Removed
 - Leftover code and texts from features replaced in earlier versions (old folder picker, old Torrents/Web tabs).

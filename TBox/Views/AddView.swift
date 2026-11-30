@@ -65,7 +65,7 @@ struct AddView: View {
                 } header: {
                     Text("Pega magnets o enlaces")
                 } footer: {
-                    Text("Uno por línea, mezclados si quieres. Los magnets van a Torrents y los enlaces a Web.")
+                    Text("Uno por línea: magnets, enlaces y .torrent, mezclados si quieres.")
                 }
 
                 if !files.isEmpty {

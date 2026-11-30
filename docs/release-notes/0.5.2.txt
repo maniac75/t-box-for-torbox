@@ -1,0 +1,2 @@
+• Clearer help text in Add
+• Removed leftover code from older versions

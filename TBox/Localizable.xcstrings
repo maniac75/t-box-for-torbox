@@ -3191,12 +3191,12 @@
         }
       }
     },
-    "Uno por línea, mezclados si quieres. Los magnets van a Torrents y los enlaces a Web.": {
+    "Uno por línea: magnets, enlaces y .torrent, mezclados si quieres.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One per line, mixed if you like. Magnets go to Torrents and links to Web."
+            "value": "One per line: magnets, links and .torrent files, mixed if you like."
           }
         }
       }
