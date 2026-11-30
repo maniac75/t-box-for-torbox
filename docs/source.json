@@ -39,6 +39,15 @@
       ],
       "versions": [
         {
+          "version": "0.5.2",
+          "buildVersion": "46",
+          "date": "2026-11-30",
+          "localizedDescription": "• Clearer help text in Add\n• Removed leftover code from older versions",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.5.2/T-Box-0.5.2.ipa",
+          "size": 1444810,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.5.1",
           "buildVersion": "44",
           "date": "2026-11-28",
@@ -117,11 +126,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.5.1",
-      "versionDate": "2026-11-28",
-      "versionDescription": "• \"Check for updates\" button in Account\n• The app now checks for updates every hour instead of every 12 hours",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.5.1/T-Box-0.5.1.ipa",
-      "size": 1452034
+      "version": "0.5.2",
+      "versionDate": "2026-11-30",
+      "versionDescription": "• Clearer help text in Add\n• Removed leftover code from older versions",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.5.2/T-Box-0.5.2.ipa",
+      "size": 1444810
     }
   ],
   "news": []
