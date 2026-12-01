@@ -55,14 +55,18 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Filtros, orden y favoritos**, además de **títulos limpios** ("The Office S03E04" en vez del nombre completo del archivo; se pueden desactivar).
 - **Selección múltiple** para marcar como favoritos, proteger con AirLock, descargar o eliminar varios a la vez.
 - **Barra de actividad** flotante con lo que está bajando en TorBox y al iPhone. Desde ahí puedes eliminar lo detenido o cancelar descargas.
-- Buscar (también por hash), eliminar y buscar más peers.
+- Buscar por nombre, nombre de archivo, etiqueta o hash. Eliminar y buscar más peers.
+- **Etiquetas de TorBox**: verlas, editarlas y filtrar por ellas. Se guardan en tu cuenta de TorBox, así que te siguen a todos lados.
 - **AirLock** (planes pagados): evita que TorBox borre ítems en su limpieza de 30 días sin uso, con un 🔒 en los protegidos.
 
 ### Archivos
 - **Reproducir** MP4/MOV con Picture in Picture y AirPlay. **Abrir en Infuse, VLC o VidHub** para MKV y otros formatos.
-- **Ver** PDF, imágenes, documentos y audio sin guardarlos.
+- **Ver** PDF, imágenes, documentos y audio chicos sin guardarlos.
 - **Descargar al iPhone** en segundo plano, aunque cierres la app, a **Archivos › En mi iPhone › T-Box**.
 - **Descargas más rápidas**: los archivos grandes bajan en varias partes a la vez (se puede desactivar). **Pausar y reanudar**, y opción **solo con wifi**.
+- **Descargas firmes**: T-Box revisa antes el espacio libre, baja 3 a la vez, y al reintentar sigue desde donde quedó o pide un enlace nuevo a TorBox.
+- **Elegir varios archivos** de un torrent y bajarlos de una vez. Tu **reproductor preferido** aparece primero, y el reproductor de T-Box recuerda dónde quedaste.
+- **En el iPhone**: mantén presionado un archivo para ver todas sus acciones, recorre carpetas y mira el espacio usado y libre.
 - **Progreso en vivo en la Dynamic Island** y en la pantalla bloqueada.
 - **Guardar fotos y videos directo en Fotos**, por ejemplo de Instagram o X.
 - **Descargar todo como .zip** y **descomprimir** automáticamente o a pedido.
@@ -70,6 +74,8 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Compartir
 - **T-Box en el menú Compartir** de cualquier app: envía magnets y enlaces a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)
+- **Atajos y Siri**: la acción «Agregar a TorBox» manda un enlace sin abrir la app.
+- **Widget en la pantalla de inicio** con lo que TorBox está bajando ahora.
 - **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox, y en páginas de archivos compatibles. Envía uno o elige varios. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
 
 ### Avisos
@@ -177,6 +183,5 @@ Sí. El código de referido y los enlaces están en [`TBox/Config.swift`](TBox/C
 
 - [ ] Usenet
 - [ ] Etiqueta "iphone" con descarga automática y límite de velocidad
-- [ ] Widget en la pantalla de inicio y atajos de Siri
 - [ ] Ver: catálogo con fuentes de AIOStreams/Torrentio, reproductor MKV (también para ver mientras baja) y streaming de TorBox (Pro)
 - [ ] Estado de TorBox, estadísticas de la cuenta y RSS (Pro)

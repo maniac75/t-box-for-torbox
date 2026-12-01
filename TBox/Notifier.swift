@@ -97,8 +97,38 @@ enum AppSettings {
         set { d.set(newValue, forKey: "downloads.unzip") }
     }
 
+    /// Reproductor que aparece primero al tocar un video ("builtin", "infuse", "vlc" o "vidhub").
+    static var preferredPlayer: String {
+        get { d.string(forKey: "player.preferred") ?? "builtin" }
+        set { d.set(newValue, forKey: "player.preferred") }
+    }
+
     static var ntfyTopic: String? {
         get { d.string(forKey: "ntfy.topic") }
         set { d.set(newValue, forKey: "ntfy.topic") }
+    }
+}
+
+/// Dónde quedó cada video visto en el reproductor de T-Box, para seguir desde ahí.
+enum PlaybackPositions {
+    private static let key = "playback.positions"
+    private static let limit = 200
+
+    static func get(_ id: String) -> Double {
+        (UserDefaults.standard.dictionary(forKey: key) as? [String: Double])?[id] ?? 0
+    }
+
+    static func set(_ id: String, _ seconds: Double) {
+        var all = (UserDefaults.standard.dictionary(forKey: key) as? [String: Double]) ?? [:]
+        // Lista acotada: al llenarse se parte de nuevo en vez de crecer sin fin.
+        if all[id] == nil, all.count >= limit { all.removeAll() }
+        all[id] = seconds
+        UserDefaults.standard.set(all, forKey: key)
+    }
+
+    static func clear(_ id: String) {
+        var all = (UserDefaults.standard.dictionary(forKey: key) as? [String: Double]) ?? [:]
+        all.removeValue(forKey: id)
+        UserDefaults.standard.set(all, forKey: key)
     }
 }

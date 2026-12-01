@@ -8,7 +8,7 @@ T-Box is an unofficial, open-source TorBox client for iPhone. It has **no server
 
 | Data | Why | Where it is stored | Who receives it |
 |---|---|---|---|
-| **Your TorBox API key** | To talk to the TorBox API on your behalf | Only on your iPhone, in the iOS **Keychain** (also in a keychain group shared with T-Box's own Share extension) | Only **TorBox** (`api.torbox.app`), in the `Authorization` header or as the `token` parameter TorBox requires to create download links |
+| **Your TorBox API key** | To talk to the TorBox API on your behalf | Only on your iPhone, in the iOS **Keychain** (also in a keychain group shared with T-Box's own Share extension and Home Screen widget) | Only **TorBox** (`api.torbox.app`), in the `Authorization` header or as the `token` parameter TorBox requires to create download links |
 | Your TorBox email, plan and expiry date | Shown in the Account tab | Memory only, while the app runs | Read from TorBox; not sent anywhere else |
 | Your TorBox items (names, sizes, progress) and your referral code | To show your library and your referral link | Memory only | Read from TorBox; not sent anywhere else |
 | Files you download | Because you asked to download them | Your iPhone: Files › On My iPhone › T-Box, or Photos if you choose | Nobody, unless you share them |

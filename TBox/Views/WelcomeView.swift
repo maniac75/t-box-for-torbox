@@ -3,14 +3,13 @@ import SwiftUI
 /// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
 struct WelcomeView: View {
     /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "0.5.0"
+    static let edition = "0.6.0"
 
     /// true: quien ya vio una bienvenida anterior ve solo la tarjeta de novedades.
     var whatsNew = false
     let onDone: () -> Void
 
     @State private var step = 0
-    @State private var showSafariHelp = false
     @Environment(\.openURL) private var openURL
 
     private static var appVersion: String {
@@ -136,18 +135,15 @@ struct WelcomeView: View {
             VStack(alignment: .leading, spacing: 22) {
                 Text("Nuevo en \(Self.appVersion)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                     .foregroundStyle(Brand.mint)
-                Text("Directo desde Safari").font(.system(size: 32, weight: .bold))
-                newRow(icon: "safari",
-                       text: "En los sitios compatibles aparece un botón para enviar el enlace a T-Box, sin copiar ni pegar.")
-                newRow(icon: "doc.badge.arrow.up",
-                       text: "Ahora también puedes agregar enlaces directos a archivos .torrent.")
-                Button { withAnimation { showSafariHelp.toggle() } } label: {
-                    Label("Cómo activarla", systemImage: showSafariHelp ? "chevron.up" : "questionmark.circle")
-                        .font(.subheadline.weight(.medium))
-                }
-                .foregroundStyle(Brand.mint)
-                .frame(minHeight: 44)
-                if showSafariHelp { safariHelp.transition(.opacity.combined(with: .move(edge: .top))) }
+                Text("Descargas más firmes").font(.system(size: 32, weight: .bold))
+                newRow(icon: "arrow.clockwise",
+                       text: "Si una descarga se corta, sigue desde donde quedó o pide sola un enlace nuevo a TorBox.")
+                newRow(icon: "checklist",
+                       text: "Elige varios archivos de un torrent y bájalos de una vez.")
+                newRow(icon: "tag",
+                       text: "Etiquetas de TorBox, búsqueda por nombre de archivo y tu reproductor preferido primero.")
+                newRow(icon: "square.grid.2x2",
+                       text: "Widget para la pantalla de inicio y la acción «Agregar a TorBox» en Atajos.")
             }
             Spacer()
             primaryButton("Entendido") { onDone() }
@@ -162,21 +158,6 @@ struct WelcomeView: View {
             Image(systemName: icon).font(.title2).foregroundStyle(Brand.mint).frame(width: 32)
             Text(text).font(.body).foregroundStyle(Brand.soft).fixedSize(horizontal: false, vertical: true)
         }
-    }
-
-    private var safariHelp: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("1. Abre Ajustes › Apps › Safari › Extensiones (en iOS 17: Ajustes › Safari › Extensiones).")
-            Text("2. Toca T-Box y actívala.")
-            Text("3. En «Todos los sitios web», elige «Permitir».")
-        }
-        .font(.subheadline)
-        .foregroundStyle(Brand.soft)
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.mint.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Brand.mint.opacity(0.25)))
     }
 
     private var versionFooter: some View {

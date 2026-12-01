@@ -5,6 +5,7 @@
 .tbox-fab.tbox-small{padding:0 11px;min-width:48px;justify-content:center}
 .tbox-fab.tbox-small .tbox-fab-label{display:none}
 .tbox-fab.tbox-small.tbox-hint .tbox-fab-label{display:inline}
+.tbox-fab.tbox-off{background:#6b7280}
 .tbox-menu,.tbox-sheet{position:fixed;z-index:2147483647;font:15px -apple-system,system-ui,sans-serif;color:#111;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .tbox-menu{right:16px;bottom:calc(80px + env(safe-area-inset-bottom));border-radius:14px;overflow:hidden}
 .tbox-menu button{display:block;width:100%;min-height:44px;padding:0 18px;border:0;background:none;text-align:left;font:inherit;color:inherit}

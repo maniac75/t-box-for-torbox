@@ -8,17 +8,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @State private var confirmLogout = false
     @State private var confirmCopyKey = false
-    @State private var confirmReferral = false
     @State private var notice: String?
-    @State private var shareURL: URL?
-    @State private var busy = false
-    @State private var unzip = AppSettings.unzipAfterDownload
-    @State private var multipart = AppSettings.multipartDownloads
-    @State private var wifiOnly = AppSettings.wifiOnly
-    @AppStorage("library.cleanTitles") private var cleanTitles = true
-    @State private var notificationsOn = Notifier.enabled
-    @State private var ntfyTopic = AppSettings.ntfyTopic
-    @State private var confirmNtfy = false
     @State private var checkingUpdate = false
 
     var body: some View {
@@ -90,110 +80,25 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    LabeledContent("Torrents", value: "\(state.torrents.count)")
-                    LabeledContent("Descargas web", value: "\(state.webDownloads.count)")
-                } footer: {
-                    Text("Para mandar enlaces desde Instagram, YouTube, Safari u otra app, usa Compartir › T-Box. Tocar un magnet en Safari también abre la app.")
+                    NavigationLink { DownloadSettingsView() } label: {
+                        Label("Descargas", systemImage: "arrow.down.circle")
+                    }
+                    NavigationLink { LibrarySettingsView() } label: {
+                        Label("Biblioteca y reproducción", systemImage: "play.rectangle")
+                    }
+                    NavigationLink { NotificationSettingsView() } label: {
+                        Label("Avisos", systemImage: "bell")
+                    }
+                } header: {
+                    Text("Ajustes")
                 }
 
                 Section {
-                    LabeledContent("Carpeta", value: L("Archivos › En mi iPhone › T-Box"))
-                    Toggle("Descomprimir .zip al terminar", isOn: $unzip)
-                        .onChange(of: unzip) { _, v in AppSettings.unzipAfterDownload = v }
-                    Toggle("Descarga rápida en varias partes", isOn: $multipart)
-                        .onChange(of: multipart) { _, v in AppSettings.multipartDownloads = v }
-                    Toggle("Títulos limpios en la biblioteca", isOn: $cleanTitles)
-                    Toggle("Descargar solo con wifi", isOn: $wifiOnly)
-                        .onChange(of: wifiOnly) { _, v in AppSettings.wifiOnly = v }
-                } header: {
-                    Text("Descargas")
-                } footer: {
-                    Text("Lo que bajes queda en la carpeta T-Box de la app Archivos, aunque la app esté cerrada. Para llevar un archivo a iCloud u otra carpeta: En el iPhone › desliza › Compartir › Guardar en Archivos.\n\nLa descarga rápida pide los archivos de más de 32 MB en 4 a 6 partes a la vez y las une al final. Si algo falla, desactívala.\n\nCon \"solo con wifi\", las descargas nuevas esperan hasta que haya wifi. Puedes pausar y reanudar cada descarga desde el panel de actividad o desde En el iPhone.")
-                }
-
-                Section {
-                    Toggle("Notificaciones", isOn: $notificationsOn)
-                        .onChange(of: notificationsOn) { _, v in
-                            Notifier.enabled = v
-                            if v { Task { await Notifier.requestPermission() } }
-                        }
-                    Button("Probar notificación") {
-                        Task {
-                            if await Notifier.requestPermission() {
-                                Notifier.post(L("T-Box"), detail: L("Las notificaciones funcionan."), id: "test-\(Date().timeIntervalSince1970)")
-                            } else {
-                                notice = L("iOS tiene bloqueadas las notificaciones de T-Box. Actívalas en Ajustes › Apps › T-Box › Notificaciones.")
-                            }
-                        }
+                    NavigationLink { SupportSettingsView() } label: {
+                        Label("Apoyar T-Box", systemImage: "heart")
                     }
-                    .disabled(!notificationsOn)
-                } header: {
-                    Text("Avisos")
-                } footer: {
-                    Text("Avisa cuando termina una descarga al iPhone y cuando algo queda listo en TorBox. Con la app cerrada, iOS decide cada cuánto revisar TorBox (de minutos a horas).")
-                }
-
-                Section {
-                    if let topic = ntfyTopic {
-                        LabeledContent("Tema", value: topic)
-                        Button("Copiar tema") {
-                            UIPasteboard.general.string = topic
-                            notice = L("Tema copiado")
-                        }
-                        Link("Abrir en ntfy.sh", destination: URL(string: "https://ntfy.sh/\(topic)")!)
-                        Button("Enviar aviso de prueba") { Task { await ntfyTest() } }.disabled(busy)
-                        Button("Desactivar", role: .destructive) { Task { await ntfyDisable() } }.disabled(busy)
-                    } else {
-                        Button("Activar avisos instantáneos con ntfy") { confirmNtfy = true }.disabled(busy)
-                    }
-                } header: {
-                    Text("Avisos instantáneos (experimental)")
-                } footer: {
-                    Text("TorBox envía un aviso a ntfy apenas termina algo, aunque T-Box esté cerrada. Instala la app gratuita ntfy y suscríbete al tema que aparece aquí. El tema es aleatorio: quien no lo conozca no ve tus avisos.")
-                }
-
-                Section {
-                    Link(destination: AppConfig.bugReportURL) {
-                        Label("Reportar un error", systemImage: "ladybug")
-                    }
-                    Link(destination: AppConfig.featureRequestURL) {
-                        Label("Sugerir una mejora", systemImage: "lightbulb")
-                    }
-                    Link(destination: AppConfig.discussionsURL) {
-                        Label("Preguntas y comunidad", systemImage: "bubble.left.and.bubble.right")
-                    }
-                } header: {
-                    Text("Opina")
-                } footer: {
-                    Text("Se abre GitHub (necesitas una cuenta gratuita). Al reportar un error, la versión de la app y de iOS ya van completadas. Ayuda mucho adjuntar el diagnóstico de más abajo: la API key va censurada.")
-                }
-
-                Section {
-                    Link(destination: AppConfig.koFiURL) {
-                        Label("Invítame un café", systemImage: "cup.and.saucer")
-                    }
-                    Link(destination: AppConfig.sponsorsURL) {
-                        Label("Patrocinar en GitHub", systemImage: "heart")
-                    }
-                    Button { confirmReferral = true } label: {
-                        Label("Agregar código de referido de T-Box", systemImage: "gift")
-                    }
-                    .disabled(busy)
-                } header: {
-                    Text("Apoyar T-Box")
-                } footer: {
-                    Text("T-Box es gratis y siempre lo será. Estas opciones son voluntarias. El código de referido no te cuesta nada: ambos reciben días extra en tus próximas compras, y solo se envía si lo confirmas.")
-                }
-
-                Section("Diagnóstico") {
-                    Button {
-                        shareURL = Diagnostics.shared.exportFile(plan: state.user?.planName)
-                    } label: {
-                        Label("Exportar diagnóstico", systemImage: "doc.text.magnifyingglass")
-                    }
-                    Button("Borrar registro", role: .destructive) {
-                        Diagnostics.shared.clear()
-                        notice = L("Registro borrado")
+                    NavigationLink { HelpSettingsView() } label: {
+                        Label("Ayuda y diagnóstico", systemImage: "lifepreserver")
                     }
                 }
 
@@ -222,6 +127,9 @@ struct SettingsView: View {
                     Link(destination: AppConfig.privacyURL) {
                         Label("Política de privacidad", systemImage: "hand.raised")
                     }
+                }
+
+                Section {
                     Button("Cerrar sesión", role: .destructive) { confirmLogout = true }
                 } footer: {
                     Text("\(AppConfig.displayName) \(appVersion) · " + L("Cliente no oficial para TorBox, sin relación con TorBox. Si vuelves a firmar la app con otro certificado, puede que tengas que iniciar sesión de nuevo."))
@@ -246,23 +154,8 @@ struct SettingsView: View {
                                 isPresented: $confirmLogout, titleVisibility: .visible) {
                 Button("Cerrar sesión", role: .destructive) { state.logout() }
             }
-            .confirmationDialog("¿Asociar tu cuenta al código de referido de T-Box?",
-                                isPresented: $confirmReferral, titleVisibility: .visible) {
-                Button("Agregar código") { Task { await addReferral() } }
-            } message: {
-                Text("TorBox decidirá si se puede aplicar a tu cuenta.")
-            }
-            .confirmationDialog("¿Activar avisos instantáneos?", isPresented: $confirmNtfy, titleVisibility: .visible) {
-                Button("Activar") { Task { await ntfyEnable() } }
-            } message: {
-                Text("T-Box configurará en tu cuenta de TorBox un webhook hacia ntfy.sh. Puedes desactivarlo cuando quieras.")
-            }
             .alert(notice ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
                 Button("OK", role: .cancel) {}
-            }
-            .sheet(item: Binding(get: { shareURL.map(IdentifiedURL.init) },
-                                 set: { shareURL = $0?.url })) { item in
-                ShareSheet(items: [item.url])
             }
         }
     }
@@ -282,6 +175,181 @@ struct SettingsView: View {
 
     private var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+    }
+
+    private func formatted(_ iso: String) -> String {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let d = f.date(from: iso) ?? {
+            f.formatOptions = [.withInternetDateTime]
+            return f.date(from: iso)
+        }()
+        guard let d else { return iso }
+        return d.formatted(date: .abbreviated, time: .omitted)
+    }
+}
+
+// MARK: - Descargas
+
+struct DownloadSettingsView: View {
+    @State private var unzip = AppSettings.unzipAfterDownload
+    @State private var multipart = AppSettings.multipartDownloads
+    @State private var wifiOnly = AppSettings.wifiOnly
+
+    var body: some View {
+        Form {
+            Section {
+                LabeledContent("Carpeta", value: L("Archivos › En mi iPhone › T-Box"))
+                Toggle("Descomprimir .zip al terminar", isOn: $unzip)
+                    .onChange(of: unzip) { _, v in AppSettings.unzipAfterDownload = v }
+            } footer: {
+                Text("Lo que bajes queda en la carpeta T-Box de la app Archivos, aunque la app esté cerrada. Para llevar un archivo a iCloud u otra carpeta, mantenlo presionado en «En el iPhone» y elige compartir.")
+            }
+
+            Section {
+                Toggle("Descarga rápida en varias partes", isOn: $multipart)
+                    .onChange(of: multipart) { _, v in AppSettings.multipartDownloads = v }
+            } footer: {
+                Text("Pide los archivos de más de 32 MB en 4 a 6 partes a la vez y las une al final. Si algo falla, desactívala.")
+            }
+
+            Section {
+                Toggle("Descargar solo con wifi", isOn: $wifiOnly)
+                    .onChange(of: wifiOnly) { _, v in AppSettings.wifiOnly = v }
+            } footer: {
+                Text(String(format: L("Con «solo con wifi», las descargas nuevas esperan hasta que haya wifi. Bajan %d a la vez y las demás esperan su turno. Antes de empezar, T-Box revisa que el archivo quepa en el iPhone."),
+                            DownloadManager.maxSimultaneous))
+            }
+        }
+        .navigationTitle("Descargas")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - Biblioteca y reproducción
+
+struct LibrarySettingsView: View {
+    @EnvironmentObject private var state: AppState
+    @AppStorage("library.cleanTitles") private var cleanTitles = true
+    @AppStorage("player.preferred") private var preferred = "builtin"
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Títulos limpios en la biblioteca", isOn: $cleanTitles)
+                LabeledContent("Torrents", value: "\(state.torrents.count)")
+                LabeledContent("Descargas web", value: "\(state.webDownloads.count)")
+            } footer: {
+                Text("Los títulos limpios muestran «Nombre (2024)» en vez del nombre técnico. El nombre original sigue visible al abrir cada elemento.")
+            }
+
+            Section {
+                Picker("Reproductor preferido", selection: $preferred) {
+                    Text(verbatim: "T-Box").tag("builtin")
+                    Text(verbatim: "Infuse").tag("infuse")
+                    Text(verbatim: "VLC").tag("vlc")
+                    Text(verbatim: "VidHub").tag("vidhub")
+                }
+            } footer: {
+                Text("Aparece primero al tocar un video. T-Box reproduce MP4, MOV y M4V y recuerda dónde quedaste; para MKV hace falta Infuse, VLC o VidHub.")
+            }
+
+            Section {
+                Text("Para mandar enlaces desde Instagram, YouTube, Safari u otra app, usa Compartir › T-Box. Tocar un magnet en Safari también abre la app.")
+                Text("También puedes agregar enlaces desde la app Atajos, con la acción «Agregar a TorBox», y poner el widget de T-Box en la pantalla de inicio.")
+            } header: {
+                Text("Otras formas de agregar")
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
+        .navigationTitle("Biblioteca y reproducción")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - Avisos
+
+struct NotificationSettingsView: View {
+    @EnvironmentObject private var state: AppState
+    @State private var notificationsOn = Notifier.enabled
+    @State private var ntfyTopic = AppSettings.ntfyTopic
+    @State private var confirmNtfy = false
+    /// Webhook ajeno que la cuenta ya tiene en TorBox (solo el dominio), para avisar que se va a reemplazar.
+    @State private var existingWebhook: String?
+    @State private var busy = false
+    @State private var notice: String?
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Notificaciones", isOn: $notificationsOn)
+                    .onChange(of: notificationsOn) { _, v in
+                        Notifier.enabled = v
+                        if v { Task { await Notifier.requestPermission() } }
+                    }
+                Button("Probar notificación") {
+                    Task {
+                        if await Notifier.requestPermission() {
+                            Notifier.post(L("T-Box"), detail: L("Las notificaciones funcionan."), id: "test-\(Date().timeIntervalSince1970)")
+                        } else {
+                            notice = L("iOS tiene bloqueadas las notificaciones de T-Box. Actívalas en Ajustes › Apps › T-Box › Notificaciones.")
+                        }
+                    }
+                }
+                .disabled(!notificationsOn)
+            } header: {
+                Text("Avisos")
+            } footer: {
+                Text("Avisa cuando termina una descarga al iPhone y cuando algo queda listo en TorBox. Con la app cerrada, iOS decide cada cuánto revisar TorBox (de minutos a horas).")
+            }
+
+            Section {
+                if let topic = ntfyTopic {
+                    LabeledContent("Tema", value: topic)
+                    Button("Copiar tema") {
+                        UIPasteboard.general.string = topic
+                        notice = L("Tema copiado")
+                    }
+                    Link("Abrir en ntfy.sh", destination: URL(string: "https://ntfy.sh/\(topic)")!)
+                    Button("Enviar aviso de prueba") { Task { await ntfyTest() } }.disabled(busy)
+                    Button("Desactivar", role: .destructive) { Task { await ntfyDisable() } }.disabled(busy)
+                } else {
+                    Button("Activar avisos instantáneos con ntfy") { Task { await ntfyAsk() } }.disabled(busy)
+                }
+            } header: {
+                Text("Avisos instantáneos (experimental)")
+            } footer: {
+                Text("TorBox envía un aviso a ntfy apenas termina algo, aunque T-Box esté cerrada. Instala la app gratuita ntfy y suscríbete al tema que aparece aquí. El tema es aleatorio: quien no lo conozca no ve tus avisos.")
+            }
+        }
+        .navigationTitle("Avisos")
+        .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog("¿Activar avisos instantáneos?", isPresented: $confirmNtfy, titleVisibility: .visible) {
+            Button("Activar") { Task { await ntfyEnable() } }
+        } message: {
+            if let existingWebhook {
+                Text(String(format: L("Ya tienes un webhook configurado en TorBox (%@). Si activas esto, se reemplaza por el de ntfy.sh."), existingWebhook))
+            } else {
+                Text("T-Box configurará en tu cuenta de TorBox un webhook hacia ntfy.sh. Puedes desactivarlo cuando quieras.")
+            }
+        }
+        .alert(notice ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+
+    /// Antes de activar, mira si la cuenta ya tiene un webhook de otra cosa: activar lo reemplazaría.
+    private func ntfyAsk() async {
+        busy = true
+        let current = await state.api.currentWebhookURL()
+        busy = false
+        if let current, !current.contains("ntfy.sh/tbox-") {
+            existingWebhook = URL(string: current)?.host ?? current
+        } else {
+            existingWebhook = nil
+        }
+        confirmNtfy = true
     }
 
     private func ntfyEnable() async {
@@ -318,6 +386,54 @@ struct SettingsView: View {
             notice = error.localizedDescription
         }
     }
+}
+
+// MARK: - Apoyar
+
+struct SupportSettingsView: View {
+    @EnvironmentObject private var state: AppState
+    @State private var confirmReferral = false
+    @State private var busy = false
+    @State private var notice: String?
+
+    var body: some View {
+        Form {
+            Section {
+                Link(destination: AppConfig.koFiURL) {
+                    Label("Invítame un café", systemImage: "cup.and.saucer")
+                }
+                Link(destination: AppConfig.sponsorsURL) {
+                    Label("Patrocinar en GitHub", systemImage: "heart")
+                }
+                Button { confirmReferral = true } label: {
+                    Label("Agregar código de referido de T-Box", systemImage: "gift")
+                }
+                .disabled(busy)
+            } footer: {
+                Text("T-Box es gratis y siempre lo será. Estas opciones son voluntarias. El código de referido no te cuesta nada: ambos reciben días extra en tus próximas compras, y solo se envía si lo confirmas.")
+            }
+
+            Section {
+                ShareLink(item: AppConfig.repoURL, message: Text(AppConfig.shareMessage)) {
+                    Label("Compartir T-Box", systemImage: "square.and.arrow.up")
+                }
+                Link(destination: AppConfig.repoURL) {
+                    Label("Darle una estrella en GitHub", systemImage: "star")
+                }
+            }
+        }
+        .navigationTitle("Apoyar T-Box")
+        .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog("¿Asociar tu cuenta al código de referido de T-Box?",
+                            isPresented: $confirmReferral, titleVisibility: .visible) {
+            Button("Agregar código") { Task { await addReferral() } }
+        } message: {
+            Text("TorBox decidirá si se puede aplicar a tu cuenta.")
+        }
+        .alert(notice ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
+    }
 
     private func addReferral() async {
         busy = true
@@ -329,16 +445,54 @@ struct SettingsView: View {
             notice = error.localizedDescription
         }
     }
-
-    private func formatted(_ iso: String) -> String {
-        let f = ISO8601DateFormatter()
-        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        let d = f.date(from: iso) ?? {
-            f.formatOptions = [.withInternetDateTime]
-            return f.date(from: iso)
-        }()
-        guard let d else { return iso }
-        return d.formatted(date: .abbreviated, time: .omitted)
-    }
 }
 
+// MARK: - Ayuda y diagnóstico
+
+struct HelpSettingsView: View {
+    @EnvironmentObject private var state: AppState
+    @State private var shareURL: IdentifiedURL?
+    @State private var notice: String?
+
+    var body: some View {
+        Form {
+            Section {
+                Link(destination: AppConfig.bugReportURL) {
+                    Label("Reportar un error", systemImage: "ladybug")
+                }
+                Link(destination: AppConfig.featureRequestURL) {
+                    Label("Sugerir una mejora", systemImage: "lightbulb")
+                }
+                Link(destination: AppConfig.discussionsURL) {
+                    Label("Preguntas y comunidad", systemImage: "bubble.left.and.bubble.right")
+                }
+            } header: {
+                Text("Opina")
+            } footer: {
+                Text("Se abre GitHub (necesitas una cuenta gratuita). Al reportar un error, la versión de la app y de iOS ya van completadas. Ayuda mucho adjuntar el diagnóstico de más abajo: la API key va censurada.")
+            }
+
+            Section("Diagnóstico") {
+                Button {
+                    if let file = Diagnostics.shared.exportFile(plan: state.user?.planName) {
+                        shareURL = IdentifiedURL(url: file)
+                    }
+                } label: {
+                    Label("Exportar diagnóstico", systemImage: "doc.text.magnifyingglass")
+                }
+                Button("Borrar registro", role: .destructive) {
+                    Diagnostics.shared.clear()
+                    notice = L("Registro borrado")
+                }
+            }
+        }
+        .navigationTitle("Ayuda y diagnóstico")
+        .navigationBarTitleDisplayMode(.inline)
+        .alert(notice ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
+        .sheet(item: $shareURL) { item in
+            ShareSheet(items: [item.url])
+        }
+    }
+}

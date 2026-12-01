@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.5.2"
+    MARKETING_VERSION: "0.6.0"
     CURRENT_PROJECT_VERSION: "1"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -34,6 +34,7 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGN_IDENTITY: ""
@@ -65,6 +66,11 @@ targets:
     sources:
       - TBoxWidgets
       - path: TBox/DownloadActivity.swift
+      - path: TBox/Models.swift
+      - path: TBox/TorBoxAPI.swift
+      - path: TBox/Config.swift
+      - path: TBox/Diagnostics.swift
+      - path: TBox/Keychain.swift
       - path: TBox/Localizable.xcstrings
     settings:
       base:
@@ -106,6 +112,7 @@ targets:
       - path: TBox/Diagnostics.swift
       - path: TBox/UpdateChecker.swift
       - path: TBox/CleanTitle.swift
+      - path: TBox/TurboJob.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maniac75.tbox.tests

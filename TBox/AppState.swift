@@ -39,6 +39,11 @@ final class AppState: ObservableObject {
         api = TorBoxAPI(apiKey: stored)
         Diagnostics.shared.setSecret(stored)
         if let stored, !stored.isEmpty { shareKeyWithExtension(stored) }
+        // Las descargas al iPhone piden por aquí un enlace nuevo cuando el anterior venció.
+        let client = api
+        DownloadManager.linkProvider = { source in
+            try await client.downloadLink(source.kind, id: source.itemID, fileID: source.fileID, zip: source.zip)
+        }
     }
 
     /// Copia la key al llavero compartido para que la extensión de Compartir pueda enviar directo.
@@ -81,6 +86,19 @@ final class AppState: ObservableObject {
         torrents = []
         webDownloads = []
         user = nil
+        // Nada de esta cuenta debe quedar a la vista de la siguiente.
+        queuedTorrents = []
+        queuedWeb = []
+        referral = nil
+        errorMessage = nil
+        didLoadOnce = false
+        transientFailures = 0
+        singleFetchWorks = true
+        favorites = []
+        UserDefaults.standard.removeObject(forKey: "favorites")
+        UserDefaults.standard.removeObject(forKey: "ready.pending")
+        AppSettings.ntfyTopic = nil
+        Diagnostics.shared.setSecret(nil)
     }
 
     // MARK: Datos
@@ -180,18 +198,51 @@ final class AppState: ObservableObject {
         list.sorted { ($0.createdDate ?? .distantPast) > ($1.createdDate ?? .distantPast) }
     }
 
-    /// Mientras haya algo descargándose en TorBox, refresca cada 5 s.
+    /// Mientras haya algo descargándose en TorBox, lo sigue cada 5 s.
+    /// Con pocas en curso consulta solo esas; la lista completa (cola, cosas nuevas) va cada 30 s.
     /// Idempotente: si ya está corriendo, no lo reinicia (reiniciarlo cancelaba refrescos a medio camino).
     func startPolling() {
         if let pollTask, !pollTask.isCancelled { return }
         pollTask = Task { [weak self] in
+            var round = 0
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 5_000_000_000)
                 guard let self else { return }
-                let busy = (self.torrents + self.webDownloads).contains { !$0.isReady && $0.failureText == nil }
-                if busy { await self.refresh() }
+                let active = self.activeInTorBox
+                if active.isEmpty { round = 0; continue }
+                round += 1
+                if active.count <= 4, round % 6 != 0, self.singleFetchWorks {
+                    if await self.refreshOnly(active) { continue }
+                }
+                await self.refresh()
             }
         }
+    }
+
+    /// false si TorBox no respondió lo esperado al pedir un elemento suelto: desde ahí se usa siempre la lista completa.
+    private var singleFetchWorks = true
+
+    /// Actualiza solo los elementos indicados. Devuelve false si no se pudo (y entonces toca el refresco completo).
+    private func refreshOnly(_ list: [Torrent]) async -> Bool {
+        var fresh: [Torrent] = []
+        for t in list {
+            do {
+                let item = try await api.item(t.kind, id: t.id)
+                guard item.id == t.id else { singleFetchWorks = false; return false }
+                fresh.append(item)
+            } catch {
+                if case APIError.decoding = error { singleFetchWorks = false }
+                return false
+            }
+        }
+        for item in fresh {
+            if item.kind == .torrent, let i = torrents.firstIndex(where: { $0.id == item.id }) { torrents[i] = item }
+            if item.kind == .web, let i = webDownloads.firstIndex(where: { $0.id == item.id }) { webDownloads[i] = item }
+        }
+        for item in tracker.process(torrents + webDownloads, kinds: Set(fresh.map(\.kind))) {
+            Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)")
+        }
+        return true
     }
 
     func stopPolling() {
@@ -260,6 +311,26 @@ final class AppState: ObservableObject {
             try await api.setAirlock(t.kind, id: t.id, on: on)
             func update(_ list: inout [Torrent]) {
                 if let i = list.firstIndex(where: { $0.id == t.id }) { list[i].airlocked = on }
+            }
+            if t.kind == .torrent { update(&torrents) } else { update(&webDownloads) }
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
+    }
+
+    /// Todas las etiquetas en uso en la cuenta, en orden alfabético.
+    var allTags: [String] {
+        Set((torrents + webDownloads).flatMap(\.tags))
+            .sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+    }
+
+    /// Cambia las etiquetas de un elemento en TorBox. Devuelve el error para mostrarlo.
+    func setTags(_ t: Torrent, _ tags: [String]) async -> String? {
+        do {
+            try await api.setTags(t.kind, id: t.id, tags: tags)
+            func update(_ list: inout [Torrent]) {
+                if let i = list.firstIndex(where: { $0.id == t.id }) { list[i].tags = tags }
             }
             if t.kind == .torrent { update(&torrents) } else { update(&webDownloads) }
             return nil

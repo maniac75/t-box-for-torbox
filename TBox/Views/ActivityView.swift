@@ -30,7 +30,7 @@ struct ActivityBar: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(summary(torbox: torbox)).font(.footnote.weight(.semibold)).lineLimit(1)
                         if let p = phoneProgress {
-                            ProgressView(value: p).tint(.green)
+                            ProgressView(value: p).tint(Brand.accent)
                         }
                     }
                     Spacer()
@@ -117,11 +117,13 @@ struct ActivitySheet: View {
                             HStack(spacing: 12) {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(item.name).font(.subheadline).lineLimit(2)
-                                    ProgressView(value: item.progress).tint(item.status == .paused ? .gray : .green)
+                                    if item.status != .queued {
+                                        ProgressView(value: item.progress).tint(item.status == .paused ? .gray : Brand.accent)
+                                    }
                                     Text(item.detailText)
                                         .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                                 }
-                                PauseButton(item: item)
+                                if item.canPause { PauseButton(item: item) }
                             }
                             .swipeActions {
                                 Button(role: .destructive) { downloads.cancel(item) } label: {
@@ -141,8 +143,14 @@ struct ActivitySheet: View {
                             Button("Cancelar todas") { confirmCancelAll = true }.font(.caption)
                         }
                     } footer: {
-                        if AppSettings.wifiOnly {
-                            Text("Solo con wifi: sin wifi, las descargas esperan hasta que vuelva.")
+                        VStack(alignment: .leading, spacing: 4) {
+                            if running.contains(where: { $0.status == .queued }) {
+                                Text(String(format: L("Bajan %d a la vez; las demás parten solas cuando hay cupo."),
+                                            DownloadManager.maxSimultaneous))
+                            }
+                            if AppSettings.wifiOnly {
+                                Text("Solo con wifi: sin wifi, las descargas esperan hasta que vuelva.")
+                            }
                         }
                     }
                 }
@@ -197,17 +205,20 @@ struct DownloadStatusRow: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(item.name).font(.subheadline).lineLimit(2)
             switch item.status {
+            case .queued:
+                Label(item.detailText, systemImage: "hourglass")
+                    .font(.caption).foregroundStyle(.secondary)
             case .running, .paused:
-                ProgressView(value: item.progress).tint(item.status == .paused ? .gray : .green)
+                ProgressView(value: item.progress).tint(item.status == .paused ? .gray : Brand.accent)
                 Text(item.detailText)
                     .font(.caption).foregroundStyle(.secondary).monospacedDigit()
             case .done:
                 Label("Completada",
                       systemImage: "checkmark.circle.fill")
-                    .font(.caption).foregroundStyle(.green)
+                    .font(.caption).foregroundStyle(Brand.accent)
             case .savedToPhotos:
                 Label("Guardada en Fotos", systemImage: "photo.badge.checkmark")
-                    .font(.caption).foregroundStyle(.green)
+                    .font(.caption).foregroundStyle(Brand.accent)
             case .failed(let msg):
                 Label(msg, systemImage: "xmark.octagon.fill").font(.caption).foregroundStyle(.red)
             }
@@ -227,7 +238,7 @@ struct PauseButton: View {
         } label: {
             Image(systemName: paused ? "play.circle.fill" : "pause.circle.fill")
                 .font(.title2)
-                .foregroundStyle(paused ? Color.green : Color.secondary)
+                .foregroundStyle(paused ? Brand.accent : Color.secondary)
                 .frame(width: 44, height: 44)
         }
         .buttonStyle(.borderless)
@@ -242,7 +253,7 @@ struct ToastView: View {
     var body: some View {
         if let t = toaster.current {
             HStack(spacing: 10) {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Brand.accent)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(t.title).font(.footnote.weight(.semibold))
                     if let d = t.detail { Text(d).font(.caption).foregroundStyle(.secondary).lineLimit(2) }

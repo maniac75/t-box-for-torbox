@@ -12,16 +12,24 @@ struct TorrentDetailView: View {
 
     @State private var selectedFile: TorrentFile?
     @State private var working = false
-    @State private var playerURL: URL?
-    @State private var shareURL: URL?
+    @State private var workingText: String?
+    @State private var previewTask: Task<Void, Never>?
+    @State private var playing: IdentifiedURL?
+    @State private var shareURL: IdentifiedURL?
     @State private var toast: String?
     @State private var confirmDelete = false
     @State private var previewURL: URL?
-    @State private var workingText: String?
     @State private var airlockBusy = false
     @State private var renaming = false
     @State private var newName = ""
     @State private var airlockError: String?
+    @State private var editingTags = false
+    /// Modo "elegir archivos": se marcan varios y se bajan juntos.
+    @State private var picking = false
+    @State private var picked = Set<Int>()
+
+    /// Tamaño máximo para "Ver": la vista previa baja el archivo completo a una carpeta temporal.
+    private static let previewLimit: Int64 = 150 * 1024 * 1024
 
     var body: some View {
         Group {
@@ -34,9 +42,15 @@ struct TorrentDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .overlay {
             if working {
-                ProgressView(workingText ?? L("Pidiendo enlace a TorBox…"))
-                    .padding(20)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+                VStack(spacing: 12) {
+                    ProgressView(workingText ?? L("Pidiendo enlace a TorBox…"))
+                    if previewTask != nil {
+                        Button("Cancelar") { previewTask?.cancel() }
+                            .buttonStyle(.bordered)
+                    }
+                }
+                .padding(20)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
             }
         }
         .overlay(alignment: .bottom) {
@@ -45,17 +59,15 @@ struct TorrentDetailView: View {
                     .font(.footnote.weight(.semibold))
                     .padding(.horizontal, 14).padding(.vertical, 10)
                     .background(.regularMaterial, in: Capsule())
-                    .padding(.bottom, 24)
+                    .padding(.bottom, picking ? 84 : 24)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .fullScreenCover(item: Binding(get: { playerURL.map(IdentifiedURL.init) },
-                                       set: { playerURL = $0?.url })) { item in
-            PlayerView(url: item.url)
+        .fullScreenCover(item: $playing) { item in
+            PlayerView(url: item.url, resumeKey: item.key)
         }
         .quickLookPreview($previewURL)
-        .sheet(item: Binding(get: { shareURL.map(IdentifiedURL.init) },
-                             set: { shareURL = $0?.url })) { item in
+        .sheet(item: $shareURL) { item in
             ShareSheet(items: [item.url])
         }
     }
@@ -95,16 +107,55 @@ struct TorrentDetailView: View {
                     if let e = airlockError {
                         Text(e).font(.caption).foregroundStyle(.red)
                     }
+                    Button { editingTags = true } label: {
+                        HStack {
+                            Label("Etiquetas", systemImage: "tag")
+                            Spacer()
+                            Text(t.tags.isEmpty ? L("Ninguna") : t.tags.joined(separator: ", "))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                    .tint(.primary)
                 } footer: {
                     Text(state.user?.isFree == true
                          ? L("AirLock requiere un plan pagado de TorBox.")
                          : L("TorBox no borra lo que está en AirLock en la limpieza de 30 días sin uso. Cuenta para el espacio de AirLock de tu plan."))
                 }
 
-                Section(String(format: L("Archivos (%d)"), t.files.count)) {
+                Section {
                     ForEach(t.sortedFiles) { f in
-                        Button { selectedFile = f } label: { FileRow(file: f) }
-                            .tint(.primary)
+                        Button {
+                            if picking { toggle(f) } else { selectedFile = f }
+                        } label: {
+                            HStack(spacing: 12) {
+                                if picking {
+                                    Image(systemName: picked.contains(f.id) ? "checkmark.circle.fill" : "circle")
+                                        .font(.title3)
+                                        .foregroundStyle(picked.contains(f.id) ? Brand.accent : Color.secondary)
+                                }
+                                FileRow(file: f)
+                            }
+                        }
+                        .tint(.primary)
+                    }
+                } header: {
+                    HStack {
+                        Text(String(format: L("Archivos (%d)"), t.files.count))
+                        Spacer()
+                        if t.files.count > 1 {
+                            Button(picking ? L("Terminar") : L("Elegir")) {
+                                withAnimation {
+                                    picking.toggle()
+                                    picked.removeAll()
+                                }
+                            }
+                            .font(.caption)
+                        }
+                    }
+                } footer: {
+                    if t.files.count > 1 && !picking {
+                        Text("Toca un archivo para ver qué hacer con él, o «Elegir» para bajar varios de una vez.")
                     }
                 }
             } else {
@@ -125,11 +176,14 @@ struct TorrentDetailView: View {
             }
         }
         .refreshable { await state.refresh() }
+        .safeAreaInset(edge: .bottom) {
+            if picking { pickBar(t) }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { state.toggleFavorite(t) } label: {
                     Image(systemName: state.isFavorite(t) ? "star.fill" : "star")
-                        .foregroundStyle(state.isFavorite(t) ? .yellow : .accentColor)
+                        .foregroundStyle(state.isFavorite(t) ? Color.yellow : Color.accentColor)
                 }
                 .accessibilityLabel(state.isFavorite(t) ? L("Quitar de favoritos") : L("Agregar a favoritos"))
             }
@@ -149,6 +203,9 @@ struct TorrentDetailView: View {
                         Button { newName = t.name; renaming = true } label: {
                             Label("Renombrar", systemImage: "pencil")
                         }
+                        Button { editingTags = true } label: {
+                            Label("Etiquetas", systemImage: "tag")
+                        }
                     }
                     if let hash = t.hash {
                         Button { UIPasteboard.general.string = hash; flash(L("Hash copiado")) } label: {
@@ -162,11 +219,11 @@ struct TorrentDetailView: View {
                 } label: { Image(systemName: "ellipsis.circle") }
             }
         }
-        .confirmationDialog(selectedFile?.displayName ?? "",
-                            isPresented: Binding(get: { selectedFile != nil }, set: { if !$0 { selectedFile = nil } }),
-                            titleVisibility: .visible,
-                            presenting: selectedFile) { f in
-            fileActions(t, f)
+        .sheet(item: $selectedFile) { f in
+            FileActionsSheet(file: f) { action in perform(action, t, f) }
+        }
+        .sheet(isPresented: $editingTags) {
+            TagEditor(item: t)
         }
         .alert("Renombrar", isPresented: $renaming) {
             TextField("Nombre", text: $newName)
@@ -185,47 +242,117 @@ struct TorrentDetailView: View {
         }
     }
 
-    @ViewBuilder
-    private func fileActions(_ t: Torrent, _ f: TorrentFile) -> some View {
-        if f.isNativelyPlayable {
-            Button("Reproducir aquí") { run(t, f) { url in playerURL = url } }
+    // MARK: Elegir varios archivos
+
+    private func toggle(_ f: TorrentFile) {
+        if picked.contains(f.id) { picked.remove(f.id) } else { picked.insert(f.id) }
+    }
+
+    private func pickBar(_ t: Torrent) -> some View {
+        let chosen = t.files.filter { picked.contains($0.id) }
+        let size = chosen.reduce(Int64(0)) { $0 + $1.size }
+        let all = picked.count == t.files.count
+        return HStack(spacing: 12) {
+            Button(all ? L("Ninguno") : L("Todos")) {
+                picked = all ? [] : Set(t.files.map(\.id))
+            }
+            .buttonStyle(.bordered)
+            Button {
+                Task { await downloadPicked(t, chosen) }
+            } label: {
+                Text(chosen.isEmpty ? L("Elige archivos")
+                     : String(format: L("Descargar %d · %@"), chosen.count, Fmt.bytes(size)))
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(chosen.isEmpty || working)
         }
-        if !f.isVideo {
-            Button("Ver") { preview(t, f) }
-        }
-        if f.isVideo || f.isNativelyPlayable {
-            Button("Abrir en Infuse") { run(t, f) { url in openExternal("infuse://x-callback-url/play?url=", url) } }
-            Button("Abrir en VLC") { run(t, f) { url in openExternal("vlc-x-callback://x-callback-url/stream?url=", url) } }
-            Button("Abrir en VidHub") { run(t, f) { url in openExternal("open-vidhub://x-callback-url/play?url=", url, filename: f.displayName) } }
-        }
-        if f.canSaveToPhotos {
-            Button("Guardar en Fotos") {
-                run(t, f) { url in
-                    downloads.start(url: url, filename: f.displayName, saveToPhotos: true)
-                    flash(L("Bajando a Fotos…"))
-                }
+        .controlSize(.large)
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.bar)
+    }
+
+    private func downloadPicked(_ t: Torrent, _ files: [TorrentFile]) async {
+        working = true
+        workingText = L("Pidiendo enlaces a TorBox…")
+        defer { working = false; workingText = nil }
+        var started = 0
+        var lastError: String?
+        for f in files {
+            do {
+                let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: f.id)
+                downloads.start(url: url, filename: f.displayName,
+                                source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false))
+                started += 1
+            } catch {
+                lastError = error.localizedDescription
             }
         }
-        Button("Descargar a Archivos") {
+        withAnimation {
+            picking = false
+            picked.removeAll()
+        }
+        if started == 0, let lastError {
+            flash(lastError)
+        } else {
+            flash(String(format: L("%d descargas iniciadas"), started))
+        }
+    }
+
+    // MARK: Acciones de un archivo
+
+    private func perform(_ action: FileAction, _ t: Torrent, _ f: TorrentFile) {
+        let source = DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false)
+        switch action {
+        case .preview:
+            preview(t, f)
+        case .play:
             run(t, f) { url in
-                downloads.start(url: url, filename: f.displayName)
+                playing = IdentifiedURL(url: url, key: "\(t.kind.rawValue)-\(t.id)-\(f.id)")
+            }
+        case .infuse:
+            run(t, f) { url in openExternal("infuse://x-callback-url/play?url=", url) }
+        case .vlc:
+            run(t, f) { url in openExternal("vlc-x-callback://x-callback-url/stream?url=", url) }
+        case .vidhub:
+            run(t, f) { url in openExternal("open-vidhub://x-callback-url/play?url=", url, filename: f.displayName) }
+        case .photos:
+            run(t, f) { url in
+                downloads.start(url: url, filename: f.displayName, saveToPhotos: true, source: source)
+                flash(L("Bajando a Fotos…"))
+            }
+        case .files:
+            run(t, f) { url in
+                downloads.start(url: url, filename: f.displayName, source: source)
                 flash(L("Descarga iniciada"))
             }
+        case .copyLink:
+            run(t, f) { url in
+                UIPasteboard.general.string = url.absoluteString
+                flash(L("Enlace copiado (válido ~3 h)"))
+            }
+        case .shareLink:
+            run(t, f) { url in shareURL = IdentifiedURL(url: url) }
         }
-        Button("Copiar enlace") { run(t, f) { url in UIPasteboard.general.string = url.absoluteString; flash(L("Enlace copiado (válido ~3 h)")) } }
-        Button("Compartir enlace…") { run(t, f) { url in shareURL = url } }
-        Button("Cancelar", role: .cancel) {}
     }
 
     /// Vista previa (PDF, imágenes, documentos, audio): baja el archivo a una carpeta temporal y lo abre.
+    /// Solo para archivos chicos, y se puede cancelar.
     private func preview(_ t: Torrent, _ f: TorrentFile) {
-        Task {
+        guard f.size <= Self.previewLimit else {
+            flash(L("Muy grande para verlo sin guardar. Descárgalo a Archivos."))
+            return
+        }
+        previewTask = Task {
             working = true
             workingText = L("Preparando vista previa…")
-            defer { working = false; workingText = nil }
+            defer { working = false; workingText = nil; previewTask = nil }
             do {
                 let remote = try await state.api.downloadLink(t.kind, id: t.id, fileID: f.id)
                 let (tmp, _) = try await URLSession.shared.download(from: remote)
+                if Task.isCancelled { return }
                 let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
                     .appendingPathComponent("preview", isDirectory: true)
                 try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -234,7 +361,7 @@ struct TorrentDetailView: View {
                 try FileManager.default.moveItem(at: tmp, to: dest)
                 previewURL = dest
             } catch {
-                flash(error.localizedDescription)
+                if !TorBoxAPI.isCancellation(error) { flash(error.localizedDescription) }
             }
         }
     }
@@ -243,8 +370,16 @@ struct TorrentDetailView: View {
         Task {
             working = true
             defer { working = false }
-            do { then(try await state.api.downloadLink(t.kind, id: t.id, fileID: f.id)) }
-            catch { flash(error.localizedDescription) }
+            let began = Date()
+            do {
+                let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: f.id)
+                // La hoja de acciones se está cerrando: se espera a que termine antes de abrir algo encima.
+                let wait = 0.55 - Date().timeIntervalSince(began)
+                if wait > 0 { try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000)) }
+                then(url)
+            } catch {
+                flash(error.localizedDescription)
+            }
         }
     }
 
@@ -253,7 +388,8 @@ struct TorrentDetailView: View {
         defer { working = false }
         do {
             let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: nil, zip: true)
-            downloads.start(url: url, filename: t.name + ".zip")
+            downloads.start(url: url, filename: t.name + ".zip",
+                            source: DownloadSource(kind: t.kind, itemID: t.id, fileID: nil, zip: true))
             flash(L("Descarga iniciada"))
         } catch { flash(error.localizedDescription) }
     }
@@ -282,13 +418,210 @@ struct TorrentDetailView: View {
     }
 }
 
+// MARK: - Acciones de un archivo
+
+/// Lo que se puede hacer con un archivo que está en TorBox.
+enum FileAction: String, Hashable {
+    case play, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink
+
+    var title: String {
+        switch self {
+        case .play: return L("Reproducir aquí")
+        case .infuse: return L("Abrir en Infuse")
+        case .vlc: return L("Abrir en VLC")
+        case .vidhub: return L("Abrir en VidHub")
+        case .preview: return L("Ver")
+        case .photos: return L("Guardar en Fotos")
+        case .files: return L("Descargar a Archivos")
+        case .copyLink: return L("Copiar enlace")
+        case .shareLink: return L("Compartir enlace…")
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .play: return "play.fill"
+        case .infuse, .vlc, .vidhub: return "arrow.up.forward.app"
+        case .preview: return "eye"
+        case .photos: return "photo.on.rectangle"
+        case .files: return "arrow.down.circle"
+        case .copyLink: return "link"
+        case .shareLink: return "square.and.arrow.up"
+        }
+    }
+
+    /// Reproductores que sirven para este archivo, con el preferido primero.
+    static func players(for file: TorrentFile, preferred: String) -> [FileAction] {
+        var list: [FileAction] = []
+        if file.isNativelyPlayable { list.append(.play) }
+        if file.isVideo || file.isNativelyPlayable { list += [.infuse, .vlc, .vidhub] }
+        let byName: [String: FileAction] = ["builtin": .play, "infuse": .infuse, "vlc": .vlc, "vidhub": .vidhub]
+        if let first = byName[preferred], let i = list.firstIndex(of: first) {
+            list.remove(at: i)
+            list.insert(first, at: 0)
+        }
+        return list
+    }
+}
+
+/// Hoja con las acciones de un archivo, agrupadas y con íconos. El reproductor preferido va primero.
+struct FileActionsSheet: View {
+    let file: TorrentFile
+    let onPick: (FileAction) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage("player.preferred") private var preferred = "builtin"
+
+    var body: some View {
+        let players = FileAction.players(for: file, preferred: preferred)
+        NavigationStack {
+            List {
+                Section {
+                    FileRow(file: file)
+                }
+                if !players.isEmpty {
+                    Section("Reproducir") {
+                        ForEach(players, id: \.self) { action in row(action) }
+                    }
+                }
+                Section("Guardar en el iPhone") {
+                    row(.files)
+                    if file.canSaveToPhotos { row(.photos) }
+                }
+                if !file.isVideo {
+                    Section("Ver sin guardar") {
+                        row(.preview)
+                    }
+                }
+                Section("Enlace") {
+                    row(.copyLink)
+                    row(.shareLink)
+                }
+            }
+            .navigationTitle("Archivo")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func row(_ action: FileAction) -> some View {
+        Button {
+            dismiss()
+            onPick(action)
+        } label: {
+            Label {
+                Text(action.title).foregroundStyle(Color.primary)
+            } icon: {
+                Image(systemName: action.icon)
+            }
+        }
+    }
+}
+
+// MARK: - Etiquetas
+
+/// Elegir, agregar o quitar las etiquetas de un elemento. Se guardan en la cuenta de TorBox.
+struct TagEditor: View {
+    let item: Torrent
+    @EnvironmentObject private var state: AppState
+    @Environment(\.dismiss) private var dismiss
+    @State private var options: [String] = []
+    @State private var chosen = Set<String>()
+    @State private var newTag = ""
+    @State private var saving = false
+    @State private var errorText: String?
+
+    private var cleanNew: String { newTag.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    HStack {
+                        TextField("Nueva etiqueta", text: $newTag)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .onSubmit { add() }
+                        Button("Agregar") { add() }
+                            .disabled(cleanNew.isEmpty)
+                    }
+                } footer: {
+                    Text("Las etiquetas se guardan en tu cuenta de TorBox: las ves también en torbox.app y en tus otros dispositivos.")
+                }
+                if !options.isEmpty {
+                    Section("Etiquetas") {
+                        ForEach(options, id: \.self) { tag in
+                            Button {
+                                if chosen.contains(tag) { chosen.remove(tag) } else { chosen.insert(tag) }
+                            } label: {
+                                HStack {
+                                    Text(tag).foregroundStyle(Color.primary)
+                                    Spacer()
+                                    if chosen.contains(tag) {
+                                        Image(systemName: "checkmark").foregroundStyle(Brand.accent)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if let errorText {
+                    Section {
+                        Text(errorText).font(.footnote).foregroundStyle(.red)
+                    }
+                }
+            }
+            .navigationTitle("Etiquetas")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Guardar") { Task { await save() } }
+                        .disabled(saving)
+                }
+            }
+            .onAppear {
+                if options.isEmpty {
+                    options = state.allTags
+                    for tag in item.tags where !options.contains(tag) { options.append(tag) }
+                    chosen = Set(item.tags)
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func add() {
+        let tag = cleanNew
+        guard !tag.isEmpty else { return }
+        // Si ya existe con otras mayúsculas, se usa la que ya está.
+        let existing = options.first { $0.caseInsensitiveCompare(tag) == .orderedSame }
+        if existing == nil { options.append(tag) }
+        chosen.insert(existing ?? tag)
+        newTag = ""
+    }
+
+    private func save() async {
+        saving = true
+        errorText = nil
+        let tags = options.filter { chosen.contains($0) }
+        let error = await state.setTags(item, tags)
+        saving = false
+        if let error { errorText = error } else { dismiss() }
+    }
+}
+
+// MARK: - Piezas compartidas
+
 struct FileRow: View {
     let file: TorrentFile
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: file.isVideo ? "film" : (file.isImage ? "photo" : (file.fileExtension == "srt" ? "captions.bubble" : "doc")))
-                .foregroundStyle(file.isVideo || file.isImage ? .green : .secondary)
+            Image(systemName: file.symbol)
+                .foregroundStyle(file.isVideo || file.isImage || file.isAudio ? Brand.accent : Color.secondary)
                 .frame(width: 24)
             VStack(alignment: .leading, spacing: 2) {
                 Text(file.displayName).font(.subheadline).lineLimit(3)
@@ -299,8 +632,10 @@ struct FileRow: View {
     }
 }
 
+/// Una URL para presentar en una hoja o en el reproductor. `key` identifica el video para recordar dónde quedó.
 struct IdentifiedURL: Identifiable {
     let url: URL
+    var key: String? = nil
     var id: String { url.absoluteString }
 }
 

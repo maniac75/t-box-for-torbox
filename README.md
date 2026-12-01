@@ -58,16 +58,20 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 ### Library
 - **One library** for torrents and web downloads, with status, progress, speed and time left. Refreshes itself while something is in progress.
 - **Filter, sort and favorites**, plus **clean titles** ("The Office S03E04" instead of the full release name; can be turned off).
+- **TorBox tags**: see them, edit them and filter by them. They live in your TorBox account, so they follow you everywhere.
 - **Select several items** to favorite, AirLock, download or delete them at once.
 - Floating **activity bar** with what's downloading in TorBox and to the iPhone. Delete stalled items or cancel downloads from there.
-- Search (also by hash), delete and reannounce.
+- Search by name, file name, tag or hash. Delete and reannounce.
 - **AirLock** (paid plans): keep items out of TorBox's 30-day inactivity cleanup, with a 🔒 on protected items.
 
 ### Files
-- **Play** MP4/MOV with Picture in Picture and AirPlay. **Open in Infuse, VLC or VidHub** for MKV and other formats.
-- **Preview** PDFs, images, documents and audio without saving them.
+- **Play** MP4/MOV with Picture in Picture and AirPlay, picking up where you left off. **Open in Infuse, VLC or VidHub** for MKV and other formats. Your **preferred player** goes first.
+- **Pick several files** of a torrent and download them in one go.
+- **Preview** small PDFs, images, documents and audio without saving them.
 - **Download to iPhone** in the background, even if you close the app, to **Files › On My iPhone › T-Box**.
 - **Faster downloads**: big files download in several parts at once (can be turned off). **Pause and resume**, and a **Wi-Fi only** option.
+- **Sturdy downloads**: T-Box checks free space first, runs 3 at a time, and a retry continues where it stopped or gets a fresh link from TorBox.
+- **On iPhone**: press and hold a file for all its actions, browse folders, and see the space used and free.
 - **Live progress in the Dynamic Island** and on the Lock Screen.
 - **Save photos and videos straight to Photos**, e.g. from Instagram or X.
 - **Download everything as .zip** and **unzip** automatically or on demand.
@@ -75,6 +79,8 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Share
 - **T-Box in the Share sheet** of any app: send magnets and links to TorBox from wherever you are. [Details](#share-from-other-apps)
+- **Shortcuts and Siri**: an "Add to TorBox" action that sends a link without opening the app.
+- **Home Screen widget** with what TorBox is downloading now.
 - **Safari extension**: a T-Box button appears next to magnets, `.torrent` links and files from TorBox-supported sites, and on supported file pages. Send one or pick several. One tap sends them to T-Box. Turn it on in Settings › Apps › Safari › Extensions.
 
 ### Notifications
@@ -182,7 +188,6 @@ Yes. The referral code and links are in [`TBox/Config.swift`](TBox/Config.swift)
 
 - [ ] Usenet
 - [ ] "iphone" tag with auto-download and a speed limit
-- [ ] Home Screen widget and Siri shortcuts
 - [ ] Watch: catalog with AIOStreams/Torrentio sources, MKV player (including watching while it downloads) and TorBox streaming (Pro)
 - [ ] TorBox status, account stats and RSS (Pro)
 

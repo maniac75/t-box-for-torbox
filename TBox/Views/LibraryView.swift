@@ -33,6 +33,8 @@ struct LibraryView: View {
     @AppStorage("library.sort") private var sort: Sort = .newest
 
     @State private var search = ""
+    /// Etiqueta de TorBox por la que se filtra ("" = todas).
+    @State private var tagFilter = ""
     @State private var toDelete: Torrent?
     @State private var selecting = false
     @State private var selection = Set<ItemRef>()
@@ -51,6 +53,7 @@ struct LibraryView: View {
     }
 
     private func passesFilter(_ t: Torrent) -> Bool {
+        if !tagFilter.isEmpty && !t.tags.contains(tagFilter) { return false }
         switch filter {
         case .all: return true
         case .active: return !t.isReady
@@ -59,15 +62,6 @@ struct LibraryView: View {
         }
     }
 
-    /// Busca por nombre (sin distinguir mayúsculas ni acentos) o por hash.
-    static func matchesSearch(_ t: Torrent, _ query: String) -> Bool {
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        if q.isEmpty { return true }
-        let opts: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
-        if t.name.range(of: q, options: opts) != nil { return true }
-        if let h = t.hash, h.range(of: q, options: .caseInsensitive) != nil { return true }
-        return false
-    }
 
     private func sorted(_ list: [Torrent]) -> [Torrent] {
         switch sort {
@@ -80,7 +74,7 @@ struct LibraryView: View {
 
     private var visible: [Torrent] {
         // Favoritos arriba, respetando el orden elegido dentro de cada grupo.
-        let all = sorted(source.filter { passesFilter($0) && Self.matchesSearch($0, search) })
+        let all = sorted(source.filter { passesFilter($0) && $0.matches(search) })
         return all.filter { state.isFavorite($0) } + all.filter { !state.isFavorite($0) }
     }
 
@@ -129,6 +123,15 @@ struct LibraryView: View {
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 0))
                     }
+
+                    if !tagFilter.isEmpty {
+                        Button { tagFilter = "" } label: {
+                            Label(String(format: L("Etiqueta: %@ · Ver todas"), tagFilter), systemImage: "tag.fill")
+                                .font(.footnote)
+                        }
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 0))
+                    }
                 }
 
                 if let err = state.errorMessage {
@@ -170,7 +173,7 @@ struct LibraryView: View {
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(selecting ? .inline : .large)
             .navigationDestination(for: ItemRef.self) { ref in TorrentDetailView(ref: ref) }
-            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Buscar por nombre o hash")
+            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Buscar por nombre, archivo o etiqueta")
             .refreshable { await state.refresh() }
             .toolbar { toolbar }
             .confirmationDialog("¿Eliminar de TorBox?",
@@ -281,7 +284,7 @@ struct LibraryView: View {
                     Button {
                         Task { await state.controlQueued(q.item, kind: q.kind, operation: "start") }
                     } label: { Label("Iniciar", systemImage: "play.fill") }
-                    .tint(.green)
+                    .tint(Brand.accent)
                 }
             }
         } header: {
@@ -294,9 +297,15 @@ struct LibraryView: View {
     @ViewBuilder
     private var emptyState: some View {
         if source.isEmpty && queue.isEmpty && !state.isLoading {
-            ContentUnavailableView(L("Tu biblioteca está vacía"),
-                                   systemImage: "books.vertical",
-                                   description: Text("Toca + para agregar un magnet, un archivo .torrent o un enlace web."))
+            ContentUnavailableView {
+                Label {
+                    Text("Tu biblioteca está vacía")
+                } icon: {
+                    BrandCube().frame(width: 72, height: 72)
+                }
+            } description: {
+                Text("Toca + para agregar un magnet, un archivo .torrent o un enlace web.")
+            }
         } else if !search.isEmpty && visible.isEmpty {
             ContentUnavailableView.search(text: search)
         } else if visible.isEmpty && queue.isEmpty && !state.isLoading {
@@ -332,13 +341,24 @@ struct LibraryView: View {
                     Picker("Ordenar", selection: $sort) {
                         ForEach(Sort.allCases) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
                     }
+                    if !state.allTags.isEmpty {
+                        Picker(selection: $tagFilter) {
+                            Text("Todas las etiquetas").tag("")
+                            ForEach(state.allTags, id: \.self) { tag in
+                                Text(verbatim: tag).tag(tag)
+                            }
+                        } label: {
+                            Label("Etiqueta", systemImage: "tag")
+                        }
+                        .pickerStyle(.menu)
+                    }
                     Divider()
                     Button { withAnimation { selecting = true } } label: {
                         Label("Seleccionar", systemImage: "checkmark.circle")
                     }
                     .disabled(visible.isEmpty)
                 } label: {
-                    Image(systemName: filter == .all
+                    Image(systemName: filter == .all && tagFilter.isEmpty
                           ? "line.3.horizontal.decrease.circle"
                           : "line.3.horizontal.decrease.circle.fill")
                 }
@@ -415,10 +435,12 @@ struct LibraryView: View {
             do {
                 if t.files.count == 1, let f = t.files.first {
                     let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: f.id)
-                    downloads.start(url: url, filename: f.displayName)
+                    downloads.start(url: url, filename: f.displayName,
+                                    source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false))
                 } else {
                     let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: nil, zip: true)
-                    downloads.start(url: url, filename: t.name + ".zip")
+                    downloads.start(url: url, filename: t.name + ".zip",
+                                    source: DownloadSource(kind: t.kind, itemID: t.id, fileID: nil, zip: true))
                 }
                 started += 1
             } catch {

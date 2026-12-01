@@ -130,6 +130,24 @@ struct TorrentFile: Decodable, Identifiable, Hashable {
         return ["jpg", "jpeg", "png", "heic", "heif", "gif", "webp"].contains(fileExtension)
     }
 
+    var isAudio: Bool {
+        if let m = mimetype, m.hasPrefix("audio/") { return true }
+        return ["mp3", "m4a", "aac", "flac", "wav", "ogg", "opus", "m4b"].contains(fileExtension)
+    }
+
+    /// Símbolo del archivo según su tipo.
+    var symbol: String {
+        if isVideo { return "film" }
+        if isAudio { return "music.note" }
+        if isImage { return "photo" }
+        switch fileExtension {
+        case "srt", "ass", "ssa", "vtt", "sub": return "captions.bubble"
+        case "zip", "rar", "7z", "tar", "gz": return "doc.zipper"
+        case "pdf", "epub", "mobi", "azw3", "cbz", "cbr": return "book"
+        default: return "doc"
+        }
+    }
+
     /// Se puede guardar en la app Fotos.
     var canSaveToPhotos: Bool { MediaKind.canSaveToPhotos(fileExtension) }
 
@@ -140,7 +158,7 @@ struct TorrentFile: Decodable, Identifiable, Hashable {
 }
 
 /// Tipo de descarga en TorBox. Los web downloads usan casi los mismos campos que los torrents.
-enum ItemKind: String, Hashable, CaseIterable {
+enum ItemKind: String, Hashable, CaseIterable, Codable {
     case torrent, web
 
     var listPath: String { self == .torrent ? "torrents/mylist" : "webdl/mylist" }
@@ -229,11 +247,13 @@ struct Torrent: Decodable, Identifiable, Hashable {
     let files: [TorrentFile]
     /// En AirLock: TorBox no lo borra en la purga de 30 días sin actividad (planes pagados).
     var airlocked: Bool
+    /// Etiquetas de TorBox: se guardan en la cuenta, no en el iPhone.
+    var tags: [String]
 
     var ref: ItemRef { ItemRef(kind: kind, id: id) }
 
     enum CodingKeys: String, CodingKey {
-        case id, hash, name, size, progress, eta, seeds, peers, active, files, error, airlocked
+        case id, hash, name, size, progress, eta, seeds, peers, active, files, error, airlocked, tags
         case download_speed, upload_speed, download_state, download_finished, download_present, created_at
     }
 
@@ -258,6 +278,8 @@ struct Torrent: Decodable, Identifiable, Hashable {
         errorText = c.flexString(.error)
         airlocked = c.flexBool(.airlocked) ?? false
         files = (try? c.decodeIfPresent([TorrentFile].self, forKey: .files)) ?? []
+        tags = ((try? c.decodeIfPresent([String].self, forKey: .tags)) ?? [])
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
     }
 
     var isReady: Bool { downloadPresent || downloadFinished }
@@ -281,6 +303,28 @@ struct Torrent: Decodable, Identifiable, Hashable {
 
     var sortedFiles: [TorrentFile] {
         files.sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
+    }
+
+    /// Símbolo según lo que contiene (se mira una muestra de los archivos).
+    var symbol: String {
+        let sample = Array(files.prefix(150))
+        if sample.isEmpty { return kind == .torrent ? "arrow.down.doc" : "link" }
+        if sample.contains(where: { $0.isVideo }) { return files.count > 1 ? "film.stack" : "film" }
+        if sample.count == 1 { return sample[0].symbol }
+        if sample.contains(where: { $0.isAudio }) { return "music.note.list" }
+        if sample.contains(where: { $0.isImage }) { return "photo.on.rectangle" }
+        return "folder"
+    }
+
+    /// Busca por nombre, por nombre de algún archivo, por etiqueta o por hash (sin distinguir mayúsculas ni acentos).
+    func matches(_ query: String) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if q.isEmpty { return true }
+        let opts: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
+        if name.range(of: q, options: opts) != nil { return true }
+        if let h = hash, h.range(of: q, options: .caseInsensitive) != nil { return true }
+        if tags.contains(where: { $0.range(of: q, options: opts) != nil }) { return true }
+        return files.contains { $0.displayName.range(of: q, options: opts) != nil }
     }
 }
 

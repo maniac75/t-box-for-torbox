@@ -30,7 +30,7 @@ struct ShareCard: View {
                 .font(.subheadline)
         }
         .padding(24)
-        .tint(.green)
+        .tint(Brand.accent)
     }
 }
 

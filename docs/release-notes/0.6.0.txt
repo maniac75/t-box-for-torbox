@@ -1,0 +1,7 @@
+• Pick several files of a torrent and download them together
+• Retry continues where it stopped or gets a fresh link
+• Free-space check; multipart no longer needs double space
+• TorBox tags, search by file name, preferred player
+• Home Screen widget and "Add to TorBox" in Shortcuts
+• New file menu, Account in sections, press-and-hold actions on iPhone
+• Fixes: sign-out leftovers, paused sites in Safari, preview limit

@@ -81,6 +81,26 @@
         }
       }
     },
+    "%d enviados a TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d sent to TorBox."
+          }
+        }
+      }
+    },
+    "%d listos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d ready"
+          }
+        }
+      }
+    },
     "%d no se pudieron cambiar": {
       "localizations": {
         "en": {
@@ -121,36 +141,6 @@
         }
       }
     },
-    "1. Abre Ajustes › Apps › Safari › Extensiones (en iOS 17: Ajustes › Safari › Extensiones).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1. Open Settings › Apps › Safari › Extensions (on iOS 17: Settings › Safari › Extensions)."
-          }
-        }
-      }
-    },
-    "2. Toca T-Box y actívala.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2. Tap T-Box and turn it on."
-          }
-        }
-      }
-    },
-    "3. En «Todos los sitios web», elige «Permitir».": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3. Under “All Websites”, choose “Allow”."
-          }
-        }
-      }
-    },
     "A Fotos": {
       "localizations": {
         "en": {
@@ -181,12 +171,42 @@
         }
       }
     },
+    "Abre T-Box con tu sesión iniciada para conectar el widget.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open T-Box while signed in to connect the widget."
+          }
+        }
+      }
+    },
+    "Abre T-Box e inicia sesión primero.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open T-Box and sign in first."
+          }
+        }
+      }
+    },
     "Abres torbox.app, apruebas el acceso y la app recibe tu API key sola. El código dura 10 minutos.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open torbox.app, approve access and the app receives your API key on its own. The code lasts 10 minutes."
+          }
+        }
+      }
+    },
+    "Abrir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
           }
         }
       }
@@ -227,6 +247,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open in VidHub"
+          }
+        }
+      }
+    },
+    "Abrir en la app Archivos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in the Files app"
           }
         }
       }
@@ -341,6 +371,16 @@
         }
       }
     },
+    "Agregar a TorBox": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to TorBox"
+          }
+        }
+      }
+    },
     "Agregar a favoritos": {
       "localizations": {
         "en": {
@@ -377,16 +417,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not now"
-          }
-        }
-      }
-    },
-    "Ahora también puedes agregar enlaces directos a archivos .torrent.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can now also add direct links to .torrent files."
           }
         }
       }
@@ -431,12 +461,32 @@
         }
       }
     },
+    "Ajustes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
     "Al iPhone": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "To iPhone"
+          }
+        }
+      }
+    },
+    "Aparece primero al tocar un video. T-Box reproduce MP4, MOV y M4V y recuerda dónde quedaste; para MKV hace falta Infuse, VLC o VidHub.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown first when you tap a video. T-Box plays MP4, MOV and M4V and remembers where you left off; MKV needs Infuse, VLC or VidHub."
           }
         }
       }
@@ -457,6 +507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Free and open source. Unofficial: not affiliated with TorBox."
+          }
+        }
+      }
+    },
+    "Archivo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
           }
         }
       }
@@ -571,6 +631,16 @@
         }
       }
     },
+    "Ayuda y diagnóstico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help and diagnostics"
+          }
+        }
+      }
+    },
     "Ayúdanos a que más gente la conozca. Toma un segundo y hace una gran diferencia.": {
       "localizations": {
         "en": {
@@ -587,6 +657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Download your TorBox files to your iPhone in several parts at once. Keeps going even if you close the app."
+          }
+        }
+      }
+    },
+    "Bajan %d a la vez; las demás parten solas cuando hay cupo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to %d run at a time; the rest start on their own when a slot frees up."
           }
         }
       }
@@ -617,6 +697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Library"
+          }
+        }
+      }
+    },
+    "Biblioteca y reproducción": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library and playback"
           }
         }
       }
@@ -661,12 +751,12 @@
         }
       }
     },
-    "Buscar por nombre o hash": {
+    "Buscar por nombre, archivo o etiqueta": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search by name or hash"
+            "value": "Search by name, file or tag"
           }
         }
       }
@@ -727,16 +817,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Folder"
-          }
-        }
-      }
-    },
-    "Carpeta · se abre en Archivos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Folder · opens in Files"
           }
         }
       }
@@ -821,6 +901,16 @@
         }
       }
     },
+    "Compartir o guardar en otra carpeta…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share or save to another folder…"
+          }
+        }
+      }
+    },
     "Compartir tu enlace de referido": {
       "localizations": {
         "en": {
@@ -857,6 +947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A paid plan gives you web downloads (YouTube, Instagram, Mega…) and more simultaneous downloads. Using the T-Box referral code you get extra days when you buy."
+          }
+        }
+      }
+    },
+    "Con «solo con wifi», las descargas nuevas esperan hasta que haya wifi. Bajan %d a la vez y las demás esperan su turno. Antes de empezar, T-Box revisa que el archivo quepa en el iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With “Wi-Fi only”, new downloads wait until there is Wi-Fi. Up to %d run at a time and the rest wait their turn. Before starting, T-Box checks that the file fits on your iPhone."
           }
         }
       }
@@ -1051,17 +1151,17 @@
         }
       }
     },
-    "Cómo activarla": {
+    "Dar una estrella en GitHub": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How to turn it on"
+            "value": "Star it on GitHub"
           }
         }
       }
     },
-    "Dar una estrella en GitHub": {
+    "Darle una estrella en GitHub": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1151,6 +1251,16 @@
         }
       }
     },
+    "Descargar %d · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download %d · %@"
+          }
+        }
+      }
+    },
     "Descargar a Archivos": {
       "localizations": {
         "en": {
@@ -1221,6 +1331,16 @@
         }
       }
     },
+    "Descargas más firmes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sturdier downloads"
+          }
+        }
+      }
+    },
     "Descargas web": {
       "localizations": {
         "en": {
@@ -1277,16 +1397,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Swipe left to delete from TorBox anything that isn't progressing."
-          }
-        }
-      }
-    },
-    "Desliza a la izquierda para guardar en otra carpeta o borrar; a la derecha para Fotos, descomprimir o compartir.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swipe left to save to another folder or delete; right for Photos, unzip or share."
           }
         }
       }
@@ -1357,6 +1467,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "The code expired. Request a new one."
+          }
+        }
+      }
+    },
+    "El enlace venció. Toca para pedir uno nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link expired. Tap to get a new one."
+          }
+        }
+      }
+    },
+    "Elegir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        }
+      }
+    },
+    "Elige archivos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick files"
+          }
+        }
+      }
+    },
+    "Elige varios archivos de un torrent y bájalos de una vez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick several files from a torrent and download them in one go."
           }
         }
       }
@@ -1501,12 +1651,12 @@
         }
       }
     },
-    "En los sitios compatibles aparece un botón para enviar el enlace a T-Box, sin copiar ni pegar.": {
+    "En espera de su turno": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On supported sites a button appears to send the link to T-Box, no copy and paste needed."
+            "value": "Waiting its turn"
           }
         }
       }
@@ -1541,6 +1691,16 @@
         }
       }
     },
+    "Enlace": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        }
+      }
+    },
     "Enlace copiado (válido ~3 h)": {
       "localizations": {
         "en": {
@@ -1561,6 +1721,16 @@
         }
       }
     },
+    "Enlace o magnet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link or magnet"
+          }
+        }
+      }
+    },
     "Entendido": {
       "localizations": {
         "en": {
@@ -1577,6 +1747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign in"
+          }
+        }
+      }
+    },
+    "Enviado a TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to TorBox."
           }
         }
       }
@@ -1617,6 +1797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send test alert"
+          }
+        }
+      }
+    },
+    "Envía un magnet, un enlace a un .torrent o un enlace web a tu cuenta de TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sends a magnet, a link to a .torrent file or a web link to your TorBox account."
           }
         }
       }
@@ -1701,6 +1891,16 @@
         }
       }
     },
+    "Esta carpeta está vacía.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder is empty."
+          }
+        }
+      }
+    },
     "Este enlace incluye el código de referido del autor de T-Box: al comprar un plan pagado, tú y él reciben días extra (según TorBox, 7 días por cada mes comprado). Crear una cuenta gratis no entrega bono.": {
       "localizations": {
         "en": {
@@ -1727,6 +1927,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "It's at torbox.app › Settings › API Key. It's stored in the iPhone keychain."
+          }
+        }
+      }
+    },
+    "Etiqueta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag"
+          }
+        }
+      }
+    },
+    "Etiqueta: %@ · Ver todas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag: %@ · Show all"
+          }
+        }
+      }
+    },
+    "Etiquetas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags"
+          }
+        }
+      }
+    },
+    "Etiquetas de TorBox, búsqueda por nombre de archivo y tu reproductor preferido primero.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox tags, search by file name, and your preferred player first."
           }
         }
       }
@@ -1851,6 +2091,16 @@
         }
       }
     },
+    "Guardar en el iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to iPhone"
+          }
+        }
+      }
+    },
     "Guardar en…": {
       "localizations": {
         "en": {
@@ -1931,6 +2181,16 @@
         }
       }
     },
+    "Las etiquetas se guardan en tu cuenta de TorBox: las ves también en torbox.app y en tus otros dispositivos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags are saved to your TorBox account: you also see them on torbox.app and on your other devices."
+          }
+        }
+      }
+    },
     "Las notificaciones funcionan.": {
       "localizations": {
         "en": {
@@ -2001,12 +2261,22 @@
         }
       }
     },
-    "Lo que bajes queda en la carpeta T-Box de la app Archivos, aunque la app esté cerrada. Para llevar un archivo a iCloud u otra carpeta: En el iPhone › desliza › Compartir › Guardar en Archivos.\n\nLa descarga rápida pide los archivos de más de 32 MB en 4 a 6 partes a la vez y las une al final. Si algo falla, desactívala.\n\nCon \"solo con wifi\", las descargas nuevas esperan hasta que haya wifi. Puedes pausar y reanudar cada descarga desde el panel de actividad o desde En el iPhone.": {
+    "Lo que TorBox está bajando ahora y lo que ya tienes listo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What you download stays in the T-Box folder of the Files app, even with the app closed. To move a file to iCloud or another folder: On iPhone › swipe › Share › Save to Files.\n\nFast download requests files over 32 MB in 4 to 6 parts at once and joins them at the end. If something goes wrong, turn it off.\n\nWith \"Wi-Fi only\", new downloads wait until there's Wi-Fi. You can pause and resume each download from the activity panel or from On iPhone."
+            "value": "What TorBox is downloading now and what's already ready."
+          }
+        }
+      }
+    },
+    "Lo que bajes queda en la carpeta T-Box de la app Archivos, aunque la app esté cerrada. Para llevar un archivo a iCloud u otra carpeta, mantenlo presionado en «En el iPhone» y elige compartir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you download stays in the T-Box folder of the Files app, even with the app closed. To move a file to iCloud or another folder, press and hold it in “On iPhone” and choose share."
           }
         }
       }
@@ -2017,6 +2287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Files will be available when TorBox finishes downloading."
+          }
+        }
+      }
+    },
+    "Los títulos limpios muestran «Nombre (2024)» en vez del nombre técnico. El nombre original sigue visible al abrir cada elemento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean titles show “Name (2024)” instead of the technical release name. The original name is still visible when you open each item."
           }
         }
       }
@@ -2037,6 +2317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Magnet or link (YouTube, Instagram, Mega…)"
+          }
+        }
+      }
+    },
+    "Mantén presionado un archivo para ver todo lo que puedes hacer con él, o deslízalo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold a file to see everything you can do with it, or swipe it."
           }
         }
       }
@@ -2081,6 +2371,16 @@
         }
       }
     },
+    "Muy grande para verlo sin guardar. Descárgalo a Archivos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too big to view without saving. Download it to Files."
+          }
+        }
+      }
+    },
     "Más antiguos": {
       "localizations": {
         "en": {
@@ -2101,6 +2401,16 @@
         }
       }
     },
+    "Nada en curso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing in progress"
+          }
+        }
+      }
+    },
     "Nada por aquí": {
       "localizations": {
         "en": {
@@ -2117,6 +2427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing yet. What you download also appears in the Files app › On My iPhone › T-Box."
+          }
+        }
+      }
+    },
+    "Ninguna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
           }
         }
       }
@@ -2151,12 +2471,32 @@
         }
       }
     },
+    "No encontré un magnet ni un enlace en lo que recibí.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I couldn't find a magnet or a link in what I received."
+          }
+        }
+      }
+    },
     "No encontré un magnet ni un enlace para TorBox en lo que compartiste.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "I couldn't find a magnet or a link for TorBox in what you shared."
+          }
+        }
+      }
+    },
+    "No hay espacio en el iPhone: hacen falta %@ y quedan %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough space on the iPhone: %@ needed, %@ free."
           }
         }
       }
@@ -2251,6 +2591,16 @@
         }
       }
     },
+    "Nueva etiqueta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New tag"
+          }
+        }
+      }
+    },
     "Nuevo en %@": {
       "localizations": {
         "en": {
@@ -2317,6 +2667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sort"
+          }
+        }
+      }
+    },
+    "Otras formas de agregar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other ways to add"
           }
         }
       }
@@ -2421,12 +2781,32 @@
         }
       }
     },
+    "Pide los archivos de más de 32 MB en 4 a 6 partes a la vez y las une al final. Si algo falla, desactívala.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requests files over 32 MB in 4 to 6 parts at once and joins them at the end. If something fails, turn it off."
+          }
+        }
+      }
+    },
     "Pidiendo enlace a TorBox…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Requesting link from TorBox…"
+          }
+        }
+      }
+    },
+    "Pidiendo enlaces a TorBox…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asking TorBox for links…"
           }
         }
       }
@@ -2611,12 +2991,32 @@
         }
       }
     },
+    "Reproducir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
     "Reproducir aquí": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Play here"
+          }
+        }
+      }
+    },
+    "Reproductor preferido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferred player"
           }
         }
       }
@@ -2701,6 +3101,16 @@
         }
       }
     },
+    "Se interrumpió al cerrar la app. Toca para reintentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrupted when the app closed. Tap to retry."
+          }
+        }
+      }
+    },
     "Seeds / peers": {
       "localizations": {
         "en": {
@@ -2731,6 +3141,16 @@
         }
       }
     },
+    "Si una descarga se corta, sigue desde donde quedó o pide sola un enlace nuevo a TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a download gets cut off, it picks up where it left off or gets a new link from TorBox by itself."
+          }
+        }
+      }
+    },
     "Siguiente": {
       "localizations": {
         "en": {
@@ -2757,6 +3177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No permission to add to Photos (Settings › T-Box › Photos)."
+          }
+        }
+      }
+    },
+    "Sin respuesta de TorBox. Se reintenta solo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No response from TorBox. It will retry by itself."
           }
         }
       }
@@ -2861,6 +3291,16 @@
         }
       }
     },
+    "T-Box ocupa %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box uses %@"
+          }
+        }
+      }
+    },
     "T-Box: una app gratis y de código abierto para usar TorBox en el iPhone.": {
       "localizations": {
         "en": {
@@ -2877,6 +3317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Size"
+          }
+        }
+      }
+    },
+    "También puedes agregar enlaces desde la app Atajos, con la acción «Agregar a TorBox», y poner el widget de T-Box en la pantalla de inicio.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can also add links from the Shortcuts app with the “Add to TorBox” action, and put the T-Box widget on your Home Screen."
           }
         }
       }
@@ -2907,6 +3357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recently finished"
+          }
+        }
+      }
+    },
+    "Terminar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -2991,12 +3451,32 @@
         }
       }
     },
-    "Toca una descarga fallida para reintentarla.": {
+    "Toca un archivo para ver qué hacer con él, o «Elegir» para bajar varios de una vez.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap a failed download to retry it."
+            "value": "Tap a file to see what you can do with it, or “Select” to download several at once."
+          }
+        }
+      }
+    },
+    "Toca una descarga fallida para reintentarla: sigue desde donde quedó o pide un enlace nuevo a TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a failed download to retry it: it picks up where it left off or asks TorBox for a new link."
+          }
+        }
+      }
+    },
+    "Todas las etiquetas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All tags"
           }
         }
       }
@@ -3091,12 +3571,52 @@
         }
       }
     },
+    "TorBox no lo aceptó: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox didn't accept it: %@"
+          }
+        }
+      }
+    },
+    "TorBox no pudo bajar esto. Puedes borrarlo y volver a agregarlo más tarde.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox couldn't download this. You can delete it and add it again later."
+          }
+        }
+      }
+    },
+    "TorBox no pudo completar la descarga.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox couldn't complete the download."
+          }
+        }
+      }
+    },
     "TorBox rechazó la autenticación (%d). Revisa tu API key.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "TorBox rejected authentication (%d). Check your API key."
+          }
+        }
+      }
+    },
+    "TorBox tiene este sitio desactivado por ahora: lo más probable es que falle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox has this site turned off for now: it will most likely fail."
           }
         }
       }
@@ -3261,6 +3781,16 @@
         }
       }
     },
+    "Ver sin guardar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View without saving"
+          }
+        }
+      }
+    },
     "Ver sitios compatibles": {
       "localizations": {
         "en": {
@@ -3301,6 +3831,36 @@
         }
       }
     },
+    "Widget para la pantalla de inicio y la acción «Agregar a TorBox» en Atajos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Home Screen widget and the “Add to TorBox” action in Shortcuts."
+          }
+        }
+      }
+    },
+    "Ya tienes un webhook configurado en TorBox (%@). Si activas esto, se reemplaza por el de ntfy.sh.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have a webhook set up on TorBox (%@). Turning this on replaces it with the ntfy.sh one."
+          }
+        }
+      }
+    },
+    "bajando en TorBox": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "downloading on TorBox"
+          }
+        }
+      }
+    },
     "en pausa": {
       "localizations": {
         "en": {
@@ -3317,6 +3877,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS is blocking T-Box notifications. Turn them on in Settings › Apps › T-Box › Notifications."
+          }
+        }
+      }
+    },
+    "quedan %@ libres en el iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ free on the iPhone"
+          }
+        }
+      }
+    },
+    "y %d más bajando": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "and %d more downloading"
           }
         }
       }

@@ -8,7 +8,7 @@ T-Box es un cliente no oficial y de código abierto de TorBox para iPhone. **No 
 
 | Dato | Para qué | Dónde se guarda | Quién lo recibe |
 |---|---|---|---|
-| **Tu API key de TorBox** | Para hablar con la API de TorBox en tu nombre | Solo en tu iPhone, en el **llavero de iOS** (también en un grupo del llavero compartido con la propia extensión de Compartir de T-Box) | Solo **TorBox** (`api.torbox.app`), en la cabecera `Authorization` o como el parámetro `token` que TorBox exige para crear enlaces de descarga |
+| **Tu API key de TorBox** | Para hablar con la API de TorBox en tu nombre | Solo en tu iPhone, en el **llavero de iOS** (también en un grupo del llavero compartido con la propia extensión de Compartir y el widget de T-Box) | Solo **TorBox** (`api.torbox.app`), en la cabecera `Authorization` o como el parámetro `token` que TorBox exige para crear enlaces de descarga |
 | Tu correo, plan y vencimiento de TorBox | Se muestran en la pestaña Cuenta | Solo en memoria, mientras la app está abierta | Se leen de TorBox; no se envían a ningún otro lado |
 | Tus ítems de TorBox (nombres, tamaños, progreso) y tu código de referido | Para mostrar tu biblioteca y tu enlace de referido | Solo en memoria | Se leen de TorBox; no se envían a ningún otro lado |
 | Archivos que descargas | Porque pediste descargarlos | En tu iPhone: Archivos › En mi iPhone › T-Box, o Fotos si lo eliges | Nadie, salvo que los compartas |

@@ -6,6 +6,7 @@ import WidgetKit
 struct TBoxWidgetsBundle: WidgetBundle {
     var body: some Widget {
         DownloadLiveActivity()
+        LibraryWidget()
     }
 }
 
@@ -57,13 +58,13 @@ struct DownloadLiveActivity: Widget {
                         Image(systemName: "arrow.down")
                     }
                     .progressViewStyle(.circular)
-                    .tint(.green)
+                    .tint(WidgetBrand.accent)
                 } else {
                     Gauge(value: s.progress) {
                         Image(systemName: "arrow.down")
                     }
                     .gaugeStyle(.accessoryCircularCapacity)
-                    .tint(.green)
+                    .tint(WidgetBrand.accent)
                 }
             }
         }
@@ -74,7 +75,7 @@ struct StatusIcon: View {
     let finished: Bool
     var body: some View {
         Image(systemName: finished ? "checkmark.circle.fill" : "arrow.down.circle.fill")
-            .foregroundStyle(.green)
+            .foregroundStyle(WidgetBrand.accent)
     }
 }
 
@@ -106,7 +107,7 @@ struct Bar: View {
                 ProgressView(value: state.finished ? 1 : state.progress)
             }
         }
-        .tint(.green)
+        .tint(WidgetBrand.accent)
     }
 }
 

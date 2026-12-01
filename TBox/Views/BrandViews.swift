@@ -7,6 +7,8 @@ enum Brand {
     static let deep = Color(red: 0.106, green: 0.510, blue: 0.282)      // #1B8248, cara derecha
     static let soft = Color(red: 0.624, green: 0.851, blue: 0.706)      // #9FD9B4, textos suaves
     static let ink = Color(red: 0.020, green: 0.051, blue: 0.035)       // #050D09, fondo
+    /// Color de acento de toda la app (botones, íconos, avances): el verde de la marca, algo más claro en modo oscuro.
+    static let accent = Color("AccentColor")
 
     /// Fondo verde oscuro con un brillo al centro.
     static var background: some View {

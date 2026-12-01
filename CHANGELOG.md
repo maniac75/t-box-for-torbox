@@ -2,6 +2,28 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [0.6.0] - Unreleased
+
+### Added
+- Pick several files of a torrent and download them in one go.
+- TorBox tags: see, edit and filter by them. Search also matches file names and tags.
+- Preferred player goes first when you tap a video. The built-in player remembers where you left off.
+- Home Screen widget and an "Add to TorBox" action for Shortcuts and Siri.
+- Downloads to iPhone wait in line (3 at a time) and their history survives closing the app.
+- On iPhone: press and hold a file for all its actions, browse folders in the app, and see the space used and free.
+
+### Changed
+- Retrying a download continues where it stopped, or asks TorBox for a fresh link if the old one expired.
+- T-Box checks free space before downloading. Joining a multipart download no longer needs twice the space.
+- New file menu with icons, Account split into sections, type icons in the library, one accent color everywhere.
+- While something downloads in TorBox, the app asks only for those items instead of the whole list.
+
+### Fixed
+- Signing out no longer leaves the previous account's referral code, queue, favorites or ntfy topic behind.
+- The Safari extension no longer offers sites TorBox has paused, and Add warns about them.
+- Preview is limited to small files and can be cancelled.
+- Turning on ntfy alerts warns before replacing a webhook you already had.
+
 ## [0.5.2] - 2026-11-30
 
 ### Changed

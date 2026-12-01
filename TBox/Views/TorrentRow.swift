@@ -7,42 +7,98 @@ struct TorrentRow: View {
     @AppStorage("library.cleanTitles") private var cleanTitles = true
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                if showKind { KindIcon(kind: torrent.kind) }
-                if favorite {
-                    Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow)
-                        .accessibilityLabel(L("Favorito"))
+        HStack(alignment: .top, spacing: 12) {
+            ItemIcon(torrent: torrent)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    if favorite {
+                        Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow)
+                            .accessibilityLabel(L("Favorito"))
+                    }
+                    Text(cleanTitles ? CleanTitle.cached(torrent.name) : torrent.name)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(2)
                 }
-                Text(cleanTitles ? CleanTitle.cached(torrent.name) : torrent.name)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(2)
+                if let err = torrent.failureText, !torrent.isReady {
+                    Text(err).font(.caption).foregroundStyle(.red).lineLimit(2)
+                }
+                HStack(spacing: 8) {
+                    StateBadge(torrent: torrent)
+                    if showKind { KindIcon(kind: torrent.kind) }
+                    Text(Fmt.bytes(torrent.size))
+                    if !torrent.isReady {
+                        if torrent.downloadSpeed > 0 { Text("↓ " + Fmt.speed(torrent.downloadSpeed)) }
+                        if let eta = Fmt.eta(torrent.eta) { Text("· " + eta) }
+                    }
+                    Spacer(minLength: 0)
+                    if torrent.airlocked {
+                        Image(systemName: "lock.fill").foregroundStyle(.indigo)
+                            .accessibilityLabel(L("En AirLock"))
+                    }
+                    if torrent.isReady && torrent.files.count > 1 {
+                        Text(String(format: L("%d archivos"), torrent.files.count))
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                if !torrent.tags.isEmpty {
+                    TagLine(tags: torrent.tags)
+                }
             }
-            if let err = torrent.failureText, !torrent.isReady {
-                Text(err).font(.caption).foregroundStyle(.red).lineLimit(2)
-            } else if !torrent.isReady {
-                ProgressView(value: min(max(torrent.progress, 0), 1))
-            }
-            HStack(spacing: 8) {
-                StateBadge(torrent: torrent)
-                Text(Fmt.bytes(torrent.size))
-                if !torrent.isReady {
-                    if torrent.downloadSpeed > 0 { Text("↓ " + Fmt.speed(torrent.downloadSpeed)) }
-                    if let eta = Fmt.eta(torrent.eta) { Text("· " + eta) }
-                }
-                Spacer()
-                if torrent.airlocked {
-                    Image(systemName: "lock.fill").foregroundStyle(.indigo)
-                        .accessibilityLabel(L("En AirLock"))
-                }
-                if torrent.isReady && torrent.files.count > 1 {
-                    Text(String(format: L("%d archivos"), torrent.files.count))
-                }
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
         }
         .padding(.vertical, 2)
+    }
+}
+
+/// Cuadro a la izquierda de cada fila: el tipo de contenido cuando está listo, o un anillo con el avance mientras baja.
+struct ItemIcon: View {
+    let torrent: Torrent
+
+    var body: some View {
+        let failed = torrent.failureText != nil && !torrent.isReady
+        ZStack {
+            if torrent.isReady || failed {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill((failed ? Color.red : Brand.accent).opacity(0.14))
+                Image(systemName: failed ? "exclamationmark.triangle" : torrent.symbol)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(failed ? Color.red : Brand.accent)
+            } else {
+                Circle().stroke(Color.secondary.opacity(0.2), lineWidth: 4)
+                Circle()
+                    .trim(from: 0, to: CGFloat(min(max(torrent.progress, 0.02), 1)))
+                    .stroke(Brand.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Text(verbatim: "\(Int(torrent.progress * 100))")
+                    .font(.caption2.weight(.bold))
+                    .monospacedDigit()
+            }
+        }
+        .frame(width: 40, height: 40)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Etiquetas de TorBox en una línea (las que quepan).
+struct TagLine: View {
+    let tags: [String]
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "tag").font(.caption2).foregroundStyle(.secondary)
+            ForEach(tags.prefix(3), id: \.self) { tag in
+                Text(tag)
+                    .font(.caption2)
+                    .lineLimit(1)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(Color.secondary.opacity(0.15), in: Capsule())
+            }
+            if tags.count > 3 {
+                Text(verbatim: "+\(tags.count - 3)").font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -53,8 +109,8 @@ struct StateBadge: View {
         let ready = torrent.isReady
         let failed = torrent.failureText != nil && !ready
         let stalled = torrent.downloadState.lowercased().hasPrefix("stalled")
-        let color: Color = ready ? .green : (failed ? .red : (stalled ? .orange : .blue))
-        Text(ready ? L("Listo") : (failed ? L("Error") : Fmt.state(torrent.downloadState) + " \(Int(torrent.progress * 100))%"))
+        let color: Color = ready ? Brand.accent : (failed ? .red : (stalled ? .orange : .blue))
+        Text(ready ? L("Listo") : (failed ? L("Error") : Fmt.state(torrent.downloadState)))
             .font(.caption2.weight(.bold))
             .lineLimit(1)
             .fixedSize()

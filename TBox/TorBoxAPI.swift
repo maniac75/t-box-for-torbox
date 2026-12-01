@@ -149,6 +149,20 @@ final class TorBoxAPI: @unchecked Sendable {
         return all
     }
 
+    /// Un solo elemento por id, para seguir su avance sin traer toda la lista.
+    func item(_ kind: ItemKind, id: Int) async throws -> Torrent {
+        let req = try makeRequest(kind.listPath, query: [
+            URLQueryItem(name: "bypass_cache", value: "true"),
+            URLQueryItem(name: "id", value: String(id))
+        ])
+        let data = try await send(req)
+        // Sin registro de diagnóstico: si TorBox responde otra cosa, el que llama vuelve a la lista completa.
+        guard let env = try? decoder.decode(APIEnvelope<Torrent>.self, from: data), env.success != false,
+              var item = env.data else { throw APIError.decoding("item") }
+        item.kind = kind
+        return item
+    }
+
     func addMagnet(_ magnet: String, onlyIfCached: Bool) async throws -> CreateResult {
         var form = MultipartForm()
         form.addField("magnet", magnet)
@@ -209,6 +223,14 @@ final class TorBoxAPI: @unchecked Sendable {
     /// Renombra un torrent o una descarga web (el ítem debe estar listo).
     func rename(_ kind: ItemKind, id: Int, name: String) async throws {
         let body = try JSONSerialization.data(withJSONObject: [kind.controlIDKey: id, "name": name])
+        let req = try makeRequest(kind.editPath, method: "PUT", body: body, contentType: "application/json")
+        let data = try await send(req)
+        _ = try unwrap(JSONValue.self, from: data)
+    }
+
+    /// Reemplaza las etiquetas de un torrent o una descarga web (el ítem debe estar listo).
+    func setTags(_ kind: ItemKind, id: Int, tags: [String]) async throws {
+        let body = try JSONSerialization.data(withJSONObject: [kind.controlIDKey: id, "tags": tags])
         let req = try makeRequest(kind.editPath, method: "PUT", body: body, contentType: "application/json")
         let data = try await send(req)
         _ = try unwrap(JSONValue.self, from: data)
@@ -302,6 +324,15 @@ final class TorBoxAPI: @unchecked Sendable {
         let req = try makeRequest("user/settings/editsettings", method: "PUT", body: body, contentType: "application/json")
         let data = try await send(req)
         _ = try unwrap(JSONValue.self, from: data)
+    }
+
+    /// El webhook que la cuenta tiene hoy en TorBox (nil si no hay o no se pudo leer).
+    func currentWebhookURL() async -> String? {
+        guard let req = try? makeRequest("user/me", query: [URLQueryItem(name: "settings", value: "true")]),
+              let data = try? await send(req),
+              let env = try? decoder.decode(APIEnvelope<JSONValue>.self, from: data) else { return nil }
+        let url = env.data?["settings"]?["webhook_url"]?.stringValue ?? ""
+        return url.isEmpty ? nil : url
     }
 
     /// POST /notifications/test: TorBox envía un aviso de prueba por los canales activos.

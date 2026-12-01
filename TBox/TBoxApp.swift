@@ -95,7 +95,7 @@ struct RootView: View {
                                               set: { if !$0 { welcomeSeen = WelcomeView.edition } })) {
             WelcomeView(whatsNew: welcomeIsUpdate) { welcomeSeen = WelcomeView.edition }
         }
-        .tint(.green)
+        .tint(Brand.accent)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active, state.isLoggedIn {
                 Task { await state.refresh() }

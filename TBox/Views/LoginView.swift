@@ -15,6 +15,7 @@ struct LoginView: View {
             Form {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
+                        BrandCube().frame(width: 64, height: 64)
                         Text(AppConfig.displayName).font(.largeTitle.bold())
                         Text("Cliente no oficial para TorBox")
                             .font(.subheadline.weight(.semibold))

@@ -133,6 +133,8 @@ final class ShareModel: ObservableObject {
 }
 
 struct ShareView: View {
+    /// El verde de la marca (el mismo acento de la app).
+    static let accent = Color(red: 0.165, green: 0.659, blue: 0.400)
     @ObservedObject var model: ShareModel
     @State private var onlyCached = false
 
@@ -150,7 +152,7 @@ struct ShareView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack {
                                     Image(systemName: row.link.isTorrent ? "link.badge.plus" : "globe")
-                                        .foregroundStyle(.green)
+                                        .foregroundStyle(ShareView.accent)
                                     Text(row.link.displayName).font(.subheadline.weight(.semibold)).lineLimit(2)
                                     Spacer()
                                     if let ok = row.ok {
@@ -216,6 +218,6 @@ struct ShareView: View {
                 }
             }
         }
-        .tint(.green)
+        .tint(ShareView.accent)
     }
 }

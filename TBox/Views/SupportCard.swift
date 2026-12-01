@@ -19,7 +19,7 @@ struct SupportCard: View {
                 .font(.subheadline)
         }
         .padding(24)
-        .tint(.green)
+        .tint(Brand.accent)
     }
 
     private func button(_ title: String, _ icon: String, _ url: URL) -> some View {

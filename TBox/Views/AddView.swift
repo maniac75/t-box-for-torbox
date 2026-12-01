@@ -256,10 +256,12 @@ struct AddView: View {
         do {
             if item.files.count == 1, let f = item.files.first {
                 let url = try await state.api.downloadLink(item.kind, id: item.id, fileID: f.id)
-                downloads.start(url: url, filename: f.displayName, saveToPhotos: toPhotos && f.canSaveToPhotos)
+                downloads.start(url: url, filename: f.displayName, saveToPhotos: toPhotos && f.canSaveToPhotos,
+                                source: DownloadSource(kind: item.kind, itemID: item.id, fileID: f.id, zip: false))
             } else {
                 let url = try await state.api.downloadLink(item.kind, id: item.id, fileID: nil, zip: true)
-                downloads.start(url: url, filename: item.name + ".zip")
+                downloads.start(url: url, filename: item.name + ".zip",
+                                source: DownloadSource(kind: item.kind, itemID: item.id, fileID: nil, zip: true))
             }
             Toaster.shared.show(toPhotos ? L("Bajando a Fotos…") : L("Descarga iniciada"), detail: item.name)
         } catch {
@@ -289,7 +291,7 @@ private struct DetectedRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: link.isTorrent ? "link.badge.plus" : "globe")
-                .foregroundStyle(.green)
+                .foregroundStyle(Brand.accent)
                 .frame(width: 24)
             VStack(alignment: .leading, spacing: 2) {
                 Text(link.isTorrent ? link.displayName : (hoster?.name ?? link.displayName))
@@ -297,6 +299,9 @@ private struct DetectedRow: View {
                     .lineLimit(2)
                 if link.isTorrent {
                     Text("Torrent").font(.caption).foregroundStyle(.secondary)
+                } else if let h = hoster, !h.status {
+                    Text("TorBox tiene este sitio desactivado por ahora: lo más probable es que falle.")
+                        .font(.caption).foregroundStyle(.orange)
                 } else if link.value != link.original {
                     Text("Enlace corregido para TorBox").font(.caption).foregroundStyle(.secondary)
                 } else if let note = hoster?.note, !note.isEmpty {
@@ -309,7 +314,7 @@ private struct DetectedRow: View {
             Spacer()
             if let h = hoster {
                 Image(systemName: h.status ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(h.status ? .green : .orange)
+                    .foregroundStyle(h.status ? Brand.accent : .orange)
             }
         }
     }
@@ -355,7 +360,7 @@ private struct EntryRow: View {
         case .failed: Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
         default:
             if live?.isReady == true {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Brand.accent)
             } else {
                 Image(systemName: "arrow.triangle.2.circlepath").foregroundStyle(.blue)
             }
@@ -377,7 +382,7 @@ private struct EntryRow: View {
                 if let err = t.failureText, !t.isReady {
                     Text(err).font(.caption).foregroundStyle(.red)
                 } else if t.isReady {
-                    Text("Listo en TorBox").font(.caption).foregroundStyle(.green)
+                    Text("Listo en TorBox").font(.caption).foregroundStyle(Brand.accent)
                 } else {
                     Text(Fmt.state(t.downloadState) + " · \(Int(t.progress * 100))%"
                          + (t.downloadSpeed > 0 ? " · ↓ " + Fmt.speed(t.downloadSpeed) : ""))
@@ -417,7 +422,7 @@ struct HostersView: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Image(systemName: h.status ? "checkmark.circle.fill" : "xmark.circle")
-                        .foregroundStyle(h.status ? .green : .secondary)
+                        .foregroundStyle(h.status ? Brand.accent : .secondary)
                     if let limit = h.dailyLinkLimit, limit > 0 {
                         Text(String(format: L("%d/%d hoy"), h.dailyLinkUsed ?? 0, limit)).font(.caption2).foregroundStyle(.secondary)
                     }

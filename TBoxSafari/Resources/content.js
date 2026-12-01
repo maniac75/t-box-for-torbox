@@ -9,11 +9,17 @@
   const T = ES ? {
     big: 'Bajar con T-Box', small: 'Sitio compatible con T-Box', hide: 'Ocultar en este sitio', cancel: 'Cancelar',
     pick: 'Elige qué mandar a T-Box', pickNote: 'Se abre T-Box para que confirmes.', page: 'Esta página',
-    send: n => `Mandar a T-Box (${n})`, badge: 'Mandar a T-Box', magnet: 'Magnet', torrent: 'Archivo .torrent'
+    send: n => `Mandar a T-Box (${n})`, badge: 'Mandar a T-Box', magnet: 'Magnet', torrent: 'Archivo .torrent',
+    paused: 'En pausa en TorBox', pausedTitle: 'TorBox tiene este sitio en pausa',
+    pausedNote: 'Está en la lista de TorBox, pero por ahora desactivado, así que mandar el enlace fallaría. Cuando TorBox lo reactive, este botón vuelve a funcionar solo.',
+    ok: 'Entendido'
   } : {
     big: 'Download with T-Box', small: 'Works with T-Box', hide: 'Hide on this site', cancel: 'Cancel',
     pick: 'Choose what to send to T-Box', pickNote: 'T-Box opens so you can confirm.', page: 'This page',
-    send: n => `Send to T-Box (${n})`, badge: 'Send to T-Box', magnet: 'Magnet', torrent: '.torrent file'
+    send: n => `Send to T-Box (${n})`, badge: 'Send to T-Box', magnet: 'Magnet', torrent: '.torrent file',
+    paused: 'Paused on TorBox', pausedTitle: 'TorBox has this site paused',
+    pausedNote: "It's on TorBox's list but turned off for now, so sending the link would fail. When TorBox turns it back on, this button will work again by itself.",
+    ok: 'Got it'
   };
 
   // Nivel 1: sitios conocidos y cómo son sus páginas de archivo (ruta + query).
@@ -51,8 +57,12 @@
   const ruleFor = host => RULES.find(r => r.d.some(d => matches(host, d)));
   const rest = u => u.pathname + u.search;
 
+  // TorBox lo tiene en su lista pero desactivado por ahora (lo guardado antes de la versión 2 no trae el dato).
+  const isPaused = h => !!h && h.active === false;
+
   function isFileURL(u) {
-    if (!hosterFor(u.hostname)) return false;
+    const h = hosterFor(u.hostname);
+    if (!h || isPaused(h)) return false;
     const rule = ruleFor(u.hostname);
     if (rule) return rule.p.test(rest(u));
     return u.pathname.length > 1 && !SKIP.test(u.pathname);
@@ -141,8 +151,11 @@
     return id.length >= 8 && /[a-z]/i.test(id) && /\d/.test(id) && !/-/.test(id);
   }
 
+  // 0 = nada, 1 = página de archivo, 3 = sitio compatible sin archivo detectado, 4 = sitio en pausa en TorBox.
   function pageLevel() {
-    if (!hosterFor(location.hostname)) return 0;
+    const h = hosterFor(location.hostname);
+    if (!h) return 0;
+    if (isPaused(h)) return location.pathname.length <= 1 && !location.search ? 0 : 4;
     const rule = ruleFor(location.hostname);
     if (rule) return rule.p.test(rest(location)) ? 1 : 0;
     if (location.pathname.length <= 1 && !location.search) return 0;   // portada
@@ -169,11 +182,12 @@
       }
     }
     // Solo se toca el DOM si algo cambió: el observador de cambios volvería a escanear.
-    const text = level === 1 ? T.big : T.small;
+    const text = level === 1 ? T.big : level === 4 ? T.paused : T.small;
     const lab = fab.querySelector('.tbox-fab-label');
     if (lab.textContent !== text) lab.textContent = text;
     if (fab.classList.contains('tbox-small') !== (level !== 1)) fab.classList.toggle('tbox-small', level !== 1);
-    const aria = level === 1 ? T.big : T.badge;
+    if (fab.classList.contains('tbox-off') !== (level === 4)) fab.classList.toggle('tbox-off', level === 4);
+    const aria = level === 1 ? T.big : level === 4 ? T.pausedTitle : T.badge;
     if (fab.getAttribute('aria-label') !== aria) fab.setAttribute('aria-label', aria);
   }
 
@@ -219,10 +233,30 @@
     document.body.appendChild(m);
   }
 
+  // Aviso corto, con un solo botón para cerrarlo.
+  function showNote(title, text) {
+    closeOverlays();
+    backdrop();
+    const sheet = document.createElement('div');
+    sheet.className = 'tbox-sheet';
+    const h = document.createElement('h2'); h.textContent = title;
+    const p = document.createElement('p'); p.textContent = text;
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'tbox-send';
+    ok.textContent = T.ok;
+    ok.addEventListener('click', closeOverlays);
+    sheet.append(h, p, ok);
+    document.body.appendChild(sheet);
+  }
+
   // Un solo archivo: se manda directo. Varios: lista para elegir.
   function choose() {
+    const level = pageLevel();
+    // Sitio en pausa en TorBox y nada más que mandar: se explica en vez de mandar algo que va a fallar.
+    if (level === 4 && items.length === 0) { showNote(T.pausedTitle, T.pausedNote); return; }
     const options = [];
-    if (pageLevel() > 0) options.push({ url: location.href, title: T.page, sub: location.hostname, checked: items.length === 0 });
+    if (level > 0 && level !== 4) options.push({ url: location.href, title: T.page, sub: location.hostname, checked: items.length === 0 });
     items.forEach(it => { const l = label(it); options.push({ url: it.url, title: l.title, sub: l.sub, checked: true }); });
     if (options.length === 0) return;
     if (options.length === 1) { send([options[0].url]); return; }
@@ -277,7 +311,7 @@
     if (msg.type === 'state') {
       const h = hosterFor(location.hostname);
       sendResponse({
-        site, compatible: !!h, hosterName: h ? h.name : null, pageURL: location.href,
+        site, compatible: !!h, paused: isPaused(h), hosterName: h ? h.name : null, pageURL: location.href,
         hidden: hiddenSites.includes(site),
         items: items.map(it => Object.assign({ url: it.url }, label(it)))
       });
