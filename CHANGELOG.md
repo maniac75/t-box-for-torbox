@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [0.6.0] - Unreleased
+## [0.6.0] - 2026-12-01
 
 ### Added
 - Pick several files of a torrent and download them in one go.
