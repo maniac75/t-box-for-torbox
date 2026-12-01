@@ -97,12 +97,6 @@ enum AppSettings {
         set { d.set(newValue, forKey: "downloads.unzip") }
     }
 
-    /// Reproductor que aparece primero al tocar un video ("builtin", "infuse", "vlc" o "vidhub").
-    static var preferredPlayer: String {
-        get { d.string(forKey: "player.preferred") ?? "builtin" }
-        set { d.set(newValue, forKey: "player.preferred") }
-    }
-
     static var ntfyTopic: String? {
         get { d.string(forKey: "ntfy.topic") }
         set { d.set(newValue, forKey: "ntfy.topic") }

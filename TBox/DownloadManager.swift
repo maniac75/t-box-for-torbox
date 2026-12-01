@@ -576,11 +576,6 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         return total
     }
 
-    func deleteLocal(_ url: URL) {
-        try? FileManager.default.removeItem(at: url)
-        reloadLocalFiles()
-    }
-
     func update(_ id: Int, _ change: @escaping (inout Item) -> Void) {
         DispatchQueue.main.async {
             guard let i = self.items.firstIndex(where: { $0.id == id }) else { return }
@@ -764,13 +759,6 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             throw error
         }
         return folder
-    }
-
-    /// Descomprimir a pedido desde la lista de archivos.
-    func unzipLocal(_ zip: URL) throws {
-        _ = try Self.unzip(zip)
-        try? FileManager.default.removeItem(at: zip)
-        reloadLocalFiles()
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
