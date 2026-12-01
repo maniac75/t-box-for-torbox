@@ -39,6 +39,15 @@
       ],
       "versions": [
         {
+          "version": "0.6.0",
+          "buildVersion": "49",
+          "date": "2026-12-01",
+          "localizedDescription": "• Pick several files of a torrent and download them together\n• Retry continues where it stopped or gets a fresh link\n• Free-space check; multipart no longer needs double space\n• TorBox tags, search by file name, preferred player\n• Home Screen widget and \"Add to TorBox\" in Shortcuts\n• New file menu, Account in sections, press-and-hold actions on iPhone\n• Fixes: sign-out leftovers, paused sites in Safari, preview limit",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.6.0/T-Box-0.6.0.ipa",
+          "size": 1727676,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.5.2",
           "buildVersion": "46",
           "date": "2026-11-30",
@@ -126,11 +135,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.5.2",
-      "versionDate": "2026-11-30",
-      "versionDescription": "• Clearer help text in Add\n• Removed leftover code from older versions",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.5.2/T-Box-0.5.2.ipa",
-      "size": 1444810
+      "version": "0.6.0",
+      "versionDate": "2026-12-01",
+      "versionDescription": "• Pick several files of a torrent and download them together\n• Retry continues where it stopped or gets a fresh link\n• Free-space check; multipart no longer needs double space\n• TorBox tags, search by file name, preferred player\n• Home Screen widget and \"Add to TorBox\" in Shortcuts\n• New file menu, Account in sections, press-and-hold actions on iPhone\n• Fixes: sign-out leftovers, paused sites in Safari, preview limit",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.6.0/T-Box-0.6.0.ipa",
+      "size": 1727676
     }
   ],
   "news": []
