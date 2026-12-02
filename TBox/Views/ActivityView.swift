@@ -92,9 +92,10 @@ struct ActivitySheet: View {
                                 .font(.caption).foregroundStyle(.secondary)
                             }
                             .swipeActions {
-                                Button(role: .destructive) { toDelete = t } label: {
+                                Button { toDelete = t } label: {
                                     Label("Eliminar", systemImage: "trash")
                                 }
+                                .tint(.red)
                             }
                         }
                     } header: {
@@ -126,9 +127,10 @@ struct ActivitySheet: View {
                                 if item.canPause { PauseButton(item: item) }
                             }
                             .swipeActions {
-                                Button(role: .destructive) { downloads.cancel(item) } label: {
+                                Button { withAnimation { downloads.cancel(item) } } label: {
                                     Label("Cancelar", systemImage: "stop.circle")
                                 }
+                                .tint(.red)
                             }
                         }
                     } header: {

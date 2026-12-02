@@ -228,7 +228,10 @@ struct LibraryView: View {
         }
         .swipeActions {
             if !selecting {
-                Button(role: .destructive) { toDelete = t } label: { Label("Eliminar", systemImage: "trash") }
+                // Sin role: .destructive: con ese rol iOS da la fila por eliminada en el acto, y aquí
+                // primero se pide confirmación.
+                Button { toDelete = t } label: { Label("Eliminar", systemImage: "trash") }
+                    .tint(.red)
             }
         }
         .swipeActions(edge: .leading) {
@@ -279,9 +282,10 @@ struct LibraryView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 .swipeActions {
-                    Button(role: .destructive) {
+                    Button {
                         Task { await state.controlQueued(q.item, kind: q.kind, operation: "delete") }
                     } label: { Label("Eliminar", systemImage: "trash") }
+                    .tint(.red)
                 }
                 .swipeActions(edge: .leading) {
                     Button {

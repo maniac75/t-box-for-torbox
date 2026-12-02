@@ -571,6 +571,11 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             return a > b
         }
         DispatchQueue.main.async { self.localFiles = sorted }
+        refreshStorage()
+    }
+
+    /// Vuelve a medir lo que ocupa la carpeta de descargas y el espacio libre.
+    func refreshStorage() {
         DispatchQueue.global(qos: .utility).async {
             let used = Self.folderSize(Self.downloadsDir)
             let free = Disk.free
@@ -579,6 +584,15 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 self.freeBytes = free
             }
         }
+    }
+
+    /// Borra un archivo o carpeta de las descargas. Hilo principal. La fila sale de la lista en este
+    /// mismo instante: si la lista se enterara un momento después, iOS podría encontrarla descuadrada
+    /// en medio de una animación y cerrar la app.
+    func deleteLocal(_ url: URL) {
+        localFiles.removeAll { $0 == url }
+        try? FileManager.default.removeItem(at: url)
+        refreshStorage()
     }
 
     /// Tamaño de una carpeta con todo lo que tiene dentro.

@@ -27,9 +27,10 @@ struct DownloadsView: View {
                             }
                             .swipeActions {
                                 if item.isActive {
-                                    Button(role: .destructive) { downloads.cancel(item) } label: {
+                                    Button { withAnimation { downloads.cancel(item) } } label: {
                                         Label("Cancelar", systemImage: "stop.circle")
                                     }
+                                    .tint(.red)
                                 }
                             }
                             .contextMenu {
@@ -77,7 +78,9 @@ struct DownloadsView: View {
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                     ForEach(downloads.localFiles, id: \.self) { url in
-                        LocalFileCell(url: url, ui: ui) { downloads.reloadLocalFiles() }
+                        LocalFileCell(url: url, ui: ui, delete: { downloads.deleteLocal(url) }) {
+                            downloads.reloadLocalFiles()
+                        }
                     }
                 } header: {
                     Text("Guardado en T-Box")
@@ -156,10 +159,6 @@ final class LocalFileUI: ObservableObject {
         }
     }
 
-    func delete(_ url: URL, then reload: @escaping () -> Void) {
-        try? FileManager.default.removeItem(at: url)
-        reload()
-    }
 }
 
 /// Reproductor, vista previa, hoja de compartir y avisos de una lista de archivos locales.
@@ -185,6 +184,8 @@ struct LocalFilePresentation: ViewModifier {
 struct LocalFileCell: View {
     let url: URL
     @ObservedObject var ui: LocalFileUI
+    /// Borra el archivo y lo saca de la lista en el mismo instante.
+    let delete: () -> Void
     let reload: () -> Void
     @Environment(\.openURL) private var openURL
 
@@ -201,9 +202,12 @@ struct LocalFileCell: View {
             }
         }
         .swipeActions {
-            Button(role: .destructive) { ui.delete(url, then: reload) } label: {
+            // Sin role: .destructive: con ese rol iOS da la fila por eliminada en el acto y, si la lista
+            // se entera un instante después, queda descuadrada y la app se cierra.
+            Button { withAnimation { delete() } } label: {
                 Label("Borrar", systemImage: "trash")
             }
+            .tint(.red)
             Button { ui.share(url) } label: { Label("Guardar en…", systemImage: "folder") }
                 .tint(.blue)
         }
@@ -236,7 +240,7 @@ struct LocalFileCell: View {
                 } label: { Label("Abrir en la app Archivos", systemImage: "folder") }
             }
             Divider()
-            Button(role: .destructive) { ui.delete(url, then: reload) } label: {
+            Button(role: .destructive) { withAnimation { delete() } } label: {
                 Label("Borrar", systemImage: "trash")
             }
         }
@@ -256,7 +260,11 @@ struct LocalFolderView: View {
                 Text("Esta carpeta está vacía.").font(.footnote).foregroundStyle(.secondary)
             }
             ForEach(files, id: \.self) { url in
-                LocalFileCell(url: url, ui: ui) {
+                LocalFileCell(url: url, ui: ui, delete: {
+                    files.removeAll { $0 == url }
+                    try? FileManager.default.removeItem(at: url)
+                    downloads.refreshStorage()
+                }) {
                     load()
                     downloads.reloadLocalFiles()
                 }
