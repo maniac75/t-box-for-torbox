@@ -1,3 +1,4 @@
 • Big downloads keep what they had if the app closes or they fail
 • Signing out keeps your favorites
+• Fixes the app closing while deleting files on iPhone
 • Sort the library by smallest first

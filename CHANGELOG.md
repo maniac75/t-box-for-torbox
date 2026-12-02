@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - A big download that fails keeps what it had: retrying asks only for what is missing, with a fresh link if the old one expired.
 - Signing out no longer erases your favorites.
 - In "On iPhone", finished downloads had the check mark too far from the text.
+- The app could close while deleting files in "On iPhone".
 
 ### Added
 - Sort the library by smallest first.
