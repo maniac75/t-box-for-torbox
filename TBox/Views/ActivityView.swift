@@ -206,23 +206,29 @@ struct DownloadStatusRow: View {
             Text(item.name).font(.subheadline).lineLimit(2)
             switch item.status {
             case .queued:
-                Label(item.detailText, systemImage: "hourglass")
-                    .font(.caption).foregroundStyle(.secondary)
+                line(item.detailText, "hourglass", .secondary)
             case .running, .paused:
                 ProgressView(value: item.progress).tint(item.status == .paused ? .gray : Brand.accent)
                 Text(item.detailText)
                     .font(.caption).foregroundStyle(.secondary).monospacedDigit()
             case .done:
-                Label("Completada",
-                      systemImage: "checkmark.circle.fill")
-                    .font(.caption).foregroundStyle(Brand.accent)
+                line(L("Completada"), "checkmark.circle.fill", Brand.accent)
             case .savedToPhotos:
-                Label("Guardada en Fotos", systemImage: "photo.badge.checkmark")
-                    .font(.caption).foregroundStyle(Brand.accent)
+                line(L("Guardada en Fotos"), "photo.badge.checkmark", Brand.accent)
             case .failed(let msg):
-                Label(msg, systemImage: "xmark.octagon.fill").font(.caption).foregroundStyle(.red)
+                line(msg, "xmark.octagon.fill", .red)
             }
         }
+    }
+
+    /// Ícono y texto pegados. Con `Label`, dentro de una lista iOS separa el ícono y corre la línea divisoria.
+    private func line(_ text: String, _ icon: String, _ color: Color) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Image(systemName: icon)
+            Text(text)
+        }
+        .font(.caption)
+        .foregroundStyle(color)
     }
 }
 

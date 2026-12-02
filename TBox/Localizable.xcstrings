@@ -2391,12 +2391,32 @@
         }
       }
     },
+    "Más grandes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest"
+          }
+        }
+      }
+    },
     "Más nuevos": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Newest"
+          }
+        }
+      }
+    },
+    "Más pequeños": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallest"
           }
         }
       }

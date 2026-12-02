@@ -21,8 +21,10 @@ struct LibraryView: View {
     }
 
     enum Sort: String, CaseIterable, Identifiable {
-        case newest = "Más nuevos", oldest = "Más antiguos", name = "Nombre", size = "Tamaño"
+        // Los valores son los que quedan guardados en ajustes: "Tamaño" es el orden de mayor a menor.
+        case newest = "Más nuevos", oldest = "Más antiguos", name = "Nombre", size = "Tamaño", smallest = "Más pequeños"
         var id: String { rawValue }
+        var label: String { self == .size ? "Más grandes" : rawValue }
     }
 
     @EnvironmentObject private var state: AppState
@@ -69,6 +71,7 @@ struct LibraryView: View {
         case .oldest: return list.sorted { ($0.createdDate ?? .distantFuture) < ($1.createdDate ?? .distantFuture) }
         case .name: return list.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         case .size: return list.sorted { $0.size > $1.size }
+        case .smallest: return list.sorted { $0.size < $1.size }
         }
     }
 
@@ -339,7 +342,7 @@ struct LibraryView: View {
                         }
                     }
                     Picker("Ordenar", selection: $sort) {
-                        ForEach(Sort.allCases) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
+                        ForEach(Sort.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
                     }
                     if !state.allTags.isEmpty {
                         Picker(selection: $tagFilter) {

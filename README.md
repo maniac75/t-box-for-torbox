@@ -70,7 +70,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Preview** small PDFs, images, documents and audio without saving them.
 - **Download to iPhone** in the background, even if you close the app, to **Files › On My iPhone › T-Box**.
 - **Faster downloads**: big files download in several parts at once (can be turned off). **Pause and resume**, and a **Wi-Fi only** option.
-- **Sturdy downloads**: T-Box checks free space first, runs 3 at a time, and a retry continues where it stopped or gets a fresh link from TorBox.
+- **Sturdy downloads**: T-Box checks free space first, runs 3 at a time, and a download that gets cut off keeps what it already had and gets a fresh link from TorBox if the old one expired.
 - **On iPhone**: press and hold a file for all its actions, browse folders, and see the space used and free.
 - **Live progress in the Dynamic Island** and on the Lock Screen.
 - **Save photos and videos straight to Photos**, e.g. from Instagram or X.

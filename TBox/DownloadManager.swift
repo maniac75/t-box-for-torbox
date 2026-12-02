@@ -17,7 +17,7 @@ enum Disk {
 
     /// En varias partes, al unir hace falta además el espacio de un tramo.
     static func needed(for total: Int64, multipart: Bool) -> Int64 {
-        total + (multipart ? total / 4 : 0) + margin
+        total + (multipart ? TurboJob.segmentSize(for: total) : 0) + margin
     }
 
     static func message(needed: Int64, free: Int64) -> String {
@@ -173,6 +173,8 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     var backgroundCompletion: (() -> Void)?
     /// Descargas en varias partes en curso (solo se tocan desde el hilo principal).
     var turboJobs: [String: TurboJob] = TurboStore.load()
+    /// true cuando la app no está a la vista (hilo principal). Ver `pumpTurbo`.
+    var appIsAway = false
 
     private struct Waiting {
         let url: URL
@@ -249,12 +251,16 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                             status: t.state == .suspended ? .paused : .running, toPhotos: info.toPhotos, task: dt,
                             url: old?.url ?? dt.originalRequest?.url, source: old?.source)
             }
-            let live = Set(tasks.filter { $0.state == .running || $0.state == .suspended }
-                .compactMap { TurboStore.parse($0.taskDescription) }.map { "\($0.jobID)::\($0.index)" })
+            var live: [String: Int] = [:]
+            for t in tasks where t.state == .running || t.state == .suspended {
+                if let part = TurboStore.parse(t.taskDescription) { live["\(part.jobID)::\(part.index)"] = t.taskIdentifier }
+            }
+            let liveParts = live
             DispatchQueue.main.async {
                 guard let self else { return }
+                self.watchAppState()
                 self.restore(running: restored, saved: saved, history: history)
-                self.restoreTurbo(live: live)
+                self.restoreTurbo(live: liveParts)
                 self.startSaving()
             }
         }
@@ -322,6 +328,8 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 history.append(.init(name: item.name, state: "photos", message: nil, toPhotos: item.toPhotos,
                                      source: item.source, url: item.url))
             case .failed(let message):
+                // Una descarga en partes detenida se guarda aparte (TurboStore), con sus tramos: no va al historial.
+                if hasTurboJob(item.id) { continue }
                 history.append(.init(name: item.name, state: "failed", message: message, toPhotos: item.toPhotos,
                                      source: item.source, url: item.url))
             case .queued, .running, .paused:
@@ -440,6 +448,12 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     func retry(_ item: Item) {
         guard canRetry(item) else { return }
         Diagnostics.log("DOWNLOAD retry \(item.name)")
+        // Descarga en partes que se detuvo: sigue con los tramos que faltan; los terminados ya están.
+        if let job = turboJobs.values.first(where: { $0.itemID == item.id }) {
+            update(item.id) { $0.status = .running }
+            setTurboPaused(job.jobID, false)
+            return
+        }
         if let data = item.resumeData, Date().timeIntervalSince(item.startedAt) < Self.linkLifetime {
             let s = Self.useForeground ? foregroundSession : session
             let task = s.downloadTask(withResumeData: data)
@@ -539,6 +553,10 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     }
 
     func clearFinished() {
+        // Una descarga en partes detenida guarda sus tramos: al limpiarla de la lista se borran también.
+        let gone = Set(items.filter { !$0.isActive }.map(\.id))
+        let stopped = turboJobs.values.filter { gone.contains($0.itemID) }.map(\.jobID)
+        for id in stopped { dropTurbo(id) }
         items.removeAll { !$0.isActive }
     }
 
@@ -680,7 +698,8 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         // El archivo temporal se borra al salir de este método: hay que moverlo aquí mismo.
         if let part = TurboStore.parse(downloadTask.taskDescription) {
-            turboPartFinished(part.jobID, part.index, location: location, response: downloadTask.response)
+            turboPartFinished(part.jobID, part.index, taskID: downloadTask.taskIdentifier,
+                              location: location, response: downloadTask.response)
             return
         }
         let status = (downloadTask.response as? HTTPURLResponse)?.statusCode ?? 200
@@ -765,9 +784,15 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         guard let error else { return }
         let ns = error as NSError
         if ns.code == NSURLErrorCancelled {
+            let bySystem = ns.userInfo[NSURLErrorBackgroundTaskCancelledReasonKey] != nil
+            if let part = TurboStore.parse(task.taskDescription) {
+                // Un tramo que canceló iOS vuelve a la fila de pendientes de su descarga.
+                if bySystem { turboPartCancelled(part.jobID, part.index, taskID: task.taskIdentifier) }
+                return
+            }
             // Cancelada por iOS o al cerrar la app desde el selector (no por el usuario):
-            // se deja a la vista, lista para reintentar. Los tramos de una descarga en partes se relanzan solos.
-            if ns.userInfo[NSURLErrorBackgroundTaskCancelledReasonKey] != nil, TurboStore.parse(task.taskDescription) == nil {
+            // se deja a la vista, lista para reintentar.
+            if bySystem {
                 let id = itemID(session, task)
                 let info = Self.parse(task.taskDescription)
                 let resume = ns.userInfo[NSURLSessionDownloadTaskResumeData] as? Data
@@ -782,7 +807,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             return
         }
         if let part = TurboStore.parse(task.taskDescription) {
-            turboPartFailed(part.jobID, part.index, error: error)
+            turboPartFailed(part.jobID, part.index, taskID: task.taskIdentifier, error: error)
             return
         }
         let old = itemID(session, task)

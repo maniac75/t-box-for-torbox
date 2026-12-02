@@ -94,8 +94,8 @@ final class AppState: ObservableObject {
         didLoadOnce = false
         transientFailures = 0
         singleFetchWorks = true
-        favorites = []
-        UserDefaults.standard.removeObject(forKey: "favorites")
+        // Los favoritos se conservan: van por el id que TorBox le da a cada descarga, así que otra cuenta
+        // no los ve, y al volver a entrar con la misma siguen ahí.
         UserDefaults.standard.removeObject(forKey: "ready.pending")
         AppSettings.ntfyTopic = nil
         Diagnostics.shared.setSecret(nil)

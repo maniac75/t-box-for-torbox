@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [0.6.1] - Unreleased
+
+### Fixed
+- Big downloads started from zero after closing the app. They now go in small pieces, so only the pieces in flight are lost.
+- A big download that fails keeps what it had: retrying asks only for what is missing, with a fresh link if the old one expired.
+- Signing out no longer erases your favorites.
+- In "On iPhone", finished downloads had the check mark too far from the text.
+
+### Added
+- Sort the library by smallest first.
+
 ## [0.6.0] - 2026-12-01
 
 ### Added

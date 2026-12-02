@@ -9,19 +9,64 @@ final class TurboTests: XCTestCase {
     }
 
     func testPartsCoverTheWholeFile() {
-        let totals: [Int64] = [33_554_432, 100_000_001, 268_435_456, 5_000_000_123]
+        let totals: [Int64] = [33_554_432, 100_000_001, 268_435_456, 5_000_000_123, 80_000_000_000]
         for total in totals {
             let j = job(total: total)
-            XCTAssertEqual(j.partCount, total >= 268_435_456 ? 6 : 4)
+            XCTAssertEqual(j.partCount, TurboJob.segmentCount(for: total))
+            XCTAssertGreaterThanOrEqual(j.partCount, j.lanes)
+            XCTAssertLessThanOrEqual(j.partCount, TurboJob.maxSegments)
             XCTAssertEqual(j.starts.first, 0)
             XCTAssertEqual(j.ends.last, total - 1)
             for i in 1..<j.partCount {
                 XCTAssertEqual(j.starts[i], j.ends[i - 1] + 1)
             }
             var sum: Int64 = 0
-            for i in 0..<j.partCount { sum += j.size(i) }
+            for i in 0..<j.partCount {
+                sum += j.size(i)
+                XCTAssertLessThanOrEqual(j.size(i), TurboJob.segmentSize(for: total))
+            }
             XCTAssertEqual(sum, total)
         }
+    }
+
+    /// Tramos chicos: si la descarga se corta, solo se pierde lo que iba en vuelo.
+    func testSegmentsAreSmall() {
+        let gigabyte: Int64 = 1_073_741_824
+        let j = job(total: gigabyte)
+        XCTAssertEqual(j.partCount, 64)
+        XCTAssertEqual(j.lanes, 6)
+        XCTAssertEqual(TurboJob.segmentSize(for: gigabyte), 16_777_216)
+        // Archivo chico: un tramo por cupo.
+        XCTAssertEqual(job(total: 33_554_432).partCount, 4)
+        XCTAssertEqual(job(total: 33_554_432).lanes, 4)
+        // Archivo enorme: los tramos crecen, no se multiplican.
+        XCTAssertEqual(job(total: 80_000_000_000).partCount, TurboJob.maxSegments)
+    }
+
+    func testNextPartsFillTheFreeLanes() {
+        var j = job(total: 1_073_741_824)
+        XCTAssertEqual(j.nextParts(limit: j.lanes), [0, 1, 2, 3, 4, 5])
+        j.flying = [0: 11, 1: 12, 2: 13]
+        j.done[3] = true
+        j.cooling = [4]
+        XCTAssertEqual(j.nextParts(limit: 6), [5, 6, 7])
+        XCTAssertEqual(j.nextParts(limit: 3), [])
+        // Con la app fuera de vista se entregan a iOS todos los que faltan.
+        XCTAssertEqual(j.nextParts(limit: j.partCount).count, j.partCount - 5)
+    }
+
+    func testJobSavedByAnOlderVersionStillLoads() throws {
+        // Así guardaba los trabajos la 0.6.0: seis tramos grandes y sin fecha del enlace.
+        let json = """
+        {"jobID":"J","itemID":1,"original":"https://example.com/a","url":"https://example.com/b","name":"a.bin",
+         "toPhotos":false,"total":600,"starts":[0,100,200,300,400,500],"ends":[99,199,299,399,499,599],
+         "done":[true,false,false,false,false,false],"retries":[0,0,0,0,0,0],"foreground":false}
+        """
+        let j = try JSONDecoder().decode(TurboJob.self, from: Data(json.utf8))
+        XCTAssertNil(j.linkedAt)
+        XCTAssertEqual(j.partCount, 6)
+        XCTAssertEqual(j.nextParts(limit: j.lanes), [1, 2, 3, 4])
+        XCTAssertEqual(j.receivedTotal, 100)
     }
 
     func testTaskDescriptionRoundTrip() {
@@ -39,6 +84,9 @@ final class TurboTests: XCTestCase {
         XCTAssertEqual(back.source, j.source)
         XCTAssertEqual(back.starts, j.starts)
         XCTAssertEqual(back.ends, j.ends)
+        XCTAssertNotNil(back.linkedAt)
+        // Lo que solo vale mientras la app corre no se guarda.
+        XCTAssertTrue(back.flying.isEmpty)
 
         // Un trabajo guardado por una versión anterior no trae "source".
         var old = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
