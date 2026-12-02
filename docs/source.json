@@ -39,6 +39,15 @@
       ],
       "versions": [
         {
+          "version": "0.6.1",
+          "buildVersion": "56",
+          "date": "2026-12-02",
+          "localizedDescription": "• Big downloads keep what they had if the app closes or they fail\n• Signing out keeps your favorites\n• Fixes the app closing while deleting files on iPhone\n• Sort the library by smallest first",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.6.1/T-Box-0.6.1.ipa",
+          "size": 1746681,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.6.0",
           "buildVersion": "49",
           "date": "2026-12-01",
@@ -135,11 +144,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.6.0",
-      "versionDate": "2026-12-01",
-      "versionDescription": "• Pick several files of a torrent and download them together\n• Retry continues where it stopped or gets a fresh link\n• Free-space check; multipart no longer needs double space\n• TorBox tags, search by file name, preferred player\n• Home Screen widget and \"Add to TorBox\" in Shortcuts\n• New file menu, Account in sections, press-and-hold actions on iPhone\n• Fixes: sign-out leftovers, paused sites in Safari, preview limit",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.6.0/T-Box-0.6.0.ipa",
-      "size": 1727676
+      "version": "0.6.1",
+      "versionDate": "2026-12-02",
+      "versionDescription": "• Big downloads keep what they had if the app closes or they fail\n• Signing out keeps your favorites\n• Fixes the app closing while deleting files on iPhone\n• Sort the library by smallest first",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.6.1/T-Box-0.6.1.ipa",
+      "size": 1746681
     }
   ],
   "news": []
