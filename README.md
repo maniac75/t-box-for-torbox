@@ -83,7 +83,6 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **T-Box in the Share sheet** of any app: send magnets and links to TorBox from wherever you are. [Details](#share-from-other-apps)
 - **Shortcuts and Siri**: an "Add to TorBox" action that sends a link without opening the app, and a "TorBox status" action that tells you what is downloading.
 - **Home Screen and Lock Screen widgets** with what TorBox is downloading now.
-- **Control Center button** (iOS 18 or later) that opens the Add sheet with the link you copied.
 - **Safari extension**: a T-Box button appears next to magnets, `.torrent` links and files from TorBox-supported sites, and on supported file pages. Send one or pick several. One tap sends them to T-Box. Turn it on in Settings › Apps › Safari › Extensions.
 
 ### Notifications

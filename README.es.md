@@ -78,7 +78,6 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **T-Box en el menú Compartir** de cualquier app: envía magnets y enlaces a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)
 - **Atajos y Siri**: la acción «Agregar a TorBox» manda un enlace sin abrir la app, y «Estado de TorBox» te dice qué está bajando.
 - **Widgets en la pantalla de inicio y en la de bloqueo** con lo que TorBox está bajando ahora.
-- **Botón en el Centro de Control** (iOS 18 o superior) que abre la hoja Agregar con el enlace que copiaste.
 - **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox, y en páginas de archivos compatibles. Envía uno o elige varios. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
 
 ### Avisos

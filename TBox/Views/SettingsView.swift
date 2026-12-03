@@ -270,7 +270,7 @@ struct LibrarySettingsView: View {
 
             Section {
                 Text("Para mandar enlaces desde Instagram, YouTube, Safari u otra app, usa Compartir › T-Box. Tocar un magnet en Safari también abre la app.")
-                Text("También puedes agregar enlaces desde la app Atajos, con la acción «Agregar a TorBox», y poner el widget de T-Box en la pantalla de inicio o en la de bloqueo. En iOS 18 o superior hay además un botón «Agregar a TorBox» para el Centro de Control.")
+                Text("También puedes agregar enlaces desde la app Atajos, con la acción «Agregar a TorBox», y poner el widget de T-Box en la pantalla de inicio o en la de bloqueo.")
             } header: {
                 Text("Otras formas de agregar")
             }

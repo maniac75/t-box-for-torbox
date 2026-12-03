@@ -33,7 +33,7 @@ T-Box no vende, arrienda ni comparte tus datos con nadie más.
 - **Cerrar sesión** (Cuenta) borra tu API key del llavero.
 - Borrar la app elimina todos sus datos locales, incluidos los archivos descargados en su carpeta.
 - *Copiar API key* deja la key en el portapapeles solo 2 minutos, y solo si lo confirmas.
-- T-Box lee el portapapeles solo cuando tocas *Pegar* o el botón *Agregar a TorBox* del Centro de Control, para rellenar la hoja Agregar. No se envía nada hasta que confirmas ahí.
+- T-Box lee el portapapeles solo cuando tocas *Pegar* en la hoja Agregar. No se envía nada hasta que confirmas ahí.
 
 ## Cambios y contacto
 

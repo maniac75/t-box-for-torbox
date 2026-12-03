@@ -8,9 +8,6 @@ struct TBoxWidgetsBundle: WidgetBundle {
         DownloadLiveActivity()
         LibraryWidget()
         LockWidget()
-        if #available(iOS 18.0, *) {
-            AddControl()
-        }
     }
 }
 

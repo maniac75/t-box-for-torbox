@@ -89,12 +89,7 @@ struct RootView: View {
             WelcomeView(whatsNew: welcomeIsUpdate) { welcomeSeen = WelcomeView.edition }
         }
         .tint(Brand.accent)
-        .onReceive(NotificationCenter.default.publisher(for: ClipboardRequest.name)) { _ in
-            // iOS solo deja leer el portapapeles con la app a la vista; si aún no lo está, se atiende al activarse.
-            if scenePhase == .active { addFromClipboardIfAsked() }
-        }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { addFromClipboardIfAsked() }
             if phase == .active, state.isLoggedIn {
                 Task { await state.refresh() }
                 state.startPolling()
@@ -140,11 +135,5 @@ struct RootView: View {
             SupportCard { supportAsked = true }
                 .presentationDetents([.height(330)])
         }
-    }
-
-    /// El botón del Centro de Control (o el atajo) pidió abrir Agregar con lo que hay copiado.
-    private func addFromClipboardIfAsked() {
-        guard state.isLoggedIn, ClipboardRequest.take() else { return }
-        state.openAdd(text: UIPasteboard.general.string)
     }
 }

@@ -33,7 +33,7 @@ T-Box does not sell, rent or share your data with anyone else.
 - **Sign out** (Account) deletes your API key from the Keychain.
 - Deleting the app removes all its local data, including downloaded files in its folder.
 - *Copy API key* puts the key on the clipboard for 2 minutes only, and only when you confirm.
-- T-Box reads the clipboard only when you tap *Paste* or the *Add to TorBox* button in Control Center, to fill in the Add sheet. Nothing is sent until you confirm there.
+- T-Box reads the clipboard only when you tap *Paste* in the Add sheet. Nothing is sent until you confirm there.
 
 ## Changes and contact
 

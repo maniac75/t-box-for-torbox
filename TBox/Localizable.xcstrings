@@ -221,26 +221,6 @@
         }
       }
     },
-    "Abre T-Box en la hoja Agregar con el enlace o magnet que tengas copiado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opens T-Box on the Add sheet with the link or magnet you copied."
-          }
-        }
-      }
-    },
-    "Abre T-Box para agregar el enlace o magnet que tengas copiado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opens T-Box to add the link or magnet you copied."
-          }
-        }
-      }
-    },
     "Abres torbox.app, apruebas el acceso y la app recibe tu API key sola. El código dura 10 minutos.": {
       "localizations": {
         "en": {
@@ -457,16 +437,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add T-Box referral code"
-          }
-        }
-      }
-    },
-    "Agregar lo copiado a TorBox": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add what you copied to TorBox"
           }
         }
       }
@@ -3561,12 +3531,12 @@
         }
       }
     },
-    "También puedes agregar enlaces desde la app Atajos, con la acción «Agregar a TorBox», y poner el widget de T-Box en la pantalla de inicio o en la de bloqueo. En iOS 18 o superior hay además un botón «Agregar a TorBox» para el Centro de Control.": {
+    "También puedes agregar enlaces desde la app Atajos, con la acción «Agregar a TorBox», y poner el widget de T-Box en la pantalla de inicio o en la de bloqueo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can also add links from the Shortcuts app with the “Add to TorBox” action, and put the T-Box widget on the Home Screen or the Lock Screen. On iOS 18 or later there is also an “Add to TorBox” button for Control Center."
+            "value": "You can also add links from the Shortcuts app with the “Add to TorBox” action, and put the T-Box widget on the Home Screen or the Lock Screen."
           }
         }
       }
@@ -4131,12 +4101,12 @@
         }
       }
     },
-    "Widget para la pantalla de bloqueo y botón «Agregar a TorBox» en el Centro de Control.": {
+    "Widget para la pantalla de bloqueo: un círculo, un rectángulo o una línea sobre la hora.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Lock Screen widget and an “Add to TorBox” button in Control Center."
+            "value": "A Lock Screen widget: a circle, a rectangle or a line above the clock."
           }
         }
       }

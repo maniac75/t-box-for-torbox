@@ -145,7 +145,7 @@ struct WelcomeView: View {
                 newRow(icon: "line.3.horizontal.decrease.circle",
                        text: "Filtra la biblioteca por tipo: video, música, imágenes o libros.")
                 newRow(icon: "lock",
-                       text: "Widget para la pantalla de bloqueo y botón «Agregar a TorBox» en el Centro de Control.")
+                       text: "Widget para la pantalla de bloqueo: un círculo, un rectángulo o una línea sobre la hora.")
                 newRow(icon: "tag",
                        text: "Ponle la etiqueta «iphone» a algo y se baja solo al iPhone. Se activa en Cuenta › Descargas.")
                 newRow(icon: "bell",
