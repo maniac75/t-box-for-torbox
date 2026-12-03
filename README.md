@@ -88,7 +88,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 ### Notifications
 - In-app alert when something finishes.
 - **TorBox notifications** from your account, inside the app.
-- **Notifications** when a download to iPhone finishes or something is ready in TorBox. **Test notification** button in Account.
+- **Notifications** when a download to iPhone finishes or something is ready in TorBox. **Test notification** button in Account › Alerts.
 - Optional: **instant alerts with [ntfy](https://ntfy.sh)** (experimental), set up with one tap.
 
 ### Updates
@@ -138,7 +138,7 @@ If the extension doesn't work for you, an iOS Shortcut does the same:
 
 ## Found a bug or have an idea?
 
-- 🐞 **[Report a bug](https://github.com/maniac75/t-box-for-torbox/issues/new?template=bug_report.yml)**. Attach the diagnostics from Account › Export diagnostics: the API key is redacted automatically.
+- 🐞 **[Report a bug](https://github.com/maniac75/t-box-for-torbox/issues/new?template=bug_report.yml)**. Attach the diagnostics from Account › Help and diagnostics › Export diagnostics: the API key is redacted automatically.
 - 💡 **[Suggest an improvement](https://github.com/maniac75/t-box-for-torbox/issues/new?template=feature_request.yml)**
 - 💬 **[Questions and conversation](https://github.com/maniac75/t-box-for-torbox/discussions)**
 
@@ -165,7 +165,7 @@ Full details in the **[Privacy Policy](PRIVACY.md)**.
 - No analytics, no ads, no servers of our own.
 - The only other connections: **GitHub**, to check for a new version (anonymous, no account or key), and **ntfy.sh**, only if you turn on instant alerts.
 - Links you share with other apps are temporary and don't contain your key.
-- The exportable diagnostics (Account › Export diagnostics) **redact the API key** automatically.
+- The exportable diagnostics (Account › Help and diagnostics › Export diagnostics) **redact the API key** automatically.
 
 ## FAQ
 
@@ -179,7 +179,7 @@ The iOS player doesn't open MKV. Use **Open in Infuse**, **Open in VLC** or **Op
 In the Files app › On My iPhone › T-Box. To move a file to iCloud or another folder, swipe it in "On iPhone" › Save to… › Save to Files.
 
 **TorBox notifications arrive late when the app is closed.**
-iOS decides when an app can check in the background: sometimes every 15 minutes, sometimes every few hours. For instant alerts, turn on **ntfy** in Account.
+iOS decides when an app can check in the background: sometimes every 15 minutes, sometimes every few hours. For instant alerts, turn on **ntfy** in Account › Alerts.
 
 **I re-signed the app and it asks me to sign in again.**
 That's normal if you changed certificates: the keychain is tied to whoever signed the app.
@@ -190,9 +190,8 @@ Yes. The referral code and links are in [`TBox/Config.swift`](TBox/Config.swift)
 ## Roadmap
 
 - [ ] Usenet
-- [ ] "iphone" tag with auto-download and a speed limit
 - [ ] Watch: catalog with AIOStreams/Torrentio sources, MKV player (including watching while it downloads) and TorBox streaming (Pro)
-- [ ] TorBox status, account stats and RSS (Pro)
+- [ ] Account stats and RSS (Pro)
 
 ## Build
 

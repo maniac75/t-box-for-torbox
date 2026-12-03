@@ -83,7 +83,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 ### Avisos
 - Aviso dentro de la app cuando algo termina.
 - **Avisos de TorBox** de tu cuenta, dentro de la app.
-- **Notificaciones** cuando termina una descarga al iPhone o algo queda listo en TorBox. Botón **Probar notificación** en Cuenta.
+- **Notificaciones** cuando termina una descarga al iPhone o algo queda listo en TorBox. Botón **Probar notificación** en Cuenta › Avisos.
 - Opcional: **avisos instantáneos con [ntfy](https://ntfy.sh)** (experimental), configurados con un toque.
 
 ### Actualizaciones
@@ -133,7 +133,7 @@ Si la extensión no te funciona, un Atajo de iOS hace lo mismo:
 
 ## ¿Encontraste un error o tienes una idea?
 
-- 🐞 **[Reportar un error](https://github.com/maniac75/t-box-for-torbox/issues/new?template=bug_report.yml)**. Adjunta el diagnóstico de Cuenta › Exportar diagnóstico: la API key va censurada automáticamente.
+- 🐞 **[Reportar un error](https://github.com/maniac75/t-box-for-torbox/issues/new?template=bug_report.yml)**. Adjunta el diagnóstico de Cuenta › Ayuda y diagnóstico › Exportar diagnóstico: la API key va censurada automáticamente.
 - 💡 **[Sugerir una mejora](https://github.com/maniac75/t-box-for-torbox/issues/new?template=feature_request.yml)**
 - 💬 **[Preguntas y conversación](https://github.com/maniac75/t-box-for-torbox/discussions)**
 
@@ -160,7 +160,7 @@ Todos los detalles en la **[Política de privacidad](PRIVACY.es.md)**.
 - Sin analítica, sin anuncios, sin servidores propios.
 - Las únicas otras conexiones: **GitHub**, para revisar si hay versión nueva (anónimo, sin cuenta ni key), y **ntfy.sh**, solo si activas los avisos instantáneos.
 - Los enlaces que compartes con otras apps son temporales y no contienen tu key.
-- El diagnóstico exportable (Cuenta › Exportar diagnóstico) **censura la API key** automáticamente.
+- El diagnóstico exportable (Cuenta › Ayuda y diagnóstico › Exportar diagnóstico) **censura la API key** automáticamente.
 
 ## Preguntas frecuentes
 
@@ -174,7 +174,7 @@ El reproductor de iOS no abre MKV. Usa **Abrir en Infuse**, **Abrir en VLC** o *
 En la app Archivos › En mi iPhone › T-Box. Para llevar un archivo a iCloud u otra carpeta, deslízalo en "En el iPhone" › Guardar en… › Guardar en Archivos.
 
 **Las notificaciones de TorBox llegan tarde con la app cerrada.**
-iOS decide cuándo dejar que una app revise en segundo plano: a veces cada 15 minutos, a veces cada varias horas. Para avisos inmediatos activa **ntfy** en Cuenta.
+iOS decide cuándo dejar que una app revise en segundo plano: a veces cada 15 minutos, a veces cada varias horas. Para avisos inmediatos activa **ntfy** en Cuenta › Avisos.
 
 **Volví a firmar la app y me pide iniciar sesión de nuevo.**
 Es normal si cambiaste de certificado: el llavero queda asociado a quien firmó la app.
@@ -185,9 +185,8 @@ Sí. El código de referido y los enlaces están en [`TBox/Config.swift`](TBox/C
 ## Hoja de ruta
 
 - [ ] Usenet
-- [ ] Etiqueta "iphone" con descarga automática y límite de velocidad
 - [ ] Ver: catálogo con fuentes de AIOStreams/Torrentio, reproductor MKV (también para ver mientras baja) y streaming de TorBox (Pro)
-- [ ] Estado de TorBox, estadísticas de la cuenta y RSS (Pro)
+- [ ] Estadísticas de la cuenta y RSS (Pro)
 
 ## Licencia
 

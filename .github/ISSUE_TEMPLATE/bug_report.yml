@@ -43,5 +43,5 @@ body:
     id: diagnostics
     attributes:
       label: Diagnostics / Diagnóstico
-      description: Account › Export diagnostics. The API key is redacted automatically. / Cuenta › Exportar diagnóstico. La API key va censurada automáticamente.
+      description: Account › Help and diagnostics › Export diagnostics. The API key is redacted automatically. / Cuenta › Ayuda y diagnóstico › Exportar diagnóstico. La API key va censurada automáticamente.
       render: text
