@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     # Docs-only changes don't need a build.
-    paths-ignore: ["**.md", "docs/**", ".github/ISSUE_TEMPLATE/**", ".github/FUNDING.yml", "tools/**", ".github/workflows/sites.yml"]
+    paths-ignore: ["**.md", "LICENSE", "docs/**", ".github/ISSUE_TEMPLATE/**", ".github/FUNDING.yml", "tools/**", ".github/workflows/sites.yml"]
   workflow_dispatch:
     inputs:
       publish:

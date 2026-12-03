@@ -204,3 +204,7 @@ open TBox.xcodeproj
 ```
 
 The [supported sites](docs/SITES.md) list updates itself weekly from the TorBox API.
+
+## License
+
+T-Box is released under the [MIT License](LICENSE).

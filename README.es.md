@@ -185,3 +185,7 @@ Sí. El código de referido y los enlaces están en [`TBox/Config.swift`](TBox/C
 - [ ] Etiqueta "iphone" con descarga automática y límite de velocidad
 - [ ] Ver: catálogo con fuentes de AIOStreams/Torrentio, reproductor MKV (también para ver mientras baja) y streaming de TorBox (Pro)
 - [ ] Estado de TorBox, estadísticas de la cuenta y RSS (Pro)
+
+## Licencia
+
+T-Box se publica bajo la [licencia MIT](LICENSE).
