@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [0.7.0] - Unreleased
+## [0.7.0] - 2026-12-03
 
 ### Added
 - Filter the library by content type: video, music, images, books or other.
