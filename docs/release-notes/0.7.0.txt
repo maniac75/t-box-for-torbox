@@ -1,0 +1,6 @@
+• Filter the library by type: video, music, images, books
+• Lock Screen widget, and a Control Center button on iOS 18+
+• Auto-download what you tag "iphone"
+• TorBox notifications inside the app
+• "TorBox status" action for Shortcuts
+• Picking several files no longer stalls on a slow link

@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.6.1"
+    MARKETING_VERSION: "0.7.0"
     CURRENT_PROJECT_VERSION: "1"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -66,6 +66,7 @@ targets:
     sources:
       - TBoxWidgets
       - path: TBox/DownloadActivity.swift
+      - path: TBox/ClipboardIntent.swift
       - path: TBox/Models.swift
       - path: TBox/TorBoxAPI.swift
       - path: TBox/Config.swift

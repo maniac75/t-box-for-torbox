@@ -57,6 +57,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Library
 - **One library** for torrents and web downloads, with status, progress, speed and time left. Refreshes itself while something is in progress.
+- **Filter by content type** (video, music, images, books), by status or by tag.
 - **Filter, sort and favorites**, plus **clean titles** ("The Office S03E04" instead of the full release name; can be turned off).
 - **TorBox tags**: see them, edit them and filter by them. They live in your TorBox account, so they follow you everywhere.
 - **Select several items** to favorite, AirLock, download or delete them at once.
@@ -70,6 +71,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Preview** small PDFs, images, documents and audio without saving them.
 - **Download to iPhone** in the background, even if you close the app, to **Files › On My iPhone › T-Box**.
 - **Faster downloads**: big files download in several parts at once (can be turned off). **Pause and resume**, and a **Wi-Fi only** option.
+- **Auto-download**: tag something "iphone" on TorBox and it downloads to the iPhone when it's ready (off by default).
 - **Sturdy downloads**: T-Box checks free space first, runs 3 at a time, and a download that gets cut off keeps what it already had and gets a fresh link from TorBox if the old one expired.
 - **On iPhone**: press and hold a file for all its actions, browse folders, and see the space used and free.
 - **Live progress in the Dynamic Island** and on the Lock Screen.
@@ -79,17 +81,19 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Share
 - **T-Box in the Share sheet** of any app: send magnets and links to TorBox from wherever you are. [Details](#share-from-other-apps)
-- **Shortcuts and Siri**: an "Add to TorBox" action that sends a link without opening the app.
-- **Home Screen widget** with what TorBox is downloading now.
+- **Shortcuts and Siri**: an "Add to TorBox" action that sends a link without opening the app, and a "TorBox status" action that tells you what is downloading.
+- **Home Screen and Lock Screen widgets** with what TorBox is downloading now.
+- **Control Center button** (iOS 18 or later) that opens the Add sheet with the link you copied.
 - **Safari extension**: a T-Box button appears next to magnets, `.torrent` links and files from TorBox-supported sites, and on supported file pages. Send one or pick several. One tap sends them to T-Box. Turn it on in Settings › Apps › Safari › Extensions.
 
 ### Notifications
 - In-app alert when something finishes.
+- **TorBox notifications** from your account, inside the app.
 - **Notifications** when a download to iPhone finishes or something is ready in TorBox. **Test notification** button in Account.
 - Optional: **instant alerts with [ntfy](https://ntfy.sh)** (experimental), set up with one tap.
 
 ### Updates
-- **Update notice** in Account, checked every hour, with a **Check for updates** button.
+- **Update notice** in Account, checked every hour, with a **Check for updates** button. It also catches a newer build of the same version.
 - **Update in Feather** with one tap.
 
 ## What works on each TorBox plan

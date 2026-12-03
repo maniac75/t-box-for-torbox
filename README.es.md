@@ -53,6 +53,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 ### Biblioteca
 - **Una sola biblioteca** para torrents y descargas web, con estado, progreso, velocidad y tiempo restante. Se refresca sola mientras hay algo en curso.
 - **Filtros, orden y favoritos**, además de **títulos limpios** ("The Office S03E04" en vez del nombre completo del archivo; se pueden desactivar).
+- **Filtro por tipo de contenido** (video, música, imágenes, libros), por estado o por etiqueta.
 - **Selección múltiple** para marcar como favoritos, proteger con AirLock, descargar o eliminar varios a la vez.
 - **Barra de actividad** flotante con lo que está bajando en TorBox y al iPhone. Desde ahí puedes eliminar lo detenido o cancelar descargas.
 - Buscar por nombre, nombre de archivo, etiqueta o hash. Eliminar y buscar más peers.
@@ -64,6 +65,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Ver** PDF, imágenes, documentos y audio chicos sin guardarlos.
 - **Descargar al iPhone** en segundo plano, aunque cierres la app, a **Archivos › En mi iPhone › T-Box**.
 - **Descargas más rápidas**: los archivos grandes bajan en varias partes a la vez (se puede desactivar). **Pausar y reanudar**, y opción **solo con wifi**.
+- **Descarga automática**: ponle la etiqueta «iphone» a algo en TorBox y se baja al iPhone cuando esté listo (desactivada por omisión).
 - **Descargas firmes**: T-Box revisa antes el espacio libre, baja 3 a la vez, y una descarga que se corta conserva lo que ya tenía y pide un enlace nuevo a TorBox si el anterior venció.
 - **Elegir varios archivos** de un torrent y bajarlos de una vez. Tu **reproductor preferido** aparece primero, y el reproductor de T-Box recuerda dónde quedaste.
 - **En el iPhone**: mantén presionado un archivo para ver todas sus acciones, recorre carpetas y mira el espacio usado y libre.
@@ -74,17 +76,19 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Compartir
 - **T-Box en el menú Compartir** de cualquier app: envía magnets y enlaces a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)
-- **Atajos y Siri**: la acción «Agregar a TorBox» manda un enlace sin abrir la app.
-- **Widget en la pantalla de inicio** con lo que TorBox está bajando ahora.
+- **Atajos y Siri**: la acción «Agregar a TorBox» manda un enlace sin abrir la app, y «Estado de TorBox» te dice qué está bajando.
+- **Widgets en la pantalla de inicio y en la de bloqueo** con lo que TorBox está bajando ahora.
+- **Botón en el Centro de Control** (iOS 18 o superior) que abre la hoja Agregar con el enlace que copiaste.
 - **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox, y en páginas de archivos compatibles. Envía uno o elige varios. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
 
 ### Avisos
 - Aviso dentro de la app cuando algo termina.
+- **Avisos de TorBox** de tu cuenta, dentro de la app.
 - **Notificaciones** cuando termina una descarga al iPhone o algo queda listo en TorBox. Botón **Probar notificación** en Cuenta.
 - Opcional: **avisos instantáneos con [ntfy](https://ntfy.sh)** (experimental), configurados con un toque.
 
 ### Actualizaciones
-- **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización**.
+- **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización**. También avisa si hay una compilación más nueva de la misma versión.
 - **Actualizar en Feather** con un toque.
 
 ## Qué funciona en cada plan de TorBox

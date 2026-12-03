@@ -80,7 +80,7 @@ final class TorBoxAPI: @unchecked Sendable {
             (data, resp) = try await session.data(for: req)
         } catch {
             if !Self.isCancellation(error) {
-                Diagnostics.log("NET \(req.httpMethod ?? "GET") \(path): \(error.localizedDescription)")
+                Diagnostics.logNet("\(req.httpMethod ?? "GET") \(path)", error.localizedDescription)
             }
             throw error
         }
@@ -342,6 +342,22 @@ final class TorBoxAPI: @unchecked Sendable {
         let env = try decoder.decode(APIEnvelope<JSONValue>.self, from: data)
         if env.success == false { throw APIError.api(env.detail ?? env.error ?? L("Respuesta inesperada.")) }
         return env.detail
+    }
+
+    /// GET /notifications/mynotifications: los avisos de la cuenta, del más nuevo al más antiguo.
+    func notices() async throws -> [TorBoxNotice] {
+        let req = try makeRequest("notifications/mynotifications",
+                                  query: [URLQueryItem(name: "bypass_cache", value: "true")])
+        let data = try await send(req)
+        let list = try unwrap([TorBoxNotice].self, from: data) ?? []
+        return list.sorted { ($0.createdAt ?? "") > ($1.createdAt ?? "") }
+    }
+
+    /// POST /notifications/clear/{id}, o /notifications/clear para borrarlos todos.
+    func clearNotices(id: Int? = nil) async throws {
+        let path = id.map { "notifications/clear/\($0)" } ?? "notifications/clear"
+        let data = try await send(makeRequest(path, method: "POST"))
+        _ = try unwrap(JSONValue.self, from: data)
     }
 
     // MARK: Login por código de dispositivo

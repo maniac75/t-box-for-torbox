@@ -292,14 +292,9 @@ struct LocalFolderView: View {
 struct LocalFileRow: View {
     let url: URL
 
+    /// El mismo símbolo por tipo que usa la biblioteca.
     private var icon: String {
-        if url.hasDirectoryPath { return "folder.fill" }
-        let ext = url.pathExtension.lowercased()
-        if LocalFileUI.playable.contains(ext) { return "play.rectangle" }
-        if MediaKind.isPhoto(ext) { return "photo" }
-        if ext == "zip" { return "doc.zipper" }
-        if ext == "pdf" { return "doc.richtext" }
-        return "doc"
+        url.hasDirectoryPath ? "folder.fill" : MediaKind.symbol(forExtension: url.pathExtension)
     }
 
     var body: some View {

@@ -34,6 +34,19 @@ final class AppState: ObservableObject {
     private var pollTask: Task<Void, Never>?
 
     init() {
+        #if DEBUG
+        if Demo.isOn {
+            // Capturas en el simulador: biblioteca de muestra, sin llavero ni red.
+            api = TorBoxAPI(apiKey: nil)
+            apiKey = "demo"
+            torrents = Demo.torrents
+            webDownloads = Demo.web
+            user = Demo.user
+            favorites = Demo.favorites
+            didLoadOnce = true
+            return
+        }
+        #endif
         let stored = Keychain.load(account: Self.keyAccount)
         apiKey = stored
         api = TorBoxAPI(apiKey: stored)
@@ -52,6 +65,15 @@ final class AppState: ObservableObject {
     }
 
     var isLoggedIn: Bool { !(apiKey ?? "").isEmpty }
+
+    /// true solo en la compilación de pruebas arrancada en modo demostración (ver `Demo`): no se consulta TorBox.
+    private var isDemo: Bool {
+        #if DEBUG
+        return Demo.isOn
+        #else
+        return false
+        #endif
+    }
 
     // MARK: Sesión
 
@@ -139,7 +161,7 @@ final class AppState: ObservableObject {
     /// Un solo refresco a la vez. Corre fuera del ciclo de vida de las vistas:
     /// si una pantalla desaparece o la tarea que lo pidió se cancela, el refresco igual termina.
     func refresh() async {
-        guard isLoggedIn else { return }
+        guard isLoggedIn, !isDemo else { return }
         if let running = refreshTask {
             await running.value
             return
@@ -190,6 +212,7 @@ final class AppState: ObservableObject {
             for item in tracker.process(torrents + webDownloads, kinds: loaded) {
                 Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)")
             }
+            AutoDownload.run(torrents + webDownloads, complete: loaded)
         }
         if user == nil { user = try? await api.me() }
     }
@@ -202,6 +225,7 @@ final class AppState: ObservableObject {
     /// Con pocas en curso consulta solo esas; la lista completa (cola, cosas nuevas) va cada 30 s.
     /// Idempotente: si ya está corriendo, no lo reinicia (reiniciarlo cancelaba refrescos a medio camino).
     func startPolling() {
+        if isDemo { return }
         if let pollTask, !pollTask.isCancelled { return }
         pollTask = Task { [weak self] in
             var round = 0
@@ -242,6 +266,7 @@ final class AppState: ObservableObject {
         for item in tracker.process(torrents + webDownloads, kinds: Set(fresh.map(\.kind))) {
             Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)")
         }
+        AutoDownload.run(fresh)
         return true
     }
 
@@ -299,6 +324,7 @@ final class AppState: ObservableObject {
     }
 
     func loadReferral() async {
+        if isDemo { return }
         referral = try? await api.referralData()
     }
 

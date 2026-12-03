@@ -3,7 +3,13 @@ import SwiftUI
 /// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
 struct WelcomeView: View {
     /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "0.6.0"
+    static let edition = "0.7.0"
+
+    /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
+    /// y no de la versión exacta que esté instalada.
+    private static var editionName: String {
+        edition.split(separator: ".").prefix(2).joined(separator: ".")
+    }
 
     /// true: quien ya vio una bienvenida anterior ve solo la tarjeta de novedades.
     var whatsNew = false
@@ -133,17 +139,17 @@ struct WelcomeView: View {
             BrandCube().frame(width: 34, height: 34).frame(minHeight: 44)
             Spacer()
             VStack(alignment: .leading, spacing: 22) {
-                Text("Nuevo en \(Self.appVersion)").font(.footnote.weight(.semibold)).textCase(.uppercase)
+                Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                     .foregroundStyle(Brand.mint)
-                Text("Descargas más firmes").font(.system(size: 32, weight: .bold))
-                newRow(icon: "arrow.clockwise",
-                       text: "Si una descarga se corta, sigue desde donde quedó o pide sola un enlace nuevo a TorBox.")
-                newRow(icon: "checklist",
-                       text: "Elige varios archivos de un torrent y bájalos de una vez.")
+                Text("Todo más a mano").font(.system(size: 32, weight: .bold))
+                newRow(icon: "line.3.horizontal.decrease.circle",
+                       text: "Filtra la biblioteca por tipo: video, música, imágenes o libros.")
+                newRow(icon: "lock",
+                       text: "Widget para la pantalla de bloqueo y botón «Agregar a TorBox» en el Centro de Control.")
                 newRow(icon: "tag",
-                       text: "Etiquetas de TorBox, búsqueda por nombre de archivo y tu reproductor preferido primero.")
-                newRow(icon: "square.grid.2x2",
-                       text: "Widget para la pantalla de inicio y la acción «Agregar a TorBox» en Atajos.")
+                       text: "Ponle la etiqueta «iphone» a algo y se baja solo al iPhone. Se activa en Cuenta › Descargas.")
+                newRow(icon: "bell",
+                       text: "Los avisos de TorBox dentro de la app y el estado de tus descargas en Atajos.")
             }
             Spacer()
             primaryButton("Entendido") { onDone() }

@@ -40,6 +40,22 @@ struct TorrentDetailView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        #if DEBUG
+        .onAppear {
+            // Modo demostración: deja la pantalla en el estado que pide la captura.
+            guard Demo.isOn, let t = state.item(ref) else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                switch Demo.screen {
+                case "file-menu": selectedFile = t.sortedFiles.first { $0.isVideo } ?? t.files.first
+                case "pick":
+                    picking = true
+                    picked = Set(t.files.prefix(3).map(\.id))
+                case "tags": editingTags = true
+                default: break
+                }
+            }
+        }
+        #endif
         .overlay {
             if working {
                 VStack(spacing: 12) {
@@ -258,7 +274,7 @@ struct TorrentDetailView: View {
             }
             .buttonStyle(.bordered)
             Button {
-                Task { await downloadPicked(t, chosen) }
+                downloadPicked(t, chosen)
             } label: {
                 Text(chosen.isEmpty ? L("Elige archivos")
                      : String(format: L("Descargar %d · %@"), chosen.count, Fmt.bytes(size)))
@@ -274,31 +290,18 @@ struct TorrentDetailView: View {
         .background(.bar)
     }
 
-    private func downloadPicked(_ t: Torrent, _ files: [TorrentFile]) async {
-        working = true
-        workingText = L("Pidiendo enlaces a TorBox…")
-        defer { working = false; workingText = nil }
-        var started = 0
-        var lastError: String?
+    /// Encola los archivos elegidos. El enlace de cada uno se pide cuando le toca su turno,
+    /// así una demora de TorBox con uno no frena a los demás.
+    private func downloadPicked(_ t: Torrent, _ files: [TorrentFile]) {
         for f in files {
-            do {
-                let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: f.id)
-                downloads.start(url: url, filename: f.displayName,
-                                source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false))
-                started += 1
-            } catch {
-                lastError = error.localizedDescription
-            }
+            downloads.start(source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false),
+                            filename: f.displayName)
         }
         withAnimation {
             picking = false
             picked.removeAll()
         }
-        if started == 0, let lastError {
-            flash(lastError)
-        } else {
-            flash(String(format: L("%d descargas iniciadas"), started))
-        }
+        flash(String(format: L("%d descargas iniciadas"), files.count))
     }
 
     // MARK: Acciones de un archivo

@@ -11,13 +11,17 @@ on:
         description: "Promote the current version from pre-release to stable (no build)"
         type: boolean
         default: false
+      screenshots:
+        description: "Take the README screenshots in the simulator (demo mode, no build of the .ipa)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
   build:
-    if: ${{ !inputs.publish }}
+    if: ${{ !inputs.publish && !inputs.screenshots }}
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
@@ -96,6 +100,50 @@ jobs:
             gh release create "$TAG" "T-Box-$VER.ipa" T-Box.ipa --target "$GITHUB_SHA" --title "T-Box $VER" --notes-file notes.md --prerelease
           fi
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+
+  # Capturas del README con el modo demostración (TBox/Demo.swift). Se lanza a mano:
+  #   gh workflow run build.yml -f screenshots=true
+  screenshots:
+    if: ${{ inputs.screenshots }}
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Herramientas
+        run: |
+          brew install xcodegen
+          xcodebuild -version
+
+      - name: Generar proyecto
+        run: xcodegen generate
+
+      - name: Compilar para el simulador
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          print(c[-1]['udid'] if c else '')")
+          echo "Simulador: $UDID"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          set -o pipefail
+          xcodebuild build -project TBox.xcodeproj -scheme TBox -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath build-shots \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee shots-build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build-shots/Build/Products/Debug-iphonesimulator/TBox.app
+
+      - name: Capturas
+        run: tools/screenshots.sh "$UDID" build-shots/Build/Products/Debug-iphonesimulator/TBox.app shots
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            shots
+            shots-build.log
+          if-no-files-found: ignore
 
   publish:
     if: ${{ inputs.publish }}

@@ -68,7 +68,7 @@ enum SharedKeychain {
             Diagnostics.log("SHARE probe failed: status \(status)")
             return nil
         }
-        Diagnostics.log("SHARE default keychain group: \(group)")
+        Diagnostics.logOnce("share.group", "SHARE default keychain group: \(group)")
         return group
     }
 
@@ -91,7 +91,7 @@ enum SharedKeychain {
         add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
         let status = SecItemAdd(add as CFDictionary, nil)
         if status != errSecSuccess { Diagnostics.log("SHARE save to \(group) failed: status \(status)") }
-        else { Diagnostics.log("SHARE key saved to \(group)") }
+        else { Diagnostics.logOnce("share.saved", "SHARE key saved to \(group)") }
         return status == errSecSuccess
     }
 

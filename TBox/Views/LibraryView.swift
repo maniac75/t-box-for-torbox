@@ -37,6 +37,9 @@ struct LibraryView: View {
     @State private var search = ""
     /// Etiqueta de TorBox por la que se filtra ("" = todas).
     @State private var tagFilter = ""
+    /// Tipo de contenido por el que se filtra: el valor de `ContentType` ("" = todos).
+    /// Se recuerda entre aperturas, igual que el filtro "Mostrar".
+    @AppStorage("library.type") private var typeFilter = ""
     @State private var toDelete: Torrent?
     @State private var selecting = false
     @State private var selection = Set<ItemRef>()
@@ -56,6 +59,7 @@ struct LibraryView: View {
 
     private func passesFilter(_ t: Torrent) -> Bool {
         if !tagFilter.isEmpty && !t.tags.contains(tagFilter) { return false }
+        if !typeFilter.isEmpty && t.contentType.rawValue != typeFilter { return false }
         switch filter {
         case .all: return true
         case .active: return !t.isReady
@@ -121,6 +125,16 @@ struct LibraryView: View {
                         Button { filter = .all } label: {
                             Label(String(format: L("Mostrando: %@ · Ver todos"), L(filter.rawValue)),
                                   systemImage: "line.3.horizontal.decrease.circle.fill")
+                                .font(.footnote)
+                        }
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 0))
+                    }
+
+                    if !typeFilter.isEmpty {
+                        Button { typeFilter = "" } label: {
+                            Label(String(format: L("Tipo: %@ · Ver todos"), L(typeFilter)),
+                                  systemImage: ContentType(rawValue: typeFilter)?.icon ?? "square.grid.2x2")
                                 .font(.footnote)
                         }
                         .listRowBackground(Color.clear)
@@ -212,6 +226,15 @@ struct LibraryView: View {
                 await state.refresh()
                 state.startPolling()
             }
+            #if DEBUG
+            .onAppear {
+                // Modo demostración: la captura de selección múltiple.
+                if Demo.isOn, Demo.screen == "select" {
+                    selecting = true
+                    selection = Set(visible.prefix(3).map(\.ref))
+                }
+            }
+            #endif
         }
     }
 
@@ -348,6 +371,15 @@ struct LibraryView: View {
                     Picker("Ordenar", selection: $sort) {
                         ForEach(Sort.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
                     }
+                    Picker(selection: $typeFilter) {
+                        Text("Todos los tipos").tag("")
+                        ForEach(ContentType.allCases) { type in
+                            Label(LocalizedStringKey(type.rawValue), systemImage: type.icon).tag(type.rawValue)
+                        }
+                    } label: {
+                        Label("Tipo de contenido", systemImage: "square.grid.2x2")
+                    }
+                    .pickerStyle(.menu)
                     if !state.allTags.isEmpty {
                         Picker(selection: $tagFilter) {
                             Text("Todas las etiquetas").tag("")
@@ -404,7 +436,7 @@ struct LibraryView: View {
                 }
             }
             bulkButton(L("Al iPhone"), icon: "iphone.and.arrow.forward", enabled: !ready.isEmpty) {
-                Task { await downloadToPhone(ready) }
+                downloadToPhone(ready)
             }
             bulkButton(L("Eliminar"), icon: "trash", enabled: !items.isEmpty, destructive: true) {
                 confirmBulkDelete = true
@@ -434,33 +466,11 @@ struct LibraryView: View {
     }
 
     /// Un archivo se baja tal cual; si tiene varios, como .zip.
-    private func downloadToPhone(_ items: [Torrent]) async {
-        working = true
-        var started = 0
-        var lastError: String?
-        for t in items {
-            do {
-                if t.files.count == 1, let f = t.files.first {
-                    let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: f.id)
-                    downloads.start(url: url, filename: f.displayName,
-                                    source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false))
-                } else {
-                    let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: nil, zip: true)
-                    downloads.start(url: url, filename: t.name + ".zip",
-                                    source: DownloadSource(kind: t.kind, itemID: t.id, fileID: nil, zip: true))
-                }
-                started += 1
-            } catch {
-                lastError = error.localizedDescription
-            }
-        }
-        working = false
+    /// El enlace de cada descarga se pide cuando le toca su turno.
+    private func downloadToPhone(_ items: [Torrent]) {
+        for t in items { downloads.startWhole(t) }
         endSelection()
-        if let lastError, started == 0 {
-            flash(lastError)
-        } else {
-            flash(String(format: L("%d descargas iniciadas"), started))
-        }
+        flash(String(format: L("%d descargas iniciadas"), items.count))
     }
 
     private func endSelection() {

@@ -177,7 +177,8 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     var appIsAway = false
 
     private struct Waiting {
-        let url: URL
+        /// nil: el enlace se pide a TorBox cuando a la descarga le toca su turno.
+        let url: URL?
         let filename: String
         let toPhotos: Bool
         let source: DownloadSource?
@@ -368,8 +369,27 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
 
     private var runningCount: Int { items.filter { $0.status == .running }.count }
 
+    /// Pide una descarga de la que todavía no hay enlace: se pide a TorBox recién cuando le toca su turno.
+    /// Así, al encolar varias, una demora de TorBox con un enlace no frena a las demás.
+    func start(source: DownloadSource, filename: String, saveToPhotos: Bool = false) {
+        enqueue(url: nil, filename: filename, saveToPhotos: saveToPhotos, source: source)
+    }
+
+    /// Baja un elemento completo de la biblioteca: si trae un solo archivo, ese archivo; si trae varios, un .zip.
+    func startWhole(_ t: Torrent) {
+        if t.files.count == 1, let f = t.files.first {
+            start(source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false), filename: f.displayName)
+        } else {
+            start(source: DownloadSource(kind: t.kind, itemID: t.id, fileID: nil, zip: true), filename: t.name + ".zip")
+        }
+    }
+
     /// Pide una descarga. Si ya hay varias corriendo, queda en espera y parte sola cuando se libera un cupo.
     func start(url: URL, filename: String, saveToPhotos: Bool = false, source: DownloadSource? = nil) {
+        enqueue(url: url, filename: filename, saveToPhotos: saveToPhotos, source: source)
+    }
+
+    private func enqueue(url: URL?, filename: String, saveToPhotos: Bool, source: DownloadSource?) {
         onMain {
             if self.runningCount >= Self.maxSimultaneous {
                 let id = self.nextTurboID()
@@ -384,14 +404,35 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
 
     /// Parte una descarga ahora (hilo principal). La fila aparece al tiro; después de medir el archivo
     /// se revisa el espacio y se decide si va en varias partes.
-    private func begin(url: URL, filename: String, saveToPhotos: Bool, source: DownloadSource?) {
+    /// Sin enlace (`url` nil) lo pide primero a TorBox con `source`.
+    private func begin(url given: URL?, filename: String, saveToPhotos: Bool, source: DownloadSource?) {
         let placeholder = nextTurboID()
         items.insert(Item(id: placeholder, name: filename, progress: 0, received: 0, expected: 0,
-                          status: .running, toPhotos: saveToPhotos, task: nil, url: url, source: source), at: 0)
+                          status: .running, toPhotos: saveToPhotos, task: nil, url: given, source: source), at: 0)
         Task {
+            let asked = Date()
+            var link = given
+            var linkError = L("No se pudo pedir el enlace a TorBox.")
+            if link == nil, let source, let provider = Self.linkProvider {
+                do { link = try await provider(source) } catch { linkError = error.localizedDescription }
+            }
+            guard let url = link else {
+                let message = linkError
+                await MainActor.run { self.update(placeholder) { $0.status = .failed(message) } }
+                return
+            }
+            let linked = Date()
             let probe = await TurboStore.probe(url)
+            // Si TorBox tarda en dar el enlace o en responder por el archivo, queda anotado: es lo que se ve
+            // como una descarga "pegada" antes de empezar.
+            let linkTime = linked.timeIntervalSince(asked), probeTime = Date().timeIntervalSince(linked)
+            if linkTime > 3 || probeTime > 3 {
+                Diagnostics.log(String(format: "DOWNLOAD slow start: link %.1f s, size check %.1f s", linkTime, probeTime))
+            }
             await MainActor.run {
-                guard self.items.contains(where: { $0.id == placeholder }) else { return }   // cancelada
+                guard let row = self.items.firstIndex(where: { $0.id == placeholder }) else { return }   // cancelada
+                self.items[row].url = url
+                if given == nil { self.items[row].startedAt = linked }
                 if let (resolved, total) = probe {
                     let multipart = AppSettings.multipartDownloads && total >= TurboJob.minimumSize
                     let needed = Disk.needed(for: total, multipart: multipart)
@@ -429,18 +470,10 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         while runningCount < Self.maxSimultaneous, let next = items.last(where: { $0.status == .queued }) {
             items.removeAll { $0.id == next.id }
             guard let w = waiting.removeValue(forKey: next.id) else { continue }
-            // Esperó tanto que el enlace pudo vencer: se pide uno nuevo antes de partir.
-            if let source = w.source, let provider = Self.linkProvider,
-               Date().timeIntervalSince(next.startedAt) > Self.linkLifetime {
-                Task {
-                    let url = (try? await provider(source)) ?? w.url
-                    await MainActor.run {
-                        self.begin(url: url, filename: w.filename, saveToPhotos: w.toPhotos, source: source)
-                    }
-                }
-                return
-            }
-            begin(url: w.url, filename: w.filename, saveToPhotos: w.toPhotos, source: w.source)
+            // Esperó tanto que el enlace pudo vencer: se pide uno nuevo al partir.
+            let stale = w.source != nil && Self.linkProvider != nil
+                && Date().timeIntervalSince(next.startedAt) > Self.linkLifetime
+            begin(url: stale ? nil : w.url, filename: w.filename, saveToPhotos: w.toPhotos, source: w.source)
         }
     }
 

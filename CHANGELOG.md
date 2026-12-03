@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [0.7.0] - Unreleased
+
+### Added
+- Filter the library by content type: video, music, images, books or other.
+- Lock Screen widget: a circle, a rectangle or a line above the clock.
+- "Add to TorBox" button for Control Center (iOS 18 or later). It opens the Add sheet with what you copied.
+- Auto-download: tag something "iphone" on TorBox and it downloads to the iPhone when it's ready. Off by default, in Account › Downloads.
+- TorBox notifications inside the app, in Account › Alerts.
+- "TorBox status" action for Shortcuts and Siri: what is downloading and how many are ready.
+- The app also tells you when a newer build of the same version is out.
+
+### Changed
+- Picking several files or items starts right away: each link is requested when its turn comes, so one slow link no longer holds up the rest.
+- Files in "On iPhone" use the same type icons as the library.
+- Shorter diagnostics log: network errors from one refresh share a line, and start-up lines are not repeated.
+
+### Fixed
+- The "New in" screen was titled with the installed version instead of the edition it describes.
+
 ## [0.6.1] - 2026-12-01
 
 ### Fixed

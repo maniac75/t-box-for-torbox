@@ -92,6 +92,12 @@ enum AppSettings {
         set { d.set(newValue, forKey: "downloads.wifiOnly") }
     }
 
+    /// Bajar solo al iPhone lo que tenga la etiqueta "iphone" en TorBox (desactivado por omisión).
+    static var autoDownloadTagged: Bool {
+        get { d.bool(forKey: "downloads.autoTagged") }
+        set { d.set(newValue, forKey: "downloads.autoTagged") }
+    }
+
     static var unzipAfterDownload: Bool {
         get { d.bool(forKey: "downloads.unzip") }
         set { d.set(newValue, forKey: "downloads.unzip") }

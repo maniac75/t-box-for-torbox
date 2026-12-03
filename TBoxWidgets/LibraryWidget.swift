@@ -164,3 +164,87 @@ struct LibraryWidgetView: View {
         .foregroundStyle(.secondary)
     }
 }
+
+/// Widget de pantalla de bloqueo: lo mismo en chico, como círculo, rectángulo o una línea sobre la hora.
+struct LockWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "io.github.maniac75.tbox.lock", provider: LibraryProvider()) { entry in
+            LockWidgetView(entry: entry)
+                .containerBackground(for: .widget) { Color.clear }
+        }
+        .configurationDisplayName("T-Box")
+        .description("Cuánto está bajando TorBox y cuánto tienes listo.")
+        .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline])
+    }
+}
+
+struct LockWidgetView: View {
+    let entry: LibraryEntry
+    @Environment(\.widgetFamily) private var family
+
+    /// La sesión se leyó y TorBox respondió.
+    private var hasData: Bool { entry.signedIn && !entry.failed }
+
+    private var summary: String {
+        if !entry.signedIn { return NSLocalizedString("Abre T-Box", comment: "") }
+        if entry.failed { return NSLocalizedString("Sin respuesta de TorBox", comment: "") }
+        if entry.activeCount > 0 {
+            return String(format: NSLocalizedString("%d bajando · %d listos", comment: ""), entry.activeCount, entry.ready)
+        }
+        return String(format: NSLocalizedString("%d listos", comment: ""), entry.ready)
+    }
+
+    var body: some View {
+        switch family {
+        case .accessoryInline:
+            Label {
+                Text(verbatim: summary)
+            } icon: {
+                Image(systemName: "shippingbox.fill")
+            }
+        case .accessoryCircular:
+            circular
+        default:
+            rectangular
+        }
+    }
+
+    @ViewBuilder private var circular: some View {
+        if hasData, entry.activeCount > 0, let first = entry.active.first {
+            Gauge(value: first.progress) {
+                Image(systemName: "arrow.down")
+            } currentValueLabel: {
+                Text(verbatim: "\(entry.activeCount)")
+            }
+            .gaugeStyle(.accessoryCircularCapacity)
+        } else {
+            ZStack {
+                AccessoryWidgetBackground()
+                VStack(spacing: 0) {
+                    Image(systemName: hasData ? "checkmark" : "shippingbox")
+                        .font(.caption.weight(.bold))
+                    if hasData {
+                        Text(verbatim: "\(entry.ready)").font(.headline).monospacedDigit()
+                    }
+                }
+            }
+        }
+    }
+
+    private var rectangular: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if !hasData {
+                Text(verbatim: "T-Box").font(.headline)
+                Text(verbatim: summary).font(.caption)
+            } else if let first = entry.active.first {
+                Text(verbatim: first.name).font(.headline).lineLimit(1)
+                ProgressView(value: first.progress)
+                Text(verbatim: summary).font(.caption)
+            } else {
+                Text("Nada en curso").font(.headline)
+                Text(verbatim: summary).font(.caption)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}

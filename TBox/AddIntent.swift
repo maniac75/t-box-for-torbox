@@ -40,16 +40,57 @@ struct AddToTorBoxIntent: AppIntent {
     }
 }
 
+/// Acción para la app Atajos y para Siri: dice qué está bajando TorBox y cuánto hay listo, sin abrir T-Box.
+struct TorBoxStatusIntent: AppIntent {
+    static var title: LocalizedStringResource = "Estado de TorBox"
+    static var description: IntentDescription? = IntentDescription("Dice qué está bajando TorBox ahora y cuántas descargas tienes listas.")
+    static var openAppWhenRun: Bool = false
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        guard let key = Keychain.load(account: AppState.keyAccount), !key.isEmpty else {
+            throw AddIntentError.noSession
+        }
+        let api = TorBoxAPI(apiKey: key)
+        var all: [Torrent] = []
+        var answered = false
+        var lastError = ""
+        for kind in ItemKind.allCases {
+            do {
+                all += try await api.items(kind)
+                answered = true
+            } catch {
+                lastError = error.localizedDescription
+            }
+        }
+        guard answered else { throw AddIntentError.noAnswer(lastError) }
+        let text = Self.summary(of: all)
+        return .result(value: text, dialog: "\(text)")
+    }
+
+    /// "2 bajando en TorBox: Nombre (42 %), Otro (10 %). 12 listos."
+    static func summary(of items: [Torrent]) -> String {
+        let ready = items.filter { $0.isReady }.count
+        let active = items.filter { !$0.isReady && $0.failureText == nil }.sorted { $0.progress > $1.progress }
+        guard !active.isEmpty else {
+            return String(format: L("Nada bajando en TorBox. %d listos."), ready)
+        }
+        let names = active.prefix(3).map { "\($0.name) (\(Int(min(max($0.progress, 0), 1) * 100)) %)" }
+        return String(format: L("%d bajando en TorBox: %@. %d listos."), active.count, names.joined(separator: ", "), ready)
+    }
+}
+
 enum AddIntentError: Error, CustomLocalizedStringResourceConvertible {
     case noSession
     case noLink
     case rejected(String)
+    case noAnswer(String)
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .noSession: return "Abre T-Box e inicia sesión primero."
         case .noLink: return "No encontré un magnet ni un enlace en lo que recibí."
         case .rejected(let reason): return "TorBox no lo aceptó: \(reason)"
+        case .noAnswer(let reason): return "TorBox no respondió: \(reason)"
         }
     }
 }
@@ -61,5 +102,9 @@ struct TBoxShortcuts: AppShortcutsProvider {
                     phrases: ["Agregar a \(.applicationName)", "Add to \(.applicationName)"],
                     shortTitle: "Agregar a TorBox",
                     systemImageName: "plus.circle")
+        AppShortcut(intent: TorBoxStatusIntent(),
+                    phrases: ["Estado de \(.applicationName)", "\(.applicationName) status"],
+                    shortTitle: "Estado de TorBox",
+                    systemImageName: "arrow.down.circle")
     }
 }

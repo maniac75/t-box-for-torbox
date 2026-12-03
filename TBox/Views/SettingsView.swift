@@ -14,7 +14,8 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                if updates.updateAvailable, let v = updates.latestVersion {
+                if updates.updateAvailable, updates.latestVersion != nil {
+                    let v = updates.latestLabel
                     Section {
                         if let feather = updates.featherInstallURL {
                             Link(destination: feather) {
@@ -32,9 +33,9 @@ struct SettingsView: View {
                         }
                     } footer: {
                         if updates.featherInstallURL != nil {
-                            Text(String(format: L("Tienes la %@. Feather baja la versión nueva y la deja en Biblioteca › Importadas: tócala y firma como siempre."), updates.current))
+                            Text(String(format: L("Tienes la %@. Feather baja la versión nueva y la deja en Biblioteca › Importadas: tócala y firma como siempre."), updates.currentLabel))
                         } else {
-                            Text(String(format: L("Tienes la %@. Descarga la nueva y fírmala como siempre, o actualízala desde la fuente de T-Box en Feather."), updates.current))
+                            Text(String(format: L("Tienes la %@. Descarga la nueva y fírmala como siempre, o actualízala desde la fuente de T-Box en Feather."), updates.currentLabel))
                         }
                     }
                 }
@@ -166,10 +167,11 @@ struct SettingsView: View {
         checkingUpdate = false
         if !ok {
             Toaster.shared.show(L("No se pudo revisar"), detail: L("Revisa tu conexión e inténtalo de nuevo."))
-        } else if updates.updateAvailable, let v = updates.latestVersion {
+        } else if updates.updateAvailable, updates.latestVersion != nil {
+            let v = updates.latestLabel
             Toaster.shared.show(String(format: L("T-Box %@ disponible"), v), detail: L("Está arriba, en Cuenta."))
         } else {
-            Toaster.shared.show(L("Tienes la última versión"), detail: updates.current)
+            Toaster.shared.show(L("Tienes la última versión"), detail: updates.currentLabel)
         }
     }
 
@@ -192,6 +194,8 @@ struct SettingsView: View {
 // MARK: - Descargas
 
 struct DownloadSettingsView: View {
+    @EnvironmentObject private var state: AppState
+    @State private var autoTagged = AppSettings.autoDownloadTagged
     @State private var unzip = AppSettings.unzipAfterDownload
     @State private var multipart = AppSettings.multipartDownloads
     @State private var wifiOnly = AppSettings.wifiOnly
@@ -211,6 +215,16 @@ struct DownloadSettingsView: View {
                     .onChange(of: multipart) { _, v in AppSettings.multipartDownloads = v }
             } footer: {
                 Text("Pide los archivos de más de 32 MB en 4 a 6 partes a la vez y las une al final. Si algo falla, desactívala.")
+            }
+
+            Section {
+                Toggle("Bajar automáticamente lo etiquetado «iphone»", isOn: $autoTagged)
+                    .onChange(of: autoTagged) { _, v in
+                        AppSettings.autoDownloadTagged = v
+                        if v { AutoDownload.run(state.torrents + state.webDownloads) }
+                    }
+            } footer: {
+                Text("Ponle la etiqueta «iphone» a algo en TorBox y T-Box lo baja al iPhone apenas esté listo. Con la app abierta parte al tiro; con la app cerrada, cuando iOS le da un momento (de minutos a horas). Si trae varios archivos baja como .zip.")
             }
 
             Section {
@@ -256,7 +270,7 @@ struct LibrarySettingsView: View {
 
             Section {
                 Text("Para mandar enlaces desde Instagram, YouTube, Safari u otra app, usa Compartir › T-Box. Tocar un magnet en Safari también abre la app.")
-                Text("También puedes agregar enlaces desde la app Atajos, con la acción «Agregar a TorBox», y poner el widget de T-Box en la pantalla de inicio.")
+                Text("También puedes agregar enlaces desde la app Atajos, con la acción «Agregar a TorBox», y poner el widget de T-Box en la pantalla de inicio o en la de bloqueo. En iOS 18 o superior hay además un botón «Agregar a TorBox» para el Centro de Control.")
             } header: {
                 Text("Otras formas de agregar")
             }
@@ -282,6 +296,14 @@ struct NotificationSettingsView: View {
 
     var body: some View {
         Form {
+            Section {
+                NavigationLink { NoticesView() } label: {
+                    Label("Avisos de TorBox", systemImage: "tray.full")
+                }
+            } footer: {
+                Text("Los mismos avisos que ves en la web de TorBox.")
+            }
+
             Section {
                 Toggle("Notificaciones", isOn: $notificationsOn)
                     .onChange(of: notificationsOn) { _, v in

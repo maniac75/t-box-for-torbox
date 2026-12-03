@@ -31,6 +31,41 @@ final class Diagnostics {
 
     static func log(_ message: String) { shared.append(message) }
 
+    /// Un error de red. El refresco pide varias cosas a la vez, así que los fallos seguidos por el mismo
+    /// motivo quedan en una sola línea en vez de una por consulta.
+    static func logNet(_ request: String, _ reason: String) { shared.appendNet(request, reason) }
+
+    /// Registra el mensaje solo si cambió desde la última vez (para cosas que se repiten en cada apertura).
+    static func logOnce(_ key: String, _ message: String) {
+        let store = UserDefaults.standard
+        guard store.string(forKey: "diag.once." + key) != message else { return }
+        store.set(message, forKey: "diag.once." + key)
+        shared.append(message)
+    }
+
+    /// La última ráfaga de errores de red: cuándo empezó, su marca de hora, el motivo y las consultas.
+    private var burst: (at: Date, stamp: String, reason: String, requests: [String])?
+
+    private func appendNet(_ request: String, _ reason: String) {
+        let now = Date()
+        let stamp = ISO8601DateFormatter().string(from: now)
+        queue.async {
+            let cleanRequest = Self.redact(request, secrets: self.secrets)
+            let cleanReason = Self.redact(reason, secrets: self.secrets)
+            if var b = self.burst, now.timeIntervalSince(b.at) < 5, b.reason == cleanReason,
+               let last = self.lines.last, last.hasPrefix(b.stamp + " NET ") {
+                b.requests.append(cleanRequest)
+                self.burst = b
+                self.lines[self.lines.count - 1] = "\(b.stamp) NET \(b.requests.count) requests failed: \(cleanReason) [\(b.requests.joined(separator: ", "))]"
+            } else {
+                self.burst = (now, stamp, cleanReason, [cleanRequest])
+                self.lines.append("\(stamp) NET \(cleanRequest): \(cleanReason)")
+                if self.lines.count > self.maxLines { self.lines.removeFirst(self.lines.count - self.maxLines) }
+            }
+            try? self.lines.joined(separator: "\n").write(to: self.fileURL, atomically: true, encoding: .utf8)
+        }
+    }
+
     private func append(_ message: String) {
         let stamp = ISO8601DateFormatter().string(from: Date())
         queue.async {
@@ -60,7 +95,13 @@ final class Diagnostics {
     func clear() {
         queue.async {
             self.lines.removeAll()
+            self.burst = nil
             try? FileManager.default.removeItem(at: self.fileURL)
+        }
+        // Lo que se anota una sola vez vuelve a anotarse en el registro nuevo.
+        let store = UserDefaults.standard
+        for key in store.dictionaryRepresentation().keys where key.hasPrefix("diag.once.") {
+            store.removeObject(forKey: key)
         }
     }
 

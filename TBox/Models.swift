@@ -122,30 +122,27 @@ struct TorrentFile: Decodable, Identifiable, Hashable {
 
     var isVideo: Bool {
         if let m = mimetype, m.hasPrefix("video/") { return true }
-        return ["mkv", "mp4", "m4v", "mov", "avi", "ts", "m2ts", "webm", "wmv", "flv", "mpg", "mpeg"].contains(fileExtension)
+        return MediaKind.videoFiles.contains(fileExtension)
     }
 
     var isImage: Bool {
         if let m = mimetype, m.hasPrefix("image/") { return true }
-        return ["jpg", "jpeg", "png", "heic", "heif", "gif", "webp"].contains(fileExtension)
+        return MediaKind.photoExtensions.contains(fileExtension)
     }
 
     var isAudio: Bool {
         if let m = mimetype, m.hasPrefix("audio/") { return true }
-        return ["mp3", "m4a", "aac", "flac", "wav", "ogg", "opus", "m4b"].contains(fileExtension)
+        return MediaKind.audioFiles.contains(fileExtension)
     }
+
+    var isBook: Bool { MediaKind.bookFiles.contains(fileExtension) }
 
     /// Símbolo del archivo según su tipo.
     var symbol: String {
         if isVideo { return "film" }
         if isAudio { return "music.note" }
         if isImage { return "photo" }
-        switch fileExtension {
-        case "srt", "ass", "ssa", "vtt", "sub": return "captions.bubble"
-        case "zip", "rar", "7z", "tar", "gz": return "doc.zipper"
-        case "pdf", "epub", "mobi", "azw3", "cbz", "cbr": return "book"
-        default: return "doc"
-        }
+        return MediaKind.symbol(forExtension: fileExtension)
     }
 
     /// Se puede guardar en la app Fotos.
@@ -316,6 +313,32 @@ struct Torrent: Decodable, Identifiable, Hashable {
         return "folder"
     }
 
+    /// Qué tipo de contenido trae, con el mismo criterio que el símbolo. Sirve para filtrar la biblioteca.
+    var contentType: ContentType {
+        let sample = Array(files.prefix(150))
+        if sample.contains(where: { $0.isVideo }) { return .video }
+        if sample.contains(where: { $0.isAudio }) { return .audio }
+        if sample.contains(where: { $0.isImage }) { return .image }
+        if sample.contains(where: { $0.isBook }) { return .book }
+        return .other
+    }
+
+    /// Clave con la que se recuerda qué elementos ya se bajaron solos al iPhone.
+    var autoKey: String { "\(kind.rawValue)-\(id)" }
+
+    /// Lleva la etiqueta que pide bajarlo solo al iPhone.
+    var isTaggedForPhone: Bool {
+        tags.contains { $0.caseInsensitiveCompare(Torrent.phoneTag) == .orderedSame }
+    }
+
+    /// Etiqueta de TorBox que marca lo que debe bajar solo al iPhone.
+    static let phoneTag = "iphone"
+
+    /// Lo que está listo, etiquetado para el iPhone y todavía no se ha bajado solo.
+    static func pendingForPhone(_ items: [Torrent], done: Set<String>) -> [Torrent] {
+        items.filter { $0.isReady && $0.failureText == nil && $0.isTaggedForPhone && !done.contains($0.autoKey) }
+    }
+
     /// Busca por nombre, por nombre de algún archivo, por etiqueta o por hash (sin distinguir mayúsculas ni acentos).
     func matches(_ query: String) -> Bool {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -325,6 +348,45 @@ struct Torrent: Decodable, Identifiable, Hashable {
         if let h = hash, h.range(of: q, options: .caseInsensitive) != nil { return true }
         if tags.contains(where: { $0.range(of: q, options: opts) != nil }) { return true }
         return files.contains { $0.displayName.range(of: q, options: opts) != nil }
+    }
+}
+
+/// Tipo de contenido de un elemento de la biblioteca.
+enum ContentType: String, CaseIterable, Identifiable {
+    case video = "Video", audio = "Música", image = "Imágenes", book = "Libros y documentos", other = "Otros"
+    var id: String { rawValue }
+    var icon: String {
+        switch self {
+        case .video: return "film"
+        case .audio: return "music.note"
+        case .image: return "photo"
+        case .book: return "book"
+        case .other: return "folder"
+        }
+    }
+}
+
+/// Un aviso de la cuenta en TorBox (los mismos que se ven en su web).
+struct TorBoxNotice: Decodable, Identifiable, Hashable {
+    let id: Int
+    let title: String
+    let message: String
+    let createdAt: String?
+    /// Si el aviso trae un enlace: a dónde lleva y cómo se llama el botón.
+    let actionURL: URL?
+    let actionTitle: String?
+
+    enum CodingKeys: String, CodingKey { case id, title, message, created_at, action, action_data, action_cta }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.flexInt(.id) ?? 0
+        title = c.flexString(.title) ?? ""
+        message = c.flexString(.message) ?? ""
+        createdAt = c.flexString(.created_at)
+        let link = c.flexString(.action) == "url" ? c.flexString(.action_data) : nil
+        actionURL = link.flatMap(URL.init(string:)).flatMap { ["http", "https"].contains($0.scheme?.lowercased() ?? "") ? $0 : nil }
+        actionTitle = c.flexString(.action_cta)
     }
 }
 
@@ -478,7 +540,26 @@ struct Hoster: Decodable, Identifiable {
 
 enum MediaKind {
     static let photoExtensions: Set<String> = ["jpg", "jpeg", "png", "heic", "heif", "gif", "webp"]
+    /// Videos que iOS acepta en la app Fotos.
     static let videoExtensions: Set<String> = ["mp4", "m4v", "mov"]
+    /// Todo lo que se considera video, audio o libro al clasificar un archivo por su extensión.
+    static let videoFiles: Set<String> = ["mkv", "mp4", "m4v", "mov", "avi", "ts", "m2ts", "webm", "wmv", "flv", "mpg", "mpeg"]
+    static let audioFiles: Set<String> = ["mp3", "m4a", "aac", "flac", "wav", "ogg", "opus", "m4b"]
+    static let bookFiles: Set<String> = ["pdf", "epub", "mobi", "azw3", "cbz", "cbr"]
+
+    /// Símbolo de un archivo según su extensión: el mismo en la biblioteca y en lo guardado en el iPhone.
+    static func symbol(forExtension ext: String) -> String {
+        let e = ext.lowercased()
+        if videoFiles.contains(e) { return "film" }
+        if audioFiles.contains(e) { return "music.note" }
+        if photoExtensions.contains(e) { return "photo" }
+        if bookFiles.contains(e) { return "book" }
+        switch e {
+        case "srt", "ass", "ssa", "vtt", "sub": return "captions.bubble"
+        case "zip", "rar", "7z", "tar", "gz": return "doc.zipper"
+        default: return "doc"
+        }
+    }
 
     static func canSaveToPhotos(_ ext: String) -> Bool {
         photoExtensions.contains(ext.lowercased()) || videoExtensions.contains(ext.lowercased())
