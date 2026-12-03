@@ -39,6 +39,15 @@
       ],
       "versions": [
         {
+          "version": "0.7.0",
+          "buildVersion": "61",
+          "date": "2026-12-03",
+          "localizedDescription": "• Filter the library by type: video, music, images, books\n• Lock Screen widget\n• Auto-download what you tag \"iphone\"\n• TorBox notifications inside the app\n• \"TorBox status\" action for Shortcuts\n• Picking several files no longer stalls on a slow link",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.7.0/T-Box-0.7.0.ipa",
+          "size": 1824536,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.6.1",
           "buildVersion": "56",
           "date": "2026-12-02",
@@ -144,11 +153,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.6.1",
-      "versionDate": "2026-12-02",
-      "versionDescription": "• Big downloads keep what they had if the app closes or they fail\n• Signing out keeps your favorites\n• Fixes the app closing while deleting files on iPhone\n• Sort the library by smallest first",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.6.1/T-Box-0.6.1.ipa",
-      "size": 1746681
+      "version": "0.7.0",
+      "versionDate": "2026-12-03",
+      "versionDescription": "• Filter the library by type: video, music, images, books\n• Lock Screen widget\n• Auto-download what you tag \"iphone\"\n• TorBox notifications inside the app\n• \"TorBox status\" action for Shortcuts\n• Picking several files no longer stalls on a slow link",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.7.0/T-Box-0.7.0.ipa",
+      "size": 1824536
     }
   ],
   "news": []
