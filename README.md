@@ -148,7 +148,7 @@ You can also do it from the app: Account › Feedback. Writing in English or Spa
 
 T-Box is free and always will be. If it's useful to you and you'd like to support it:
 
-- ☕ [Buy me a coffee on Ko-fi](https://ko-fi.com/supermaniac) (card or PayPal, no account needed)
+- ☕ [Buy me a coffee on Ko-fi](https://ko-fi.com/maniac75) (card or PayPal, no account needed)
 - ♥ [Sponsor on GitHub](https://github.com/sponsors/maniac75)
 - 🎁 [Create or upgrade your TorBox account with the referral code](https://torbox.app/subscription?referral=7b4a584a-00a5-430e-aa31-809aa4934cb0): it costs you nothing and you both get extra days.
 

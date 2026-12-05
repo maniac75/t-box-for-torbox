@@ -143,7 +143,7 @@ También desde la app: Cuenta › Opina. Puedes escribir en español o en inglé
 
 T-Box es gratis y siempre lo será. Si te sirve y quieres apoyarlo:
 
-- ☕ [Invítame un café en Ko-fi](https://ko-fi.com/supermaniac) (tarjeta o PayPal, sin cuenta)
+- ☕ [Invítame un café en Ko-fi](https://ko-fi.com/maniac75) (tarjeta o PayPal, sin cuenta)
 - ♥ [Patrocinar en GitHub](https://github.com/sponsors/maniac75)
 - 🎁 [Crear o mejorar tu cuenta de TorBox con el código de referido](https://torbox.app/subscription?referral=7b4a584a-00a5-430e-aa31-809aa4934cb0): no te cuesta nada y ambos reciben días extra.
 
