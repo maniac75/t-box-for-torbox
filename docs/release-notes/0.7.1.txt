@@ -1,0 +1,3 @@
+• Size no longer cut off while downloading
+• Diagnostics show what auto-download did with the app closed
+• New Ko-fi link

@@ -801,16 +801,6 @@
         }
       }
     },
-    "Buscar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search"
-          }
-        }
-      }
-    },
     "Buscar más peers": {
       "localizations": {
         "en": {

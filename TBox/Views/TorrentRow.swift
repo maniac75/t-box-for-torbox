@@ -25,10 +25,16 @@ struct TorrentRow: View {
                 HStack(spacing: 8) {
                     StateBadge(torrent: torrent)
                     if showKind { KindIcon(kind: torrent.kind) }
-                    Text(Fmt.bytes(torrent.size))
+                    // El tamaño nunca se corta; si no cabe todo, primero se omite el tiempo restante.
+                    Text(Fmt.bytes(torrent.size)).fixedSize()
                     if !torrent.isReady {
-                        if torrent.downloadSpeed > 0 { Text("↓ " + Fmt.speed(torrent.downloadSpeed)) }
-                        if let eta = Fmt.eta(torrent.eta) { Text("· " + eta) }
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 8) {
+                                speedText
+                                etaText
+                            }
+                            speedText
+                        }
                     }
                     Spacer(minLength: 0)
                     if torrent.airlocked {
@@ -48,6 +54,14 @@ struct TorrentRow: View {
             }
         }
         .padding(.vertical, 2)
+    }
+
+    @ViewBuilder private var speedText: some View {
+        if torrent.downloadSpeed > 0 { Text("↓ " + Fmt.speed(torrent.downloadSpeed)) }
+    }
+
+    @ViewBuilder private var etaText: some View {
+        if let eta = Fmt.eta(torrent.eta) { Text("· " + eta) }
     }
 }
 

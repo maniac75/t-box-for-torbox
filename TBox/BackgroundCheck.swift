@@ -1,5 +1,6 @@
 import Foundation
 import BackgroundTasks
+import UIKit
 
 /// Revisión periódica en segundo plano: avisa cuando algo terminó en TorBox con la app cerrada
 /// y parte las descargas de lo etiquetado para el iPhone.
@@ -15,19 +16,47 @@ enum BackgroundCheck {
                 await run()
                 task.setTaskCompleted(success: true)
             }
-            task.expirationHandler = { work.cancel() }
+            task.expirationHandler = {
+                Diagnostics.log("BG check cut short by iOS")
+                work.cancel()
+            }
         }
     }
 
     static func schedule() {
         let request = BGAppRefreshTaskRequest(identifier: identifier)
         request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
-        try? BGTaskScheduler.shared.submit(request)
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            Diagnostics.logOnce("bg.schedule", "BG check could not be scheduled: \(error.localizedDescription)")
+        }
+    }
+
+    private static let runsKey = "bg.runs", lastRunKey = "bg.lastRun"
+
+    /// Resumen para el encabezado del diagnóstico: si iOS deja revisar en segundo plano y cuándo lo hizo.
+    @MainActor
+    static var summary: String {
+        let status: String
+        switch UIApplication.shared.backgroundRefreshStatus {
+        case .available: status = "on"
+        case .denied: status = "off (turned off in Settings)"
+        case .restricted: status = "restricted"
+        @unknown default: status = "unknown"
+        }
+        let store = UserDefaults.standard
+        let runs = store.integer(forKey: runsKey)
+        let last = (store.object(forKey: lastRunKey) as? Date).map { ISO8601DateFormatter().string(from: $0) } ?? "never"
+        return "Background refresh: \(status) · auto-download: \(AppSettings.autoDownloadTagged ? "on" : "off") · checks run: \(runs), last: \(last)"
     }
 
     static func run() async {
         guard Notifier.enabled || AppSettings.autoDownloadTagged,
               let key = Keychain.load(account: AppState.keyAccount), !key.isEmpty else { return }
+        let store = UserDefaults.standard
+        store.set(store.integer(forKey: runsKey) + 1, forKey: runsKey)
+        store.set(Date(), forKey: lastRunKey)
         let api = TorBoxAPI(apiKey: key)
         var items: [Torrent] = []
         var kinds: Set<ItemKind> = []
@@ -37,7 +66,10 @@ enum BackgroundCheck {
                 kinds.insert(kind)
             }
         }
-        guard !kinds.isEmpty else { return }
+        guard !kinds.isEmpty else {
+            Diagnostics.log("BG check: TorBox did not answer")
+            return
+        }
         if Notifier.enabled {
             var tracker = ReadyTracker()
             for item in tracker.process(items, kinds: kinds) {
@@ -46,6 +78,15 @@ enum BackgroundCheck {
         }
         let list = items, complete = kinds
         let started = await MainActor.run { AutoDownload.run(list, complete: complete) }
+        if AppSettings.autoDownloadTagged {
+            let waiting = list.filter { $0.isTaggedForPhone && !$0.isReady && $0.failureText == nil }.count
+            if started > 0 {
+                Diagnostics.log("BG check: started \(started) download(s) to the iPhone")
+            } else {
+                // Sin novedades: se anota solo si cambió, para no llenar el registro.
+                Diagnostics.logOnce("bg.waiting", "BG check: nothing new for the iPhone, \(waiting) tagged still in TorBox")
+            }
+        }
         // Una descarga recién pedida todavía tiene que conseguir su enlace y crear sus tareas:
         // se le dan unos segundos antes de que iOS vuelva a dormir la app.
         if started > 0 { try? await Task.sleep(nanoseconds: 8_000_000_000) }

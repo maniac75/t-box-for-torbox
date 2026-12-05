@@ -777,6 +777,13 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     /// Después de tener el archivo completo: a Fotos, o descomprimir y llevar a la carpeta elegida.
     func finalize(_ dest: URL, name: String, toPhotos: Bool, id: Int) {
         let info = (name: name, toPhotos: toPhotos)
+        // Para saber si las descargas terminan con la app cerrada (sin nombres: el registro se comparte en reportes).
+        let size = (try? dest.resourceValues(forKeys: [.fileSizeKey]).fileSize).map { Int64($0) } ?? 0
+        DispatchQueue.main.async { [weak self] in
+            if self?.appIsAway == true {
+                Diagnostics.log("DOWNLOAD finished with the app in the background (\(Fmt.bytes(size)))")
+            }
+        }
         update(id) { $0.progress = 1; $0.received = $0.expected }
         if info.toPhotos {
             Self.saveToPhotos(dest) { [weak self] result in

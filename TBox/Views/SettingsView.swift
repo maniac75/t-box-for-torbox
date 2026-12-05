@@ -496,7 +496,7 @@ struct HelpSettingsView: View {
 
             Section("Diagnóstico") {
                 Button {
-                    if let file = Diagnostics.shared.exportFile(plan: state.user?.planName) {
+                    if let file = Diagnostics.shared.exportFile(plan: state.user?.planName, background: BackgroundCheck.summary) {
                         shareURL = IdentifiedURL(url: file)
                     }
                 } label: {

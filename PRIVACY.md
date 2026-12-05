@@ -1,6 +1,6 @@
 # T-Box Privacy Policy
 
-*Last updated: 2026-11-15 · [Versión en español](PRIVACY.es.md)*
+*Last updated: 2026-12-05 · [Versión en español](PRIVACY.es.md)*
 
 T-Box is an unofficial, open-source TorBox client for iPhone. It has **no servers, no accounts of its own, no analytics, no ads and no tracking**. This policy explains exactly what data the app handles, where it goes and who can see it.
 
@@ -14,7 +14,7 @@ T-Box is an unofficial, open-source TorBox client for iPhone. It has **no server
 | Files you download | Because you asked to download them | Your iPhone: Files › On My iPhone › T-Box, or Photos if you choose | Nobody, unless you share them |
 | App settings (notifications on/off, unzip after download, your ntfy topic if enabled), the IDs of items still in progress, and a count of completed downloads | To remember your preferences, notify you when an item is ready, and show the support card once | On your iPhone (app settings) | Nobody |
 | Pages you visit in Safari, **only if you turn on the T-Box Safari extension** | To find magnets, .torrent links and files from TorBox-supported sites on the page | Read on your iPhone while the page is open; the extension only stores which sites you hid the button on and the list of supported sites | Nobody. Links reach T-Box only when **you** tap the T-Box button. The extension downloads TorBox's public list of supported sites from `api.torbox.app` once a day, with no API key or personal data |
-| Diagnostics log (network errors, request paths, app version, iOS version, device model) | To help fix bugs | On your iPhone. **Your API key is redacted** | Nobody, unless **you** export it and send it (e.g. in a GitHub issue) |
+| Diagnostics log (network errors, request paths, app version, iOS version, device model, whether Background App Refresh is on and when the background check last ran) | To help fix bugs | On your iPhone. **Your API key is redacted** | Nobody, unless **you** export it and send it (e.g. in a GitHub issue) |
 
 T-Box **does not** collect or store passwords, payment data, contacts, location, or any data from other apps.
 

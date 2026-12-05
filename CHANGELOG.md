@@ -2,10 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [0.7.1] - 2026-12-05
 
 ### Changed
 - Ko-fi link now points to ko-fi.com/maniac75.
+- Exported diagnostics say whether Background App Refresh is on and when the background check last ran, and log what auto-download did with the app closed.
+
+### Fixed
+- The size of an item that is downloading no longer gets cut off in the library.
 
 ## [0.7.0] - 2026-12-03
 

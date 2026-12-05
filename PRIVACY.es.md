@@ -1,6 +1,6 @@
 # Política de privacidad de T-Box
 
-*Última actualización: 15-11-2026 · [English version](PRIVACY.md)*
+*Última actualización: 05-12-2026 · [English version](PRIVACY.md)*
 
 T-Box es un cliente no oficial y de código abierto de TorBox para iPhone. **No tiene servidores, ni cuentas propias, ni analítica, ni publicidad, ni rastreo.** Esta política explica exactamente qué datos maneja la app, a dónde van y quién puede verlos.
 
@@ -14,7 +14,7 @@ T-Box es un cliente no oficial y de código abierto de TorBox para iPhone. **No 
 | Archivos que descargas | Porque pediste descargarlos | En tu iPhone: Archivos › En mi iPhone › T-Box, o Fotos si lo eliges | Nadie, salvo que los compartas |
 | Ajustes de la app (notificaciones, descomprimir al terminar, tu tema de ntfy si lo activas), los IDs de los ítems en curso y un contador de descargas completadas | Para recordar tus preferencias, avisarte cuando algo queda listo y mostrar una sola vez la tarjeta de apoyo | En tu iPhone (ajustes de la app) | Nadie |
 | Las páginas que visitas en Safari, **solo si activas la extensión de T-Box para Safari** | Para encontrar magnets, enlaces .torrent y archivos de sitios compatibles con TorBox en la página | Se leen en tu iPhone mientras la página está abierta; la extensión solo guarda en qué sitios ocultaste el botón y la lista de sitios compatibles | Nadie. Los enlaces llegan a T-Box solo cuando **tú** tocas el botón de T-Box. La extensión baja una vez al día la lista pública de sitios compatibles desde `api.torbox.app`, sin API key ni datos personales |
-| Registro de diagnóstico (errores de red, rutas de la API, versión de la app, versión de iOS, modelo de equipo) | Para corregir errores | En tu iPhone. **Tu API key va censurada** | Nadie, salvo que **tú** lo exportes y lo envíes (por ejemplo, en un issue de GitHub) |
+| Registro de diagnóstico (errores de red, rutas de la API, versión de la app, versión de iOS, modelo de equipo, si la actualización en segundo plano está activada y cuándo fue la última revisión en segundo plano) | Para corregir errores | En tu iPhone. **Tu API key va censurada** | Nadie, salvo que **tú** lo exportes y lo envíes (por ejemplo, en un issue de GitHub) |
 
 T-Box **no** recopila ni guarda contraseñas, datos de pago, contactos, ubicación ni datos de otras apps.
 

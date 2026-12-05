@@ -117,7 +117,7 @@ final class Diagnostics {
     }
 
     /// Genera un archivo .txt para compartir.
-    func exportFile(plan: String?) -> URL? {
+    func exportFile(plan: String?, background: String? = nil) -> URL? {
         let info = Bundle.main.infoDictionary
         var sys = utsname()
         uname(&sys)
@@ -130,9 +130,8 @@ final class Diagnostics {
             "iOS: \(UIDevice.current.systemVersion)",
             "Device: \(model)",
             "Plan: \(plan ?? "?")",
-            "Date: \(ISO8601DateFormatter().string(from: Date()))",
-            String(repeating: "-", count: 40)
-        ]
+            "Date: \(ISO8601DateFormatter().string(from: Date()))"
+        ] + [background].compactMap { $0 } + [String(repeating: "-", count: 40)]
         let body = queue.sync { lines }
         let text = (header + body).joined(separator: "\n")
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tbox-diagnostics.txt")
