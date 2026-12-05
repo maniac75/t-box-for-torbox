@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [Unreleased]
+
+### Changed
+- Ko-fi link now points to ko-fi.com/maniac75.
+
 ## [0.7.0] - 2026-12-03
 
 ### Added

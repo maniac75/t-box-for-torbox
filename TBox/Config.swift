@@ -12,7 +12,7 @@ enum AppConfig {
         URL(string: "https://torbox.app/subscription?referral=\(referralCode)")!
     }
 
-    static let koFiURL = URL(string: "https://ko-fi.com/supermaniac")!
+    static let koFiURL = URL(string: "https://ko-fi.com/maniac75")!
     static let sponsorsURL = URL(string: "https://github.com/sponsors/maniac75")!
     static var bugReportURL: URL {
         let app = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
