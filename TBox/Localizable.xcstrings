@@ -551,6 +551,16 @@
         }
       }
     },
+    "Ahora: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now: %@"
+          }
+        }
+      }
+    },
     "AirLock": {
       "localizations": {
         "en": {
@@ -3921,6 +3931,16 @@
         }
       }
     },
+    "Revisar solo toma unos 15 segundos y no cambia nada. Usar cambia el servidor de toda la cuenta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking only takes about 15 seconds and changes nothing. Using it changes the server for your whole account."
+          }
+        }
+      }
+    },
     "Saltar": {
       "localizations": {
         "en": {
@@ -4881,12 +4901,12 @@
         }
       }
     },
-    "Una conexión: lo que importa para streaming. Varias: lo que importa para descargar (solo en los que se midieron a fondo). El punto de color es el estado según TorBox. Toca uno para usarlo.": {
+    "Una conexión: lo que importa para streaming. Varias: lo que importa para descargar (solo en los que se midieron a fondo). El punto de color es el estado según TorBox. Toca uno para revisarlo solo o usarlo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One connection: what matters for streaming. Several: what matters for downloading (only for the ones tested in depth). The colored dot is the status according to TorBox. Tap one to use it."
+            "value": "One connection: what matters for streaming. Several: what matters for downloading (only for the ones tested in depth). The colored dot is the status according to TorBox. Tap one to check it alone or use it."
           }
         }
       }

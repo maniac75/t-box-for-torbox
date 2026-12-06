@@ -95,7 +95,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Test TorBox's servers from your iPhone** (Account › TorBox server and status): each one with a single connection, like a player, and with several at once, like a download.
 - Two recommendations: **for streaming** (Stremio, Infuse, VLC: fastest with one connection; latency only breaks near ties) and **for downloading** (fastest with several connections). Switch your account's server with one tap.
 - Recommendations use the worst result of your last tests in the same place, so one good moment doesn't switch you. Don't leave the app while it tests: if you do, the test stops so it doesn't save wrong numbers.
-- The last test is saved, with how much data it used. **Check only your server** in about 15 seconds when something feels slow.
+- The last test is saved, with how much data it used. **Check only your server**, or any server from the list, in about 15 seconds when something feels slow.
 - **Travel hint**: if TorBox places you somewhere else, it suggests testing again, and when you're back it offers your home server.
 
 - **Is TorBox down?** The same screen (and its row in Account) shows a summary from [TorBox's status page](https://status.torbox.app), counting only what the app uses and your account's server, plus any open incident that affects you.

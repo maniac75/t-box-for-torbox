@@ -90,7 +90,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Prueba los servidores de TorBox desde el iPhone** (Cuenta › Servidor y estado de TorBox): cada uno con una conexión, como un reproductor, y con varias a la vez, como una descarga.
 - Dos recomendaciones: **para streaming** (Stremio, Infuse, VLC: el más rápido con una conexión; la latencia solo desempata) y **para descargar** (el más rápido con varias conexiones). Cambia el servidor de tu cuenta con un toque.
 - Las recomendaciones usan el peor resultado de tus últimas pruebas en el mismo lugar, para no cambiarte por un buen momento. No salgas de la app mientras prueba: si sales, la prueba se detiene para no guardar datos falsos.
-- Guarda la última prueba, con cuántos datos usó. **Revisa solo tu servidor** en unos 15 segundos cuando algo anda lento.
+- Guarda la última prueba, con cuántos datos usó. **Revisa solo tu servidor**, o cualquiera de la lista, en unos 15 segundos cuando algo anda lento.
 - **Aviso de viaje**: si TorBox te ubica en otro lado, te sugiere probar de nuevo, y al volver te ofrece el servidor de casa.
 
 - **¿Está caído TorBox?** La misma pantalla (y su fila en Cuenta) muestra un resumen de la [página de estado de TorBox](https://status.torbox.app), contando solo lo que usa la app y el servidor de tu cuenta, más los incidentes abiertos que te afectan.

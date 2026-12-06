@@ -149,6 +149,8 @@ final class ServerTester: ObservableObject {
     @Published private(set) var currentCheckBytes: Int64 = 0
     @Published private(set) var currentCheckCellular = false
     @Published private(set) var checkingCurrent = false
+    /// A qué servidor corresponde esa revisión (el de la cuenta u otro de la lista).
+    @Published private(set) var checkedCode: String?
     /// Estado de cada servidor según la página de estado de TorBox (código → estado).
     @Published var cdnStatus: [String: StatusLevel] = [:]
 
@@ -350,9 +352,11 @@ final class ServerTester: ObservableObject {
     }
 
     /// Revisión rápida solo del servidor de la cuenta: latencia, una conexión y varias. Unos 15 segundos.
-    func checkCurrent(_ api: TorBoxAPI) {
-        guard !running, !checkingCurrent, let code = current, code != CDNServer.autoCode else { return }
+    /// Revisión rápida de un solo servidor: el de la cuenta, o el que se eligió en la lista. No entra al historial.
+    func checkCurrent(_ api: TorBoxAPI, code chosen: String? = nil) {
+        guard !running, !checkingCurrent, let code = chosen ?? current, code != CDNServer.autoCode else { return }
         checkingCurrent = true
+        checkedCode = code
         currentCheck = nil
         interruptedNotice = nil
         job = Task {

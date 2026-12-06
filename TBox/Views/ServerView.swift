@@ -9,6 +9,8 @@ struct ServerView: View {
     @StateObject private var tester = ServerTester()
     @State private var confirmCellular = false
     @State private var pending: String?
+    /// Servidor tocado en la lista: se ofrece revisarlo solo o usarlo.
+    @State private var menuFor: String?
     @State private var applying = false
     @State private var failure: String?
 
@@ -69,7 +71,7 @@ struct ServerView: View {
 
             if let code = tester.current, code != CDNServer.autoCode, !tester.running {
                 Section {
-                    if tester.checkingCurrent {
+                    if tester.checkingCurrent, tester.checkedCode == code {
                         HStack { ProgressView(); Text("Revisando… No salgas de la app.").foregroundStyle(.secondary) }
                     } else {
                         Button {
@@ -77,8 +79,9 @@ struct ServerView: View {
                         } label: {
                             Label(String(format: L("Revisar solo %@"), code.uppercased()), systemImage: "gauge.with.needle")
                         }
+                        .disabled(tester.checkingCurrent)
                     }
-                    if let m = tester.currentCheck {
+                    if let m = tester.currentCheck, tester.checkedCode == code {
                         Text(verbatim: measureLine(m)).font(.footnote).monospacedDigit()
                         Text(String(format: L(tester.currentCheckCellular ? "Con datos móviles · usó %@" : "En wifi · usó %@"),
                                     Fmt.bytes(tester.currentCheckBytes)))
@@ -130,6 +133,21 @@ struct ServerView: View {
             }
         } message: {
             Text("Cambia el servidor de toda tu cuenta de TorBox: también Stremio, la TV y la web. Rige de inmediato.")
+        }
+        .confirmationDialog(menuFor.map(CDNServer.displayName) ?? "",
+                            isPresented: Binding(get: { menuFor != nil }, set: { if !$0 { menuFor = nil } }),
+                            titleVisibility: .visible) {
+            if let code = menuFor {
+                Button(String(format: L("Revisar solo %@"), code.uppercased())) {
+                    tester.checkCurrent(state.api, code: code)
+                }
+                .disabled(tester.checkingCurrent)
+                Button(String(format: L("Usar %@"), CDNServer.displayName(code))) {
+                    pending = code
+                }
+            }
+        } message: {
+            Text("Revisar solo toma unos 15 segundos y no cambia nada. Usar cambia el servidor de toda la cuenta.")
         }
     }
 
@@ -215,7 +233,7 @@ struct ServerView: View {
     private var allServers: some View {
         Section {
             ForEach(sortedServers) { server in
-                Button { pending = server.region } label: { serverRow(server) }
+                Button { menuFor = server.region } label: { serverRow(server) }
                     .foregroundStyle(.primary)
                     .disabled(applying || tester.current == server.region)
             }
@@ -231,7 +249,7 @@ struct ServerView: View {
         } header: {
             Text("Todos los servidores")
         } footer: {
-            Text("Una conexión: lo que importa para streaming. Varias: lo que importa para descargar (solo en los que se midieron a fondo). El punto de color es el estado según TorBox. Toca uno para usarlo.")
+            Text("Una conexión: lo que importa para streaming. Varias: lo que importa para descargar (solo en los que se midieron a fondo). El punto de color es el estado según TorBox. Toca uno para revisarlo solo o usarlo.")
         }
     }
 
@@ -255,6 +273,22 @@ struct ServerView: View {
                     }
                 }
                 Text(verbatim: measureLine(m)).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                if tester.checkedCode == server.region, tester.current != server.region {
+                    if tester.checkingCurrent {
+                        HStack(spacing: 6) {
+                            ProgressView().controlSize(.mini)
+                            Text("Revisando… No salgas de la app.")
+                        }
+                        .font(.caption).foregroundStyle(.secondary)
+                    } else if let now = tester.currentCheck {
+                        Text(String(format: L("Ahora: %@"), measureLine(now)))
+                            .font(.caption.weight(.semibold)).monospacedDigit()
+                            .foregroundStyle((now.steady ?? 0) < (m?.steady ?? 0) * 0.6 ? Color.orange : Color.primary)
+                        Text(String(format: L(tester.currentCheckCellular ? "Con datos móviles · usó %@" : "En wifi · usó %@"),
+                                    Fmt.bytes(tester.currentCheckBytes)))
+                            .font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
             }
             Spacer()
             if tester.current == server.region { Image(systemName: "checkmark").foregroundStyle(Brand.accent) }
