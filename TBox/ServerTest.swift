@@ -118,7 +118,10 @@ enum SpeedProbe {
                 guard !answered else { return }
                 answered = true
                 monitor.cancel()
-                cont.resume(returning: path.isExpensive || path.usesInterfaceType(.cellular))
+                // Solo cuenta como datos móviles si no va por wifi ni cable. `isExpensive` no sirve: iOS lo marca
+                // también en wifi (prueba del 06-dic: con wifi la app dijo "datos móviles").
+                let onWiFi = path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet)
+                cont.resume(returning: !onWiFi && path.usesInterfaceType(.cellular))
             }
             monitor.start(queue: DispatchQueue(label: "io.github.maniac75.tbox.path"))
         }
