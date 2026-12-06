@@ -111,6 +111,7 @@ targets:
       - path: TBox/Models.swift
       - path: TBox/TorBoxAPI.swift
       - path: TBox/ServerChoice.swift
+      - path: TBox/ServiceStatus.swift
       - path: TBox/Config.swift
       - path: TBox/Diagnostics.swift
       - path: TBox/UpdateChecker.swift

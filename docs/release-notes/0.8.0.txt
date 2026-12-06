@@ -1,3 +1,5 @@
 • Test TorBox's servers from the iPhone
-• Best server for watching and for downloading
+• Best server for streaming and for downloading
 • Travel hint: test again away from home
+• TorBox status, with the full status page
+• Optional alerts when TorBox goes down

@@ -44,8 +44,36 @@ struct ServerView: View {
                 if case .failed(let message) = tester.phase {
                     Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote)
                 }
+                if !tester.running, let when = tester.testedAt {
+                    Text(String(format: L(tester.cellular ? "Última prueba: %@, con datos móviles · usó %@" : "Última prueba: %@, en wifi · usó %@"),
+                                when.formatted(.relative(presentation: .named)), Fmt.bytes(tester.bytesUsed)))
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
             } footer: {
                 Text("Mide cada servidor desde este iPhone: con una conexión, como un reproductor, y con varias a la vez, como una descarga. Hazlo en la casa, conectado al mismo internet que la TV. Toma uno o dos minutos y, con internet muy rápido, puede bajar hasta unos 2 GB.")
+            }
+
+            if let code = tester.current, code != CDNServer.autoCode, !tester.running {
+                Section {
+                    if tester.checkingCurrent {
+                        HStack { ProgressView(); Text("Revisando…").foregroundStyle(.secondary) }
+                    } else {
+                        Button {
+                            tester.checkCurrent(state.api)
+                        } label: {
+                            Label(String(format: L("Revisar solo %@"), code.uppercased()), systemImage: "gauge.with.needle")
+                        }
+                    }
+                    if let m = tester.currentCheck {
+                        Text(verbatim: measureLine(m)).font(.footnote).monospacedDigit()
+                        if let before = tester.results[code]?.steady, let now = m.steady {
+                            Text(String(format: L("En la última prueba: %d Mbps con una conexión."), Int(before)))
+                                .font(.footnote).foregroundStyle(now < before * 0.6 ? .orange : .secondary)
+                        }
+                    }
+                } footer: {
+                    Text("Unos 15 segundos, solo el servidor de tu cuenta. Útil cuando algo anda lento.")
+                }
             }
 
             if tester.phase == .done, !tester.results.isEmpty {
@@ -59,7 +87,11 @@ struct ServerView: View {
         }
         .navigationTitle("Servidor de TorBox")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await tester.loadCurrent(state.api) }
+        .task {
+            async let a: Void = tester.loadCurrent(state.api)
+            async let b: Void = tester.loadStatus()
+            _ = await (a, b)
+        }
         .onDisappear { tester.stop() }
         .confirmationDialog("Estás con datos móviles", isPresented: $confirmCellular, titleVisibility: .visible) {
             Button("Probar con la versión corta") { tester.start(state.api) }
@@ -87,13 +119,14 @@ struct ServerView: View {
         let download = tester.forDownloading
         Section {
             if let watch, watch == download {
-                recommendationRow(title: L("Para ver y descargar"), code: watch, detail: watchDetail(watch))
+                recommendationRow(title: L("Para streaming y descargar"), subtitle: L("Stremio, Infuse, VLC y descargas al iPhone"),
+                                  code: watch, detail: watchDetail(watch))
             } else {
                 if let watch {
-                    recommendationRow(title: L("Para ver: Stremio, Infuse, VLC"), code: watch, detail: watchDetail(watch))
+                    recommendationRow(title: L("Para streaming"), subtitle: L("Stremio, Infuse, VLC"), code: watch, detail: watchDetail(watch))
                 }
                 if let download {
-                    recommendationRow(title: L("Para descargar al iPhone"), code: download, detail: downloadDetail(download))
+                    recommendationRow(title: L("Para descargar"), subtitle: L("Descargas al iPhone"), code: download, detail: downloadDetail(download))
                 }
             }
         } header: {
@@ -105,17 +138,21 @@ struct ServerView: View {
                                 Int(ServerChoice.watchFloor)))
                 }
                 if ServerChoice.connectionIsTheLimit(tester.results) {
-                    Text("Los mejores servidores dan casi lo mismo: el límite es la conexión de este iPhone, no TorBox. Para ver se eligió el de menor latencia.")
+                    Text("Los mejores servidores dan casi lo mismo: el límite es la conexión de este iPhone, no TorBox. Para streaming se eligió el de menor latencia.")
                 }
-                Text("TorBox usa un solo servidor por cuenta. Si ves más de lo que descargas, quédate con el de «para ver». De viaje, prueba de nuevo: el mejor cambia según dónde estés.")
+                if tester.cdnStatus.values.contains(where: { $0 == .downtime || $0 == .maintenance }) {
+                    Text("Los servidores caídos o en mantención según la página de estado de TorBox no se recomiendan.")
+                }
+                Text("TorBox usa un solo servidor por cuenta. Si ves más de lo que descargas, quédate con el de streaming. De viaje, prueba de nuevo: el mejor cambia según dónde estés.")
             }
         }
     }
 
-    private func recommendationRow(title: String, code: String, detail: String) -> some View {
+    private func recommendationRow(title: String, subtitle: String, code: String, detail: String) -> some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: title).font(.caption).foregroundStyle(.secondary)
+                Text(verbatim: title).font(.subheadline.weight(.semibold))
+                Text(verbatim: subtitle).font(.caption2).foregroundStyle(.secondary)
                 Text(verbatim: CDNServer.displayName(code)).font(.headline)
                 Text(verbatim: detail).font(.caption).foregroundStyle(.secondary)
             }
@@ -165,7 +202,7 @@ struct ServerView: View {
         } header: {
             Text("Todos los servidores")
         } footer: {
-            Text("Una conexión: lo que importa para ver. Varias: lo que importa para descargar (solo en los que se midieron a fondo). Toca uno para usarlo.")
+            Text("Una conexión: lo que importa para streaming. Varias: lo que importa para descargar (solo en los que se midieron a fondo). El punto de color es el estado según TorBox. Toca uno para usarlo.")
         }
     }
 
@@ -180,6 +217,7 @@ struct ServerView: View {
         return HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
+                    if let level = tester.cdnStatus[server.region] { StatusDot(level: level) }
                     Text(verbatim: server.displayName)
                     if server.closest {
                         Text("Más cercano").font(.caption2.weight(.semibold))
@@ -197,8 +235,8 @@ struct ServerView: View {
     private func measureLine(_ m: ServerMeasure?) -> String {
         guard let m else { return L("Sin medir") }
         var parts: [String] = []
-        if let s = m.steady { parts.append(String(format: L("1 conexión: %d Mbps"), Int(s))) } else { parts.append(L("No respondió")) }
-        if let multi = m.multi { parts.append(String(format: L("varias: %d Mbps"), Int(multi))) }
+        if let s = m.steady { parts.append(String(format: L("1 conexión (streaming): %d Mbps"), Int(s))) } else { parts.append(L("No respondió")) }
+        if let multi = m.multi { parts.append(String(format: L("varias (descarga): %d Mbps"), Int(multi))) }
         if let l = m.latency { parts.append(String(format: L("%d ms"), Int(l))) }
         return parts.joined(separator: " · ")
     }

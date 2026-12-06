@@ -13,9 +13,29 @@ final class AppState: ObservableObject {
     /// Pasa a true cuando termina el primer refresco: hasta entonces se muestra la pantalla de carga animada.
     @Published var didLoadOnce = false
     @Published var errorMessage: String?
+    /// Si la biblioteca no carga y la página de estado de TorBox reporta problemas, se dice aquí
+    /// (así se sabe que no es el internet del usuario).
+    @Published var serviceHint: String?
+    private var serviceHintCheckedAt: Date?
     @Published var queuedTorrents: [QueuedItem] = []
     @Published var queuedWeb: [QueuedItem] = []
     @Published var referral: ReferralInfo?
+    /// Mira la página de estado de TorBox, como mucho cada 2 minutos.
+    private func checkServiceStatus() {
+        if let at = serviceHintCheckedAt, Date().timeIntervalSince(at) < 120 { return }
+        serviceHintCheckedAt = Date()
+        Task {
+            let summary = ServiceSummary.make(await StatusPage.fetch(), accountCDN: ServerPrefs.accountCDN)
+            switch summary.level {
+            case .down, .degraded, .maintenance:
+                serviceHint = summary.text
+                Diagnostics.logOnce("status.hint", "Library error while TorBox status says: \(summary.text)")
+            case .ok, .unknown:
+                serviceHint = nil
+            }
+        }
+    }
+
     /// Favoritos: se guardan solo en el iPhone ("torrent-123", "web-45").
     @Published private(set) var favorites: Set<String> =
         Set(UserDefaults.standard.stringArray(forKey: "favorites") ?? [])
@@ -208,6 +228,11 @@ final class AppState: ObservableObject {
             transientFailures = 0
         }
         errorMessage = errors.isEmpty ? nil : errors.joined(separator: "\n")
+        if errors.isEmpty {
+            serviceHint = nil
+        } else {
+            checkServiceStatus()
+        }
         if !loaded.isEmpty {
             for item in tracker.process(torrents + webDownloads, kinds: loaded) {
                 Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)")

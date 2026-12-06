@@ -143,13 +143,13 @@ struct WelcomeView: View {
                     .foregroundStyle(Brand.mint)
                 Text("El servidor que más te rinde").font(.system(size: 32, weight: .bold))
                 newRow(icon: "speedometer",
-                       text: "Prueba los servidores de TorBox desde el iPhone, con una conexión y con varias.")
+                       text: "Prueba los servidores de TorBox desde el iPhone, en Cuenta › Servidor de TorBox.")
                 newRow(icon: "play.tv",
-                       text: "Te recomienda el mejor para ver en Stremio, Infuse o VLC, y el mejor para descargar.")
+                       text: "Te recomienda el mejor para streaming en Stremio, Infuse o VLC, y el mejor para descargar.")
                 newRow(icon: "airplane",
                        text: "De viaje te avisa para probar de nuevo, y al volver te ofrece el de casa.")
-                newRow(icon: "globe.americas",
-                       text: "Está en Cuenta › Servidor de TorBox.")
+                newRow(icon: "checkmark.seal",
+                       text: "En Cuenta ves si TorBox está caído, y puede avisarte cuando pase.")
             }
             Spacer()
             primaryButton("Entendido") { onDone() }

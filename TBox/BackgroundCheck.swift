@@ -23,6 +23,30 @@ enum BackgroundCheck {
         }
     }
 
+    /// Compara la página de estado con lo último avisado y notifica caídas nuevas o la vuelta a la normalidad.
+    static func checkOutages() async {
+        guard let page = await StatusPage.fetch() else { return }
+        let now = ServiceSummary.outages(page, accountCDN: ServerPrefs.accountCDN)
+        let names = { (list: [String]) in
+            ServiceSummary.list(list.map { name in
+                page.resources.first { $0.name == name }?.displayName ?? name
+            })
+        }
+        switch ServiceSummary.change(previous: ServerPrefs.notifiedOutages, now: now) {
+        case .down(let fresh):
+            Notifier.post(L("TorBox reporta una caída"), detail: names(fresh), id: "status-down-\(fresh.joined())")
+            Diagnostics.log("STATUS outage notified: \(fresh.joined(separator: ", "))")
+            ServerPrefs.notifiedOutages = now
+        case .back:
+            Notifier.post(L("TorBox volvió a funcionar"), detail: nil, id: "status-back")
+            Diagnostics.log("STATUS back to normal notified")
+            ServerPrefs.notifiedOutages = []
+        case .none:
+            // Si algo avisado se arregló pero queda otra caída ya avisada, se actualiza sin notificar.
+            if !now.isEmpty { ServerPrefs.notifiedOutages = now }
+        }
+    }
+
     static func schedule() {
         let request = BGAppRefreshTaskRequest(identifier: identifier)
         request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
@@ -48,10 +72,11 @@ enum BackgroundCheck {
         let store = UserDefaults.standard
         let runs = store.integer(forKey: runsKey)
         let last = (store.object(forKey: lastRunKey) as? Date).map { ISO8601DateFormatter().string(from: $0) } ?? "never"
-        return "Background refresh: \(status) · auto-download: \(AppSettings.autoDownloadTagged ? "on" : "off") · checks run: \(runs), last: \(last)"
+        return "Background refresh: \(status) · auto-download: \(AppSettings.autoDownloadTagged ? "on" : "off") · outage alerts: \(AppSettings.outageAlerts ? "on" : "off") · checks run: \(runs), last: \(last)"
     }
 
     static func run() async {
+        if Notifier.enabled && AppSettings.outageAlerts { await checkOutages() }
         guard Notifier.enabled || AppSettings.autoDownloadTagged,
               let key = Keychain.load(account: AppState.keyAccount), !key.isEmpty else { return }
         let store = UserDefaults.standard

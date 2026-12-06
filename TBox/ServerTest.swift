@@ -1,40 +1,6 @@
 import Foundation
 import Network
 
-/// Lo que se recuerda de las pruebas de servidor, para el aviso de viaje.
-enum ServerPrefs {
-    private static let d = UserDefaults.standard
-
-    /// El servidor "más cercano" según TorBox la última vez que se probó o se eligió servidor en casa.
-    static var homeClosest: String? {
-        get { d.string(forKey: "cdn.homeClosest") }
-        set { d.set(newValue, forKey: "cdn.homeClosest") }
-    }
-    /// El servidor que la cuenta usaba en casa.
-    static var homeChoice: String? {
-        get { d.string(forKey: "cdn.homeChoice") }
-        set { d.set(newValue, forKey: "cdn.homeChoice") }
-    }
-    /// Se cambió el servidor estando lejos de casa: al volver se sugiere el de casa.
-    static var changedAway: Bool {
-        get { d.bool(forKey: "cdn.changedAway") }
-        set { d.set(newValue, forKey: "cdn.changedAway") }
-    }
-    /// El "más cercano" lejano para el que ya se tocó "Ahora no" (no se vuelve a sugerir mientras siga igual).
-    static var dismissedNear: String? {
-        get { d.string(forKey: "cdn.dismissedNear") }
-        set { d.set(newValue, forKey: "cdn.dismissedNear") }
-    }
-    static var lastTest: Date? {
-        get { d.object(forKey: "cdn.lastTest") as? Date }
-        set { d.set(newValue, forKey: "cdn.lastTest") }
-    }
-    static var lastTravelCheck: Date? {
-        get { d.object(forKey: "cdn.lastTravelCheck") as? Date }
-        set { d.set(newValue, forKey: "cdn.lastTravelCheck") }
-    }
-}
-
 /// Mide la velocidad hacia un servidor sin guardar nada: cuenta bytes y los descarta.
 private final class ByteCounter: NSObject, URLSessionDataDelegate {
     private let lock = NSLock()
@@ -101,7 +67,14 @@ enum SpeedProbe {
     /// Velocidad en Mbps con `connections` conexiones separadas (cada una con su propia sesión, para que
     /// no se junten en una sola conexión HTTP/2). Mide durante `seconds` o hasta bajar `cap` bytes en total,
     /// sin contar el primer medio segundo después del primer byte (el arranque).
-    static func throughput(_ url: URL, connections: Int, seconds: Double, cap: Int64) async -> Double? {
+    struct Probe {
+        /// Megabits por segundo (nil si el servidor no respondió).
+        let mbps: Double?
+        /// Bytes bajados en total, para informar cuántos datos usó la prueba.
+        let bytes: Int64
+    }
+
+    static func throughput(_ url: URL, connections: Int, seconds: Double, cap: Int64) async -> Probe {
         let counters = (0..<connections).map { _ in ByteCounter() }
         let sessions = counters.map { session(delegate: $0) }
         defer { sessions.forEach { $0.invalidateAndCancel() } }
@@ -113,11 +86,11 @@ enum SpeedProbe {
         let total = { counters.reduce(Int64(0)) { $0 + $1.received } }
         while true {
             try? await Task.sleep(nanoseconds: 100_000_000)
-            if Task.isCancelled { return nil }
+            if Task.isCancelled { return Probe(mbps: nil, bytes: total()) }
             let now = Date(), bytes = total()
             if firstByte == nil, bytes > 0 { firstByte = now }
             if let fb = firstByte, warm == nil, now.timeIntervalSince(fb) >= 0.5 { warm = (now, bytes) }
-            if counters.allSatisfy(\.wasRejected) { return nil }
+            if counters.allSatisfy(\.wasRejected) { return Probe(mbps: nil, bytes: bytes) }
             let allDone = counters.allSatisfy(\.isFinished)
             if bytes >= cap || allDone || now.timeIntervalSince(start) >= seconds + 0.5 {
                 let base: (at: Date, bytes: Int64) = warm ?? (at: firstByte ?? start, bytes: 0)
@@ -128,8 +101,8 @@ enum SpeedProbe {
                     elapsed = now.timeIntervalSince(fb)
                     counted = bytes
                 }
-                guard elapsed > 0.05, counted > 0 else { return bytes > 0 ? nil : 0 }
-                return Double(counted) * 8 / 1_000_000 / elapsed
+                guard elapsed > 0.05, counted > 0 else { return Probe(mbps: bytes > 0 ? nil : 0, bytes: bytes) }
+                return Probe(mbps: Double(counted) * 8 / 1_000_000 / elapsed, bytes: bytes)
             }
         }
     }
@@ -164,10 +137,34 @@ final class ServerTester: ObservableObject {
     @Published private(set) var results: [String: ServerMeasure] = [:]
     @Published private(set) var cellular = false
     @Published var current: String?
+    /// Cuándo se hizo la prueba que se está mostrando y cuántos datos usó.
+    @Published private(set) var testedAt: Date?
+    @Published private(set) var bytesUsed: Int64 = 0
+    /// Revisión rápida del servidor de la cuenta ("Revisar solo LATM").
+    @Published private(set) var currentCheck: ServerMeasure?
+    @Published private(set) var checkingCurrent = false
+    /// Estado de cada servidor según la página de estado de TorBox (código → estado).
+    @Published var cdnStatus: [String: StatusLevel] = [:]
+
+    init() {
+        if let saved = ServerPrefs.lastResult {
+            servers = saved.servers
+            results = saved.results
+            cellular = saved.cellular
+            testedAt = saved.date
+            bytesUsed = saved.bytesUsed
+            phase = .done
+        }
+    }
+
+    /// Los caídos o en mantención no se recomiendan, aunque la prueba diga que andan rápido.
+    private var eligible: [String: ServerMeasure] {
+        results.filter { cdnStatus[$0.key] != .downtime && cdnStatus[$0.key] != .maintenance }
+    }
 
     var running: Bool { phase == .quick || phase == .deep }
-    var forWatching: String? { ServerChoice.forWatching(results) }
-    var forDownloading: String? { ServerChoice.forDownloading(results) }
+    var forWatching: String? { ServerChoice.forWatching(eligible) }
+    var forDownloading: String? { ServerChoice.forDownloading(eligible) }
     var closest: String? { servers.first(where: \.closest)?.region }
 
     private var job: Task<Void, Never>?
@@ -192,7 +189,17 @@ final class ServerTester: ObservableObject {
     }
 
     func loadCurrent(_ api: TorBoxAPI) async {
-        if let value = try? await api.cdnSelection() { current = value }
+        if let value = try? await api.cdnSelection() {
+            current = value
+            ServerPrefs.accountCDN = value
+        }
+    }
+
+    func loadStatus() async {
+        guard let page = await StatusPage.fetch() else { return }
+        var map: [String: StatusLevel] = [:]
+        for r in page.resources { if let code = r.cdnCode { map[code] = r.status } }
+        cdnStatus = map
     }
 
     func checkNetwork() async { cellular = await SpeedProbe.onCellular() }
@@ -213,6 +220,8 @@ final class ServerTester: ObservableObject {
         phase = .quick
         progress = 0
         results = [:]
+        bytesUsed = 0
+        currentCheck = nil
         status = L("Buscando los servidores de TorBox…")
         cellular = await SpeedProbe.onCellular()
         let plan = cellular ? Plan.cellular : Plan.wifi
@@ -237,7 +246,9 @@ final class ServerTester: ObservableObject {
             var m = ServerMeasure()
             m.latency = await SpeedProbe.latency(server.url)
             if Task.isCancelled { return }
-            m.quick = await SpeedProbe.throughput(server.url, connections: 1, seconds: plan.quickSeconds, cap: plan.quickCap)
+            let quick = await SpeedProbe.throughput(server.url, connections: 1, seconds: plan.quickSeconds, cap: plan.quickCap)
+            m.quick = quick.mbps
+            bytesUsed += quick.bytes
             results[server.region] = m
             progress = 0.5 * Double(i + 1) / total
         }
@@ -251,17 +262,20 @@ final class ServerTester: ObservableObject {
             let url = longURLs[code] ?? server.url
             status = String(format: L("Midiendo a fondo %@ (%d de %d)…"), server.displayName, i + 1, short.count)
             var m = results[code] ?? ServerMeasure()
-            if let v = await SpeedProbe.throughput(url, connections: 1, seconds: plan.singleSeconds, cap: plan.singleCap) {
-                m.single.append(v)
+            let first = await SpeedProbe.throughput(url, connections: 1, seconds: plan.singleSeconds, cap: plan.singleCap)
+            bytesUsed += first.bytes
+            if let v = first.mbps { m.single.append(v) }
+            if Task.isCancelled { return }
+            if let secs = plan.repeatSeconds {
+                let again = await SpeedProbe.throughput(url, connections: 1, seconds: secs, cap: plan.repeatCap)
+                bytesUsed += again.bytes
+                if let v = again.mbps { m.single.append(v) }
             }
             if Task.isCancelled { return }
-            if let secs = plan.repeatSeconds,
-               let v = await SpeedProbe.throughput(url, connections: 1, seconds: secs, cap: plan.repeatCap) {
-                m.single.append(v)
-            }
-            if Task.isCancelled { return }
-            m.multi = await SpeedProbe.throughput(url, connections: plan.multiConnections,
-                                                  seconds: plan.multiSeconds, cap: plan.multiCap)
+            let multi = await SpeedProbe.throughput(url, connections: plan.multiConnections,
+                                                    seconds: plan.multiSeconds, cap: plan.multiCap)
+            bytesUsed += multi.bytes
+            m.multi = multi.mbps
             results[code] = m
             progress = 0.5 + 0.5 * Double(i + 1) / Double(max(short.count, 1))
         }
@@ -269,9 +283,46 @@ final class ServerTester: ObservableObject {
 
         phase = .done
         status = ""
-        ServerPrefs.lastTest = Date()
+        let now = Date()
+        testedAt = now
+        ServerPrefs.lastTest = now
+        ServerPrefs.lastResult = SavedServerTest(date: now, cellular: cellular, bytesUsed: bytesUsed,
+                                                 servers: servers, results: results)
         rememberHome()
-        Diagnostics.log("CDN test (\(cellular ? "cellular" : "wifi")): \(servers.count) servers, current \(current ?? "?"), closest \(closest ?? "?"), watch \(forWatching ?? "-"), download \(forDownloading ?? "-")")
+        Diagnostics.log("CDN test (\(cellular ? "cellular" : "wifi")): \(servers.count) servers, current \(current ?? "?"), closest \(closest ?? "?"), streaming \(forWatching ?? "-"), download \(forDownloading ?? "-"), used \(Fmt.bytes(bytesUsed))")
+    }
+
+    /// Revisión rápida solo del servidor de la cuenta: latencia, una conexión y varias. Unos 15 segundos.
+    func checkCurrent(_ api: TorBoxAPI) {
+        guard !running, !checkingCurrent, let code = current, code != CDNServer.autoCode else { return }
+        checkingCurrent = true
+        currentCheck = nil
+        job = Task {
+            defer { checkingCurrent = false }
+            let onCell = await SpeedProbe.onCellular()
+            var list = servers
+            if list.isEmpty {
+                list = (try? await api.speedtestServers(long: false)) ?? []
+                servers = list
+            }
+            guard let server = list.first(where: { $0.region == code }) else { return }
+            var url = server.url
+            if !onCell, let long = try? await api.speedtestServers(long: true),
+               let match = long.first(where: { $0.region == code }) { url = match.url }
+            var m = ServerMeasure()
+            m.latency = await SpeedProbe.latency(server.url)
+            if Task.isCancelled { return }
+            let single = await SpeedProbe.throughput(url, connections: 1, seconds: onCell ? 3 : 5,
+                                                     cap: onCell ? 30_000_000 : 150_000_000)
+            if let v = single.mbps { m.single.append(v) }
+            if Task.isCancelled { return }
+            let multi = await SpeedProbe.throughput(url, connections: onCell ? 3 : 4, seconds: onCell ? 3 : 4,
+                                                    cap: onCell ? 30_000_000 : 200_000_000)
+            m.multi = multi.mbps
+            if Task.isCancelled { return }
+            currentCheck = m
+            Diagnostics.log("CDN check \(code): \(m.steady.map { Int($0) } ?? 0) Mbps single, \(m.multi.map { Int($0) } ?? 0) multi, \(m.latency.map { Int($0) } ?? 0) ms, used \(Fmt.bytes(single.bytes + multi.bytes))")
+        }
     }
 
     /// La primera vez, y cada vez que se prueba sin estar de viaje, esta pasa a ser "la casa".
@@ -289,6 +340,7 @@ final class ServerTester: ObservableObject {
         try await api.setCDN(code)
         let previous = current
         current = code
+        ServerPrefs.accountCDN = code
         Diagnostics.log("CDN set to \(code) (was \(previous ?? "?"))")
         let away = closest.flatMap { now in ServerPrefs.homeClosest.map { $0 != now } } ?? false
         if away {
@@ -309,6 +361,7 @@ final class ServerTester: ObservableObject {
         guard let list = try? await api.speedtestServers(long: false),
               let near = list.first(where: \.closest)?.region else { return .none }
         let current = try? await api.cdnSelection()
+        if let current { ServerPrefs.accountCDN = current }
         let hint = TravelHint.evaluate(homeClosest: ServerPrefs.homeClosest, homeChoice: ServerPrefs.homeChoice,
                                        nowClosest: near, current: current, changedAway: ServerPrefs.changedAway)
         if case .away(let n) = hint, n == ServerPrefs.dismissedNear { return .none }

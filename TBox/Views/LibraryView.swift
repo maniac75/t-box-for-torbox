@@ -154,6 +154,11 @@ struct LibraryView: View {
                 if let err = state.errorMessage {
                     Label(err, systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.orange).font(.footnote)
+                    if let hint = state.serviceHint {
+                        Label(String(format: L("No es tu internet: la página de estado de TorBox dice «%@»."), hint),
+                              systemImage: "antenna.radiowaves.left.and.right.slash")
+                            .foregroundStyle(.secondary).font(.footnote)
+                    }
                 }
 
                 if !queue.isEmpty && !selecting && filter != .ready && filter != .favorites {

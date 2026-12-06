@@ -11,6 +11,26 @@
         }
       }
     },
+    "%@ y %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ and %@"
+          }
+        }
+      }
+    },
+    "%@, %@ y %d más": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@ and %d more"
+          }
+        }
+      }
+    },
     "%d Mbps con varias conexiones": {
       "localizations": {
         "en": {
@@ -191,12 +211,12 @@
         }
       }
     },
-    "1 conexión: %d Mbps": {
+    "1 conexión (streaming): %d Mbps": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 connection: %d Mbps"
+            "value": "1 connection (streaming): %d Mbps"
           }
         }
       }
@@ -207,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "To Photos"
+          }
+        }
+      }
+    },
+    "API": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API"
           }
         }
       }
@@ -341,6 +371,16 @@
         }
       }
     },
+    "Abrir página de estado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open status page"
+          }
+        }
+      }
+    },
     "Abrir torbox.app": {
       "localizations": {
         "en": {
@@ -401,12 +441,32 @@
         }
       }
     },
+    "Actualizaciones": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        }
+      }
+    },
     "Actualizar a T-Box %@ en Feather": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Update to T-Box %@ in Feather"
+          }
+        }
+      }
+    },
+    "Afecta a": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affects"
           }
         }
       }
@@ -681,6 +741,26 @@
         }
       }
     },
+    "Avisa solo si la página de estado de TorBox marca como caída la API, los torrents, las descargas web o el servidor de tu cuenta, y otra vez cuando vuelve. Depende de cuándo iOS deje revisar, así que puede llegar con atraso. Para enterarte al instante, suscríbete en la página de estado (toca «Subscribe»).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only alerts when TorBox's status page marks the API, torrents, web downloads or your account's server as down, and again when it's back. It depends on when iOS lets the app check, so it can arrive late. To know right away, subscribe on the status page (tap \"Subscribe\")."
+          }
+        }
+      }
+    },
+    "Avisarme si TorBox se cae": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alert me if TorBox goes down"
+          }
+        }
+      }
+    },
     "Aviso de prueba enviado": {
       "localizations": {
         "en": {
@@ -697,6 +777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alerts"
+          }
+        }
+      }
+    },
+    "Avisos al instante en la página de estado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instant alerts on the status page"
           }
         }
       }
@@ -797,6 +887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auto-download what's tagged “iphone”"
+          }
+        }
+      }
+    },
+    "Base de datos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Database"
           }
         }
       }
@@ -971,6 +1071,26 @@
         }
       }
     },
+    "Caídas de TorBox": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox outages"
+          }
+        }
+      }
+    },
+    "Caído": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down"
+          }
+        }
+      }
+    },
     "Cerrar": {
       "localizations": {
         "en": {
@@ -1087,6 +1207,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "On mobile data the test is shorter and uses up to about 250 MB. To pick the server for home, better test on your home Wi-Fi."
+          }
+        }
+      }
+    },
+    "Con problemas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Having issues"
+          }
+        }
+      }
+    },
+    "Con problemas o en mantención": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Having issues or under maintenance"
           }
         }
       }
@@ -1481,6 +1621,16 @@
         }
       }
     },
+    "Descargas al iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads to the iPhone"
+          }
+        }
+      }
+    },
     "Descargas detenidas": {
       "localizations": {
         "en": {
@@ -1537,6 +1687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unzip .zip when finished"
+          }
+        }
+      }
+    },
+    "Desde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From"
           }
         }
       }
@@ -1751,6 +1911,16 @@
         }
       }
     },
+    "En Cuenta ves si TorBox está caído, y puede avisarte cuando pase.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Account you can see if TorBox is down, and it can alert you when it happens."
+          }
+        }
+      }
+    },
     "En TorBox": {
       "localizations": {
         "en": {
@@ -1841,12 +2011,42 @@
         }
       }
     },
+    "En la página toca «Subscribe» y elige «Subscribe to specific components»: API, Public torrents, Private torrents, Web Downloads API y tu servidor (por ejemplo LATM CDN). TorBox te avisa por correo apenas pasa algo, sin depender de esta app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the page, tap \"Subscribe\" and choose \"Subscribe to specific components\": API, Public torrents, Private torrents, Web Downloads API and your server (for example LATM CDN). TorBox emails you as soon as something happens, without relying on this app."
+          }
+        }
+      }
+    },
+    "En la última prueba: %d Mbps con una conexión.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last test: %d Mbps with one connection."
+          }
+        }
+      }
+    },
     "En los sitios compatibles aparece un botón para enviar el enlace a T-Box. Actívala en Ajustes › Apps › Safari › Extensiones.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "On supported sites a button appears to send the link to T-Box. Turn it on in Settings › Apps › Safari › Extensions."
+          }
+        }
+      }
+    },
+    "En mantención": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Under maintenance"
           }
         }
       }
@@ -2111,6 +2311,16 @@
         }
       }
     },
+    "Estado del servicio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service status"
+          }
+        }
+      }
+    },
     "Este enlace incluye el código de referido del autor de T-Box: al comprar un plan pagado, tú y él reciben días extra (según TorBox, 7 días por cada mes comprado). Crear una cuenta gratis no entrega bono.": {
       "localizations": {
         "en": {
@@ -2127,16 +2337,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "It's at the top of Account."
-          }
-        }
-      }
-    },
-    "Está en Cuenta › Servidor de TorBox.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It's in Account › TorBox server."
           }
         }
       }
@@ -2251,6 +2451,16 @@
         }
       }
     },
+    "Funciona": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working"
+          }
+        }
+      }
+    },
     "Guardada en Fotos": {
       "localizations": {
         "en": {
@@ -2341,12 +2551,42 @@
         }
       }
     },
+    "Hasta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until"
+          }
+        }
+      }
+    },
     "Imágenes": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Images"
+          }
+        }
+      }
+    },
+    "Incidente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incident"
+          }
+        }
+      }
+    },
+    "Incidentes recientes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent incidents"
           }
         }
       }
@@ -2381,6 +2621,16 @@
         }
       }
     },
+    "Integraciones de almacenamiento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage integrations"
+          }
+        }
+      }
+    },
     "Invita a tus amigos": {
       "localizations": {
         "en": {
@@ -2397,6 +2647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buy me a coffee"
+          }
+        }
+      }
+    },
+    "Las barras son los últimos 90 días: verde funcionó, naranjo con problemas, rojo caído, azul mantención.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bars are the last 90 days: green worked, orange had issues, red was down, blue was maintenance."
           }
         }
       }
@@ -2531,12 +2791,12 @@
         }
       }
     },
-    "Los mejores servidores dan casi lo mismo: el límite es la conexión de este iPhone, no TorBox. Para ver se eligió el de menor latencia.": {
+    "Los mejores servidores dan casi lo mismo: el límite es la conexión de este iPhone, no TorBox. Para streaming se eligió el de menor latencia.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The best servers give almost the same speed: the limit is this iPhone's connection, not TorBox. For watching, the one with the lowest latency was picked."
+            "value": "The best servers give almost the same: the limit is this iPhone's connection, not TorBox. For streaming, the one with the lowest latency was chosen."
           }
         }
       }
@@ -2547,6 +2807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The same notifications you see on the TorBox website."
+          }
+        }
+      }
+    },
+    "Los servidores caídos o en mantención según la página de estado de TorBox no se recomiendan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers that TorBox's status page shows as down or under maintenance aren't recommended."
           }
         }
       }
@@ -2577,6 +2847,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Magnet or link (YouTube, Instagram, Mega…)"
+          }
+        }
+      }
+    },
+    "Mantención": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenance"
+          }
+        }
+      }
+    },
+    "Mantención en curso: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenance in progress: %@"
           }
         }
       }
@@ -2831,6 +3121,16 @@
         }
       }
     },
+    "No es tu internet: la página de estado de TorBox dice «%@».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's not your internet: TorBox's status page says \"%@\"."
+          }
+        }
+      }
+    },
     "No hay espacio en el iPhone: hacen falta %@ y quedan %@.": {
       "localizations": {
         "en": {
@@ -2901,6 +3201,16 @@
         }
       }
     },
+    "No se pudo leer la página de estado. Puede que TorBox la haya cambiado o que no haya conexión.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the status page. TorBox may have changed it, or there's no connection."
+          }
+        }
+      }
+    },
     "No se pudo pedir el enlace a TorBox.": {
       "localizations": {
         "en": {
@@ -2917,6 +3227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't check"
+          }
+        }
+      }
+    },
+    "No se pudo revisar el estado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check the status"
           }
         }
       }
@@ -3061,12 +3381,12 @@
         }
       }
     },
-    "Para descargar al iPhone": {
+    "Para descargar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For downloading to the iPhone"
+            "value": "For downloading"
           }
         }
       }
@@ -3091,22 +3411,22 @@
         }
       }
     },
-    "Para ver y descargar": {
+    "Para streaming": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For watching and downloading"
+            "value": "For streaming"
           }
         }
       }
     },
-    "Para ver: Stremio, Infuse, VLC": {
+    "Para streaming y descargar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For watching: Stremio, Infuse, VLC"
+            "value": "For streaming and downloading"
           }
         }
       }
@@ -3251,6 +3571,16 @@
         }
       }
     },
+    "Principales": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main"
+          }
+        }
+      }
+    },
     "Probando %@ (%d de %d)…": {
       "localizations": {
         "en": {
@@ -3301,12 +3631,12 @@
         }
       }
     },
-    "Prueba los servidores de TorBox desde el iPhone, con una conexión y con varias.": {
+    "Prueba los servidores de TorBox desde el iPhone, en Cuenta › Servidor de TorBox.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test TorBox's servers from the iPhone, with one connection and with several."
+            "value": "Test TorBox's servers from your iPhone, in Account › TorBox server."
           }
         }
       }
@@ -3387,6 +3717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume all"
+          }
+        }
+      }
+    },
+    "Recibir avisos al instante": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get instant alerts"
           }
         }
       }
@@ -3501,6 +3841,16 @@
         }
       }
     },
+    "Resuelto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolved"
+          }
+        }
+      }
+    },
     "Resultado": {
       "localizations": {
         "en": {
@@ -3521,12 +3871,52 @@
         }
       }
     },
+    "Revisado %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked %@"
+          }
+        }
+      }
+    },
+    "Revisando el estado de TorBox…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking TorBox status…"
+          }
+        }
+      }
+    },
+    "Revisando…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        }
+      }
+    },
     "Revisar si hay actualización": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Check for updates"
+          }
+        }
+      }
+    },
+    "Revisar solo %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check %@ only"
           }
         }
       }
@@ -3591,6 +3981,16 @@
         }
       }
     },
+    "Según la página de estado de TorBox. Solo cuenta lo que usa la app y el servidor de tu cuenta; el resto aparece abajo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From TorBox's status page. Only what the app uses and your account's server count; everything else is below."
+          }
+        }
+      }
+    },
     "Seleccionar": {
       "localizations": {
         "en": {
@@ -3617,6 +4017,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Account server"
+          }
+        }
+      }
+    },
+    "Servidor de noticias": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "News server"
+          }
+        }
+      }
+    },
+    "Servidores (CDN)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers (CDN)"
           }
         }
       }
@@ -3651,12 +4071,32 @@
         }
       }
     },
+    "Sin datos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data"
+          }
+        }
+      }
+    },
     "Sin medir": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Not measured"
+          }
+        }
+      }
+    },
+    "Sin monitoreo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not monitored"
           }
         }
       }
@@ -3711,6 +4151,16 @@
         }
       }
     },
+    "Sitio web": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website"
+          }
+        }
+      }
+    },
     "Sitios compatibles": {
       "localizations": {
         "en": {
@@ -3747,6 +4197,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "These have no seeds or haven't progressed at all. They'll be removed from your TorBox account."
+          }
+        }
+      }
+    },
+    "Stremio, Infuse, VLC": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stremio, Infuse, VLC"
+          }
+        }
+      }
+    },
+    "Stremio, Infuse, VLC y descargas al iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stremio, Infuse, VLC and downloads to the iPhone"
           }
         }
       }
@@ -3821,6 +4291,16 @@
         }
       }
     },
+    "T3": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T3"
+          }
+        }
+      }
+    },
     "Tamaño": {
       "localizations": {
         "en": {
@@ -3841,12 +4321,12 @@
         }
       }
     },
-    "Te recomienda el mejor para ver en Stremio, Infuse o VLC, y el mejor para descargar.": {
+    "Te recomienda el mejor para streaming en Stremio, Infuse o VLC, y el mejor para descargar.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It recommends the best one for watching in Stremio, Infuse or VLC, and the best one for downloading."
+            "value": "It recommends the best one for streaming in Stremio, Infuse or VLC, and the best one for downloading."
           }
         }
       }
@@ -4061,6 +4541,26 @@
         }
       }
     },
+    "Todos los servicios": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All services"
+          }
+        }
+      }
+    },
+    "Todos los servicios, incluidos los que funcionan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All services, including the ones working"
+          }
+        }
+      }
+    },
     "Todos los servidores": {
       "localizations": {
         "en": {
@@ -4077,6 +4577,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "All types"
+          }
+        }
+      }
+    },
+    "TorBox caído: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox down: %@"
+          }
+        }
+      }
+    },
+    "TorBox con problemas: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox having issues: %@"
           }
         }
       }
@@ -4107,6 +4627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "TorBox sends an alert to ntfy as soon as something finishes, even with T-Box closed. Install the free ntfy app and subscribe to the topic shown here. The topic is random: anyone who doesn't know it can't see your alerts."
+          }
+        }
+      }
+    },
+    "TorBox funciona normal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox is working normally"
           }
         }
       }
@@ -4191,6 +4721,16 @@
         }
       }
     },
+    "TorBox reporta una caída": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox reports an outage"
+          }
+        }
+      }
+    },
     "TorBox te ubica cerca de %@, no donde hiciste la prueba. Otro servidor podría andar mejor aquí.": {
       "localizations": {
         "en": {
@@ -4211,12 +4751,22 @@
         }
       }
     },
-    "TorBox usa un solo servidor por cuenta. Si ves más de lo que descargas, quédate con el de «para ver». De viaje, prueba de nuevo: el mejor cambia según dónde estés.": {
+    "TorBox usa un solo servidor por cuenta. Si ves más de lo que descargas, quédate con el de streaming. De viaje, prueba de nuevo: el mejor cambia según dónde estés.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "TorBox uses one server per account. If you watch more than you download, keep the one “for watching”. When traveling, test again: the best one depends on where you are."
+            "value": "TorBox uses one server per account. If you stream more than you download, keep the streaming one. When traveling, test again: the best one changes depending on where you are."
+          }
+        }
+      }
+    },
+    "TorBox volvió a funcionar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox is working again"
           }
         }
       }
@@ -4251,12 +4801,42 @@
         }
       }
     },
+    "Torrents privados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private torrents"
+          }
+        }
+      }
+    },
+    "Torrents públicos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public torrents"
+          }
+        }
+      }
+    },
     "Torrents y descargas web juntos, con filtros, favoritos y selección múltiple.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Torrents and web downloads together, with filters, favorites and multi-select."
+          }
+        }
+      }
+    },
+    "Transcodificación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcoding"
           }
         }
       }
@@ -4301,6 +4881,16 @@
         }
       }
     },
+    "Tu servidor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your server"
+          }
+        }
+      }
+    },
     "Títulos limpios en la biblioteca": {
       "localizations": {
         "en": {
@@ -4311,12 +4901,12 @@
         }
       }
     },
-    "Una conexión: lo que importa para ver. Varias: lo que importa para descargar (solo en los que se midieron a fondo). Toca uno para usarlo.": {
+    "Una conexión: lo que importa para streaming. Varias: lo que importa para descargar (solo en los que se midieron a fondo). El punto de color es el estado según TorBox. Toca uno para usarlo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One connection: what matters for watching. Several: what matters for downloading (only for the ones measured in depth). Tap one to use it."
+            "value": "One connection: what matters for streaming. Several: what matters for downloading (only for the ones tested in depth). The colored dot is the status according to TorBox. Tap one to use it."
           }
         }
       }
@@ -4327,6 +4917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "One per line: magnets, links and .torrent files, mixed if you like."
+          }
+        }
+      }
+    },
+    "Unos 15 segundos, solo el servidor de tu cuenta. Útil cuando algo anda lento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About 15 seconds, only your account's server. Useful when something is slow."
           }
         }
       }
@@ -4357,6 +4957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use this"
+          }
+        }
+      }
+    },
+    "Usenet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usenet"
           }
         }
       }
@@ -4491,6 +5101,26 @@
         }
       }
     },
+    "WebDAV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebDAV"
+          }
+        }
+      }
+    },
+    "Webhooks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Webhooks"
+          }
+        }
+      }
+    },
     "Ya tienes un webhook configurado en TorBox (%@). Si activas esto, se reemplaza por el de ntfy.sh.": {
       "localizations": {
         "en": {
@@ -4541,12 +5171,12 @@
         }
       }
     },
-    "varias: %d Mbps": {
+    "varias (descarga): %d Mbps": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "several: %d Mbps"
+            "value": "several (download): %d Mbps"
           }
         }
       }
@@ -4707,6 +5337,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use %@?"
+          }
+        }
+      }
+    },
+    "Última prueba: %@, con datos móviles · usó %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last test: %@, on mobile data · used %@"
+          }
+        }
+      }
+    },
+    "Última prueba: %@, en wifi · usó %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last test: %@, on Wi-Fi · used %@"
           }
         }
       }

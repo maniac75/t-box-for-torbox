@@ -12,10 +12,12 @@ struct SettingsView: View {
     @State private var checkingUpdate = false
     @State private var travel: TravelHint = .none
     @State private var openServer = false
+    @StateObject private var status = ServiceStatusModel()
 
     var body: some View {
         NavigationStack {
             Form {
+                Section { StatusLine(model: status) }
                 TravelHintCard(hint: $travel) { openServer = true }
                 if updates.updateAvailable, updates.latestVersion != nil {
                     let v = updates.latestLabel
@@ -148,6 +150,8 @@ struct SettingsView: View {
                 if state.user == nil { await state.refresh() }
                 if state.referral == nil { await state.loadReferral() }
                 travel = await ServerTester.travelHint(state.api)
+                if let cdn = try? await state.api.cdnSelection() { ServerPrefs.accountCDN = cdn }
+                await status.refresh()
             }
             .navigationDestination(isPresented: $openServer) { ServerView() }
             .confirmationDialog("¿Copiar tu API key?", isPresented: $confirmCopyKey, titleVisibility: .visible) {
@@ -295,6 +299,7 @@ struct LibrarySettingsView: View {
 struct NotificationSettingsView: View {
     @EnvironmentObject private var state: AppState
     @State private var notificationsOn = Notifier.enabled
+    @State private var outageAlerts = AppSettings.outageAlerts
     @State private var ntfyTopic = AppSettings.ntfyTopic
     @State private var confirmNtfy = false
     /// Webhook ajeno que la cuenta ya tiene en TorBox (solo el dominio), para avisar que se va a reemplazar.
@@ -332,6 +337,22 @@ struct NotificationSettingsView: View {
                 Text("Avisos")
             } footer: {
                 Text("Avisa cuando termina una descarga al iPhone y cuando algo queda listo en TorBox. Con la app cerrada, iOS decide cada cuánto revisar TorBox (de minutos a horas).")
+            }
+
+            Section {
+                Toggle("Avisarme si TorBox se cae", isOn: $outageAlerts)
+                    .onChange(of: outageAlerts) { _, v in
+                        AppSettings.outageAlerts = v
+                        if v { Task { await Notifier.requestPermission() } }
+                    }
+                    .disabled(!notificationsOn)
+                Link(destination: StatusPage.pageURL) {
+                    Label("Avisos al instante en la página de estado", systemImage: "bell.badge")
+                }
+            } header: {
+                Text("Caídas de TorBox")
+            } footer: {
+                Text("Avisa solo si la página de estado de TorBox marca como caída la API, los torrents, las descargas web o el servidor de tu cuenta, y otra vez cuando vuelve. Depende de cuándo iOS deje revisar, así que puede llegar con atraso. Para enterarte al instante, suscríbete en la página de estado (toca «Subscribe»).")
             }
 
             Section {
@@ -504,7 +525,7 @@ struct HelpSettingsView: View {
 
             Section("Diagnóstico") {
                 Button {
-                    if let file = Diagnostics.shared.exportFile(plan: state.user?.planName, background: BackgroundCheck.summary) {
+                    if let file = Diagnostics.shared.exportFile(plan: state.user?.planName, background: [BackgroundCheck.summary, ServerPrefs.diagnosticsLine, "TorBox status: " + ServiceSummary.lastSeen].joined(separator: "\n")) {
                         shareURL = IdentifiedURL(url: file)
                     }
                 } label: {

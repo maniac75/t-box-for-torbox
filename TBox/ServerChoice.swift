@@ -1,7 +1,85 @@
 import Foundation
 
+/// Lo que se recuerda de las pruebas de servidor, para el aviso de viaje.
+enum ServerPrefs {
+    private static let d = UserDefaults.standard
+
+    /// El servidor "más cercano" según TorBox la última vez que se probó o se eligió servidor en casa.
+    static var homeClosest: String? {
+        get { d.string(forKey: "cdn.homeClosest") }
+        set { d.set(newValue, forKey: "cdn.homeClosest") }
+    }
+    /// El servidor que la cuenta usaba en casa.
+    static var homeChoice: String? {
+        get { d.string(forKey: "cdn.homeChoice") }
+        set { d.set(newValue, forKey: "cdn.homeChoice") }
+    }
+    /// Se cambió el servidor estando lejos de casa: al volver se sugiere el de casa.
+    static var changedAway: Bool {
+        get { d.bool(forKey: "cdn.changedAway") }
+        set { d.set(newValue, forKey: "cdn.changedAway") }
+    }
+    /// El "más cercano" lejano para el que ya se tocó "Ahora no" (no se vuelve a sugerir mientras siga igual).
+    static var dismissedNear: String? {
+        get { d.string(forKey: "cdn.dismissedNear") }
+        set { d.set(newValue, forKey: "cdn.dismissedNear") }
+    }
+    static var lastTest: Date? {
+        get { d.object(forKey: "cdn.lastTest") as? Date }
+        set { d.set(newValue, forKey: "cdn.lastTest") }
+    }
+    /// El servidor de la cuenta la última vez que se vio (para la línea de estado y los avisos en segundo plano).
+    static var accountCDN: String? {
+        get { d.string(forKey: "cdn.account") }
+        set { d.set(newValue, forKey: "cdn.account") }
+    }
+    /// Caídas ya avisadas por notificación (nombres de la página de estado).
+    static var notifiedOutages: [String] {
+        get { d.stringArray(forKey: "status.notifiedOutages") ?? [] }
+        set { d.set(newValue, forKey: "status.notifiedOutages") }
+    }
+    /// Resultado guardado de la última prueba completa.
+    static var lastResult: SavedServerTest? {
+        get { d.data(forKey: "cdn.lastResult").flatMap { try? JSONDecoder().decode(SavedServerTest.self, from: $0) } }
+        set { d.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: "cdn.lastResult") }
+    }
+    static var lastTravelCheck: Date? {
+        get { d.object(forKey: "cdn.lastTravelCheck") as? Date }
+        set { d.set(newValue, forKey: "cdn.lastTravelCheck") }
+    }
+}
+
+extension ServerPrefs {
+    /// Para el encabezado del diagnóstico: servidor de la cuenta y resumen de la última prueba.
+    static var diagnosticsLine: String {
+        var line = "TorBox server: \(accountCDN ?? "unknown")"
+        if let t = lastResult {
+            let watch = ServerChoice.forWatching(t.results), down = ServerChoice.forDownloading(t.results)
+            func describe(_ code: String?, multi: Bool) -> String {
+                guard let code, let m = t.results[code] else { return "-" }
+                let speed = (multi ? m.multi : m.steady).map { "\(Int($0)) Mbps" } ?? "?"
+                let ms = m.latency.map { "\(Int($0)) ms" } ?? "?"
+                return "\(code) \(speed)/\(ms)"
+            }
+            line += " · last test \(ISO8601DateFormatter().string(from: t.date)) (\(t.cellular ? "cellular" : "wifi"), \(t.bytesUsed / 1_000_000) MB): streaming \(describe(watch, multi: false)), download \(describe(down, multi: true))"
+        } else {
+            line += " · no server test yet"
+        }
+        return line
+    }
+}
+
+/// La última prueba completa, para mostrarla al volver a la pantalla sin repetirla.
+struct SavedServerTest: Codable, Equatable {
+    let date: Date
+    let cellular: Bool
+    let bytesUsed: Int64
+    let servers: [CDNServer]
+    let results: [String: ServerMeasure]
+}
+
 /// Un servidor (CDN) de TorBox, tal como lo entrega GET /speedtest.
-struct CDNServer: Decodable, Identifiable, Hashable {
+struct CDNServer: Codable, Identifiable, Hashable {
     let region: String
     let name: String?
     let url: URL
@@ -16,6 +94,14 @@ struct CDNServer: Decodable, Identifiable, Hashable {
         self.name = name
         self.url = url
         self.closest = closest
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(region, forKey: .region)
+        try c.encodeIfPresent(name, forKey: .name)
+        try c.encode(url, forKey: .url)
+        try c.encode(closest, forKey: .closest)
     }
 
     init(from decoder: Decoder) throws {
@@ -52,7 +138,7 @@ struct CDNServer: Decodable, Identifiable, Hashable {
 }
 
 /// Lo medido a un servidor. Las velocidades van en megabits por segundo; la latencia en milisegundos.
-struct ServerMeasure: Equatable {
+struct ServerMeasure: Codable, Equatable {
     var latency: Double?
     /// Prueba rápida, una conexión.
     var quick: Double?

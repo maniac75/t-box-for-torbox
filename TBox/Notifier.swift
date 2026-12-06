@@ -103,6 +103,12 @@ enum AppSettings {
         set { d.set(newValue, forKey: "downloads.unzip") }
     }
 
+    /// Notificar cuando la página de estado de TorBox marca una caída que afecta a la app (desactivado por omisión).
+    static var outageAlerts: Bool {
+        get { d.bool(forKey: "status.outageAlerts") }
+        set { d.set(newValue, forKey: "status.outageAlerts") }
+    }
+
     static var ntfyTopic: String? {
         get { d.string(forKey: "ntfy.topic") }
         set { d.set(newValue, forKey: "ntfy.topic") }

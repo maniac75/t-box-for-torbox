@@ -88,8 +88,15 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Servidor de TorBox
 - **Prueba los servidores de TorBox desde el iPhone** (Cuenta › Servidor de TorBox): cada uno con una conexión, como un reproductor, y con varias a la vez, como una descarga.
-- Dos recomendaciones: **para ver** (Stremio, Infuse, VLC: velocidad estable y poca latencia) y **para descargar** (el más rápido con varias conexiones). Cambia el servidor de tu cuenta con un toque.
+- Dos recomendaciones: **para streaming** (Stremio, Infuse, VLC: velocidad estable y poca latencia) y **para descargar** (el más rápido con varias conexiones). Cambia el servidor de tu cuenta con un toque.
+- Guarda la última prueba, con cuántos datos usó. **Revisa solo tu servidor** en unos 15 segundos cuando algo anda lento.
 - **Aviso de viaje**: si TorBox te ubica en otro lado, te sugiere probar de nuevo, y al volver te ofrece el servidor de casa.
+
+### Estado de TorBox
+- **¿Está caído TorBox?** Cuenta muestra un resumen en una línea de la [página de estado de TorBox](https://status.torbox.app), contando solo lo que usa la app y el servidor de tu cuenta.
+- Al tocarlo ves la página completa: cada servicio, historial de 90 días, incidentes y mantenciones con sus actualizaciones.
+- Si la biblioteca no carga y TorBox reporta problemas, te dice que no es tu internet.
+- Opcional: **avisos de caídas** (Cuenta › Avisos): una notificación cuando TorBox marca como caída la API, los torrents, las descargas web o tu servidor, y cuando vuelve.
 
 ### Actualizaciones
 - **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización**. También avisa si hay una compilación más nueva de la misma versión.
@@ -163,7 +170,7 @@ Todos los detalles en la **[Política de privacidad](PRIVACY.es.md)**.
 
 - La API key se guarda en el **llavero del iPhone** y solo se envía a `api.torbox.app`.
 - Sin analítica, sin anuncios, sin servidores propios.
-- Las únicas otras conexiones: **GitHub**, para revisar si hay versión nueva (anónimo, sin cuenta ni key), **los servidores de prueba de TorBox** (`tb-cdn.io`), solo cuando pruebas los servidores, y **ntfy.sh**, solo si activas los avisos instantáneos.
+- Las únicas otras conexiones: **GitHub**, para revisar si hay versión nueva (anónimo, sin cuenta ni key), **los servidores de prueba de TorBox** (`tb-cdn.io`), solo cuando pruebas los servidores, **la página de estado de TorBox** (`status.torbox.app`), al abrir Cuenta o si la biblioteca no carga, y en segundo plano si activas los avisos de caídas, y **ntfy.sh**, solo si activas los avisos instantáneos.
 - Los enlaces que compartes con otras apps son temporales y no contienen tu key.
 - El diagnóstico exportable (Cuenta › Ayuda y diagnóstico › Exportar diagnóstico) **censura la API key** automáticamente.
 
