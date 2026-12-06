@@ -3166,7 +3166,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Don't leave the app until it's done: if you do, the test stops so it doesn't save wrong numbers."
+            "value": "Stay in the app until the test finishes. If you leave, it stops so it doesn't save inaccurate results."
           }
         }
       }
