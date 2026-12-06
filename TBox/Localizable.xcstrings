@@ -3731,6 +3731,16 @@
         }
       }
     },
+    "Recomendado con el peor resultado de tus últimas %d pruebas en este lugar, para no cambiarte por un buen momento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended using the worst result of your last %d tests in this place, so one good moment doesn't switch you."
+          }
+        }
+      }
+    },
     "Registro borrado": {
       "localizations": {
         "en": {

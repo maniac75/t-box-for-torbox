@@ -158,11 +158,15 @@ struct ServerView: View {
             Text("Recomendación")
         } footer: {
             VStack(alignment: .leading, spacing: 6) {
-                if let watch, (tester.results[watch]?.steady ?? 0) < ServerChoice.watchFloor {
+                if tester.basisCount > 1 {
+                    Text(String(format: L("Recomendado con el peor resultado de tus últimas %d pruebas en este lugar, para no cambiarte por un buen momento."),
+                                tester.basisCount))
+                }
+                if let watch, (tester.basis[watch]?.steady ?? 0) < ServerChoice.watchFloor {
                     Text(String(format: L("Ningún servidor llegó a %d Mbps estables con una conexión: un 4K pesado podría cortarse."),
                                 Int(ServerChoice.watchFloor)))
                 }
-                if ServerChoice.connectionIsTheLimit(tester.results) {
+                if ServerChoice.connectionIsTheLimit(tester.basis) {
                     Text("Los mejores servidores dan casi lo mismo: el límite es la conexión de este iPhone, no TorBox. Para streaming se eligió el de menor latencia.")
                 }
                 if tester.cdnStatus.values.contains(where: { $0 == .downtime || $0 == .maintenance }) {
@@ -193,14 +197,14 @@ struct ServerView: View {
     }
 
     private func watchDetail(_ code: String) -> String {
-        let m = tester.results[code]
+        let m = tester.basis[code]
         return [m?.steady.map { String(format: L("%d Mbps estables"), Int($0)) },
                 m?.latency.map { String(format: L("%d ms"), Int($0)) }]
             .compactMap { $0 }.joined(separator: " · ")
     }
 
     private func downloadDetail(_ code: String) -> String {
-        let m = tester.results[code]
+        let m = tester.basis[code]
         return [m?.multi.map { String(format: L("%d Mbps con varias conexiones"), Int($0)) },
                 m?.latency.map { String(format: L("%d ms"), Int($0)) }]
             .compactMap { $0 }.joined(separator: " · ")

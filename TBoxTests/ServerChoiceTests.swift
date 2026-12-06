@@ -41,6 +41,37 @@ final class ServerChoiceTests: XCTestCase {
         XCTAssertEqual(ServerChoice.forDownloading(results), "erth")
     }
 
+    private func test(_ hoursAgo: Double, closest: String = "latm", cellular: Bool = false,
+                      _ results: [String: ServerMeasure]) throws -> SavedServerTest {
+        let json = #"[{"region":"\#(closest.uppercased())","url":"https://x/1","closest":true}]"#
+        let servers = try JSONDecoder().decode([CDNServer].self, from: Data(json.utf8))
+        return SavedServerTest(date: Date().addingTimeInterval(-hoursAgo * 3600), cellular: cellular, bytesUsed: 0,
+                               servers: servers, results: results)
+    }
+
+    /// Dos pruebas del 06-dic: ERTH dio 153 y después 692 con una conexión. Con lo peor de ambas gana LATM, que fue parejo.
+    func testSeveralTestsUseTheWorstResult() throws {
+        let first = try test(2, ["latm": m(latency: 56, single: [553], multi: 586), "erth": m(latency: 11, single: [153], multi: 797)])
+        let second = try test(1, ["latm": m(latency: 56, single: [501], multi: 573), "erth": m(latency: 9, single: [692], multi: 852)])
+        XCTAssertEqual(ServerChoice.forWatching(second.results), "erth")
+        let basis = ServerChoice.combine([first, second])
+        XCTAssertEqual(basis["erth"]?.steady, 153)
+        XCTAssertEqual(basis["latm"]?.steady, 501)
+        XCTAssertEqual(basis["erth"]?.latency, 11)
+        XCTAssertEqual(ServerChoice.forWatching(basis), "latm")
+        XCTAssertEqual(ServerChoice.forDownloading(basis), "erth")
+    }
+
+    func testOnlyComparableTestsAreCombined() throws {
+        let old = try test(24 * 40, ["latm": m(single: [10])])
+        let away = try test(5, closest: "enam", ["latm": m(single: [20])])
+        let cell = try test(4, cellular: true, ["latm": m(single: [30])])
+        let a = try test(3, ["latm": m(single: [400])])
+        let b = try test(1, ["latm": m(single: [500])])
+        XCTAssertEqual(ServerChoice.comparable([old, away, cell, a, b]).count, 2)
+        XCTAssertEqual(ServerChoice.comparable([]).count, 0)
+    }
+
     func testWatchingNearTieGoesToLowerLatency() {
         let results = [
             "a": m(latency: 80, single: [500]),

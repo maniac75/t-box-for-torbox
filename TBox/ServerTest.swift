@@ -149,6 +149,9 @@ final class ServerTester: ObservableObject {
     /// Estado de cada servidor según la página de estado de TorBox (código → estado).
     @Published var cdnStatus: [String: StatusLevel] = [:]
 
+    /// Con qué se recomienda: lo peor de las últimas pruebas del mismo lugar, y cuántas son.
+    @Published private(set) var basis: [String: ServerMeasure] = [:]
+    @Published private(set) var basisCount = 0
     /// Aviso cuando una prueba se cortó porque la app pasó a segundo plano.
     @Published private(set) var interruptedNotice: String?
 
@@ -168,6 +171,18 @@ final class ServerTester: ObservableObject {
             testedAt = nil
             bytesUsed = 0
             phase = .idle
+        }
+        updateBasis()
+    }
+
+    private func updateBasis() {
+        let used = ServerChoice.comparable(ServerPrefs.history)
+        if used.isEmpty {
+            basis = results
+            basisCount = results.isEmpty ? 0 : 1
+        } else {
+            basis = ServerChoice.combine(used)
+            basisCount = used.count
         }
     }
 
@@ -192,7 +207,7 @@ final class ServerTester: ObservableObject {
 
     /// Los caídos o en mantención no se recomiendan, aunque la prueba diga que andan rápido.
     private var eligible: [String: ServerMeasure] {
-        results.filter { cdnStatus[$0.key] != .downtime && cdnStatus[$0.key] != .maintenance }
+        basis.filter { cdnStatus[$0.key] != .downtime && cdnStatus[$0.key] != .maintenance }
     }
 
     var running: Bool { phase == .quick || phase == .deep }
@@ -321,8 +336,10 @@ final class ServerTester: ObservableObject {
         let now = Date()
         testedAt = now
         ServerPrefs.lastTest = now
-        ServerPrefs.lastResult = SavedServerTest(date: now, cellular: cellular, bytesUsed: bytesUsed,
-                                                 servers: servers, results: results)
+        let saved = SavedServerTest(date: now, cellular: cellular, bytesUsed: bytesUsed, servers: servers, results: results)
+        ServerPrefs.lastResult = saved
+        ServerPrefs.history = ServerPrefs.history.filter { $0.date != saved.date } + [saved]
+        updateBasis()
         rememberHome()
         Diagnostics.log("CDN test (\(cellular ? "cellular" : "wifi")): \(servers.count) servers, current \(current ?? "?"), closest \(closest ?? "?"), streaming \(forWatching ?? "-"), download \(forDownloading ?? "-"), used \(Fmt.bytes(bytesUsed))")
     }

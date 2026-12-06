@@ -43,6 +43,15 @@ enum ServerPrefs {
         get { d.data(forKey: "cdn.lastResult").flatMap { try? JSONDecoder().decode(SavedServerTest.self, from: $0) } }
         set { d.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: "cdn.lastResult") }
     }
+    /// Las últimas pruebas completas (la más nueva al final), para recomendar con más de una.
+    static var history: [SavedServerTest] {
+        get {
+            if let data = d.data(forKey: "cdn.history"),
+               let list = try? JSONDecoder().decode([SavedServerTest].self, from: data) { return list }
+            return lastResult.map { [$0] } ?? []
+        }
+        set { d.set(try? JSONEncoder().encode(Array(newValue.suffix(ServerChoice.historyKeep))), forKey: "cdn.history") }
+    }
     static var lastTravelCheck: Date? {
         get { d.object(forKey: "cdn.lastTravelCheck") as? Date }
         set { d.set(newValue, forKey: "cdn.lastTravelCheck") }
@@ -54,14 +63,16 @@ extension ServerPrefs {
     static var diagnosticsLine: String {
         var line = "TorBox server: \(accountCDN ?? "unknown")"
         if let t = lastResult {
-            let watch = ServerChoice.forWatching(t.results), down = ServerChoice.forDownloading(t.results)
+            let used = ServerChoice.comparable(history)
+            let basis = ServerChoice.combine(used.isEmpty ? [t] : used)
+            let watch = ServerChoice.forWatching(basis), down = ServerChoice.forDownloading(basis)
             func describe(_ code: String?, multi: Bool) -> String {
-                guard let code, let m = t.results[code] else { return "-" }
+                guard let code, let m = basis[code] else { return "-" }
                 let speed = (multi ? m.multi : m.steady).map { "\(Int($0)) Mbps" } ?? "?"
                 let ms = m.latency.map { "\(Int($0)) ms" } ?? "?"
                 return "\(code) \(speed)/\(ms)"
             }
-            line += " · last test \(ISO8601DateFormatter().string(from: t.date)) (\(t.cellular ? "cellular" : "wifi"), \(t.bytesUsed / 1_000_000) MB): streaming \(describe(watch, multi: false)), download \(describe(down, multi: true))"
+            line += " · last test \(ISO8601DateFormatter().string(from: t.date)) (\(t.cellular ? "cellular" : "wifi"), \(t.bytesUsed / 1_000_000) MB), worst of \(max(used.count, 1)) test(s): streaming \(describe(watch, multi: false)), download \(describe(down, multi: true))"
         } else {
             line += " · no server test yet"
         }
@@ -163,6 +174,38 @@ enum ServerChoice {
     static let watchFloor: Double = 150
     /// Para streaming, servidores a menos de este margen del más rápido (con una conexión) cuentan como empate.
     static let watchTie: Double = 0.15
+    /// Cuántas pruebas se guardan, y cuántos días cuenta una prueba para recomendar.
+    static let historyKeep = 5
+    static let historyDays: Double = 30
+
+    /// Las pruebas que se pueden juntar con la más nueva: del mismo lugar (mismo servidor más cercano), con el mismo
+    /// tipo de conexión (wifi o datos) y de los últimos `historyDays` días. La más nueva va al final.
+    static func comparable(_ history: [SavedServerTest], now: Date = Date()) -> [SavedServerTest] {
+        guard let last = history.last else { return [] }
+        let place = last.servers.first(where: \.closest)?.region
+        return history.filter { t in
+            t.cellular == last.cellular
+                && t.servers.first(where: \.closest)?.region == place
+                && now.timeIntervalSince(t.date) <= historyDays * 86_400
+        }
+    }
+
+    /// Junta varias pruebas en una medición por servidor quedándose con lo peor de cada una: la velocidad estable más
+    /// baja, lo más bajo con varias conexiones y la latencia más alta. Así un buen momento no basta para recomendar.
+    static func combine(_ tests: [SavedServerTest]) -> [String: ServerMeasure] {
+        var out: [String: ServerMeasure] = [:]
+        for test in tests {
+            for (code, m) in test.results {
+                var c = out[code] ?? ServerMeasure()
+                if let s = m.steady { c.single.append(s) }
+                if let q = m.quick { c.quick = min(c.quick ?? q, q) }
+                if let multi = m.multi { c.multi = min(c.multi ?? multi, multi) }
+                if let l = m.latency { c.latency = max(c.latency ?? l, l) }
+                out[code] = c
+            }
+        }
+        return out
+    }
 
     /// Para streaming (Stremio, Infuse, VLC, el reproductor de T-Box): el que más rinde con una conexión. Si otros quedan
     /// a menos de `watchTie` de ese, el de menor latencia entre ellos. La latencia sola engaña: en redes como Cloudflare o
