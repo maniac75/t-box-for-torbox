@@ -337,8 +337,10 @@ final class ServerTester: ObservableObject {
         testedAt = now
         ServerPrefs.lastTest = now
         let saved = SavedServerTest(date: now, cellular: cellular, bytesUsed: bytesUsed, servers: servers, results: results)
-        ServerPrefs.lastResult = saved
+        // Primero el historial: si aún no existe, parte con la prueba guardada anterior, que se perdería al
+        // reemplazar lastResult antes.
         ServerPrefs.history = ServerPrefs.history.filter { $0.date != saved.date } + [saved]
+        ServerPrefs.lastResult = saved
         updateBasis()
         rememberHome()
         Diagnostics.log("CDN test (\(cellular ? "cellular" : "wifi")): \(servers.count) servers, current \(current ?? "?"), closest \(closest ?? "?"), streaming \(forWatching ?? "-"), download \(forDownloading ?? "-"), used \(Fmt.bytes(bytesUsed))")
