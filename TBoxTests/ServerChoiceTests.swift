@@ -8,12 +8,16 @@ final class ServerChoiceTests: XCTestCase {
     /// El caso real (05-dic): WNAM gana con varias conexiones, LATM con una y con menos latencia.
     func testWatchAndDownloadCanDiffer() {
         let results = [
-            "latm": m(latency: 59, single: [459, 470], multi: 541),
+            "latm": m(latency: 59, single: [459, 470], multi: 500),
             "wnam": m(latency: 209, single: [294, 300], multi: 597),
             "snam": m(latency: 566, single: [189], multi: 162)
         ]
         XCTAssertEqual(ServerChoice.forWatching(results), "latm")
         XCTAssertEqual(ServerChoice.forDownloading(results), "wnam")
+        // A menos de 10 % de diferencia con varias conexiones gana el de menor latencia.
+        var tie = results
+        tie["latm"] = m(latency: 59, single: [459, 470], multi: 541)
+        XCTAssertEqual(ServerChoice.forDownloading(tie), "latm")
     }
 
     func testWatchingPrefersLowLatencyOverRawSpeedOnceFastEnough() {
