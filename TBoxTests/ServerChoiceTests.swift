@@ -20,12 +20,33 @@ final class ServerChoiceTests: XCTestCase {
         XCTAssertEqual(ServerChoice.forDownloading(tie), "latm")
     }
 
-    func testWatchingPrefersLowLatencyOverRawSpeedOnceFastEnough() {
+    func testWatchingPrefersSpeedOverLatency() {
         let results = [
             "near": m(latency: 40, single: [200, 210]),
             "far": m(latency: 200, single: [600, 620])
         ]
-        XCTAssertEqual(ServerChoice.forWatching(results), "near")
+        XCTAssertEqual(ServerChoice.forWatching(results), "far")
+    }
+
+    /// La prueba real del 06-dic: la latencia de Cloudflare (ERTH) engaña; LATM rinde más del triple.
+    func testRealTestOfDecember6() {
+        let results = [
+            "latm": m(latency: 56, single: [553], multi: 586),
+            "hare": m(latency: 61, single: [492], multi: 602),
+            "erth": m(latency: 11, single: [153], multi: 797),
+            "wnam": m(latency: 171, single: [167]),
+            "japn": m(latency: 323, single: [0])
+        ]
+        XCTAssertEqual(ServerChoice.forWatching(results), "latm")
+        XCTAssertEqual(ServerChoice.forDownloading(results), "erth")
+    }
+
+    func testWatchingNearTieGoesToLowerLatency() {
+        let results = [
+            "a": m(latency: 80, single: [500]),
+            "b": m(latency: 20, single: [450])   // menos de un 15 % más lento
+        ]
+        XCTAssertEqual(ServerChoice.forWatching(results), "b")
     }
 
     func testWatchingPicksTheSteadierWhenLatencyIsSimilar() {

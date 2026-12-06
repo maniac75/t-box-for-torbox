@@ -161,32 +161,29 @@ struct ServerMeasure: Codable, Equatable {
 enum ServerChoice {
     /// Velocidad estable mínima para ver un 4K pesado sin cortes, con margen (un remux ronda 50–80 Mbps y tiene peaks).
     static let watchFloor: Double = 150
-    /// Diferencia de latencia que no se nota al partir o adelantar un video.
-    static let latencySlack: Double = 30
+    /// Para streaming, servidores a menos de este margen del más rápido (con una conexión) cuentan como empate.
+    static let watchTie: Double = 0.15
 
-    /// Para ver (Stremio, Infuse, VLC, el reproductor de T-Box): entre los que superan `watchFloor` con una conexión,
-    /// el de menor latencia; si otro está a menos de `latencySlack` ms, gana el más estable. Si ninguno llega al piso,
-    /// el de mejor velocidad estable.
+    /// Para streaming (Stremio, Infuse, VLC, el reproductor de T-Box): el que más rinde con una conexión. Si otros quedan
+    /// a menos de `watchTie` de ese, el de menor latencia entre ellos. La latencia sola engaña: en redes como Cloudflare o
+    /// Bunny se mide hasta el nodo más cercano de esa red, no hasta el que entrega el archivo (prueba real del 06-dic:
+    /// ERTH 153 Mbps y 11 ms contra LATM 553 Mbps y 56 ms).
     static func forWatching(_ results: [String: ServerMeasure]) -> String? {
-        let measured = results.filter { $0.value.steady != nil }
-        guard !measured.isEmpty else { return nil }
-        let fast = measured.filter { ($0.value.steady ?? 0) >= watchFloor }
-        guard !fast.isEmpty else {
-            return measured.max { ($0.value.steady ?? 0) < ($1.value.steady ?? 0) }?.key
-        }
-        let bestLatency = fast.compactMap { $0.value.latency }.min() ?? .infinity
-        let near = fast.filter { ($0.value.latency ?? .infinity) <= bestLatency + latencySlack }
-        let pool = near.isEmpty ? fast : near
-        return pool.max { a, b in
+        let measured = results.filter { ($0.value.steady ?? 0) >= 1 }
+        guard let top = measured.values.compactMap(\.steady).max() else { return nil }
+        let near = measured.filter { ($0.value.steady ?? 0) >= top * (1 - watchTie) }
+        return near.min { a, b in
+            let la = a.value.latency ?? .infinity, lb = b.value.latency ?? .infinity
+            if la != lb { return la < lb }
             let sa = a.value.steady ?? 0, sb = b.value.steady ?? 0
-            if sa != sb { return sa < sb }
-            return a.key > b.key
+            if sa != sb { return sa > sb }
+            return a.key < b.key
         }?.key
     }
 
     /// Para descargar: el que más rinde con varias conexiones. Si dos quedan a menos de un 10 %, el de menor latencia.
     static func forDownloading(_ results: [String: ServerMeasure]) -> String? {
-        let measured = results.filter { $0.value.multi != nil }
+        let measured = results.filter { ($0.value.multi ?? 0) >= 1 }
         guard let top = measured.values.compactMap { $0.multi }.max(), top > 0 else { return nil }
         let near = measured.filter { ($0.value.multi ?? 0) >= top * 0.9 }
         return near.min { a, b in

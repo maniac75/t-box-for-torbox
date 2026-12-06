@@ -741,12 +741,12 @@
         }
       }
     },
-    "Avisa solo si la página de estado de TorBox marca como caída la API, los torrents, las descargas web o el servidor de tu cuenta, y otra vez cuando vuelve. Depende de cuándo iOS deje revisar, así que puede llegar con atraso. Para enterarte al instante, suscríbete en la página de estado (toca «Subscribe»).": {
+    "Avisa solo si la página de estado de TorBox marca como caída la API, los torrents, las descargas web o el servidor de tu cuenta, y otra vez cuando vuelve. Depende de cuándo iOS deje revisar, así que puede llegar con atraso. Para enterarte al instante, suscríbete en la página de estado (toca «Get updates»).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only alerts when TorBox's status page marks the API, torrents, web downloads or your account's server as down, and again when it's back. It depends on when iOS lets the app check, so it can arrive late. To know right away, subscribe on the status page (tap \"Subscribe\")."
+            "value": "Only alerts when TorBox's status page marks the API, torrents, web downloads or your account's server as down, and again when it's back. It depends on when iOS lets the app check, so it can arrive late. To know right away, subscribe on the status page (tap \"Get updates\")."
           }
         }
       }
@@ -1211,22 +1211,22 @@
         }
       }
     },
+    "Con datos móviles · usó %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On mobile data · used %@"
+          }
+        }
+      }
+    },
     "Con problemas": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Having issues"
-          }
-        }
-      }
-    },
-    "Con problemas o en mantención": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Having issues or under maintenance"
           }
         }
       }
@@ -2011,16 +2011,6 @@
         }
       }
     },
-    "En la página toca «Subscribe» y elige «Subscribe to specific components»: API, Public torrents, Private torrents, Web Downloads API y tu servidor (por ejemplo LATM CDN). TorBox te avisa por correo apenas pasa algo, sin depender de esta app.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On the page, tap \"Subscribe\" and choose \"Subscribe to specific components\": API, Public torrents, Private torrents, Web Downloads API and your server (for example LATM CDN). TorBox emails you as soon as something happens, without relying on this app."
-          }
-        }
-      }
-    },
     "En la última prueba: %d Mbps con una conexión.": {
       "localizations": {
         "en": {
@@ -2077,6 +2067,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "In use"
+          }
+        }
+      }
+    },
+    "En wifi · usó %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On Wi-Fi · used %@"
           }
         }
       }
@@ -2307,16 +2307,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "TorBox status"
-          }
-        }
-      }
-    },
-    "Estado del servicio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service status"
           }
         }
       }
@@ -2581,16 +2571,6 @@
         }
       }
     },
-    "Incidentes recientes": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recent incidents"
-          }
-        }
-      }
-    },
     "Iniciando…": {
       "localizations": {
         "en": {
@@ -2647,16 +2627,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buy me a coffee"
-          }
-        }
-      }
-    },
-    "Las barras son los últimos 90 días: verde funcionó, naranjo con problemas, rojo caído, azul mantención.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The bars are the last 90 days: green worked, orange had issues, red was down, blue was maintenance."
           }
         }
       }
@@ -3631,12 +3601,12 @@
         }
       }
     },
-    "Prueba los servidores de TorBox desde el iPhone, en Cuenta › Servidor de TorBox.": {
+    "Prueba los servidores de TorBox desde el iPhone, en Cuenta › Servidor y estado de TorBox.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test TorBox's servers from your iPhone, in Account › TorBox server."
+            "value": "Test TorBox's servers from your iPhone, in Account › TorBox server and status."
           }
         }
       }
@@ -3717,16 +3687,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume all"
-          }
-        }
-      }
-    },
-    "Recibir avisos al instante": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get instant alerts"
           }
         }
       }
@@ -3981,32 +3941,12 @@
         }
       }
     },
-    "Según la página de estado de TorBox. Solo cuenta lo que usa la app y el servidor de tu cuenta; el resto aparece abajo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From TorBox's status page. Only what the app uses and your account's server count; everything else is below."
-          }
-        }
-      }
-    },
     "Seleccionar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Select"
-          }
-        }
-      }
-    },
-    "Servidor de TorBox": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox server"
           }
         }
       }
@@ -4027,6 +3967,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "News server"
+          }
+        }
+      }
+    },
+    "Servidor y estado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server and status"
+          }
+        }
+      }
+    },
+    "Servidor y estado de TorBox": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox server and status"
           }
         }
       }
@@ -4177,6 +4137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi-Fi only: without Wi-Fi, downloads wait until it's back."
+          }
+        }
+      }
+    },
+    "Solo cuenta lo que usa la app y el servidor de tu cuenta. Para recibir avisos por correo, en la página toca «Get updates» y marca API, Database, Public torrents, Private torrents, Web Downloads API y tu servidor (por ejemplo LATM CDN). Si no ves el botón «Subscribe», baja el zoom de Safari.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only what the app uses and your account's server count. To get email alerts, tap \"Get updates\" on the page and check API, Database, Public torrents, Private torrents, Web Downloads API and your server (for example LATM CDN). If you can't see the \"Subscribe\" button, zoom out in Safari."
           }
         }
       }
@@ -4541,26 +4511,6 @@
         }
       }
     },
-    "Todos los servicios": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All services"
-          }
-        }
-      }
-    },
-    "Todos los servicios, incluidos los que funcionan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All services, including the ones working"
-          }
-        }
-      }
-    },
     "Todos los servidores": {
       "localizations": {
         "en": {
@@ -4881,16 +4831,6 @@
         }
       }
     },
-    "Tu servidor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your server"
-          }
-        }
-      }
-    },
     "Títulos limpios en la biblioteca": {
       "localizations": {
         "en": {
@@ -4927,6 +4867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "About 15 seconds, only your account's server. Useful when something is slow."
+          }
+        }
+      }
+    },
+    "Unos 15 segundos, solo el servidor de tu cuenta. Útil cuando algo anda lento. Usa hasta unos 250 MB con wifi y unos 60 MB con datos móviles.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About 15 seconds, only your account's server. Useful when something is slow. Uses up to about 250 MB on Wi-Fi and about 60 MB on mobile data."
           }
         }
       }

@@ -143,7 +143,7 @@ struct WelcomeView: View {
                     .foregroundStyle(Brand.mint)
                 Text("El servidor que más te rinde").font(.system(size: 32, weight: .bold))
                 newRow(icon: "speedometer",
-                       text: "Prueba los servidores de TorBox desde el iPhone, en Cuenta › Servidor de TorBox.")
+                       text: "Prueba los servidores de TorBox desde el iPhone, en Cuenta › Servidor y estado de TorBox.")
                 newRow(icon: "play.tv",
                        text: "Te recomienda el mejor para streaming en Stremio, Infuse o VLC, y el mejor para descargar.")
                 newRow(icon: "airplane",

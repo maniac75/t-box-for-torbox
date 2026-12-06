@@ -142,6 +142,9 @@ final class ServerTester: ObservableObject {
     @Published private(set) var bytesUsed: Int64 = 0
     /// Revisión rápida del servidor de la cuenta ("Revisar solo LATM").
     @Published private(set) var currentCheck: ServerMeasure?
+    /// Datos que usó esa revisión y si fue con datos móviles.
+    @Published private(set) var currentCheckBytes: Int64 = 0
+    @Published private(set) var currentCheckCellular = false
     @Published private(set) var checkingCurrent = false
     /// Estado de cada servidor según la página de estado de TorBox (código → estado).
     @Published var cdnStatus: [String: StatusLevel] = [:]
@@ -195,8 +198,9 @@ final class ServerTester: ObservableObject {
         }
     }
 
-    func loadStatus() async {
-        guard let page = await StatusPage.fetch() else { return }
+    /// Toma de la página de estado el estado de cada servidor (la página la carga `ServiceStatusModel`).
+    func useStatus(_ page: StatusPage?) {
+        guard let page else { return }
         var map: [String: StatusLevel] = [:]
         for r in page.resources { if let code = r.cdnCode { map[code] = r.status } }
         cdnStatus = map
@@ -313,14 +317,16 @@ final class ServerTester: ObservableObject {
             m.latency = await SpeedProbe.latency(server.url)
             if Task.isCancelled { return }
             let single = await SpeedProbe.throughput(url, connections: 1, seconds: onCell ? 3 : 5,
-                                                     cap: onCell ? 30_000_000 : 150_000_000)
+                                                     cap: onCell ? 30_000_000 : 100_000_000)
             if let v = single.mbps { m.single.append(v) }
             if Task.isCancelled { return }
             let multi = await SpeedProbe.throughput(url, connections: onCell ? 3 : 4, seconds: onCell ? 3 : 4,
-                                                    cap: onCell ? 30_000_000 : 200_000_000)
+                                                    cap: onCell ? 30_000_000 : 150_000_000)
             m.multi = multi.mbps
             if Task.isCancelled { return }
             currentCheck = m
+            currentCheckBytes = single.bytes + multi.bytes
+            currentCheckCellular = onCell
             Diagnostics.log("CDN check \(code): \(m.steady.map { Int($0) } ?? 0) Mbps single, \(m.multi.map { Int($0) } ?? 0) multi, \(m.latency.map { Int($0) } ?? 0) ms, used \(Fmt.bytes(single.bytes + multi.bytes))")
         }
     }
@@ -340,7 +346,10 @@ final class ServerTester: ObservableObject {
         try await api.setCDN(code)
         let previous = current
         current = code
-        ServerPrefs.accountCDN = code
+        currentCheck = nil
+        // Lo que quedó guardado en TorBox, no lo que se mandó.
+        if let saved = try? await api.cdnSelection() { current = saved }
+        ServerPrefs.accountCDN = current
         Diagnostics.log("CDN set to \(code) (was \(previous ?? "?"))")
         let away = closest.flatMap { now in ServerPrefs.homeClosest.map { $0 != now } } ?? false
         if away {

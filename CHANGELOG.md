@@ -5,11 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 ## [0.8.0] - 2026-12-06
 
 ### Added
-- TorBox server (Account › TorBox server): test every server from the iPhone, with one connection and with several, and switch the account's server with one tap.
+- TorBox server and status (Account): test every server from the iPhone, with one connection and with several, and switch the account's server with one tap.
 - Two recommendations: for streaming (Stremio, Infuse, VLC) and for downloading.
 - The last server test is saved, with the data it used, and you can check only your account's server.
 - Travel hint: suggests testing again when TorBox places you somewhere else, and offers the home server when you're back.
-- TorBox status in Account, with the full status page: services, 90-day history and incidents.
+- TorBox status on the same screen: only what the app uses and your server, and open incidents that affect you.
 - The library says when a loading error matches a TorBox outage.
 - Optional outage alerts when TorBox reports the API, torrents, web downloads or your server as down.
 

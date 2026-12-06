@@ -13,11 +13,16 @@ struct SettingsView: View {
     @State private var travel: TravelHint = .none
     @State private var openServer = false
     @StateObject private var status = ServiceStatusModel()
+    @State private var serverCode: String? = ServerPrefs.accountCDN
 
     var body: some View {
         NavigationStack {
             Form {
-                Section { StatusLine(model: status) }
+                Section {
+                    NavigationLink { ServerView(status: status) } label: {
+                        TorBoxRow(model: status, server: serverCode)
+                    }
+                }
                 TravelHintCard(hint: $travel) { openServer = true }
                 if updates.updateAvailable, updates.latestVersion != nil {
                     let v = updates.latestLabel
@@ -95,9 +100,6 @@ struct SettingsView: View {
                     NavigationLink { NotificationSettingsView() } label: {
                         Label("Avisos", systemImage: "bell")
                     }
-                    NavigationLink { ServerView() } label: {
-                        Label("Servidor de TorBox", systemImage: "globe.americas")
-                    }
                 } header: {
                     Text("Ajustes")
                 }
@@ -150,10 +152,11 @@ struct SettingsView: View {
                 if state.user == nil { await state.refresh() }
                 if state.referral == nil { await state.loadReferral() }
                 travel = await ServerTester.travelHint(state.api)
-                if let cdn = try? await state.api.cdnSelection() { ServerPrefs.accountCDN = cdn }
+                if let cdn = try? await state.api.cdnSelection() { ServerPrefs.accountCDN = cdn; serverCode = cdn }
                 await status.refresh()
             }
-            .navigationDestination(isPresented: $openServer) { ServerView() }
+            .onAppear { serverCode = ServerPrefs.accountCDN }
+            .navigationDestination(isPresented: $openServer) { ServerView(status: status) }
             .confirmationDialog("¿Copiar tu API key?", isPresented: $confirmCopyKey, titleVisibility: .visible) {
                 Button("Copiar") {
                     UIPasteboard.general.setItems([[UTType.plainText.identifier: state.currentAPIKey ?? ""]],
@@ -352,7 +355,7 @@ struct NotificationSettingsView: View {
             } header: {
                 Text("Caídas de TorBox")
             } footer: {
-                Text("Avisa solo si la página de estado de TorBox marca como caída la API, los torrents, las descargas web o el servidor de tu cuenta, y otra vez cuando vuelve. Depende de cuándo iOS deje revisar, así que puede llegar con atraso. Para enterarte al instante, suscríbete en la página de estado (toca «Subscribe»).")
+                Text("Avisa solo si la página de estado de TorBox marca como caída la API, los torrents, las descargas web o el servidor de tu cuenta, y otra vez cuando vuelve. Depende de cuándo iOS deje revisar, así que puede llegar con atraso. Para enterarte al instante, suscríbete en la página de estado (toca «Get updates»).")
             }
 
             Section {

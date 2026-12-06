@@ -211,11 +211,7 @@ struct ServiceSummary: Equatable {
     /// - Parameter accountCDN: el servidor de la cuenta ("latm"); con "auto" o nil no se mira ningún servidor.
     static func make(_ page: StatusPage?, accountCDN: String?) -> ServiceSummary {
         guard let page else { return ServiceSummary(level: .unknown, affected: []) }
-        let relevant = page.resources.filter { r in
-            guard let section = page.section(of: r) else { return true }
-            if section.name == "CDN" { return r.cdnCode != nil && r.cdnCode == accountCDN }
-            return !ignoredSections.contains(section.name)
-        }
+        let relevant = Self.relevant(page, accountCDN: accountCDN)
         .filter { $0.status != .notMonitored && $0.status != .unknown }
         .sorted { $0.status.severity > $1.status.severity }
 
@@ -228,6 +224,21 @@ struct ServiceSummary: Equatable {
         let maintenance = relevant.filter { $0.status == .maintenance }
         if !maintenance.isEmpty { return ServiceSummary(level: .maintenance, affected: maintenance.map(\.displayName)) }
         return ServiceSummary(level: .ok, affected: [])
+    }
+
+    /// Lo que cuenta para quien usa la app: todo menos los servidores de otras regiones y las integraciones de nube.
+    static func relevant(_ page: StatusPage, accountCDN: String?) -> [StatusPage.Resource] {
+        page.resources.filter { r in
+            guard let section = page.section(of: r) else { return true }
+            if section.name == "CDN" { return r.cdnCode != nil && r.cdnCode == accountCDN }
+            return !ignoredSections.contains(section.name)
+        }
+    }
+
+    /// Incidentes y mantenciones abiertos que tocan algo de lo que cuenta.
+    static func openReports(_ page: StatusPage, accountCDN: String?) -> [StatusPage.Report] {
+        let ids = Set(relevant(page, accountCDN: accountCDN).map(\.id))
+        return page.reports.filter { !$0.resolved && !Set($0.affected).isDisjoint(with: ids) }
     }
 
     var text: String {

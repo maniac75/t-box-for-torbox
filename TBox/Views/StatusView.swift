@@ -57,160 +57,80 @@ struct StatusDot: View {
     }
 }
 
-/// La línea de Cuenta: un punto de color y una frase. Al tocarla, el detalle.
-struct StatusLine: View {
+/// La fila de Cuenta que lleva a Servidor y estado de TorBox: el servidor de la cuenta y una frase con el estado.
+struct TorBoxRow: View {
+    @ObservedObject var model: ServiceStatusModel
+    let server: String?
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "globe.americas").foregroundStyle(Brand.accent).frame(width: 28)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Servidor y estado de TorBox")
+                HStack(spacing: 6) {
+                    if model.loaded {
+                        StatusDot(color: model.summary.level.color)
+                    } else {
+                        ProgressView().controlSize(.mini)
+                    }
+                    Text(verbatim: line).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                }
+            }
+        }
+    }
+
+    private var line: String {
+        let status = model.loaded ? model.summary.text : L("Revisando el estado de TorBox…")
+        guard let server, server != CDNServer.autoCode else { return status }
+        return server.uppercased() + " · " + status
+    }
+}
+
+/// Arriba de Servidor y estado de TorBox: el resumen, los incidentes abiertos que te tocan y la página de estado.
+/// Los servidores de otras regiones y el historial no se muestran: están en la página web.
+struct StatusSection: View {
     @ObservedObject var model: ServiceStatusModel
 
     var body: some View {
-        NavigationLink { StatusView(model: model) } label: {
+        Section {
             HStack(spacing: 10) {
                 if model.loaded {
                     StatusDot(color: model.summary.level.color)
                 } else {
                     ProgressView().controlSize(.small)
                 }
-                Text(verbatim: model.loaded ? model.summary.text : L("Revisando el estado de TorBox…"))
-                    .lineLimit(2)
-            }
-        }
-    }
-}
-
-/// Todo lo de status.torbox.app, dentro de la app.
-struct StatusView: View {
-    @ObservedObject var model: ServiceStatusModel
-    @State private var showAllOK = false
-
-    var body: some View {
-        List {
-            Section {
-                HStack(spacing: 10) {
-                    StatusDot(color: model.summary.level.color)
-                    Text(verbatim: model.summary.text).font(.headline)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: model.loaded ? model.summary.text : L("Revisando el estado de TorBox…"))
+                        .font(.headline)
+                    if let at = model.checkedAt {
+                        Text(String(format: L("Revisado %@"), at.formatted(date: .omitted, time: .shortened)))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                 }
-                if let at = model.checkedAt {
-                    Text(String(format: L("Revisado %@"), at.formatted(date: .omitted, time: .shortened)))
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-            } footer: {
-                Text("Según la página de estado de TorBox. Solo cuenta lo que usa la app y el servidor de tu cuenta; el resto aparece abajo.")
             }
-
             if let page = model.page {
-                let open = page.reports.filter { !$0.resolved }
-                if !open.isEmpty {
-                    Section("En curso") {
-                        ForEach(open) { report in reportLink(report, page: page) }
-                    }
-                }
-
-                let problems = page.resources.filter { $0.status.severity >= StatusLevel.maintenance.severity }
-                if !problems.isEmpty {
-                    Section("Con problemas o en mantención") {
-                        ForEach(problems.sorted { $0.status.severity > $1.status.severity }) { r in
-                            resourceRow(r, page: page)
+                ForEach(ServiceSummary.openReports(page, accountCDN: ServerPrefs.accountCDN)) { report in
+                    NavigationLink { ReportView(report: report, page: page) } label: {
+                        Label {
+                            Text(verbatim: report.title).lineLimit(2)
+                        } icon: {
+                            Image(systemName: report.isMaintenance ? "wrench.and.screwdriver" : "exclamationmark.triangle")
+                                .foregroundStyle(report.isMaintenance ? Color.blue : Color.orange)
                         }
-                    }
-                }
-
-                Section {
-                    DisclosureGroup(isExpanded: $showAllOK) {
-                        ForEach(page.sections) { section in
-                            Text(verbatim: section.displayName).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                                .padding(.top, 6)
-                            ForEach(section.resources) { r in resourceRow(r, page: page) }
-                        }
-                    } label: {
-                        Text(problems.isEmpty ? L("Todos los servicios") : L("Todos los servicios, incluidos los que funcionan"))
-                    }
-                } footer: {
-                    Text("Las barras son los últimos 90 días: verde funcionó, naranjo con problemas, rojo caído, azul mantención.")
-                }
-
-                let recent = page.reports.filter(\.resolved).prefix(10)
-                if !recent.isEmpty {
-                    Section("Incidentes recientes") {
-                        ForEach(Array(recent)) { report in reportLink(report, page: page) }
                     }
                 }
             } else if model.loaded {
-                Section {
-                    Text("No se pudo leer la página de estado. Puede que TorBox la haya cambiado o que no haya conexión.")
-                        .foregroundStyle(.secondary)
-                }
+                Text("No se pudo leer la página de estado. Puede que TorBox la haya cambiado o que no haya conexión.")
+                    .font(.footnote).foregroundStyle(.secondary)
             }
-
-            Section {
-                Link(destination: StatusPage.pageURL) {
-                    Label("Recibir avisos al instante", systemImage: "bell.badge")
-                }
-                Link(destination: StatusPage.pageURL) {
-                    Label("Abrir página de estado", systemImage: "safari")
-                }
-            } footer: {
-                Text("En la página toca «Subscribe» y elige «Subscribe to specific components»: API, Public torrents, Private torrents, Web Downloads API y tu servidor (por ejemplo LATM CDN). TorBox te avisa por correo apenas pasa algo, sin depender de esta app.")
+            Link(destination: StatusPage.pageURL) {
+                Label("Abrir página de estado", systemImage: "safari")
             }
+        } header: {
+            Text("Estado de TorBox")
+        } footer: {
+            Text("Solo cuenta lo que usa la app y el servidor de tu cuenta. Para recibir avisos por correo, en la página toca «Get updates» y marca API, Database, Public torrents, Private torrents, Web Downloads API y tu servidor (por ejemplo LATM CDN). Si no ves el botón «Subscribe», baja el zoom de Safari.")
         }
-        .navigationTitle("Estado del servicio")
-        .navigationBarTitleDisplayMode(.inline)
-        .refreshable { await model.refresh(force: true) }
-        .task { await model.refresh() }
-    }
-
-    private func resourceRow(_ r: StatusPage.Resource, page: StatusPage) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            HStack(spacing: 8) {
-                StatusDot(level: r.status)
-                Text(verbatim: r.displayName)
-                if let code = r.cdnCode, code == ServerPrefs.accountCDN {
-                    Text("Tu servidor").font(.caption2.weight(.semibold))
-                        .padding(.horizontal, 5).padding(.vertical, 1)
-                        .background(Color.secondary.opacity(0.15), in: Capsule())
-                }
-                Spacer()
-                Text(verbatim: r.status.label).font(.caption).foregroundStyle(r.status.color)
-            }
-            HStack(spacing: 8) {
-                HistoryStrip(days: r.history)
-                if let a = r.availability {
-                    Text(verbatim: (a * 100).formatted(.number.precision(.fractionLength(2))) + " %")
-                        .font(.caption2).foregroundStyle(.secondary).monospacedDigit()
-                }
-            }
-        }
-        .padding(.vertical, 2)
-    }
-
-    private func reportLink(_ report: StatusPage.Report, page: StatusPage) -> some View {
-        NavigationLink { ReportView(report: report, page: page) } label: {
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
-                    Image(systemName: report.isMaintenance ? "wrench.and.screwdriver" : "exclamationmark.triangle")
-                        .foregroundStyle(report.resolved ? Color.secondary : (report.isMaintenance ? Color.blue : Color.orange))
-                    Text(verbatim: report.title).lineLimit(2)
-                }
-                if let start = report.startsAt {
-                    Text(verbatim: start.formatted(date: .abbreviated, time: .shortened))
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-            }
-        }
-    }
-}
-
-/// Las barritas de 90 días de la página de estado.
-struct HistoryStrip: View {
-    let days: [StatusPage.Day]
-
-    var body: some View {
-        HStack(spacing: 1) {
-            ForEach(Array(days.suffix(90).enumerated()), id: \.offset) { _, day in
-                RoundedRectangle(cornerRadius: 0.5)
-                    .fill(day.status.color.opacity(day.status == .operational ? 0.55 : 1))
-                    .frame(width: 2, height: 12)
-            }
-        }
-        .accessibilityHidden(true)
     }
 }
 

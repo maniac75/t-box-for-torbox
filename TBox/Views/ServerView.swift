@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// Cuenta › Servidor de TorBox: cuál usa la cuenta, prueba de todos desde el iPhone y recomendaciones.
+/// Cuenta › Servidor y estado de TorBox: el estado del servicio, cuál servidor usa la cuenta, prueba de todos desde
+/// el iPhone y recomendaciones.
 struct ServerView: View {
     @EnvironmentObject private var state: AppState
+    @ObservedObject var status: ServiceStatusModel
     @StateObject private var tester = ServerTester()
     @State private var confirmCellular = false
     @State private var pending: String?
@@ -11,10 +13,15 @@ struct ServerView: View {
 
     var body: some View {
         Form {
+            StatusSection(model: status)
+
             Section {
                 LabeledContent(L("Servidor de la cuenta")) {
                     if let current = tester.current {
-                        Text(verbatim: CDNServer.displayName(current))
+                        HStack(spacing: 6) {
+                            if let level = tester.cdnStatus[current] { StatusDot(level: level) }
+                            Text(verbatim: CDNServer.displayName(current))
+                        }
                     } else {
                         ProgressView()
                     }
@@ -66,13 +73,16 @@ struct ServerView: View {
                     }
                     if let m = tester.currentCheck {
                         Text(verbatim: measureLine(m)).font(.footnote).monospacedDigit()
+                        Text(String(format: L(tester.currentCheckCellular ? "Con datos móviles · usó %@" : "En wifi · usó %@"),
+                                    Fmt.bytes(tester.currentCheckBytes)))
+                            .font(.footnote).foregroundStyle(.secondary)
                         if let before = tester.results[code]?.steady, let now = m.steady {
                             Text(String(format: L("En la última prueba: %d Mbps con una conexión."), Int(before)))
                                 .font(.footnote).foregroundStyle(now < before * 0.6 ? .orange : .secondary)
                         }
                     }
                 } footer: {
-                    Text("Unos 15 segundos, solo el servidor de tu cuenta. Útil cuando algo anda lento.")
+                    Text("Unos 15 segundos, solo el servidor de tu cuenta. Útil cuando algo anda lento. Usa hasta unos 250 MB con wifi y unos 60 MB con datos móviles.")
                 }
             }
 
@@ -85,12 +95,17 @@ struct ServerView: View {
                 Label(failure, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote)
             }
         }
-        .navigationTitle("Servidor de TorBox")
+        .navigationTitle("Servidor y estado")
         .navigationBarTitleDisplayMode(.inline)
         .task {
             async let a: Void = tester.loadCurrent(state.api)
-            async let b: Void = tester.loadStatus()
+            async let b: Void = status.refresh()
             _ = await (a, b)
+            tester.useStatus(status.page)
+        }
+        .refreshable {
+            await status.refresh(force: true)
+            tester.useStatus(status.page)
         }
         .onDisappear { tester.stop() }
         .confirmationDialog("Estás con datos móviles", isPresented: $confirmCellular, titleVisibility: .visible) {
@@ -235,7 +250,7 @@ struct ServerView: View {
     private func measureLine(_ m: ServerMeasure?) -> String {
         guard let m else { return L("Sin medir") }
         var parts: [String] = []
-        if let s = m.steady { parts.append(String(format: L("1 conexión (streaming): %d Mbps"), Int(s))) } else { parts.append(L("No respondió")) }
+        if let s = m.steady, s >= 1 { parts.append(String(format: L("1 conexión (streaming): %d Mbps"), Int(s))) } else { parts.append(L("No respondió")) }
         if let multi = m.multi { parts.append(String(format: L("varias (descarga): %d Mbps"), Int(multi))) }
         if let l = m.latency { parts.append(String(format: L("%d ms"), Int(l))) }
         return parts.joined(separator: " · ")

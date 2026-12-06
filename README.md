@@ -91,15 +91,13 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Notifications** when a download to iPhone finishes or something is ready in TorBox. **Test notification** button in Account › Alerts.
 - Optional: **instant alerts with [ntfy](https://ntfy.sh)** (experimental), set up with one tap.
 
-### TorBox server
-- **Test TorBox's servers from your iPhone** (Account › TorBox server): each one with a single connection, like a player, and with several at once, like a download.
-- Two recommendations: **for streaming** (Stremio, Infuse, VLC: steady speed and low latency) and **for downloading** (fastest with several connections). Switch your account's server with one tap.
+### TorBox server and status
+- **Test TorBox's servers from your iPhone** (Account › TorBox server and status): each one with a single connection, like a player, and with several at once, like a download.
+- Two recommendations: **for streaming** (Stremio, Infuse, VLC: fastest with one connection; latency only breaks near ties) and **for downloading** (fastest with several connections). Switch your account's server with one tap.
 - The last test is saved, with how much data it used. **Check only your server** in about 15 seconds when something feels slow.
 - **Travel hint**: if TorBox places you somewhere else, it suggests testing again, and when you're back it offers your home server.
 
-### TorBox status
-- **Is TorBox down?** Account shows a one-line summary from [TorBox's status page](https://status.torbox.app), counting only what the app uses and your account's server.
-- Tap it for the full page: every service, 90-day history, incidents and maintenance with their updates.
+- **Is TorBox down?** The same screen (and its row in Account) shows a summary from [TorBox's status page](https://status.torbox.app), counting only what the app uses and your account's server, plus any open incident that affects you.
 - If the library fails to load while TorBox reports problems, it tells you it's not your internet.
 - Optional **outage alerts** (Account › Alerts): a notification when TorBox reports the API, torrents, web downloads or your server as down, and when it's back.
 

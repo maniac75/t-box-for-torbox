@@ -86,15 +86,13 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Notificaciones** cuando termina una descarga al iPhone o algo queda listo en TorBox. Botón **Probar notificación** en Cuenta › Avisos.
 - Opcional: **avisos instantáneos con [ntfy](https://ntfy.sh)** (experimental), configurados con un toque.
 
-### Servidor de TorBox
-- **Prueba los servidores de TorBox desde el iPhone** (Cuenta › Servidor de TorBox): cada uno con una conexión, como un reproductor, y con varias a la vez, como una descarga.
-- Dos recomendaciones: **para streaming** (Stremio, Infuse, VLC: velocidad estable y poca latencia) y **para descargar** (el más rápido con varias conexiones). Cambia el servidor de tu cuenta con un toque.
+### Servidor y estado de TorBox
+- **Prueba los servidores de TorBox desde el iPhone** (Cuenta › Servidor y estado de TorBox): cada uno con una conexión, como un reproductor, y con varias a la vez, como una descarga.
+- Dos recomendaciones: **para streaming** (Stremio, Infuse, VLC: el más rápido con una conexión; la latencia solo desempata) y **para descargar** (el más rápido con varias conexiones). Cambia el servidor de tu cuenta con un toque.
 - Guarda la última prueba, con cuántos datos usó. **Revisa solo tu servidor** en unos 15 segundos cuando algo anda lento.
 - **Aviso de viaje**: si TorBox te ubica en otro lado, te sugiere probar de nuevo, y al volver te ofrece el servidor de casa.
 
-### Estado de TorBox
-- **¿Está caído TorBox?** Cuenta muestra un resumen en una línea de la [página de estado de TorBox](https://status.torbox.app), contando solo lo que usa la app y el servidor de tu cuenta.
-- Al tocarlo ves la página completa: cada servicio, historial de 90 días, incidentes y mantenciones con sus actualizaciones.
+- **¿Está caído TorBox?** La misma pantalla (y su fila en Cuenta) muestra un resumen de la [página de estado de TorBox](https://status.torbox.app), contando solo lo que usa la app y el servidor de tu cuenta, más los incidentes abiertos que te afectan.
 - Si la biblioteca no carga y TorBox reporta problemas, te dice que no es tu internet.
 - Opcional: **avisos de caídas** (Cuenta › Avisos): una notificación cuando TorBox marca como caída la API, los torrents, las descargas web o tu servidor, y cuando vuelve.
 
