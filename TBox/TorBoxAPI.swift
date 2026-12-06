@@ -335,6 +335,32 @@ final class TorBoxAPI: @unchecked Sendable {
         return url.isEmpty ? nil : url
     }
 
+    // MARK: Servidor (CDN)
+
+    /// GET /speedtest: los servidores de TorBox con un archivo de prueba de cada uno (100 MB el corto, 1 GB el largo).
+    /// No necesita API key. TorBox marca como `closest` el más cercano a la IP de quien pregunta.
+    func speedtestServers(long: Bool) async throws -> [CDNServer] {
+        let req = try makeRequest("speedtest",
+                                  query: [URLQueryItem(name: "test_length", value: long ? "long" : "short")],
+                                  auth: false)
+        let data = try await send(req)
+        return try unwrap([CDNServer].self, from: data) ?? []
+    }
+
+    /// El servidor que la cuenta tiene elegido (`cdn_selection`: un código como "latm", o "auto").
+    func cdnSelection() async throws -> String {
+        let req = try makeRequest("user/me", query: [URLQueryItem(name: "settings", value: "true")])
+        let data = try await send(req)
+        let env = try decoder.decode(APIEnvelope<JSONValue>.self, from: data)
+        let value = env.data?["settings"]?["cdn_selection"]?.stringValue ?? ""
+        return value.isEmpty ? CDNServer.autoCode : value.lowercased()
+    }
+
+    /// Cambia el servidor de la cuenta. Rige para todo: la web, Stremio y cualquier app.
+    func setCDN(_ code: String) async throws {
+        try await editSettings(["cdn_selection": code.lowercased()])
+    }
+
     /// POST /notifications/test: TorBox envía un aviso de prueba por los canales activos.
     func sendTestNotification() async throws -> String? {
         let req = try makeRequest("notifications/test", method: "POST")

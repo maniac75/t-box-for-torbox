@@ -1,6 +1,6 @@
 # Política de privacidad de T-Box
 
-*Última actualización: 05-12-2026 · [English version](PRIVACY.md)*
+*Última actualización: 06-12-2026 · [English version](PRIVACY.md)*
 
 T-Box es un cliente no oficial y de código abierto de TorBox para iPhone. **No tiene servidores, ni cuentas propias, ni analítica, ni publicidad, ni rastreo.** Esta política explica exactamente qué datos maneja la app, a dónde van y quién puede verlos.
 
@@ -22,6 +22,7 @@ T-Box **no** recopila ni guarda contraseñas, datos de pago, contactos, ubicaci�
 
 - **TorBox** recibe cada llamada a la API, como con cualquier cliente de TorBox. Ver la [política de privacidad de TorBox](https://torbox.app/privacy).
 - **ntfy.sh** (opcional, desactivado por defecto): si activas *Avisos instantáneos con ntfy*, T-Box configura el webhook de tu cuenta de TorBox hacia un tema aleatorio de ntfy. Desde ahí TorBox envía los avisos (incluidos los nombres de los ítems) a `ntfy.sh`. Lo puedes desactivar cuando quieras en Cuenta.
+- **Servidores de prueba de TorBox (`tb-cdn.io`):** solo cuando tocas *Probar servidores* (Cuenta › Servidor de TorBox), T-Box baja los archivos de prueba públicos de TorBox desde cada servidor para medir la velocidad y luego los descarta. No se envía la API key ni datos personales; cada servidor ve tu dirección IP. Al abrir Cuenta, T-Box también puede preguntarle a `api.torbox.app` (sin tu key) cuál es el servidor más cercano, para sugerirte probar de nuevo si estás de viaje. El resultado de la última prueba (cuál era el más cercano y cuál usabas) queda en tu iPhone.
 - **Infuse, VLC y otras apps:** solo si eliges *Abrir en…*, *Copiar enlace* o *Compartir enlace*, T-Box le entrega a esa app un **enlace temporal de descarga de TorBox**. Esos enlaces no contienen tu API key.
 - **GitHub (aviso de versión nueva):** cada hora, y al abrir Cuenta, T-Box le pregunta a la API pública de GitHub cuál es la última versión, para mostrar el aviso de actualización. Es una consulta anónima, sin cuenta, API key ni datos personales; GitHub ve tu dirección IP como cualquier sitio web.
 - **GitHub y Ko-fi:** los enlaces de Opina y Apoyar solo abren esos sitios en tu navegador. T-Box no les envía nada; la versión de la app y de iOS solo aparecen completadas en el formulario de error que ves antes de enviarlo.

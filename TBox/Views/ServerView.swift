@@ -1,0 +1,291 @@
+import SwiftUI
+
+/// Cuenta › Servidor de TorBox: cuál usa la cuenta, prueba de todos desde el iPhone y recomendaciones.
+struct ServerView: View {
+    @EnvironmentObject private var state: AppState
+    @StateObject private var tester = ServerTester()
+    @State private var confirmCellular = false
+    @State private var pending: String?
+    @State private var applying = false
+    @State private var failure: String?
+
+    var body: some View {
+        Form {
+            Section {
+                LabeledContent(L("Servidor de la cuenta")) {
+                    if let current = tester.current {
+                        Text(verbatim: CDNServer.displayName(current))
+                    } else {
+                        ProgressView()
+                    }
+                }
+            } footer: {
+                Text("Es desde donde TorBox te entrega los archivos. Es de la cuenta: si lo cambias, cambia también para Stremio, la TV y la web.")
+            }
+
+            Section {
+                if tester.running {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ProgressView(value: tester.progress)
+                        Text(verbatim: tester.status).font(.footnote).foregroundStyle(.secondary)
+                    }
+                    Button("Detener", role: .cancel) { tester.stop() }
+                } else {
+                    Button {
+                        Task {
+                            await tester.checkNetwork()
+                            if tester.cellular { confirmCellular = true } else { tester.start(state.api) }
+                        }
+                    } label: {
+                        Label(tester.results.isEmpty ? L("Probar servidores") : L("Probar de nuevo"),
+                              systemImage: "speedometer")
+                    }
+                }
+                if case .failed(let message) = tester.phase {
+                    Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote)
+                }
+            } footer: {
+                Text("Mide cada servidor desde este iPhone: con una conexión, como un reproductor, y con varias a la vez, como una descarga. Hazlo en la casa, conectado al mismo internet que la TV. Toma uno o dos minutos y, con internet muy rápido, puede bajar hasta unos 2 GB.")
+            }
+
+            if tester.phase == .done, !tester.results.isEmpty {
+                recommendations
+                allServers
+            }
+
+            if let failure {
+                Label(failure, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote)
+            }
+        }
+        .navigationTitle("Servidor de TorBox")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { await tester.loadCurrent(state.api) }
+        .onDisappear { tester.stop() }
+        .confirmationDialog("Estás con datos móviles", isPresented: $confirmCellular, titleVisibility: .visible) {
+            Button("Probar con la versión corta") { tester.start(state.api) }
+        } message: {
+            Text("Con datos móviles la prueba es más corta y usa hasta unos 250 MB. Para elegir el servidor de la casa, mejor pruébalo con el wifi de la casa.")
+        }
+        .confirmationDialog(pendingTitle, isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
+                            titleVisibility: .visible) {
+            if let code = pending {
+                Button(String(format: L("Usar %@"), CDNServer.displayName(code))) { Task { await apply(code) } }
+            }
+        } message: {
+            Text("Cambia el servidor de toda tu cuenta de TorBox: también Stremio, la TV y la web. Rige de inmediato.")
+        }
+    }
+
+    private var pendingTitle: String {
+        pending.map { String(format: L("¿Usar %@?"), CDNServer.displayName($0)) } ?? ""
+    }
+
+    // MARK: Recomendaciones
+
+    @ViewBuilder private var recommendations: some View {
+        let watch = tester.forWatching
+        let download = tester.forDownloading
+        Section {
+            if let watch, watch == download {
+                recommendationRow(title: L("Para ver y descargar"), code: watch, detail: watchDetail(watch))
+            } else {
+                if let watch {
+                    recommendationRow(title: L("Para ver: Stremio, Infuse, VLC"), code: watch, detail: watchDetail(watch))
+                }
+                if let download {
+                    recommendationRow(title: L("Para descargar al iPhone"), code: download, detail: downloadDetail(download))
+                }
+            }
+        } header: {
+            Text("Recomendación")
+        } footer: {
+            VStack(alignment: .leading, spacing: 6) {
+                if let watch, (tester.results[watch]?.steady ?? 0) < ServerChoice.watchFloor {
+                    Text(String(format: L("Ningún servidor llegó a %d Mbps estables con una conexión: un 4K pesado podría cortarse."),
+                                Int(ServerChoice.watchFloor)))
+                }
+                if ServerChoice.connectionIsTheLimit(tester.results) {
+                    Text("Los mejores servidores dan casi lo mismo: el límite es la conexión de este iPhone, no TorBox. Para ver se eligió el de menor latencia.")
+                }
+                Text("TorBox usa un solo servidor por cuenta. Si ves más de lo que descargas, quédate con el de «para ver». De viaje, prueba de nuevo: el mejor cambia según dónde estés.")
+            }
+        }
+    }
+
+    private func recommendationRow(title: String, code: String, detail: String) -> some View {
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: title).font(.caption).foregroundStyle(.secondary)
+                Text(verbatim: CDNServer.displayName(code)).font(.headline)
+                Text(verbatim: detail).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if tester.current == code {
+                Text("En uso").font(.caption.weight(.semibold)).foregroundStyle(Brand.accent)
+            } else {
+                Button("Usar este") { pending = code }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(applying)
+            }
+        }
+    }
+
+    private func watchDetail(_ code: String) -> String {
+        let m = tester.results[code]
+        return [m?.steady.map { String(format: L("%d Mbps estables"), Int($0)) },
+                m?.latency.map { String(format: L("%d ms"), Int($0)) }]
+            .compactMap { $0 }.joined(separator: " · ")
+    }
+
+    private func downloadDetail(_ code: String) -> String {
+        let m = tester.results[code]
+        return [m?.multi.map { String(format: L("%d Mbps con varias conexiones"), Int($0)) },
+                m?.latency.map { String(format: L("%d ms"), Int($0)) }]
+            .compactMap { $0 }.joined(separator: " · ")
+    }
+
+    // MARK: Todos
+
+    private var allServers: some View {
+        Section {
+            ForEach(sortedServers) { server in
+                Button { pending = server.region } label: { serverRow(server) }
+                    .foregroundStyle(.primary)
+                    .disabled(applying || tester.current == server.region)
+            }
+            Button { pending = CDNServer.autoCode } label: {
+                HStack {
+                    Text(verbatim: CDNServer.displayName(CDNServer.autoCode))
+                    Spacer()
+                    if tester.current == CDNServer.autoCode { Image(systemName: "checkmark").foregroundStyle(Brand.accent) }
+                }
+            }
+            .foregroundStyle(.primary)
+            .disabled(applying || tester.current == CDNServer.autoCode)
+        } header: {
+            Text("Todos los servidores")
+        } footer: {
+            Text("Una conexión: lo que importa para ver. Varias: lo que importa para descargar (solo en los que se midieron a fondo). Toca uno para usarlo.")
+        }
+    }
+
+    private var sortedServers: [CDNServer] {
+        tester.servers.sorted {
+            (tester.results[$0.region]?.steady ?? -1) > (tester.results[$1.region]?.steady ?? -1)
+        }
+    }
+
+    private func serverRow(_ server: CDNServer) -> some View {
+        let m = tester.results[server.region]
+        return HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text(verbatim: server.displayName)
+                    if server.closest {
+                        Text("Más cercano").font(.caption2.weight(.semibold))
+                            .padding(.horizontal, 5).padding(.vertical, 1)
+                            .background(Color.secondary.opacity(0.15), in: Capsule())
+                    }
+                }
+                Text(verbatim: measureLine(m)).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+            }
+            Spacer()
+            if tester.current == server.region { Image(systemName: "checkmark").foregroundStyle(Brand.accent) }
+        }
+    }
+
+    private func measureLine(_ m: ServerMeasure?) -> String {
+        guard let m else { return L("Sin medir") }
+        var parts: [String] = []
+        if let s = m.steady { parts.append(String(format: L("1 conexión: %d Mbps"), Int(s))) } else { parts.append(L("No respondió")) }
+        if let multi = m.multi { parts.append(String(format: L("varias: %d Mbps"), Int(multi))) }
+        if let l = m.latency { parts.append(String(format: L("%d ms"), Int(l))) }
+        return parts.joined(separator: " · ")
+    }
+
+    private func apply(_ code: String) async {
+        applying = true
+        defer { applying = false; pending = nil }
+        do {
+            try await tester.apply(code, api: state.api)
+            failure = nil
+        } catch {
+            failure = error.localizedDescription
+        }
+    }
+}
+
+/// Aviso en Cuenta cuando parece que estás de viaje, o cuando volviste y quedó otro servidor.
+struct TravelHintCard: View {
+    @EnvironmentObject private var state: AppState
+    @Binding var hint: TravelHint
+    let onTest: () -> Void
+    @State private var working = false
+
+    init(hint: Binding<TravelHint>, onTest: @escaping () -> Void) {
+        _hint = hint
+        self.onTest = onTest
+    }
+
+    var body: some View {
+        switch hint {
+        case .none:
+            EmptyView()
+        case .away(let near):
+            Section {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("¿Estás de viaje?", systemImage: "airplane").font(.headline)
+                    Text(String(format: L("TorBox te ubica cerca de %@, no donde hiciste la prueba. Otro servidor podría andar mejor aquí."),
+                                CDNServer.displayName(near)))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    HStack {
+                        Button("Probar servidores") {
+                            hint = .none
+                            onTest()
+                        }
+                        .buttonStyle(.borderedProminent)
+                        Button("Ahora no") {
+                            ServerPrefs.dismissedNear = near
+                            hint = .none
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+        case .back(let home):
+            Section {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Volviste", systemImage: "house").font(.headline)
+                    Text(String(format: L("Cambiaste de servidor estando de viaje. ¿Vuelves a %@, el que usabas en casa?"),
+                                CDNServer.displayName(home)))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    HStack {
+                        Button(String(format: L("Volver a %@"), home.uppercased())) {
+                            Task {
+                                working = true
+                                do {
+                                    try await state.api.setCDN(home)
+                                    Diagnostics.log("CDN set to \(home) (back home)")
+                                    ServerPrefs.changedAway = false
+                                    hint = .none
+                                } catch {
+                                    Diagnostics.log("CDN back home failed: \(error.localizedDescription)")
+                                }
+                                working = false
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(working)
+                        Button("Ahora no") {
+                            ServerPrefs.changedAway = false
+                            hint = .none
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+        }
+    }
+}

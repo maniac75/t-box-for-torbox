@@ -3,7 +3,7 @@ import SwiftUI
 /// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
 struct WelcomeView: View {
     /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "0.7.0"
+    static let edition = "0.8.0"
 
     /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
     /// y no de la versión exacta que esté instalada.
@@ -141,15 +141,15 @@ struct WelcomeView: View {
             VStack(alignment: .leading, spacing: 22) {
                 Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                     .foregroundStyle(Brand.mint)
-                Text("Todo más a mano").font(.system(size: 32, weight: .bold))
-                newRow(icon: "line.3.horizontal.decrease.circle",
-                       text: "Filtra la biblioteca por tipo: video, música, imágenes o libros.")
-                newRow(icon: "lock",
-                       text: "Widget para la pantalla de bloqueo: un círculo, un rectángulo o una línea sobre la hora.")
-                newRow(icon: "tag",
-                       text: "Ponle la etiqueta «iphone» a algo y se baja solo al iPhone. Se activa en Cuenta › Descargas.")
-                newRow(icon: "bell",
-                       text: "Los avisos de TorBox dentro de la app y el estado de tus descargas en Atajos.")
+                Text("El servidor que más te rinde").font(.system(size: 32, weight: .bold))
+                newRow(icon: "speedometer",
+                       text: "Prueba los servidores de TorBox desde el iPhone, con una conexión y con varias.")
+                newRow(icon: "play.tv",
+                       text: "Te recomienda el mejor para ver en Stremio, Infuse o VLC, y el mejor para descargar.")
+                newRow(icon: "airplane",
+                       text: "De viaje te avisa para probar de nuevo, y al volver te ofrece el de casa.")
+                newRow(icon: "globe.americas",
+                       text: "Está en Cuenta › Servidor de TorBox.")
             }
             Spacer()
             primaryButton("Entendido") { onDone() }

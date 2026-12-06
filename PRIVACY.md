@@ -1,6 +1,6 @@
 # T-Box Privacy Policy
 
-*Last updated: 2026-12-05 · [Versión en español](PRIVACY.es.md)*
+*Last updated: 2026-12-06 · [Versión en español](PRIVACY.es.md)*
 
 T-Box is an unofficial, open-source TorBox client for iPhone. It has **no servers, no accounts of its own, no analytics, no ads and no tracking**. This policy explains exactly what data the app handles, where it goes and who can see it.
 
@@ -22,6 +22,7 @@ T-Box **does not** collect or store passwords, payment data, contacts, location,
 
 - **TorBox** receives every API request, as with any TorBox client. See [TorBox's privacy policy](https://torbox.app/privacy).
 - **ntfy.sh** (optional, off by default): if you turn on *Instant alerts with ntfy*, T-Box configures your TorBox account's webhook to a random ntfy topic. TorBox then sends notifications (including item names) to `ntfy.sh`. You can turn it off at any time in Account.
+- **TorBox test servers (`tb-cdn.io`)**: only when you tap *Test servers* (Account › TorBox server), T-Box downloads TorBox's public test files from each server to measure speed, then throws them away. No API key or personal data is sent; each server sees your IP address. When you open Account, T-Box may also ask `api.torbox.app` (without your key) which server is closest, to suggest testing again if you're traveling. The result of the last test (which server was closest and which one you used) stays on your iPhone.
 - **Infuse, VLC and other apps**: only if you choose *Open in…*, *Copy link* or *Share link*, T-Box hands that app a **temporary TorBox download link**. These links don't contain your API key.
 - **GitHub (update check)**: every hour, and when you open Account, T-Box asks GitHub's public API which is the latest T-Box version, to show an update notice. It's an anonymous request with no account, API key or personal data; GitHub sees your IP address like any website does.
 - **GitHub, Ko-fi**: the Feedback and Support links just open those websites in your browser. T-Box sends them nothing; the app and iOS version are only pre-filled in the bug-report form you see before submitting.

@@ -11,6 +11,26 @@
         }
       }
     },
+    "%d Mbps con varias conexiones": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Mbps with several connections"
+          }
+        }
+      }
+    },
+    "%d Mbps estables": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Mbps steady"
+          }
+        }
+      }
+    },
     "%d al iPhone": {
       "localizations": {
         "en": {
@@ -121,6 +141,16 @@
         }
       }
     },
+    "%d ms": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d ms"
+          }
+        }
+      }
+    },
     "%d no se pudieron cambiar": {
       "localizations": {
         "en": {
@@ -157,6 +187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d/%d today"
+          }
+        }
+      }
+    },
+    "1 conexión: %d Mbps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 connection: %d Mbps"
           }
         }
       }
@@ -601,6 +641,16 @@
         }
       }
     },
+    "Automático (el más cercano)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic (the closest)"
+          }
+        }
+      }
+    },
     "Autorizado. Entrando…": {
       "localizations": {
         "en": {
@@ -801,6 +851,16 @@
         }
       }
     },
+    "Buscando los servidores de TorBox…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking up TorBox's servers…"
+          }
+        }
+      }
+    },
     "Buscar más peers": {
       "localizations": {
         "en": {
@@ -837,6 +897,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Changes the name in your TorBox account."
+          }
+        }
+      }
+    },
+    "Cambia el servidor de toda tu cuenta de TorBox: también Stremio, la TV y la web. Rige de inmediato.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the server for your whole TorBox account: Stremio, the TV and the web too. It takes effect right away."
+          }
+        }
+      }
+    },
+    "Cambiaste de servidor estando de viaje. ¿Vuelves a %@, el que usabas en casa?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You changed servers while traveling. Go back to %@, the one you used at home?"
           }
         }
       }
@@ -997,6 +1077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Completed"
+          }
+        }
+      }
+    },
+    "Con datos móviles la prueba es más corta y usa hasta unos 250 MB. Para elegir el servidor de la casa, mejor pruébalo con el wifi de la casa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On mobile data the test is shorter and uses up to about 250 MB. To pick the server for home, better test on your home Wi-Fi."
           }
         }
       }
@@ -1241,6 +1331,16 @@
         }
       }
     },
+    "De viaje te avisa para probar de nuevo, y al volver te ofrece el de casa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you travel it reminds you to test again, and when you're back it offers your home server."
+          }
+        }
+      }
+    },
     "Desactivar": {
       "localizations": {
         "en": {
@@ -1471,6 +1571,16 @@
         }
       }
     },
+    "Detener": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
     "Detenido (sin seeds)": {
       "localizations": {
         "en": {
@@ -1547,6 +1657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The link expired. Tap to get a new one."
+          }
+        }
+      }
+    },
+    "El servidor que más te rinde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server that works best for you"
           }
         }
       }
@@ -1751,6 +1871,16 @@
         }
       }
     },
+    "En uso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In use"
+          }
+        }
+      }
+    },
     "Enlace": {
       "localizations": {
         "en": {
@@ -1901,6 +2031,16 @@
         }
       }
     },
+    "Es desde donde TorBox te entrega los archivos. Es de la cuenta: si lo cambias, cambia también para Stremio, la TV y la web.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's where TorBox serves your files from. It belongs to the account: changing it also changes it for Stremio, the TV and the web."
+          }
+        }
+      }
+    },
     "Es gratis y siempre lo será. Si quieres apoyar el proyecto, cualquiera de estas opciones ayuda.": {
       "localizations": {
         "en": {
@@ -1991,12 +2131,32 @@
         }
       }
     },
+    "Está en Cuenta › Servidor de TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's in Account › TorBox server."
+          }
+        }
+      }
+    },
     "Está en torbox.app › Settings › API Key. Se guarda en el llavero del iPhone.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "It's at torbox.app › Settings › API Key. It's stored in the iPhone keychain."
+          }
+        }
+      }
+    },
+    "Estás con datos móviles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're on mobile data"
           }
         }
       }
@@ -2067,16 +2227,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Favorites"
-          }
-        }
-      }
-    },
-    "Filtra la biblioteca por tipo: video, música, imágenes o libros.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filter the library by type: video, music, images or books."
           }
         }
       }
@@ -2381,12 +2531,12 @@
         }
       }
     },
-    "Los avisos de TorBox dentro de la app y el estado de tus descargas en Atajos.": {
+    "Los mejores servidores dan casi lo mismo: el límite es la conexión de este iPhone, no TorBox. Para ver se eligió el de menor latencia.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "TorBox notifications inside the app, and your download status in Shortcuts."
+            "value": "The best servers give almost the same speed: the limit is this iPhone's connection, not TorBox. For watching, the one with the lowest latency was picked."
           }
         }
       }
@@ -2451,6 +2601,26 @@
         }
       }
     },
+    "Mide cada servidor desde este iPhone: con una conexión, como un reproductor, y con varias a la vez, como una descarga. Hazlo en la casa, conectado al mismo internet que la TV. Toma uno o dos minutos y, con internet muy rápido, puede bajar hasta unos 2 GB.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measures each server from this iPhone: with one connection, like a player, and with several at once, like a download. Do it at home, on the same internet as the TV. It takes a minute or two and, on very fast internet, can download up to about 2 GB."
+          }
+        }
+      }
+    },
+    "Midiendo a fondo %@ (%d de %d)…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring %@ in depth (%d of %d)…"
+          }
+        }
+      }
+    },
     "Mostrando: %@ · Ver todos": {
       "localizations": {
         "en": {
@@ -2497,6 +2667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oldest"
+          }
+        }
+      }
+    },
+    "Más cercano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closest"
           }
         }
       }
@@ -2611,6 +2791,16 @@
         }
       }
     },
+    "Ningún servidor llegó a %d Mbps estables con una conexión: un 4K pesado podría cortarse.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No server reached a steady %d Mbps on one connection: a heavy 4K file might stutter."
+          }
+        }
+      }
+    },
     "No encontrado": {
       "localizations": {
         "en": {
@@ -2667,6 +2857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not recognized: "
+          }
+        }
+      }
+    },
+    "No respondió": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didn't respond"
           }
         }
       }
@@ -2861,6 +3061,16 @@
         }
       }
     },
+    "Para descargar al iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For downloading to the iPhone"
+          }
+        }
+      }
+    },
     "Para enviar directo desde aquí, abre T-Box una vez con tu sesión iniciada. Si tu firma no lo permite, este botón abre T-Box con el enlace.": {
       "localizations": {
         "en": {
@@ -2877,6 +3087,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "To send links from Instagram, YouTube, Safari or any app, use Share › T-Box. Tapping a magnet in Safari also opens the app."
+          }
+        }
+      }
+    },
+    "Para ver y descargar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For watching and downloading"
+          }
+        }
+      }
+    },
+    "Para ver: Stremio, Infuse, VLC": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For watching: Stremio, Infuse, VLC"
           }
         }
       }
@@ -3001,16 +3231,6 @@
         }
       }
     },
-    "Ponle la etiqueta «iphone» a algo y se baja solo al iPhone. Se activa en Cuenta › Descargas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tag something “iphone” and it downloads to the iPhone on its own. Turn it on in Account › Downloads."
-          }
-        }
-      }
-    },
     "Preguntas y comunidad": {
       "localizations": {
         "en": {
@@ -3031,12 +3251,62 @@
         }
       }
     },
+    "Probando %@ (%d de %d)…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testing %@ (%d of %d)…"
+          }
+        }
+      }
+    },
+    "Probar con la versión corta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run the short test"
+          }
+        }
+      }
+    },
+    "Probar de nuevo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test again"
+          }
+        }
+      }
+    },
     "Probar notificación": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Test notification"
+          }
+        }
+      }
+    },
+    "Probar servidores": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test servers"
+          }
+        }
+      }
+    },
+    "Prueba los servidores de TorBox desde el iPhone, con una conexión y con varias.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test TorBox's servers from the iPhone, with one connection and with several."
           }
         }
       }
@@ -3117,6 +3387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume all"
+          }
+        }
+      }
+    },
+    "Recomendación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommendation"
           }
         }
       }
@@ -3321,6 +3601,26 @@
         }
       }
     },
+    "Servidor de TorBox": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox server"
+          }
+        }
+      }
+    },
+    "Servidor de la cuenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account server"
+          }
+        }
+      }
+    },
     "Si alguien compra un plan con tu enlace, TorBox les da días extra a ambos.": {
       "localizations": {
         "en": {
@@ -3347,6 +3647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No notifications"
+          }
+        }
+      }
+    },
+    "Sin medir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not measured"
           }
         }
       }
@@ -3527,6 +3837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You can also add links from the Shortcuts app with the “Add to TorBox” action, and put the T-Box widget on the Home Screen or the Lock Screen."
+          }
+        }
+      }
+    },
+    "Te recomienda el mejor para ver en Stremio, Infuse o VLC, y el mejor para descargar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It recommends the best one for watching in Stremio, Infuse or VLC, and the best one for downloading."
           }
         }
       }
@@ -3731,22 +4051,22 @@
         }
       }
     },
-    "Todo más a mano": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More within reach"
-          }
-        }
-      }
-    },
     "Todos": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "All"
+          }
+        }
+      }
+    },
+    "Todos los servidores": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All servers"
           }
         }
       }
@@ -3811,6 +4131,16 @@
         }
       }
     },
+    "TorBox no entregó la lista de servidores.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox didn't return the server list."
+          }
+        }
+      }
+    },
     "TorBox no lo aceptó: %@": {
       "localizations": {
         "en": {
@@ -3861,12 +4191,32 @@
         }
       }
     },
+    "TorBox te ubica cerca de %@, no donde hiciste la prueba. Otro servidor podría andar mejor aquí.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox places you near %@, not where you ran the test. Another server might work better here."
+          }
+        }
+      }
+    },
     "TorBox tiene este sitio desactivado por ahora: lo más probable es que falle.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "TorBox has this site turned off for now: it will most likely fail."
+          }
+        }
+      }
+    },
+    "TorBox usa un solo servidor por cuenta. Si ves más de lo que descargas, quédate con el de «para ver». De viaje, prueba de nuevo: el mejor cambia según dónde estés.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox uses one server per account. If you watch more than you download, keep the one “for watching”. When traveling, test again: the best one depends on where you are."
           }
         }
       }
@@ -3961,6 +4311,16 @@
         }
       }
     },
+    "Una conexión: lo que importa para ver. Varias: lo que importa para descargar (solo en los que se midieron a fondo). Toca uno para usarlo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One connection: what matters for watching. Several: what matters for downloading (only for the ones measured in depth). Tap one to use it."
+          }
+        }
+      }
+    },
     "Uno por línea: magnets, enlaces y .torrent, mezclados si quieres.": {
       "localizations": {
         "en": {
@@ -3971,12 +4331,32 @@
         }
       }
     },
+    "Usar %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %@"
+          }
+        }
+      }
+    },
     "Usar el código de referido en TorBox": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Use the referral code on TorBox"
+          }
+        }
+      }
+    },
+    "Usar este": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this"
           }
         }
       }
@@ -4081,22 +4461,32 @@
         }
       }
     },
+    "Volver a %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to %@"
+          }
+        }
+      }
+    },
+    "Volviste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're back"
+          }
+        }
+      }
+    },
     "Web": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Web"
-          }
-        }
-      }
-    },
-    "Widget para la pantalla de bloqueo: un círculo, un rectángulo o una línea sobre la hora.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Lock Screen widget: a circle, a rectangle or a line above the clock."
           }
         }
       }
@@ -4147,6 +4537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ free on the iPhone"
+          }
+        }
+      }
+    },
+    "varias: %d Mbps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "several: %d Mbps"
           }
         }
       }
@@ -4261,6 +4661,16 @@
         }
       }
     },
+    "¿Estás de viaje?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traveling?"
+          }
+        }
+      }
+    },
     "¿No tienes cuenta de TorBox?": {
       "localizations": {
         "en": {
@@ -4287,6 +4697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enjoying T-Box?"
+          }
+        }
+      }
+    },
+    "¿Usar %@?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %@?"
           }
         }
       }

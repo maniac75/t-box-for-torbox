@@ -10,10 +10,13 @@ struct SettingsView: View {
     @State private var confirmCopyKey = false
     @State private var notice: String?
     @State private var checkingUpdate = false
+    @State private var travel: TravelHint = .none
+    @State private var openServer = false
 
     var body: some View {
         NavigationStack {
             Form {
+                TravelHintCard(hint: $travel) { openServer = true }
                 if updates.updateAvailable, updates.latestVersion != nil {
                     let v = updates.latestLabel
                     Section {
@@ -90,6 +93,9 @@ struct SettingsView: View {
                     NavigationLink { NotificationSettingsView() } label: {
                         Label("Avisos", systemImage: "bell")
                     }
+                    NavigationLink { ServerView() } label: {
+                        Label("Servidor de TorBox", systemImage: "globe.americas")
+                    }
                 } header: {
                     Text("Ajustes")
                 }
@@ -141,7 +147,9 @@ struct SettingsView: View {
                 await updates.check(minInterval: 300)
                 if state.user == nil { await state.refresh() }
                 if state.referral == nil { await state.loadReferral() }
+                travel = await ServerTester.travelHint(state.api)
             }
+            .navigationDestination(isPresented: $openServer) { ServerView() }
             .confirmationDialog("¿Copiar tu API key?", isPresented: $confirmCopyKey, titleVisibility: .visible) {
                 Button("Copiar") {
                     UIPasteboard.general.setItems([[UTType.plainText.identifier: state.currentAPIKey ?? ""]],

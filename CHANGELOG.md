@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [0.8.0] - Unreleased
+
+### Added
+- TorBox server (Account › TorBox server): test every server from the iPhone, with one connection and with several, and switch the account's server with one tap.
+- Two recommendations: for watching (Stremio, Infuse, VLC) and for downloading.
+- Travel hint: suggests testing again when TorBox places you somewhere else, and offers the home server when you're back.
+
 ## [0.7.1] - 2026-12-05
 
 ### Changed

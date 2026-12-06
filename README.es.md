@@ -86,6 +86,11 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Notificaciones** cuando termina una descarga al iPhone o algo queda listo en TorBox. Botón **Probar notificación** en Cuenta › Avisos.
 - Opcional: **avisos instantáneos con [ntfy](https://ntfy.sh)** (experimental), configurados con un toque.
 
+### Servidor de TorBox
+- **Prueba los servidores de TorBox desde el iPhone** (Cuenta › Servidor de TorBox): cada uno con una conexión, como un reproductor, y con varias a la vez, como una descarga.
+- Dos recomendaciones: **para ver** (Stremio, Infuse, VLC: velocidad estable y poca latencia) y **para descargar** (el más rápido con varias conexiones). Cambia el servidor de tu cuenta con un toque.
+- **Aviso de viaje**: si TorBox te ubica en otro lado, te sugiere probar de nuevo, y al volver te ofrece el servidor de casa.
+
 ### Actualizaciones
 - **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización**. También avisa si hay una compilación más nueva de la misma versión.
 - **Actualizar en Feather** con un toque.
@@ -158,7 +163,7 @@ Todos los detalles en la **[Política de privacidad](PRIVACY.es.md)**.
 
 - La API key se guarda en el **llavero del iPhone** y solo se envía a `api.torbox.app`.
 - Sin analítica, sin anuncios, sin servidores propios.
-- Las únicas otras conexiones: **GitHub**, para revisar si hay versión nueva (anónimo, sin cuenta ni key), y **ntfy.sh**, solo si activas los avisos instantáneos.
+- Las únicas otras conexiones: **GitHub**, para revisar si hay versión nueva (anónimo, sin cuenta ni key), **los servidores de prueba de TorBox** (`tb-cdn.io`), solo cuando pruebas los servidores, y **ntfy.sh**, solo si activas los avisos instantáneos.
 - Los enlaces que compartes con otras apps son temporales y no contienen tu key.
 - El diagnóstico exportable (Cuenta › Ayuda y diagnóstico › Exportar diagnóstico) **censura la API key** automáticamente.
 
