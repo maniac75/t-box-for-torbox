@@ -4,6 +4,7 @@ import SwiftUI
 /// el iPhone y recomendaciones.
 struct ServerView: View {
     @EnvironmentObject private var state: AppState
+    @Environment(\.scenePhase) private var scenePhase
     @ObservedObject var status: ServiceStatusModel
     @StateObject private var tester = ServerTester()
     @State private var confirmCellular = false
@@ -35,6 +36,9 @@ struct ServerView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         ProgressView(value: tester.progress)
                         Text(verbatim: tester.status).font(.footnote).foregroundStyle(.secondary)
+                        Label("No salgas de la app hasta que termine: si sales, la prueba se detiene para no guardar datos falsos.",
+                              systemImage: "exclamationmark.circle")
+                            .font(.footnote).foregroundStyle(.orange)
                     }
                     Button("Detener", role: .cancel) { tester.stop() }
                 } else {
@@ -47,6 +51,9 @@ struct ServerView: View {
                         Label(tester.results.isEmpty ? L("Probar servidores") : L("Probar de nuevo"),
                               systemImage: "speedometer")
                     }
+                }
+                if let notice = tester.interruptedNotice {
+                    Label(notice, systemImage: "pause.circle").foregroundStyle(.orange).font(.footnote)
                 }
                 if case .failed(let message) = tester.phase {
                     Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote)
@@ -63,7 +70,7 @@ struct ServerView: View {
             if let code = tester.current, code != CDNServer.autoCode, !tester.running {
                 Section {
                     if tester.checkingCurrent {
-                        HStack { ProgressView(); Text("Revisando…").foregroundStyle(.secondary) }
+                        HStack { ProgressView(); Text("Revisando… No salgas de la app.").foregroundStyle(.secondary) }
                     } else {
                         Button {
                             tester.checkCurrent(state.api)
@@ -108,6 +115,9 @@ struct ServerView: View {
             tester.useStatus(status.page)
         }
         .onDisappear { tester.stop() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { tester.interrupt() }
+        }
         .confirmationDialog("Estás con datos móviles", isPresented: $confirmCellular, titleVisibility: .visible) {
             Button("Probar con la versión corta") { tester.start(state.api) }
         } message: {

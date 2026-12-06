@@ -149,7 +149,13 @@ final class ServerTester: ObservableObject {
     /// Estado de cada servidor según la página de estado de TorBox (código → estado).
     @Published var cdnStatus: [String: StatusLevel] = [:]
 
-    init() {
+    /// Aviso cuando una prueba se cortó porque la app pasó a segundo plano.
+    @Published private(set) var interruptedNotice: String?
+
+    init() { loadSaved() }
+
+    /// Muestra la última prueba completa guardada (o nada, si no hay).
+    private func loadSaved() {
         if let saved = ServerPrefs.lastResult {
             servers = saved.servers
             results = saved.results
@@ -157,7 +163,31 @@ final class ServerTester: ObservableObject {
             testedAt = saved.date
             bytesUsed = saved.bytesUsed
             phase = .done
+        } else {
+            results = [:]
+            testedAt = nil
+            bytesUsed = 0
+            phase = .idle
         }
+    }
+
+    /// La app pasó a segundo plano durante una prueba. iOS congela las descargas y el tiempo congelado se mediría
+    /// como velocidad cero, así que se detiene, no se guarda nada y vuelve a mostrarse la última prueba completa.
+    func interrupt() {
+        guard running || checkingCurrent else { return }
+        let full = running
+        job?.cancel()
+        job = nil
+        status = ""
+        if full {
+            loadSaved()
+            interruptedNotice = L("La prueba se detuvo porque saliste de la app. Vuelve a probar sin salir hasta que termine.")
+        } else {
+            currentCheck = nil
+            checkingCurrent = false
+            interruptedNotice = L("La revisión se detuvo porque saliste de la app. Vuelve a revisar sin salir hasta que termine.")
+        }
+        Diagnostics.log("CDN test stopped: app went to the background")
     }
 
     /// Los caídos o en mantención no se recomiendan, aunque la prueba diga que andan rápido.
@@ -221,6 +251,7 @@ final class ServerTester: ObservableObject {
     }
 
     private func run(_ api: TorBoxAPI) async {
+        interruptedNotice = nil
         phase = .quick
         progress = 0
         results = [:]
@@ -301,6 +332,7 @@ final class ServerTester: ObservableObject {
         guard !running, !checkingCurrent, let code = current, code != CDNServer.autoCode else { return }
         checkingCurrent = true
         currentCheck = nil
+        interruptedNotice = nil
         job = Task {
             defer { checkingCurrent = false }
             let onCell = await SpeedProbe.onCellular()

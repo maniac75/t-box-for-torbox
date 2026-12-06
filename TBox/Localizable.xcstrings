@@ -2631,6 +2631,26 @@
         }
       }
     },
+    "La prueba se detuvo porque saliste de la app. Vuelve a probar sin salir hasta que termine.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The test stopped because you left the app. Test again without leaving until it's done."
+          }
+        }
+      }
+    },
+    "La revisión se detuvo porque saliste de la app. Vuelve a revisar sin salir hasta que termine.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The check stopped because you left the app. Check again without leaving until it's done."
+          }
+        }
+      }
+    },
     "Las estrellas ayudan a que más gente encuentre T-Box en GitHub.": {
       "localizations": {
         "en": {
@@ -3137,6 +3157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Didn't respond"
+          }
+        }
+      }
+    },
+    "No salgas de la app hasta que termine: si sales, la prueba se detiene para no guardar datos falsos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't leave the app until it's done: if you do, the test stops so it doesn't save wrong numbers."
           }
         }
       }
@@ -3851,12 +3881,12 @@
         }
       }
     },
-    "Revisando…": {
+    "Revisando… No salgas de la app.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Checking…"
+            "value": "Checking… Don't leave the app."
           }
         }
       }
