@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [0.8.0] - Unreleased
+## [0.8.0] - 2026-12-06
 
 ### Added
 - TorBox server (Account › TorBox server): test every server from the iPhone, with one connection and with several, and switch the account's server with one tap.
