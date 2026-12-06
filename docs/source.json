@@ -39,6 +39,15 @@
       ],
       "versions": [
         {
+          "version": "0.8.0",
+          "buildVersion": "75",
+          "date": "2026-12-06",
+          "localizedDescription": "• Test TorBox's servers from the iPhone\n• Best server for streaming and for downloading\n• Travel hint: test again away from home\n• TorBox status for what you use\n• Optional alerts when TorBox goes down",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.8.0/T-Box-0.8.0.ipa",
+          "size": 2103055,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.7.1",
           "buildVersion": "65",
           "date": "2026-12-05",
@@ -162,11 +171,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.7.1",
-      "versionDate": "2026-12-05",
-      "versionDescription": "• Size no longer cut off while downloading\n• Diagnostics show what auto-download did with the app closed\n• New Ko-fi link",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.7.1/T-Box-0.7.1.ipa",
-      "size": 1830317
+      "version": "0.8.0",
+      "versionDate": "2026-12-06",
+      "versionDescription": "• Test TorBox's servers from the iPhone\n• Best server for streaming and for downloading\n• Travel hint: test again away from home\n• TorBox status for what you use\n• Optional alerts when TorBox goes down",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.8.0/T-Box-0.8.0.ipa",
+      "size": 2103055
     }
   ],
   "news": []
