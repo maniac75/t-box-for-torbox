@@ -1,7 +1,7 @@
 # Sites supported by web downloads
 
 Sites TorBox can download from (the **Web** tab in T-Box). *Sitios desde los que TorBox puede descargar (pestaña **Web**).*
-Updated automatically from the TorBox API: 2026-11-30.
+Updated automatically from the TorBox API: 2026-12-07.
 
 - ✅ available · ⚠️ having issues or down right now
 - **Daily limit**: links per day per account (— = no limit).
@@ -105,7 +105,7 @@ Updated automatically from the TorBox API: 2026-11-30.
 | FileSpace | filespace.com | ✅ | 100 |  |
 | FileStore.me | filestore.me | ✅ | 100 |  |
 | Fuckingfast | fuckingfast.co | ✅ | 100 |  |
-| GitHub | github.com | ✅ | 100 | Only public repositories are supported. |
+| GitHub | github.com | ✅ | 100 | Public repositories, branches, tags, commits, source archives, releases, and individual release assets are supported. Release pages download all uploaded assets, or the source ZIP if there are none. /releases and /releases/latest select the latest release. |
 | GoFile | gofile.io | ✅ | 100 |  |
 | Google Drive | drive.google.com, googleusercontent.com, drive.usercontent.google.com | ✅ | 100 | Only public links are supported. |
 | Hexload | hexload.com, hexupload.net, hexupload.com | ✅ | 25 |  |
