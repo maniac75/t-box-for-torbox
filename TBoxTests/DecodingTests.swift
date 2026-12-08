@@ -269,4 +269,30 @@ final class DecodingTests: XCTestCase {
         // La misma clave con que la descarga automática recuerda lo ya bajado
         XCTAssertEqual(Torrent.autoKey(refs[1]), "web-7")
     }
+
+    /// Forma real de tags/mytags y downloads/mylist, comprobada contra una cuenta el 08-dic-2026
+    /// (nombres e ids inventados). Tamaños sobre 4 GB y filas completas de mylist.
+    func testRealShapeV94() throws {
+        let tagsJSON = """
+        {"success":true,"error":null,"detail":"Tags retrieved successfully.","data":{
+          "iphone":{"id":101,"display_name":"iphone","torrent_ids":[5001],"usenet_ids":[],"web_ids":[],"num_downloads":1,"total_size":110963799},
+          "musica":{"id":102,"display_name":"musica","torrent_ids":[5002,5003],"usenet_ids":[],"web_ids":[],"num_downloads":2,"total_size":41480850295}
+        }}
+        """
+        let tags = try XCTUnwrap(decoder.decode(APIEnvelope<TagList>.self, from: Data(tagsJSON.utf8)).data).sorted
+        XCTAssertEqual(tags.map(\.id), [101, 102])
+        XCTAssertTrue(tags[0].isPhoneTag)
+        XCTAssertEqual(tags[1].count, 2)
+        XCTAssertEqual(tags[1].totalSize, 41_480_850_295)
+
+        let listJSON = """
+        {"success":true,"error":null,"detail":"Download list retrieved successfully.","data":[
+          {"download_type":"torrent","id":5001,"eta":0,"hash":"abc","name":"Cancion de prueba.flac","size":110963799,"tags":["iphone"],
+           "active":false,"cached":true,"magnet":null,"tracker":null,"progress":1,"airlocked":true,"cached_at":"2026-10-02T18:49:55Z",
+           "download_state":"cached","download_present":true,"download_finished":true,"alternative_hashes":["abc","def"]}
+        ]}
+        """
+        let refs = try XCTUnwrap(decoder.decode(APIEnvelope<[DownloadRow]>.self, from: Data(listJSON.utf8)).data).compactMap(\.ref)
+        XCTAssertEqual(refs, [ItemRef(kind: .torrent, id: 5001)])
+    }
 }
