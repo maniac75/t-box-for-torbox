@@ -167,6 +167,8 @@ T-Box is free and always will be. If it's useful to you and you'd like to suppor
 
 T-Box is designed, tested and maintained by [maniac75](https://github.com/maniac75). The code is written with the help of Claude (AI); every feature is decided, reviewed and tested on a real iPhone before release.
 
+More projects by maniac75: **[maniac75.com](https://maniac75.com)**
+
 ## Privacy
 
 Full details in the **[Privacy Policy](PRIVACY.md)**.
