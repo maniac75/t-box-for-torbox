@@ -46,7 +46,9 @@
     { d: ['tiktok.com'], p: /^\/@[^/]+\/video\// },
     { d: ['x.com', 'twitter.com'], p: /^\/[^/]+\/status\// },
     { d: ['reddit.com'], p: /^\/r\/[^/]+\/comments\// },
-    { d: ['soundcloud.com'], p: /^\/[^/]+\/[^/]+/ }
+    { d: ['soundcloud.com'], p: /^\/[^/]+\/[^/]+/ },
+    { d: ['github.com'], p: /^\/[^/]+\/[^/]+\/(releases\/download|archive|raw)\// },
+    { d: ['raw.githubusercontent.com'], p: /^\/[^/]+\/[^/]+\/./ }
   ];
   // Páginas donde nunca hay archivos (nivel 3).
   const SKIP = /^\/(login|signin|sign-in|log-in|register|signup|sign-up|premium|pricing|prices|plans|faq|help|support|contact|about|terms|tos|privacy|account|upload|dashboard|settings|news|blog)(\/|$|\.)/i;
@@ -65,7 +67,19 @@
     if (!h || isPaused(h)) return false;
     const rule = ruleFor(u.hostname);
     if (rule) return rule.p.test(rest(u));
-    return u.pathname.length > 1 && !SKIP.test(u.pathname);
+    // Sin regla propia: solo enlaces que parecen un archivo (extensión conocida o código de archivo).
+    // Antes bastaba cualquier ruta y se marcaban perfiles, repos y menús de esos sitios.
+    if (SKIP.test(u.pathname)) return false;
+    const last = u.pathname.split('/').filter(Boolean).pop() || '';
+    return FILE_EXT.test(last) || looksLikeFileId(last);
+  }
+
+  // Extensiones de archivo que vale la pena mandar a TorBox.
+  const FILE_EXT = /\.(zip|rar|7z|tar|gz|tgz|bz2|xz|zst|iso|img|dmg|ipa|apk|exe|msi|pkg|deb|rpm|appimage|mkv|mp4|m4v|avi|mov|wmv|webm|flv|ts|m2ts|mpg|mpeg|mp3|flac|m4a|m4b|aac|ogg|opus|wav|pdf|epub|mobi|azw3|cbz|cbr|djvu|srt|ass|nzb|part\d+\.rar|r\d\d|\d{3})$/i;
+  // Código tipo «x7k2p9q1ab»: 8 o más caracteres, con letras y números, sin guiones (los nombres legibles llevan guiones).
+  function looksLikeFileId(seg) {
+    const id = seg.replace(/\.html?$/i, '');
+    return id.length >= 8 && /[a-z]/i.test(id) && /\d/.test(id) && !/[-.]/.test(id);
   }
 
   function classify(href) {
@@ -147,11 +161,11 @@
     if (document.querySelector('meta[property="og:video"], meta[property="og:video:url"], meta[name="twitter:player"]')) return true;
     if (FILE_PATH.test(location.pathname) || /[?&]v(iewkey)?=/i.test(location.search)) return true;
     const last = location.pathname.split('/').filter(Boolean).pop() || '';
-    const id = last.replace(/\.html?$/i, '');
-    return id.length >= 8 && /[a-z]/i.test(id) && /\d/.test(id) && !/-/.test(id);
+    return FILE_EXT.test(last) || looksLikeFileId(last);
   }
 
-  // 0 = nada, 1 = página de archivo, 3 = sitio compatible sin archivo detectado, 4 = sitio en pausa en TorBox.
+  // 0 = nada, 1 = página de archivo, 4 = sitio en pausa en TorBox.
+  // (El nivel 3, «sitio compatible sin archivo detectado», se quitó en 0.8.1: ofrecía mandar páginas que no eran archivos.)
   function pageLevel() {
     const h = hosterFor(location.hostname);
     if (!h) return 0;
@@ -160,7 +174,7 @@
     if (rule) return rule.p.test(rest(location)) ? 1 : 0;
     if (location.pathname.length <= 1 && !location.search) return 0;   // portada
     if (SKIP.test(location.pathname)) return 0;
-    return looksLikeFilePage() ? 1 : 3;
+    return looksLikeFilePage() ? 1 : 0;
   }
 
   function updateFab() {
