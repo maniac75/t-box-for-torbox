@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [0.8.2] - 2026-12-08
 
 ### Fixed
 - Safari extension: the button sometimes didn't show up until the page was reloaded (the list of supported sites came back empty). It now uses the saved list, retries, and asks again when you move to another video without reloading.

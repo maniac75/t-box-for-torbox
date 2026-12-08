@@ -1,0 +1,2 @@
+• Safari: the button shows up without reloading the page
+• Safari: the panel says when the list of sites couldn't load
