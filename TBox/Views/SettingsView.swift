@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var checkingUpdate = false
     @State private var travel: TravelHint = .none
     @State private var openServer = false
+    @State private var openTags = false
     @StateObject private var status = ServiceStatusModel()
     @State private var serverCode: String? = ServerPrefs.accountCDN
 
@@ -166,6 +167,10 @@ struct SettingsView: View {
             }
             .onAppear { serverCode = ServerPrefs.accountCDN }
             .navigationDestination(isPresented: $openServer) { ServerView(status: status) }
+            .navigationDestination(isPresented: $openTags) { TagsView() }
+            #if DEBUG
+            .task { if Demo.isOn, Demo.screen == "tag-list" { openTags = true } }
+            #endif
             .confirmationDialog("¿Copiar tu API key?", isPresented: $confirmCopyKey, titleVisibility: .visible) {
                 Button("Copiar") {
                     UIPasteboard.general.setItems([[UTType.plainText.identifier: state.currentAPIKey ?? ""]],

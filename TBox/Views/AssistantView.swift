@@ -69,6 +69,13 @@ struct AssistantView: View {
                                      })
             }
             .task {
+                #if DEBUG
+                if Demo.isOn {
+                    if Demo.screen == "assistant" { messages = Demo.assistantMessages }
+                    usage = Demo.assistantUsage
+                    return
+                }
+                #endif
                 await restore()
                 await loadUsage()
             }

@@ -6,17 +6,18 @@ import Foundation
 ///
 /// Se activa con argumentos de arranque:
 ///   -demo 1                      activa el modo
-///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, downloads, account
+///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, tag-list, assistant, downloads, account
 /// Los filtros de la biblioteca también se pueden fijar así: -library.filter Favoritos, -library.type Video.
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
     static var screen: String { UserDefaults.standard.string(forKey: "demo.screen") ?? "library" }
 
-    /// Pestaña inicial: 0 biblioteca, 1 en el iPhone, 2 cuenta.
+    /// Pestaña inicial: 0 biblioteca, 1 en el iPhone, 2 cuenta, 3 asistente.
     static var tab: Int {
         switch screen {
         case "downloads": return 1
-        case "account": return 2
+        case "account", "tag-list": return 2
+        case "assistant": return 3
         default: return 0
         }
     }
@@ -38,6 +39,36 @@ enum Demo {
         guard var list = try? JSONDecoder().decode([Torrent].self, from: Data(json.utf8)) else { return [] }
         for i in list.indices { list[i].kind = kind }
         return list
+    }
+
+    // MARK: Etiquetas y asistente
+
+    static let tags: [TagInfo] = [
+        TagInfo(id: 1, name: "movies", count: 4, totalSize: 3_606_400_000),
+        TagInfo(id: 2, name: "iphone", count: 1, totalSize: 1_090_000_000),
+        TagInfo(id: 3, name: "music", count: 1, totalSize: 412_000_000),
+        TagInfo(id: 4, name: "books", count: 1, totalSize: 1_900_000)
+    ]
+
+    static var assistantUsage: AssistantUsage { AssistantUsage(used: 0.12, resetsAt: Date().addingTimeInterval(9 * 3600)) }
+
+    /// Una conversación de muestra, en el idioma del iPhone (solo español o inglés).
+    static var assistantMessages: [AssistantMessage] {
+        let es = Locale.preferredLanguages.first?.hasPrefix("es") ?? false
+        if es {
+            return [
+                AssistantMessage(role: .user, text: "¿Qué descargas tengo en curso?"),
+                AssistantMessage(role: .assistant, text: "Tienes **una descarga en curso**: *Tears of Steel (2012)*, al 42 % a 9,4 MB/s con 37 seeds. Debería terminar en menos de un minuto.\n\nLas otras 7 están listas en TorBox."),
+                AssistantMessage(role: .user, text: "Ponle la etiqueta iphone a Big Buck Bunny"),
+                AssistantMessage(role: .assistant, text: "Listo: *Big Buck Bunny* ahora tiene las etiquetas **movies** e **iphone**.")
+            ]
+        }
+        return [
+            AssistantMessage(role: .user, text: "What's downloading right now?"),
+            AssistantMessage(role: .assistant, text: "You have **one active download**: *Tears of Steel (2012)*, 42% done at 9.4 MB/s with 37 seeds. It should finish in under a minute.\n\nThe other 7 are ready on TorBox."),
+            AssistantMessage(role: .user, text: "Tag Big Buck Bunny with iphone"),
+            AssistantMessage(role: .assistant, text: "Done: *Big Buck Bunny* is now tagged **movies** and **iphone**.")
+        ]
     }
 
     // MARK: Lo guardado en el iPhone

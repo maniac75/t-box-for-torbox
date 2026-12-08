@@ -28,7 +28,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 <p align="center">
   <img src="docs/screenshots/en-library.png" width="260" />
-  <img src="docs/screenshots/en-multiselect.png" width="260" />
+  <img src="docs/screenshots/en-assistant.png" width="260" />
   <img src="docs/screenshots/en-safari.png" width="260" />
 </p>
 <p align="center">
@@ -40,10 +40,12 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
   <img src="docs/screenshots/en-share-add.png" width="260" />
 </p>
 <p align="center">
+  <img src="docs/screenshots/en-multiselect.png" width="260" />
+  <img src="docs/screenshots/en-tag-list.png" width="260" />
   <img src="docs/screenshots/en-account.png" width="260" />
 </p>
 
-*The library filtered by favorites, multi-select, the Safari extension on a page of free torrents, a download in the Dynamic Island, file actions (play, Infuse, VLC, VidHub, Photos), downloads to iPhone, adding a magnet, and the Account tab. All content shown is free or public domain.*
+*The library, the TorBox assistant, the Safari extension on a page of free torrents, a download in the Dynamic Island, file actions (play, Infuse, VLC, VidHub, Photos), downloads to iPhone, adding a magnet, multi-select, TorBox tags and the Account tab. All content shown is free or public domain.*
 
 ## Features
 

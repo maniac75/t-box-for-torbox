@@ -47,6 +47,8 @@ for pair in "en en_US" "es es_CL"; do
   shot "$lang" "$region" file-menu "$EDITION" -demo.screen file-menu
   shot "$lang" "$region" pick-files "$EDITION" -demo.screen pick
   shot "$lang" "$region" tags "$EDITION" -demo.screen tags
+  shot "$lang" "$region" tag-list "$EDITION" -demo.screen tag-list
+  shot "$lang" "$region" assistant "$EDITION" -demo.screen assistant
   shot "$lang" "$region" account "$EDITION" -demo.screen account
   shot "$lang" "$region" whats-new "0.1.0"
 done

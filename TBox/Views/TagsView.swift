@@ -104,6 +104,9 @@ struct TagsView: View {
     }
 
     private func load() async {
+        #if DEBUG
+        if Demo.isOn { tags = Demo.tags; loading = false; return }
+        #endif
         do {
             tags = try await state.api.myTags()
             failure = nil

@@ -22,23 +22,25 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 ## Capturas
 
 <p align="center">
-  <img src="docs/screenshots/en-library.png" width="260" />
-  <img src="docs/screenshots/en-multiselect.png" width="260" />
+  <img src="docs/screenshots/es-library.png" width="260" />
+  <img src="docs/screenshots/es-assistant.png" width="260" />
   <img src="docs/screenshots/en-safari.png" width="260" />
 </p>
 <p align="center">
   <img src="docs/screenshots/en-live-activity.png" width="400" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/en-file-menu.png" width="260" />
-  <img src="docs/screenshots/en-downloads.png" width="260" />
+  <img src="docs/screenshots/es-file-menu.png" width="260" />
+  <img src="docs/screenshots/es-downloads.png" width="260" />
   <img src="docs/screenshots/en-share-add.png" width="260" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/en-account.png" width="260" />
+  <img src="docs/screenshots/es-multiselect.png" width="260" />
+  <img src="docs/screenshots/es-tag-list.png" width="260" />
+  <img src="docs/screenshots/es-account.png" width="260" />
 </p>
 
-*La biblioteca filtrada por favoritos, la selección múltiple, la extensión de Safari en una página de torrents libres, una descarga en la Dynamic Island, las acciones sobre un archivo (reproducir, Infuse, VLC, VidHub, Fotos), las descargas al iPhone, agregar un magnet y la pestaña Cuenta. Todo el contenido que se ve es libre o de dominio público.*
+*La biblioteca, el asistente de TorBox, la extensión de Safari en una página de torrents libres, una descarga en la Dynamic Island, las acciones sobre un archivo (reproducir, Infuse, VLC, VidHub, Fotos), las descargas al iPhone, agregar un magnet, la selección múltiple, las etiquetas de TorBox y la pestaña Cuenta. Todo el contenido que se ve es libre o de dominio público.*
 
 ## Funciones
 
