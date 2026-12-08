@@ -55,12 +55,15 @@ struct BrandCube: View {
     }
 }
 
-/// Firma "Creado por maniac75".
+/// Firma "Creado por maniac75" con su web debajo (solo texto: la pantalla de carga dura poco).
 struct MadeBy: View {
     var body: some View {
-        HStack(spacing: 4) {
-            Text("Creado por").foregroundStyle(Brand.soft.opacity(0.8))
-            Text(verbatim: "maniac75").fontWeight(.bold).foregroundStyle(Brand.mint)
+        VStack(spacing: 3) {
+            HStack(spacing: 4) {
+                Text("Creado por").foregroundStyle(Brand.soft.opacity(0.8))
+                Text(verbatim: "maniac75").fontWeight(.bold).foregroundStyle(Brand.mint)
+            }
+            Text(verbatim: "maniac75.com").font(.caption2).foregroundStyle(Brand.soft.opacity(0.6))
         }
         .font(.footnote)
     }
