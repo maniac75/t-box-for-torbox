@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [Unreleased]
+
+### Fixed
+- Safari extension: the button sometimes didn't show up until the page was reloaded (the list of supported sites came back empty). It now uses the saved list, retries, and asks again when you move to another video without reloading.
+- Safari extension: if the list can't load, the panel says so instead of "This site isn't on TorBox's list".
+- Safari extension: the list request to TorBox gives up after 10 s and falls back to the saved list.
+
 ## [0.8.1] - 2026-12-08
 
 ### Fixed

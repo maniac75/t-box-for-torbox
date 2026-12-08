@@ -142,6 +142,7 @@
     });
     items = found;
     updateFab();
+    retryIfEmpty();
   }
 
   // MARK: Botón flotante (niveles 1 y 3)
@@ -323,12 +324,18 @@
   B.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (!msg) return;
     if (msg.type === 'state') {
-      const h = hosterFor(location.hostname);
-      sendResponse({
-        site, compatible: !!h, paused: isPaused(h), hosterName: h ? h.name : null, pageURL: location.href,
-        hidden: hiddenSites.includes(site),
-        items: items.map(it => Object.assign({ url: it.url }, label(it)))
-      });
+      const reply = () => {
+        const h = hosterFor(location.hostname);
+        sendResponse({
+          site, compatible: !!h, paused: isPaused(h), hosterName: h ? h.name : null, pageURL: location.href,
+          hidden: hiddenSites.includes(site), listOK: hosters.length > 0,
+          items: items.map(it => Object.assign({ url: it.url }, label(it)))
+        });
+      };
+      // Lista vacía: se intenta cargarla antes de responder, para que el panel no diga «no está en la lista» por error.
+      if (hosters.length) { reply(); return; }
+      loadHosters().then(reply);
+      return true; // respuesta asíncrona
     } else if (msg.type === 'send') {
       send(msg.urls || []);
       sendResponse(true);
@@ -346,14 +353,48 @@
     pending = setTimeout(() => { pending = null; scan(); }, 800);
   });
 
-  Promise.all([
-    B.runtime.sendMessage({ type: 'hosters' }).catch(() => []),
-    B.storage.local.get(['hiddenSites', 'seenSites']).catch(() => ({}))
-  ]).then(([list, saved]) => {
-    hosters = Array.isArray(list) ? list : [];
+  // Lista de sitios: primero lo guardado (no depende del background, que Safari suspende), y al
+  // background solo si falta o venció, con reintentos. Antes un fallo dejaba la lista vacía hasta recargar.
+  const DAY = 24 * 60 * 60 * 1000;
+  const RETRY_MS = [0, 1000, 3000];
+  let loading = null;
+  let lastTry = 0;
+
+  async function askBackground() {
+    for (const wait of RETRY_MS) {
+      if (wait) await new Promise(r => setTimeout(r, wait));
+      lastTry = Date.now();
+      try {
+        const list = await B.runtime.sendMessage({ type: 'hosters' });
+        if (Array.isArray(list) && list.length) return list;
+      } catch (e) { /* background dormido o sin red: se reintenta */ }
+    }
+    return null;
+  }
+
+  function loadHosters() {
+    if (!loading) {
+      loading = askBackground().then(list => {
+        loading = null;
+        if (list) { hosters = list; scan(); }
+      });
+    }
+    return loading;
+  }
+
+  // Si la lista sigue vacía, se vuelve a pedir al cambiar la página (YouTube y otros cambian de video sin recargar).
+  function retryIfEmpty() {
+    if (!hosters.length && !loading && Date.now() - lastTry > 5000) loadHosters();
+  }
+
+  B.storage.local.get(['hosters', 'hostersAt', 'hostersV', 'hiddenSites', 'seenSites']).catch(() => ({})).then(saved => {
     hiddenSites = saved.hiddenSites || [];
     seenSites = saved.seenSites || [];
+    // Formato 2 (con el dato de sitio activo); aunque esté vencido sirve mientras llega la nueva.
+    if (saved.hostersV === 2 && Array.isArray(saved.hosters)) hosters = saved.hosters;
     scan();
     observer.observe(document.body, { childList: true, subtree: true });
+    const fresh = hosters.length && saved.hostersAt && Date.now() - saved.hostersAt < DAY;
+    if (!fresh) loadHosters();
   });
 })();

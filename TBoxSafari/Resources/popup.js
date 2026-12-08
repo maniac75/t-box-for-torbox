@@ -3,12 +3,14 @@ const B = typeof browser !== 'undefined' ? browser : chrome;
 const ES = (navigator.language || '').toLowerCase().startsWith('es');
 const T = ES ? {
   compatible: n => `Este sitio funciona con T-Box (${n}).`, notCompatible: 'Este sitio no está en la lista de TorBox.',
+  noList: 'No pude cargar la lista de sitios de TorBox. Recarga la página para intentarlo de nuevo.',
   paused: n => `TorBox tiene ${n} en pausa por ahora: mandar esta página fallaría.`,
   nothing: 'No encontré magnets, .torrent ni archivos de sitios compatibles en esta página.',
   noAccess: 'Da permiso a la extensión en este sitio para que pueda revisarlo (botón "aA" › Administrar extensiones).',
   page: 'Esta página', send: n => `Mandar a T-Box (${n})`, show: 'Mostrar el botón en este sitio', hide: 'Ocultar el botón en este sitio'
 } : {
   compatible: n => `This site works with T-Box (${n}).`, notCompatible: "This site isn't on TorBox's list.",
+  noList: "Couldn't load TorBox's list of sites. Reload the page to try again.",
   paused: n => `TorBox has ${n} paused for now: sending this page would fail.`,
   nothing: 'No magnets, .torrent files or supported-site files found on this page.',
   noAccess: 'Allow the extension on this site so it can check it ("aA" button › Manage Extensions).',
@@ -29,6 +31,9 @@ async function main() {
   } else if (state.compatible) {
     status.textContent = T.compatible(state.hosterName);
     status.className = 'status ok';
+  } else if (state.listOK === false) {
+    // La lista no cargó: no se sabe si el sitio es compatible, así que no se dice que no lo es.
+    status.textContent = T.noList;
   } else {
     status.textContent = T.notCompatible;
   }

@@ -9,7 +9,12 @@ async function hosters() {
   // hostersV: formato de lo guardado. La versión 2 agrega si TorBox tiene el sitio activo.
   if (saved.hosters && saved.hostersV === 2 && saved.hostersAt && Date.now() - saved.hostersAt < DAY) return saved.hosters;
   try {
-    const res = await fetch(API);
+    // Con límite de espera: si TorBox no responde, se usa lo guardado en vez de quedarse esperando.
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    let res;
+    try { res = await fetch(API, { signal: ctrl.signal }); } finally { clearTimeout(timer); }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     const list = (json.data || [])
       .filter(h => Array.isArray(h.domains) && h.domains.length)

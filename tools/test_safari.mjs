@@ -1,5 +1,6 @@
 // Pruebas de la extensión de Safari (content.js) con casos reales.
 // Uso: npm i jsdom (en cualquier carpeta) y luego: NODE_PATH=<esa carpeta>/node_modules node tools/test_safari.mjs
+// También corren en GitHub Actions antes de compilar (build.yml).
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -20,19 +21,29 @@ const HOSTERS = [
   { name: 'Paused', domains: ['paused.example'], active: false }
 ];
 
-async function page(url, body) {
+// opts: sendMessage (respuesta del background), saved (lo guardado en storage.local), wait (ms antes de mirar).
+async function page(url, body, opts = {}) {
   const dom = new JSDOM(`<!doctype html><html><head></head><body>${body}</body></html>`, { url, runScripts: 'outside-only' });
   const w = dom.window;
+  const listeners = [];
+  const calls = { sendMessage: 0 };
   w.browser = {
-    runtime: { sendMessage: async () => HOSTERS, onMessage: { addListener() {} } },
-    storage: { local: { get: async () => ({}), set: async () => {} } }
+    runtime: {
+      sendMessage: async msg => { calls.sendMessage++; return opts.sendMessage ? opts.sendMessage(msg, calls.sendMessage) : HOSTERS; },
+      onMessage: { addListener(f) { listeners.push(f); } }
+    },
+    storage: { local: { get: async () => Object.assign({}, opts.saved || {}), set: async () => {} } }
   };
   w.eval(script);
-  await new Promise(r => setTimeout(r, 30));
+  await new Promise(r => setTimeout(r, opts.wait || 30));
   const d = w.document;
   const badged = [...d.querySelectorAll('a[data-tbox]')].map(a => a.getAttribute('href'));
   const fab = d.querySelector('.tbox-fab');
-  return { badged, fab: !!fab, big: !!fab && !fab.classList.contains('tbox-small') };
+  // Lo que respondería al panel de la extensión (popup).
+  const state = () => new Promise(resolve => {
+    for (const f of listeners) { if (f({ type: 'state' }, {}, resolve) !== true) return; }
+  });
+  return { badged, fab: !!fab, big: !!fab && !fab.classList.contains('tbox-small'), w, calls, state };
 }
 
 let fails = 0;
@@ -55,7 +66,7 @@ check('maniac75.com: íconos', r.badged, [
 check('maniac75.com: botón flotante con 2 archivos', r.fab, true);
 
 r = await page('https://maniac75.com/', `<a href="https://github.com/maniac75/t-box-for-torbox">code</a><a href="https://github.com/maniac75">me</a>`);
-check('sitio con enlaces a GitHub sin archivos: nada', r, { badged: [], fab: false, big: false });
+check('sitio con enlaces a GitHub sin archivos: nada', { badged: r.badged, fab: r.fab, big: r.big }, { badged: [], fab: false, big: false });
 
 // 2. Páginas de un sitio compatible que no son archivos: ya no se ofrece «esta página».
 r = await page('https://github.com/maniac75/t-box-for-torbox', '<p>repo</p>');
@@ -95,6 +106,42 @@ check('blog con enlaces variados', r.badged, [
 // 5. Sitio en pausa: sigue el aviso.
 r = await page('https://paused.example/x7k2p9q1ab', '');
 check('sitio en pausa: botón de aviso', r.fab, true);
+
+// 6. Carga de la lista de sitios (caso del 08-dic en YouTube: el background no respondió y la lista quedó vacía).
+const fail = async () => { throw new Error('background dormido'); };
+const YT = 'https://m.youtube.com/watch?v=aqz-KE-bpKQ';
+
+r = await page(YT, '', { sendMessage: (m, n) => n === 1 ? fail() : HOSTERS, wait: 1300 });
+check('background falla una vez y luego responde: botón', r.big, true);
+
+r = await page(YT, '', { sendMessage: fail, saved: { hosters: HOSTERS, hostersV: 2, hostersAt: Date.now() - 3 * 86400000 } });
+check('background no responde pero hay lista guardada (vencida): botón', r.big, true);
+
+r = await page(YT, '', { saved: { hosters: HOSTERS, hostersV: 2, hostersAt: Date.now() } });
+check('lista guardada al día: no se pide al background', r.calls.sendMessage, 0);
+check('lista guardada al día: botón', r.big, true);
+
+r = await page(YT, '', { sendMessage: fail, wait: 4300 });
+let st = await r.state();
+check('sin lista: el panel sabe que no cargó', { listOK: st.listOK, compatible: st.compatible }, { listOK: false, compatible: false });
+check('sin lista: sin botón', r.fab, false);
+
+// Sigue sin lista tras los reintentos; después el background vuelve y el usuario pasa a otro video sin recargar.
+let up = false;
+r = await page('https://m.youtube.com/', '<div id="app"></div>', { sendMessage: () => up ? HOSTERS : fail(), wait: 4300 });
+up = true;
+await new Promise(res => setTimeout(res, 4500));   // los reintentos se vuelven a hacer pasados 5 s del último
+r.w.history.pushState({}, '', '/watch?v=aqz-KE-bpKQ');
+r.w.document.getElementById('app').appendChild(r.w.document.createElement('video'));
+await new Promise(res => setTimeout(res, 1500));
+check('lista vacía se vuelve a pedir al cambiar de video: botón', !!r.w.document.querySelector('.tbox-fab'), true);
+
+// El panel abierto con la lista vacía la pide de nuevo antes de responder.
+let ok = false;
+r = await page(YT, '', { sendMessage: () => ok ? HOSTERS : fail(), wait: 4300 });
+ok = true;
+st = await r.state();
+check('panel con lista vacía: la vuelve a pedir', { listOK: st.listOK, compatible: st.compatible }, { listOK: true, compatible: true });
 
 console.log(fails ? `\n${fails} prueba(s) fallaron` : '\nTodas las pruebas pasaron');
 process.exit(fails ? 1 : 0);
