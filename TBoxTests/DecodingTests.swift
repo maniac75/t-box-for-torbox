@@ -298,4 +298,84 @@ final class DecodingTests: XCTestCase {
         let refs = try XCTUnwrap(decoder.decode(APIEnvelope<[DownloadRow]>.self, from: Data(listJSON.utf8)).data).compactMap(\.ref)
         XCTAssertEqual(refs, [ItemRef(kind: .torrent, id: 5001), ItemRef(kind: .web, id: 2001)])
     }
+
+    // MARK: Asistente de TorBox (ejemplos de api.torbox.app/openapi.json, 08-dic-2026)
+
+    func testAssistantEvents() {
+        let sample = """
+        event: tool
+        data: {"name": "get_torrent_list"}
+
+        event: text
+        data: {"text": "You have 2 torrents, "}
+
+        : latido
+        event: text
+        data: {"text": "and both have finished downloading."}
+
+        event: support
+        data: {"id": "abc"}
+
+        event: usage
+        data: {"used": 0.0123, "resets_at": "2026-01-01T00:00:00Z"}
+
+        event: error
+        data: {"error": "Something failed"}
+
+        event: done
+        data: {}
+        """
+        // Con y sin las líneas en blanco entre eventos: el resultado debe ser el mismo.
+        for skipBlank in [false, true] {
+            var parser = AssistantEventParser()
+            let events = sample.split(separator: "\n", omittingEmptySubsequences: skipBlank)
+                .compactMap { parser.feed(String($0) + "\r") }
+            XCTAssertEqual(events, [
+                .tool("get_torrent_list"),
+                .text("You have 2 torrents, "),
+                .text("and both have finished downloading."),
+                .support("abc"),
+                .usage(AssistantUsage(used: 0.0123, resetsAt: AssistantUsage.parseDate("2026-01-01T00:00:00Z"))),
+                .failure("Something failed"),
+                .done
+            ])
+        }
+    }
+
+    func testAssistantUsageAndConversations() throws {
+        let usage = try XCTUnwrap(decoder.decode(APIEnvelope<AssistantUsage>.self, from: Data("""
+        {"success":true,"error":null,"detail":"ok","data":{"used":0.42,"resets_at":"2026-11-24T00:00:00Z"}}
+        """.utf8)).data)
+        XCTAssertEqual(usage.used, 0.42, accuracy: 0.0001)
+        XCTAssertNotNil(usage.resetsAt)
+
+        let list = try XCTUnwrap(decoder.decode(APIEnvelope<[AssistantConversation]>.self, from: Data("""
+        {"success":true,"data":[
+          {"id":"a1","title":" Mis descargas ","created_at":1765000000,"updated_at":1765000100,"messages":4,"support":null},
+          {"id":"b2","title":"Ayuda","created_at":0,"updated_at":0,"messages":2,"support":{"id":"s1","state":"open"}}
+        ]}
+        """.utf8)).data)
+        XCTAssertEqual(list.map(\.id), ["a1", "b2"])
+        XCTAssertEqual(list[0].title, "Mis descargas")
+        XCTAssertEqual(list[0].messageCount, 4)
+        XCTAssertEqual(list[0].updatedAt, Date(timeIntervalSince1970: 1765000100))
+        XCTAssertNil(list[0].supportState)
+        XCTAssertEqual(list[1].supportState, "open")
+        XCTAssertNil(list[1].updatedAt)
+
+        let thread = try XCTUnwrap(decoder.decode(APIEnvelope<AssistantThread>.self, from: Data("""
+        {"success":true,"data":{"id":"a1","title":"t","created_at":0,"updated_at":0,"revision":3,"messages":[
+          {"id":"1","role":"user","text":"Hola","at":0},
+          {"id":"2","role":"assistant","text":"**Hola**","at":0},
+          {"id":"3","role":"assistant","text":"","at":0}
+        ],"support":null}}
+        """.utf8)).data)
+        XCTAssertEqual(thread.messages.map(\.role), [.user, .assistant])
+        XCTAssertFalse(thread.inSupport)
+    }
+
+    func testAssistantErrorText() {
+        XCTAssertNotEqual(AssistantErrorText.message(code: "AI_DISABLED", detail: "x", status: 403), "x")
+        XCTAssertEqual(AssistantErrorText.message(code: "OTHER", detail: "Algo pasó", status: 500), "Algo pasó")
+    }
 }

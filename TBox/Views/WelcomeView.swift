@@ -149,7 +149,9 @@ struct WelcomeView: View {
             VStack(alignment: .leading, spacing: 22) {
                 Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                     .foregroundStyle(Brand.mint)
-                Text("Etiquetas y modelos de IA").font(.system(size: 32, weight: .bold))
+                Text("Asistente y etiquetas").font(.system(size: 32, weight: .bold))
+                newRow(icon: "sparkles",
+                       text: "Nueva pestaña Asistente: pregúntale a TorBox por tus descargas o pídele cambios en tu cuenta.")
                 newRow(icon: "tag",
                        text: "Nueva pantalla de etiquetas en Cuenta: cuántos elementos y cuánto pesa cada una. Renómbralas o bórralas en todos a la vez.")
                 newRow(icon: "iphone",

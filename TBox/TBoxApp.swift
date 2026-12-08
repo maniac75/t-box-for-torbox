@@ -48,6 +48,7 @@ struct RootView: View {
     @AppStorage("support.asked") private var supportAsked = false
     @AppStorage("share.asked") private var shareAsked = false
     @AppStorage("welcome.seen") private var welcomeSeen = ""
+    @AppStorage("assistant.show") private var showAssistant = true
     /// Se fija al abrir: si ya vio una bienvenida anterior, solo ve las novedades.
     @State private var welcomeIsUpdate = !(UserDefaults.standard.string(forKey: "welcome.seen") ?? "").isEmpty
     /// Descargas completadas al abrir la app: las tarjetas solo aparecen después de terminar una descarga
@@ -100,7 +101,7 @@ struct RootView: View {
         }
     }
 
-    /// Las tres pestañas de la app, con sus hojas.
+    /// Las pestañas de la app (el asistente se puede ocultar en Cuenta), con sus hojas.
     private var tabs: some View {
         TabView(selection: $tab) {
             LibraryView()
@@ -110,6 +111,11 @@ struct RootView: View {
                 .withActivityBar()
                 .tabItem { Label("En el iPhone", systemImage: "arrow.down.circle") }
                 .tag(1)
+            if showAssistant {
+                AssistantView()
+                    .tabItem { Label("Asistente", systemImage: "sparkles") }
+                    .tag(3)
+            }
             SettingsView()
                 .tabItem { Label("Cuenta", systemImage: "person.crop.circle") }
                 .badge(updates.updateAvailable ? 1 : 0)

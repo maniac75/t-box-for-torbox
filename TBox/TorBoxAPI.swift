@@ -274,6 +274,106 @@ final class TorBoxAPI: @unchecked Sendable {
         return (try unwrap([DownloadRow].self, from: data) ?? []).compactMap(\.ref)
     }
 
+    // MARK: Asistente de TorBox (rutas assistant/, TorBox v9.4)
+
+    /// Envía un mensaje al asistente. Devuelve el id de la conversación (para el siguiente mensaje) y los
+    /// eventos de la respuesta a medida que llegan. Sin `sessionId` empieza una conversación nueva.
+    func assistantChat(_ message: String, sessionId: String?) async throws
+        -> (sessionId: String?, events: AsyncThrowingStream<AssistantEvent, Error>) {
+        var body: [String: Any] = ["message": message]
+        if let sessionId, !sessionId.isEmpty { body["session_id"] = sessionId }
+        var req = try makeRequest("assistant/chat", method: "POST",
+                                  body: try JSONSerialization.data(withJSONObject: body),
+                                  contentType: "application/json")
+        req.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+        req.timeoutInterval = 120   // el asistente puede tardar mientras usa sus herramientas
+        let (bytes, resp) = try await session.bytes(for: req)
+        let http = resp as? HTTPURLResponse
+        let status = http?.statusCode ?? 0
+        guard (200..<300).contains(status) else {
+            var data = Data()
+            for try await b in bytes { data.append(b); if data.count > 64_000 { break } }
+            throw assistantFailure(status: status, data: data, path: "assistant/chat")
+        }
+        let newId = http?.value(forHTTPHeaderField: "X-Session-ID")
+        let isStream = (http?.value(forHTTPHeaderField: "Content-Type") ?? "").contains("event-stream")
+        let stream = AsyncThrowingStream<AssistantEvent, Error> { continuation in
+            let task = Task {
+                do {
+                    if isStream {
+                        var parser = AssistantEventParser()
+                        for try await line in bytes.lines {
+                            if let e = parser.feed(line) {
+                                continuation.yield(e)
+                                if e == .done { break }
+                            }
+                        }
+                    } else {
+                        // TorBox respondió texto simple: se entrega entero al terminar.
+                        var lines: [String] = []
+                        for try await line in bytes.lines { lines.append(line) }
+                        let text = lines.joined(separator: "\n")
+                        if !text.isEmpty { continuation.yield(.text(text)) }
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+        return (newId, stream)
+    }
+
+    /// Cuánto del uso diario del asistente se ha gastado.
+    func assistantUsage() async throws -> AssistantUsage? {
+        let data = try await assistantSend(try makeRequest("assistant/usage"), path: "assistant/usage")
+        return try unwrap(AssistantUsage.self, from: data)
+    }
+
+    /// Conversaciones abiertas, la más reciente primero.
+    func assistantConversations() async throws -> [AssistantConversation] {
+        let data = try await assistantSend(try makeRequest("assistant/conversations"), path: "assistant/conversations")
+        return (try unwrap([AssistantConversation].self, from: data) ?? []).filter { !$0.id.isEmpty }
+    }
+
+    /// Una conversación completa, con sus mensajes.
+    func assistantConversation(_ id: String) async throws -> AssistantThread? {
+        let path = "assistant/conversations/\(Self.pathSafe(id))"
+        let data = try await assistantSend(try makeRequest(path), path: "assistant/conversations/…")
+        return try unwrap(AssistantThread.self, from: data)
+    }
+
+    /// Borra una conversación. El uso del día no se devuelve.
+    func deleteAssistantConversation(_ id: String) async throws {
+        let path = "assistant/conversations/\(Self.pathSafe(id))"
+        _ = try await assistantSend(try makeRequest(path, method: "DELETE"), path: "assistant/conversations/…")
+    }
+
+    /// Borra todas las conversaciones.
+    func deleteAllAssistantConversations() async throws {
+        _ = try await assistantSend(try makeRequest("assistant/conversations", method: "DELETE"), path: "assistant/conversations")
+    }
+
+    /// El id de conversación solo puede tener letras, números, - y _ (así lo exige TorBox).
+    private static func pathSafe(_ id: String) -> String {
+        String(id.unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) || $0 == "-" || $0 == "_" }.prefix(64))
+    }
+
+    /// Como `send`, pero con mensajes propios para los rechazos del asistente (IA apagada, plan, límite diario).
+    private func assistantSend(_ req: URLRequest, path: String) async throws -> Data {
+        let (data, resp) = try await session.data(for: req)
+        let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(status) else { throw assistantFailure(status: status, data: data, path: path) }
+        return data
+    }
+
+    private func assistantFailure(status: Int, data: Data, path: String) -> Error {
+        let env = try? decoder.decode(APIEnvelope<JSONValue>.self, from: data)
+        Diagnostics.log("HTTP \(status) \(path): \(env?.error ?? "-") \(env?.detail ?? "")")
+        return APIError.api(AssistantErrorText.message(code: env?.error, detail: env?.detail, status: status))
+    }
+
     /// Descargas en cola de TorBox (type: torrent o webdl).
     func queued(_ kind: ItemKind) async throws -> [QueuedItem] {
         let req = try makeRequest("queued/getqueued", query: [

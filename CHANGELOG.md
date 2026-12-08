@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 ## [Unreleased]
 
 ### Added
+- Assistant tab: chat with TorBox's AI assistant about your account (ask questions or have it add, organize, tag or delete downloads), with today's usage and past conversations. Can be hidden in Account › Settings.
 - Account › Tags: every tag on your TorBox account with how many items and how much space it has; rename or delete a tag on all its items at once.
 - Safari extension: recognizes AI models and datasets on Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope and CivitAI, and .gguf/.safetensors files.
 - maniac75.com (more projects by the author) on the loading screen, the welcome screen and About.

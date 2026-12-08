@@ -1,6 +1,6 @@
 # Política de privacidad de T-Box
 
-*Última actualización: 06-12-2026 · [English version](PRIVACY.md)*
+*Última actualización: 08-12-2026 · [English version](PRIVACY.md)*
 
 T-Box es un cliente no oficial y de código abierto de TorBox para iPhone. **No tiene servidores, ni cuentas propias, ni analítica, ni publicidad, ni rastreo.** Esta política explica exactamente qué datos maneja la app, a dónde van y quién puede verlos.
 
@@ -21,6 +21,7 @@ T-Box **no** recopila ni guarda contraseñas, datos de pago, contactos, ubicaci�
 ## Terceros
 
 - **TorBox** recibe cada llamada a la API, como con cualquier cliente de TorBox. Ver la [política de privacidad de TorBox](https://torbox.app/privacy).
+- **Asistente de TorBox** (pestaña Asistente, solo cuando lo usas): tus mensajes van a `api.torbox.app`, y TorBox los responde con un modelo de IA. Según TorBox, el proveedor de IA no guarda los datos ni se entrena con ellos, y tu nombre se reemplaza antes de que la IA lo vea. TorBox guarda cada conversación 30 días desde el último mensaje; puedes borrarlas en la app. T-Box solo guarda en tu iPhone el id de la conversación abierta (se borra al cerrar sesión). El asistente puede hacer cambios en tu cuenta de TorBox cuando se lo pides.
 - **ntfy.sh** (opcional, desactivado por defecto): si activas *Avisos instantáneos con ntfy*, T-Box configura el webhook de tu cuenta de TorBox hacia un tema aleatorio de ntfy. Desde ahí TorBox envía los avisos (incluidos los nombres de los ítems) a `ntfy.sh`. Lo puedes desactivar cuando quieras en Cuenta.
 - **Servidores de prueba de TorBox (`tb-cdn.io`):** solo cuando tocas *Probar servidores* (Cuenta › Servidor y estado de TorBox), T-Box baja los archivos de prueba públicos de TorBox desde cada servidor para medir la velocidad y luego los descarta. No se envía la API key ni datos personales; cada servidor ve tu dirección IP. Al abrir Cuenta, T-Box también puede preguntarle a `api.torbox.app` (sin tu key) cuál es el servidor más cercano, para sugerirte probar de nuevo si estás de viaje. El resultado de la última prueba (velocidades, cuál era el más cercano y cuál usabas) queda en tu iPhone.
 - **Página de estado de TorBox (`status.torbox.app`):** al abrir Cuenta o la pantalla Servidor y estado de TorBox, cuando la biblioteca no carga, y en segundo plano solo si activas *Avisarme si TorBox se cae*, T-Box lee la página de estado pública de TorBox. Es una consulta sin API key ni datos personales; la página está alojada en Better Stack, que ve tu dirección IP como cualquier sitio web. El enlace para suscribirse abre esa página en tu navegador; T-Box no te inscribe ni envía tu correo.

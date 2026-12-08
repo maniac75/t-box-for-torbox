@@ -6,6 +6,7 @@ struct SettingsView: View {
     @ObservedObject private var updates = UpdateChecker.shared
     @EnvironmentObject private var state: AppState
     @Environment(\.openURL) private var openURL
+    @AppStorage("assistant.show") private var showAssistant = true
     @State private var confirmLogout = false
     @State private var confirmCopyKey = false
     @State private var notice: String?
@@ -103,8 +104,13 @@ struct SettingsView: View {
                     NavigationLink { NotificationSettingsView() } label: {
                         Label("Avisos", systemImage: "bell")
                     }
+                    Toggle(isOn: $showAssistant) {
+                        Label("Pestaña Asistente", systemImage: "sparkles")
+                    }
                 } header: {
                     Text("Ajustes")
+                } footer: {
+                    Text("El asistente es de TorBox: revisa tu cuenta y hace cambios por ti. Se apaga del todo en torbox.app › Settings.")
                 }
 
                 Section {

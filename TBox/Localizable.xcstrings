@@ -2431,16 +2431,6 @@
         }
       }
     },
-    "Etiquetas y modelos de IA": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tags and AI models"
-          }
-        }
-      }
-    },
     "Exportar diagnóstico": {
       "localizations": {
         "en": {
@@ -5507,6 +5497,386 @@
           "stringUnit": {
             "state": "translated",
             "value": "↓ "
+          }
+        }
+      }
+    },
+    "¿Qué descargas tengo en curso?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which downloads are in progress?"
+          }
+        }
+      }
+    },
+    "¿Cuánto espacio estoy usando?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much space am I using?"
+          }
+        }
+      }
+    },
+    "¿Hay algún problema con mis descargas?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is anything wrong with my downloads?"
+          }
+        }
+      }
+    },
+    "Asistente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assistant"
+          }
+        }
+      }
+    },
+    "Conversaciones": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations"
+          }
+        }
+      }
+    },
+    "Nueva conversación": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New conversation"
+          }
+        }
+      }
+    },
+    "Pregúntale a TorBox": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask TorBox"
+          }
+        }
+      }
+    },
+    "El asistente de TorBox revisa tu cuenta y hace cambios por ti: agregar, ordenar, etiquetar o borrar descargas. Solo responde sobre TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox's assistant checks your account and makes changes for you: add, organize, tag or delete downloads. It only answers about TorBox."
+          }
+        }
+      }
+    },
+    "Lo que escribes va a TorBox, que lo responde con IA. T-Box no guarda tus conversaciones; TorBox las guarda 30 días.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you type goes to TorBox, which answers with AI. T-Box doesn't keep your conversations; TorBox keeps them for 30 days."
+          }
+        }
+      }
+    },
+    "Escribiendo…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typing…"
+          }
+        }
+      }
+    },
+    "La conversación pasó al equipo de soporte de TorBox. La respuesta llega en torbox.app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The conversation was handed to TorBox support. Their reply arrives on torbox.app."
+          }
+        }
+      }
+    },
+    "Escribe a TorBox…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message TorBox…"
+          }
+        }
+      }
+    },
+    "Enviar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        }
+      }
+    },
+    "El asistente no respondió. Intenta de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The assistant didn't answer. Try again."
+          }
+        }
+      }
+    },
+    "Revisando tu cuenta…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking your account…"
+          }
+        }
+      }
+    },
+    "Agregando…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding…"
+          }
+        }
+      }
+    },
+    "Haciendo cambios en tu cuenta…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Making changes to your account…"
+          }
+        }
+      }
+    },
+    "Trabajando…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working…"
+          }
+        }
+      }
+    },
+    "Uso de hoy: %d %%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's usage: %d %%"
+          }
+        }
+      }
+    },
+    "Uso de hoy: %d %% · se renueva a las %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's usage: %d %% · resets at %@"
+          }
+        }
+      }
+    },
+    "Sin conversaciones": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No conversations"
+          }
+        }
+      }
+    },
+    "Borrar todas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all"
+          }
+        }
+      }
+    },
+    "¿Borrar todas las conversaciones?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all conversations?"
+          }
+        }
+      }
+    },
+    "Se borran en TorBox y no se pueden recuperar. El uso de hoy no se devuelve.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They're deleted on TorBox and can't be recovered. Today's usage isn't given back."
+          }
+        }
+      }
+    },
+    "TorBox guarda cada conversación 30 días desde el último mensaje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox keeps each conversation for 30 days after its last message."
+          }
+        }
+      }
+    },
+    "Sin título": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled"
+          }
+        }
+      }
+    },
+    "%d mensajes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d messages"
+          }
+        }
+      }
+    },
+    "Soporte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        }
+      }
+    },
+    "Las funciones de IA están apagadas en tu cuenta de TorBox. Puedes activarlas en torbox.app › Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI features are turned off on your TorBox account. You can turn them on at torbox.app › Settings."
+          }
+        }
+      }
+    },
+    "El asistente no está disponible en el plan gratis de TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The assistant isn't available on TorBox's free plan."
+          }
+        }
+      }
+    },
+    "Usaste el límite de hoy del asistente. Se renueva a las 00:00 UTC.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've used today's assistant limit. It resets at 00:00 UTC."
+          }
+        }
+      }
+    },
+    "Demasiados mensajes seguidos. Espera un minuto y vuelve a intentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many messages in a row. Wait a minute and try again."
+          }
+        }
+      }
+    },
+    "Esa conversación ya no existe. TorBox las guarda 30 días.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That conversation no longer exists. TorBox keeps them for 30 days."
+          }
+        }
+      }
+    },
+    "TorBox rechazó tu API key. Vuelve a iniciar sesión.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox rejected your API key. Sign in again."
+          }
+        }
+      }
+    },
+    "Pestaña Asistente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assistant tab"
+          }
+        }
+      }
+    },
+    "El asistente es de TorBox: revisa tu cuenta y hace cambios por ti. Se apaga del todo en torbox.app › Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The assistant is TorBox's: it checks your account and makes changes for you. Turn it off completely at torbox.app › Settings."
+          }
+        }
+      }
+    },
+    "Asistente y etiquetas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assistant and tags"
+          }
+        }
+      }
+    },
+    "Nueva pestaña Asistente: pregúntale a TorBox por tus descargas o pídele cambios en tu cuenta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Assistant tab: ask TorBox about your downloads or have it make changes to your account."
           }
         }
       }

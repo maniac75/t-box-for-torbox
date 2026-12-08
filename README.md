@@ -85,6 +85,11 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Home Screen and Lock Screen widgets** with what TorBox is downloading now.
 - **Safari extension**: a T-Box button appears next to magnets, `.torrent` links and files from TorBox-supported sites, and on supported file pages, including AI models and datasets (Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope, CivitAI). Send one or pick several. One tap sends them to T-Box. Turn it on in Settings › Apps › Safari › Extensions.
 
+### TorBox assistant
+- **Assistant tab**: chat with TorBox's own AI assistant about your account. Ask what's downloading or how much space you use, or ask it to add, organize, tag or delete downloads. It only answers about TorBox (no web search).
+- Answers appear as they're written, with today's usage and when it resets. Pick up past conversations (TorBox keeps them for 30 days) or delete them.
+- It's TorBox's service, free for apps like T-Box. Hide the tab in Account › Settings, or turn off all AI features in your account at torbox.app › Settings.
+
 ### Notifications
 - In-app alert when something finishes.
 - **TorBox notifications** from your account, inside the app.
@@ -112,7 +117,10 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 |---|:-:|:-:|:-:|
 | Torrents, library, downloads to iPhone, play and preview | ✅ | ✅ | ✅ |
 | Web downloads (YouTube, Instagram, Mega…) | — | ✅ | ✅ |
+| TorBox assistant (daily limit grows with the plan) | ⚠️ | ✅ | ✅ |
 | Usenet, TorBox streaming, RSS *(coming to T-Box)* | — | — | ✅ |
+
+⚠️ TorBox's documentation says the free plan either can't use the assistant or gets a few messages a day.
 
 No account yet? **[Create one with the author's referral code](https://torbox.app/subscription?referral=7b4a584a-00a5-430e-aa31-809aa4934cb0)**. According to TorBox, when you buy a paid plan you both get 7 extra days for each month purchased.
 
@@ -177,6 +185,7 @@ Full details in the **[Privacy Policy](PRIVACY.md)**.
 - The API key is stored in the **iPhone keychain** and is only sent to `api.torbox.app`.
 - No analytics, no ads, no servers of our own.
 - The only other connections: **GitHub**, to check for a new version (anonymous, no account or key), **TorBox's test servers** (`tb-cdn.io`), only when you test servers, **TorBox's status page** (`status.torbox.app`), when you open Account or the library fails to load, and in the background if you turn on outage alerts, and **ntfy.sh**, only if you turn on instant alerts.
+- **Assistant**: what you type in the Assistant tab goes to `api.torbox.app`, where TorBox answers it with AI. According to TorBox: no data retention by the AI provider, no training on your data, and your name is replaced before the AI sees it. TorBox keeps conversations for 30 days; T-Box keeps nothing but the id of the open one.
 - Links you share with other apps are temporary and don't contain your key.
 - The exportable diagnostics (Account › Help and diagnostics › Export diagnostics) **redact the API key** automatically.
 

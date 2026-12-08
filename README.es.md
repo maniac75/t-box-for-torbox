@@ -80,6 +80,11 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Widgets en la pantalla de inicio y en la de bloqueo** con lo que TorBox está bajando ahora.
 - **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox, y en páginas de archivos compatibles, incluidos modelos y datasets de IA (Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope, CivitAI). Envía uno o elige varios. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
 
+### Asistente de TorBox
+- **Pestaña Asistente**: conversa con el asistente de IA de TorBox sobre tu cuenta. Pregúntale qué se está bajando o cuánto espacio usas, o pídele que agregue, ordene, etiquete o borre descargas. Solo responde sobre TorBox (no busca en internet).
+- Las respuestas aparecen mientras se escriben, con el uso de hoy y cuándo se renueva. Retoma conversaciones anteriores (TorBox las guarda 30 días) o bórralas.
+- Es un servicio de TorBox, gratis para apps como T-Box. Oculta la pestaña en Cuenta › Ajustes, o apaga todas las funciones de IA de tu cuenta en torbox.app › Settings.
+
 ### Avisos
 - Aviso dentro de la app cuando algo termina.
 - **Avisos de TorBox** de tu cuenta, dentro de la app.
@@ -107,7 +112,10 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 |---|:-:|:-:|:-:|
 | Torrents, biblioteca, descargas al iPhone, reproducir y ver | ✅ | ✅ | ✅ |
 | Descargas web (YouTube, Instagram, Mega…) | — | ✅ | ✅ |
+| Asistente de TorBox (el límite diario crece con el plan) | ⚠️ | ✅ | ✅ |
 | Usenet, streaming de TorBox, RSS *(próximamente en T-Box)* | — | — | ✅ |
+
+⚠️ Según la documentación de TorBox, el plan gratis no puede usar el asistente o tiene unos pocos mensajes al día.
 
 ¿No tienes cuenta? **[Créala con el código de referido del autor](https://torbox.app/subscription?referral=7b4a584a-00a5-430e-aa31-809aa4934cb0)**. Según TorBox, al comprar un plan pagado ambos reciben 7 días extra por cada mes comprado.
 
@@ -172,6 +180,7 @@ Todos los detalles en la **[Política de privacidad](PRIVACY.es.md)**.
 - La API key se guarda en el **llavero del iPhone** y solo se envía a `api.torbox.app`.
 - Sin analítica, sin anuncios, sin servidores propios.
 - Las únicas otras conexiones: **GitHub**, para revisar si hay versión nueva (anónimo, sin cuenta ni key), **los servidores de prueba de TorBox** (`tb-cdn.io`), solo cuando pruebas los servidores, **la página de estado de TorBox** (`status.torbox.app`), al abrir Cuenta o si la biblioteca no carga, y en segundo plano si activas los avisos de caídas, y **ntfy.sh**, solo si activas los avisos instantáneos.
+- **Asistente**: lo que escribes en la pestaña Asistente va a `api.torbox.app`, donde TorBox lo responde con IA. Según TorBox: el proveedor de IA no guarda los datos, no se entrena con ellos y tu nombre se reemplaza antes de que la IA lo vea. TorBox guarda las conversaciones 30 días; T-Box no guarda nada salvo el id de la conversación abierta.
 - Los enlaces que compartes con otras apps son temporales y no contienen tu key.
 - El diagnóstico exportable (Cuenta › Ayuda y diagnóstico › Exportar diagnóstico) **censura la API key** automáticamente.
 
