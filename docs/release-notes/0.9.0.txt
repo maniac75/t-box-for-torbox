@@ -1,0 +1,5 @@
+• TorBox's AI assistant in its own tab
+• Tags screen: size and count, rename or delete
+• Tagged "iphone" items start downloading sooner
+• Safari: AI models and datasets (Hugging Face and more)
+• maniac75.com and a short link to share

@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [0.9.0] - 2026-12-08
 
 ### Added
 - Assistant tab: chat with TorBox's AI assistant about your account (ask questions or have it add, organize, tag or delete downloads), with today's usage and past conversations. Can be hidden in Account › Settings.
