@@ -1,0 +1,2 @@
+• Safari: the T-Box icon only shows next to links that look like files
+• Safari: no longer offers to send pages that aren't files

@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [0.8.1] - 2026-12-08
 
 ### Fixed
 - Safari extension: on supported sites without their own rule (GitHub and many others) it marked every link, so profiles, repos and menus got the T-Box icon. Now it only marks links that look like a file (a known file extension or a file code). GitHub only counts release downloads, archives and raw files.
