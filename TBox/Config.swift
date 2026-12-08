@@ -28,6 +28,13 @@ enum AppConfig {
     static let featureRequestURL = URL(string: "https://github.com/maniac75/t-box-for-torbox/issues/new?template=feature_request.yml")!
     static let discussionsURL = URL(string: "https://github.com/maniac75/t-box-for-torbox/discussions")!
     static let repoURL = URL(string: "https://github.com/maniac75/t-box-for-torbox")!
+    /// Enlace corto para compartir T-Box (lleva al repositorio en GitHub).
+    static let shareURL = URL(string: "https://t-box.maniac75.com")!
+    /// Página de maniac75 con sus otros proyectos, en español si el iPhone está en español.
+    static var websiteURL: URL {
+        let es = Locale.current.language.languageCode?.identifier == "es"
+        return URL(string: es ? "https://maniac75.com/es/" : "https://maniac75.com")!
+    }
     /// Texto que acompaña al enlace al compartir T-Box.
     static var shareMessage: String { L("T-Box: una app gratis y de código abierto para usar TorBox en el iPhone.") }
     static var privacyURL: URL {

@@ -1501,6 +1501,16 @@
         }
       }
     },
+    "Más proyectos de maniac75": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More projects by maniac75"
+          }
+        }
+      }
+    },
     "Código fuente en GitHub": {
       "localizations": {
         "en": {

@@ -132,7 +132,7 @@ struct SettingsView: View {
                         }
                     }
                     .disabled(checkingUpdate)
-                    ShareLink(item: AppConfig.repoURL, message: Text(AppConfig.shareMessage)) {
+                    ShareLink(item: AppConfig.shareURL, message: Text(AppConfig.shareMessage)) {
                         Label("Compartir T-Box", systemImage: "square.and.arrow.up")
                     }
                     Link(destination: AppConfig.repoURL) {
@@ -471,7 +471,7 @@ struct SupportSettingsView: View {
             }
 
             Section {
-                ShareLink(item: AppConfig.repoURL, message: Text(AppConfig.shareMessage)) {
+                ShareLink(item: AppConfig.shareURL, message: Text(AppConfig.shareMessage)) {
                     Label("Compartir T-Box", systemImage: "square.and.arrow.up")
                 }
                 Link(destination: AppConfig.repoURL) {

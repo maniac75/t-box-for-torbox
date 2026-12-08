@@ -120,6 +120,14 @@ struct WelcomeView: View {
                 }
                 .foregroundStyle(Brand.mint)
                 .frame(minHeight: 44)
+                Button { openURL(AppConfig.websiteURL) } label: {
+                    Label { Text(verbatim: "maniac75.com") }
+                        icon: { Image(systemName: "globe") }
+                        .font(.subheadline.weight(.medium))
+                }
+                .foregroundStyle(Brand.mint)
+                .frame(minHeight: 44)
+                .accessibilityHint(Text("Más proyectos de maniac75"))
             }
             .frame(maxWidth: .infinity)
             .padding(16)

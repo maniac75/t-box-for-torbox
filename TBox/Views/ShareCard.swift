@@ -12,7 +12,7 @@ struct ShareCard: View {
             Text("Ayúdanos a que más gente la conozca. Toma un segundo y hace una gran diferencia.")
                 .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
             VStack(spacing: 8) {
-                ShareLink(item: AppConfig.repoURL, message: Text(AppConfig.shareMessage)) {
+                ShareLink(item: AppConfig.shareURL, message: Text(AppConfig.shareMessage)) {
                     Label("Compartir T-Box", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -67,7 +67,7 @@ struct AboutView: View {
             }
 
             Section {
-                ShareLink(item: AppConfig.repoURL, message: Text(AppConfig.shareMessage)) {
+                ShareLink(item: AppConfig.shareURL, message: Text(AppConfig.shareMessage)) {
                     Label("Compartir T-Box", systemImage: "square.and.arrow.up")
                 }
                 Link(destination: AppConfig.repoURL) {
@@ -89,6 +89,16 @@ struct AboutView: View {
             }
 
             Section {
+                Link(destination: AppConfig.websiteURL) {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Más proyectos de maniac75")
+                            Text(verbatim: "maniac75.com").font(.caption).foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "globe")
+                    }
+                }
                 Link(destination: AppConfig.repoURL) {
                     Label("Código fuente en GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
