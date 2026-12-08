@@ -39,6 +39,15 @@
       ],
       "versions": [
         {
+          "version": "0.8.1",
+          "buildVersion": "77",
+          "date": "2026-12-08",
+          "localizedDescription": "• Safari: the T-Box icon only shows next to links that look like files\n• Safari: no longer offers to send pages that aren't files",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.8.1/T-Box-0.8.1.ipa",
+          "size": 2103571,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.8.0",
           "buildVersion": "75",
           "date": "2026-12-06",
@@ -171,11 +180,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.8.0",
-      "versionDate": "2026-12-06",
-      "versionDescription": "• Test TorBox's servers from the iPhone\n• Best server for streaming and for downloading\n• Travel hint: test again away from home\n• TorBox status for what you use\n• Optional alerts when TorBox goes down",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.8.0/T-Box-0.8.0.ipa",
-      "size": 2103055
+      "version": "0.8.1",
+      "versionDate": "2026-12-08",
+      "versionDescription": "• Safari: the T-Box icon only shows next to links that look like files\n• Safari: no longer offers to send pages that aren't files",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.8.1/T-Box-0.8.1.ipa",
+      "size": 2103571
     }
   ],
   "news": []
