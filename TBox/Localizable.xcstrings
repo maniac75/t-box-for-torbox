@@ -111,6 +111,16 @@
         }
       }
     },
+    "%d elementos · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d items · %@"
+          }
+        }
+      }
+    },
     "%d eliminados": {
       "localizations": {
         "en": {
@@ -217,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 connection (streaming): %d Mbps"
+          }
+        }
+      }
+    },
+    "1 elemento · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 item · %@"
           }
         }
       }
@@ -941,6 +961,16 @@
         }
       }
     },
+    "Borrar etiqueta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete tag"
+          }
+        }
+      }
+    },
     "Borrar registro": {
       "localizations": {
         "en": {
@@ -1017,6 +1047,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Changes the server for your whole TorBox account: Stremio, the TV and the web too. It takes effect right away."
+          }
+        }
+      }
+    },
+    "Cambia en todos sus elementos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It changes on all its items."
+          }
+        }
+      }
+    },
+    "Cambia en todos sus elementos. Con otro nombre, la descarga automática al iPhone deja de usarla.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It changes on all its items. With another name, auto-download to iPhone stops using it."
           }
         }
       }
@@ -1481,16 +1531,6 @@
         }
       }
     },
-    "De viaje te avisa para probar de nuevo, y al volver te ofrece el de casa.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When you travel it reminds you to test again, and when you're back it offers your home server."
-          }
-        }
-      }
-    },
     "Desactivar": {
       "localizations": {
         "en": {
@@ -1731,6 +1771,16 @@
         }
       }
     },
+    "Desliza una etiqueta para renombrarla o borrarla en todos sus elementos. Los elementos no se borran.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe a tag to rename or delete it on all its items. The items aren't deleted."
+          }
+        }
+      }
+    },
     "Detectado": {
       "localizations": {
         "en": {
@@ -1831,16 +1881,6 @@
         }
       }
     },
-    "El servidor que más te rinde": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server that works best for you"
-          }
-        }
-      }
-    },
     "Elegir": {
       "localizations": {
         "en": {
@@ -1917,16 +1957,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "In AirLock"
-          }
-        }
-      }
-    },
-    "En Cuenta ves si TorBox está caído, y puede avisarte cuando pase.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Account you can see if TorBox is down, and it can alert you when it happens."
           }
         }
       }
@@ -2391,6 +2421,16 @@
         }
       }
     },
+    "Etiquetas y modelos de IA": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags and AI models"
+          }
+        }
+      }
+    },
     "Exportar diagnóstico": {
       "localizations": {
         "en": {
@@ -2641,6 +2681,16 @@
         }
       }
     },
+    "La extensión de Safari reconoce modelos y datasets de Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope y CivitAI.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Safari extension recognizes models and datasets from Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope and CivitAI."
+          }
+        }
+      }
+    },
     "La prueba se detuvo porque saliste de la app. Vuelve a probar sin salir hasta que termine.": {
       "localizations": {
         "en": {
@@ -2657,6 +2707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The check stopped because you left the app. Check again without leaving until it's done."
+          }
+        }
+      }
+    },
+    "La usa la descarga automática al iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used by auto-download to iPhone."
           }
         }
       }
@@ -2777,6 +2837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What you download stays in the T-Box folder of the Files app, even with the app closed. To move a file to iCloud or another folder, press and hold it in “On iPhone” and choose share."
+          }
+        }
+      }
+    },
+    "Lo que etiquetas «iphone» empieza a bajar antes cuando la app está cerrada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you tag “iphone” starts downloading sooner when the app is closed."
           }
         }
       }
@@ -3291,6 +3361,16 @@
         }
       }
     },
+    "Nueva pantalla de etiquetas en Cuenta: cuántos elementos y cuánto pesa cada una. Renómbralas o bórralas en todos a la vez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New tags screen in Account: how many items and how much space each one takes. Rename or delete them on all items at once."
+          }
+        }
+      }
+    },
     "Nuevo en %@": {
       "localizations": {
         "en": {
@@ -3551,6 +3631,16 @@
         }
       }
     },
+    "Ponle etiquetas a tus descargas desde su detalle. Aquí ves cuántos elementos tiene cada una y cuánto pesan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add tags to your downloads from their details. Here you see how many items each one has and how much they take up."
+          }
+        }
+      }
+    },
     "Ponle la etiqueta «iphone» a algo en TorBox y T-Box lo baja al iPhone apenas esté listo. Con la app abierta parte al tiro; con la app cerrada, cuando iOS le da un momento (de minutos a horas). Si trae varios archivos baja como .zip.": {
       "localizations": {
         "en": {
@@ -3637,16 +3727,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test servers"
-          }
-        }
-      }
-    },
-    "Prueba los servidores de TorBox desde el iPhone, en Cuenta › Servidor y estado de TorBox.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test TorBox's servers from your iPhone, in Account › TorBox server and status."
           }
         }
       }
@@ -3787,6 +3867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rename"
+          }
+        }
+      }
+    },
+    "Renombrar etiqueta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename tag"
           }
         }
       }
@@ -3991,6 +4081,16 @@
         }
       }
     },
+    "Se quita de %d elementos en TorBox. Los elementos no se borran.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's removed from %d items on TorBox. The items aren't deleted."
+          }
+        }
+      }
+    },
     "Seeds / peers": {
       "localizations": {
         "en": {
@@ -4097,6 +4197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No data"
+          }
+        }
+      }
+    },
+    "Sin etiquetas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tags"
           }
         }
       }
@@ -4347,16 +4457,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "You can also add links from the Shortcuts app with the “Add to TorBox” action, and put the T-Box widget on the Home Screen or the Lock Screen."
-          }
-        }
-      }
-    },
-    "Te recomienda el mejor para streaming en Stremio, Infuse o VLC, y el mejor para descargar.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It recommends the best one for streaming in Stremio, Infuse or VLC, and the best one for downloading."
           }
         }
       }
@@ -5141,6 +5241,16 @@
         }
       }
     },
+    "Ya tienes una etiqueta llamada «%@».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have a tag called “%@”."
+          }
+        }
+      }
+    },
     "bajando en TorBox": {
       "localizations": {
         "en": {
@@ -5227,6 +5337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Link your account to the T-Box referral code?"
+          }
+        }
+      }
+    },
+    "¿Borrar la etiqueta «%@»?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the tag “%@”?"
           }
         }
       }

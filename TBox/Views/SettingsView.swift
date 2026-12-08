@@ -97,6 +97,9 @@ struct SettingsView: View {
                     NavigationLink { LibrarySettingsView() } label: {
                         Label("Biblioteca y reproducción", systemImage: "play.rectangle")
                     }
+                    NavigationLink { TagsView() } label: {
+                        Label("Etiquetas", systemImage: "tag")
+                    }
                     NavigationLink { NotificationSettingsView() } label: {
                         Label("Avisos", systemImage: "bell")
                     }

@@ -324,7 +324,9 @@ struct Torrent: Decodable, Identifiable, Hashable {
     }
 
     /// Clave con la que se recuerda qué elementos ya se bajaron solos al iPhone.
-    var autoKey: String { "\(kind.rawValue)-\(id)" }
+    var autoKey: String { Torrent.autoKey(ref) }
+
+    static func autoKey(_ ref: ItemRef) -> String { "\(ref.kind.rawValue)-\(ref.id)" }
 
     /// Lleva la etiqueta que pide bajarlo solo al iPhone.
     var isTaggedForPhone: Bool {
@@ -387,6 +389,74 @@ struct TorBoxNotice: Decodable, Identifiable, Hashable {
         let link = c.flexString(.action) == "url" ? c.flexString(.action_data) : nil
         actionURL = link.flatMap(URL.init(string:)).flatMap { ["http", "https"].contains($0.scheme?.lowercased() ?? "") ? $0 : nil }
         actionTitle = c.flexString(.action_cta)
+    }
+}
+
+// MARK: - Etiquetas de la cuenta (GET /tags/mytags, TorBox v9.4, 08-dic-2026)
+
+/// Una etiqueta de la cuenta, con cuántos elementos la usan y cuánto pesan.
+struct TagInfo: Decodable, Identifiable, Hashable {
+    let id: Int
+    let name: String
+    let count: Int
+    let totalSize: Int64
+
+    enum CodingKeys: String, CodingKey { case id, display_name, name, num_downloads, total_size, torrent_ids, usenet_ids, web_ids }
+
+    init(id: Int, name: String, count: Int, totalSize: Int64) {
+        self.id = id; self.name = name; self.count = count; self.totalSize = totalSize
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.flexInt(.id) ?? 0
+        name = (c.flexString(.display_name) ?? c.flexString(.name) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let ids = [CodingKeys.torrent_ids, .usenet_ids, .web_ids]
+            .map { (try? c.decodeIfPresent([Int].self, forKey: $0))?.count ?? 0 }
+            .reduce(0, +)
+        count = c.flexInt(.num_downloads) ?? ids
+        totalSize = c.flexInt64(.total_size) ?? 0
+    }
+
+    /// Es la etiqueta que usa la descarga automática al iPhone.
+    var isPhoneTag: Bool { name.caseInsensitiveCompare(Torrent.phoneTag) == .orderedSame }
+}
+
+/// `data` de /tags/mytags: un objeto con una entrada por etiqueta (clave = nombre en minúsculas).
+/// Se acepta también una lista, por si TorBox la manda así cuando no hay etiquetas.
+struct TagList: Decodable {
+    let tags: [TagInfo]
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if let dict = try? c.decode([String: TagInfo].self) {
+            tags = Array(dict.values)
+        } else if let list = try? c.decode([TagInfo].self) {
+            tags = list
+        } else {
+            tags = []
+        }
+    }
+
+    /// En orden alfabético, sin las que vengan sin nombre.
+    var sorted: [TagInfo] {
+        tags.filter { !$0.name.isEmpty }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+}
+
+/// Fila de /downloads/mylist (TorBox v9.4): torrents, descargas web y usenet en una sola lista.
+/// Solo se leen el tipo y el id; el detalle se pide aparte con la ruta de cada tipo.
+struct DownloadRow: Decodable {
+    let ref: ItemRef?
+
+    enum CodingKeys: String, CodingKey { case id, download_type, type }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let type = (c.flexString(.download_type) ?? c.flexString(.type) ?? "").lowercased()
+        let kind: ItemKind? = type == "torrent" ? .torrent : (type == "webdl" || type == "web" ? .web : nil)
+        if let kind, let id = c.flexInt(.id) { ref = ItemRef(kind: kind, id: id) } else { ref = nil }
     }
 }
 

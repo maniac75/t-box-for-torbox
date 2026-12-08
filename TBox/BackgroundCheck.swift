@@ -83,6 +83,19 @@ enum BackgroundCheck {
         store.set(store.integer(forKey: runsKey) + 1, forKey: runsKey)
         store.set(Date(), forKey: lastRunKey)
         let api = TorBoxAPI(apiKey: key)
+        // Primero lo etiquetado «iphone», con una consulta liviana: las descargas parten antes de que iOS
+        // vuelva a dormir la app. La biblioteca completa se pide solo para los avisos de «Listo en TorBox»
+        // o si la consulta liviana falló.
+        var quickStarted: Int?
+        if AppSettings.autoDownloadTagged {
+            quickStarted = await AutoDownload.quickCheck(api: api)
+            if let n = quickStarted, n > 0 { Diagnostics.log("BG check (quick): started \(n) download(s) to the iPhone") }
+        }
+        if let n = quickStarted, !Notifier.enabled {
+            if n == 0 { Diagnostics.logOnce("bg.waiting", "BG check (quick): nothing new for the iPhone") }
+            if n > 0 { try? await Task.sleep(nanoseconds: 8_000_000_000) }
+            return
+        }
         var items: [Torrent] = []
         var kinds: Set<ItemKind> = []
         for kind in ItemKind.allCases {
@@ -102,7 +115,7 @@ enum BackgroundCheck {
             }
         }
         let list = items, complete = kinds
-        let started = await MainActor.run { AutoDownload.run(list, complete: complete) }
+        let started = await MainActor.run { AutoDownload.run(list, complete: complete) } + (quickStarted ?? 0)
         if AppSettings.autoDownloadTagged {
             let waiting = list.filter { $0.isTaggedForPhone && !$0.isReady && $0.failureText == nil }.count
             if started > 0 {

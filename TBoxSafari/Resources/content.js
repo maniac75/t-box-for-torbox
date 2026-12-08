@@ -22,6 +22,10 @@
     ok: 'Got it'
   };
 
+  // Hugging Face: /org/modelo, /datasets/org/dataset y sus archivos (resolve, blob, tree).
+  // Las primeras partes reservadas del sitio (spaces, docs, blog…) no son modelos.
+  const HF = /^\/(datasets\/)?(?!(models|datasets|spaces|docs|blog|pricing|login|join|settings|organizations|collections|papers|posts|learn|tasks|chat|enterprise|new|search|api|notifications|inference-endpoints|changelog|terms-of-service|privacy)\/)[\w.-]+\/[\w.-]+(\/(resolve|blob|tree)\/.*)?\/?$/;
+
   // Nivel 1: sitios conocidos y cómo son sus páginas de archivo (ruta + query).
   const RULES = [
     { d: ['rapidgator.net', 'rg.to'], p: /^\/file\// },
@@ -48,7 +52,14 @@
     { d: ['reddit.com'], p: /^\/r\/[^/]+\/comments\// },
     { d: ['soundcloud.com'], p: /^\/[^/]+\/[^/]+/ },
     { d: ['github.com'], p: /^\/[^/]+\/[^/]+\/(releases\/download|archive|raw)\// },
-    { d: ['raw.githubusercontent.com'], p: /^\/[^/]+\/[^/]+\/./ }
+    { d: ['raw.githubusercontent.com'], p: /^\/[^/]+\/[^/]+\/./ },
+    // Modelos y datasets de IA (TorBox v9.4, 08-dic-2026). Solo páginas de un modelo o dataset, no listados ni menús.
+    { d: ['huggingface.co'], p: HF },
+    { d: ['ollama.com', 'ollama.ai'], p: /^\/(library\/[\w.:-]+|(?!(blog|download|search|models|settings|signin|signup|public|pricing|docs|library)\/)[\w.-]+\/[\w.:-]+)\/?$/ },
+    { d: ['hub.docker.com', 'docker.io'], p: /^\/(r\/[\w.-]+\/[\w.-]+|_\/[\w.-]+)/ },
+    { d: ['kaggle.com'], p: /^\/(datasets|models)\/[\w.-]+\/[\w.-]+/ },
+    { d: ['modelscope.cn', 'modelscope.ai'], p: /^\/(models|datasets)\/[\w.-]+\/[\w.-]+/ },
+    { d: ['civitai.com', 'civitai.red', 'civitai.green'], p: /^\/models\/\d+/ }
   ];
   // Páginas donde nunca hay archivos (nivel 3).
   const SKIP = /^\/(login|signin|sign-in|log-in|register|signup|sign-up|premium|pricing|prices|plans|faq|help|support|contact|about|terms|tos|privacy|account|upload|dashboard|settings|news|blog)(\/|$|\.)/i;
@@ -75,7 +86,7 @@
   }
 
   // Extensiones de archivo que vale la pena mandar a TorBox.
-  const FILE_EXT = /\.(zip|rar|7z|tar|gz|tgz|bz2|xz|zst|iso|img|dmg|ipa|apk|exe|msi|pkg|deb|rpm|appimage|mkv|mp4|m4v|avi|mov|wmv|webm|flv|ts|m2ts|mpg|mpeg|mp3|flac|m4a|m4b|aac|ogg|opus|wav|pdf|epub|mobi|azw3|cbz|cbr|djvu|srt|ass|nzb|part\d+\.rar|r\d\d|\d{3})$/i;
+  const FILE_EXT = /\.(zip|rar|7z|tar|gz|tgz|bz2|xz|zst|iso|img|dmg|ipa|apk|exe|msi|pkg|deb|rpm|appimage|mkv|mp4|m4v|avi|mov|wmv|webm|flv|ts|m2ts|mpg|mpeg|mp3|flac|m4a|m4b|aac|ogg|opus|wav|pdf|epub|mobi|azw3|cbz|cbr|djvu|srt|ass|nzb|gguf|safetensors|ckpt|pth|onnx|part\d+\.rar|r\d\d|\d{3})$/i;
   // Código tipo «x7k2p9q1ab»: 8 o más caracteres, con letras y números, sin guiones (los nombres legibles llevan guiones).
   function looksLikeFileId(seg) {
     const id = seg.replace(/\.html?$/i, '');

@@ -18,7 +18,13 @@ const HOSTERS = [
   { name: 'Google Drive', domains: ['drive.google.com'], active: true },
   { name: 'Rapidgator', domains: ['rapidgator.net'], active: true },
   { name: 'FileHost', domains: ['filehost.example'], active: true },
-  { name: 'Paused', domains: ['paused.example'], active: false }
+  { name: 'Paused', domains: ['paused.example'], active: false },
+  { name: 'HuggingFace', domains: ['huggingface.co'], active: true },
+  { name: 'Ollama', domains: ['ollama.com', 'ollama.ai'], active: true },
+  { name: 'Docker Hub', domains: ['hub.docker.com', 'docker.io'], active: true },
+  { name: 'Kaggle', domains: ['kaggle.com'], active: true },
+  { name: 'ModelScope', domains: ['modelscope.cn', 'modelscope.ai'], active: true },
+  { name: 'CivitAI', domains: ['civitai.com', 'civitai.red', 'civitai.green'], active: true }
 ];
 
 // opts: sendMessage (respuesta del background), saved (lo guardado en storage.local), wait (ms antes de mirar).
@@ -106,6 +112,38 @@ check('blog con enlaces variados', r.badged, [
 // 5. Sitio en pausa: sigue el aviso.
 r = await page('https://paused.example/x7k2p9q1ab', '');
 check('sitio en pausa: botón de aviso', r.fab, true);
+
+// 7. Modelos y datasets de IA (TorBox v9.4): páginas de un modelo sí, listados y menús no.
+const bigOn = async url => (await page(url, '')).big;
+check('Hugging Face: modelo', await bigOn('https://huggingface.co/Qwen/Qwen3-8B'), true);
+check('Hugging Face: dataset', await bigOn('https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0'), true);
+check('Hugging Face: archivo de un modelo', await bigOn('https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json'), true);
+check('Hugging Face: portada de una organización', await bigOn('https://huggingface.co/Qwen'), false);
+check('Hugging Face: listado de modelos', await bigOn('https://huggingface.co/models'), false);
+check('Hugging Face: un Space (no soportado)', await bigOn('https://huggingface.co/spaces/user/demo'), false);
+check('Hugging Face: documentación', await bigOn('https://huggingface.co/docs/hub'), false);
+check('Ollama: modelo', await bigOn('https://ollama.com/library/qwen3'), true);
+check('Ollama: blog', await bigOn('https://ollama.com/blog/new-models'), false);
+check('Docker Hub: imagen oficial', await bigOn('https://hub.docker.com/_/ubuntu'), true);
+check('Docker Hub: imagen de un usuario', await bigOn('https://hub.docker.com/r/ollama/ollama'), true);
+check('Docker Hub: búsqueda', await bigOn('https://hub.docker.com/search?q=redis'), false);
+check('Kaggle: dataset', await bigOn('https://www.kaggle.com/datasets/user/some-data'), true);
+check('Kaggle: competencias', await bigOn('https://www.kaggle.com/competitions'), false);
+check('ModelScope: modelo', await bigOn('https://modelscope.cn/models/Qwen/Qwen3-8B'), true);
+check('CivitAI: modelo', await bigOn('https://civitai.com/models/12345/some-model'), true);
+check('CivitAI: listado', await bigOn('https://civitai.com/models'), false);
+
+r = await page('https://blog.example/ai', `
+  <a href="https://huggingface.co/Qwen/Qwen3-8B">modelo</a>
+  <a href="https://huggingface.co/Qwen">org</a>
+  <a href="https://huggingface.co/Qwen/Qwen3-8B/resolve/main/model.safetensors">pesos</a>
+  <a href="https://filehost.example/files/llama-3-8b.Q4_K_M.gguf">gguf</a>
+  <a href="https://ollama.com/library/qwen3">ollama</a>`);
+check('blog con enlaces a modelos', r.badged, [
+  'https://huggingface.co/Qwen/Qwen3-8B',
+  'https://huggingface.co/Qwen/Qwen3-8B/resolve/main/model.safetensors',
+  'https://filehost.example/files/llama-3-8b.Q4_K_M.gguf',
+  'https://ollama.com/library/qwen3']);
 
 // 6. Carga de la lista de sitios (caso del 08-dic en YouTube: el background no respondió y la lista quedó vacía).
 const fail = async () => { throw new Error('background dormido'); };

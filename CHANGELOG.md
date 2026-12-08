@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [Unreleased]
+
+### Added
+- Account › Tags: every tag on your TorBox account with how many items and how much space it has; rename or delete a tag on all its items at once.
+- Safari extension: recognizes AI models and datasets on Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope and CivitAI, and .gguf/.safetensors files.
+
+### Changed
+- Auto-download of items tagged "iphone": with the app closed it first asks TorBox only for tagged items, so downloads start sooner.
+
 ## [0.8.2] - 2026-12-08
 
 ### Fixed

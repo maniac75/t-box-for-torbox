@@ -33,4 +33,26 @@ enum AutoDownload {
         store.set(Array(done), forKey: doneKey)
         return pending.count
     }
+
+    /// Cuántos elementos se piden en detalle como máximo en una revisión liviana.
+    static let quickLimit = 20
+
+    /// Revisión liviana para el segundo plano, donde iOS da pocos segundos: pide a TorBox solo lo etiquetado
+    /// «iphone» (downloads/mylist, una consulta) y el detalle de lo que aún no se bajó, en vez de toda la biblioteca.
+    /// Devuelve cuántas descargas empezó, o nil si TorBox no respondió a la consulta (se usa la lista completa).
+    static func quickCheck(api: TorBoxAPI) async -> Int? {
+        guard AppSettings.autoDownloadTagged else { return 0 }
+        let refs: [ItemRef]
+        do { refs = try await api.taggedRefs(Torrent.phoneTag) } catch {
+            Diagnostics.log("AUTO quick check failed: \(error.localizedDescription)")
+            return nil
+        }
+        let done = Set(UserDefaults.standard.stringArray(forKey: doneKey) ?? [])
+        var items: [Torrent] = []
+        for ref in refs.filter({ !done.contains(Torrent.autoKey($0)) }).prefix(quickLimit) {
+            if let t = try? await api.item(ref.kind, id: ref.id) { items.append(t) }
+        }
+        let list = items
+        return await MainActor.run { run(list) }
+    }
 }

@@ -59,7 +59,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **One library** for torrents and web downloads, with status, progress, speed and time left. Refreshes itself while something is in progress.
 - **Filter by content type** (video, music, images, books), by status or by tag.
 - **Filter, sort and favorites**, plus **clean titles** ("The Office S03E04" instead of the full release name; can be turned off).
-- **TorBox tags**: see them, edit them and filter by them. They live in your TorBox account, so they follow you everywhere.
+- **TorBox tags**: see them, edit them and filter by them. They live in your TorBox account, so they follow you everywhere. Account › Tags shows how many items and how much space each tag has, and renames or deletes a tag on all its items at once.
 - **Select several items** to favorite, AirLock, download or delete them at once.
 - Floating **activity bar** with what's downloading in TorBox and to the iPhone. Delete stalled items or cancel downloads from there.
 - Search by name, file name, tag or hash. Delete and reannounce.
@@ -83,7 +83,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **T-Box in the Share sheet** of any app: send magnets and links to TorBox from wherever you are. [Details](#share-from-other-apps)
 - **Shortcuts and Siri**: an "Add to TorBox" action that sends a link without opening the app, and a "TorBox status" action that tells you what is downloading.
 - **Home Screen and Lock Screen widgets** with what TorBox is downloading now.
-- **Safari extension**: a T-Box button appears next to magnets, `.torrent` links and files from TorBox-supported sites, and on supported file pages. Send one or pick several. One tap sends them to T-Box. Turn it on in Settings › Apps › Safari › Extensions.
+- **Safari extension**: a T-Box button appears next to magnets, `.torrent` links and files from TorBox-supported sites, and on supported file pages, including AI models and datasets (Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope, CivitAI). Send one or pick several. One tap sends them to T-Box. Turn it on in Settings › Apps › Safari › Extensions.
 
 ### Notifications
 - In-app alert when something finishes.

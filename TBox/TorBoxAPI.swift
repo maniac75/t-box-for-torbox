@@ -236,6 +236,44 @@ final class TorBoxAPI: @unchecked Sendable {
         _ = try unwrap(JSONValue.self, from: data)
     }
 
+    // MARK: Etiquetas de la cuenta (rutas tags/, TorBox v9.4)
+
+    /// Todas las etiquetas de la cuenta, con cuántos elementos y cuánto pesan, en orden alfabético.
+    func myTags() async throws -> [TagInfo] {
+        let data = try await send(makeRequest("tags/mytags"))
+        return try unwrap(TagList.self, from: data)?.sorted ?? []
+    }
+
+    /// Renombra la etiqueta en todos los elementos que la tienen. TorBox responde 409 si ya existe ese nombre.
+    func renameTag(id: Int, to name: String) async throws {
+        let body = try JSONSerialization.data(withJSONObject: ["id": id, "new_name": name])
+        let req = try makeRequest("tags/edittag", method: "PUT", body: body, contentType: "application/json")
+        let data = try await send(req)
+        _ = try unwrap(JSONValue.self, from: data)
+    }
+
+    /// Borra la etiqueta y la quita de todos los elementos (los elementos no se borran).
+    func deleteTag(id: Int) async throws {
+        let body = try JSONSerialization.data(withJSONObject: ["id": id, "operation": "delete"])
+        let req = try makeRequest("tags/controltag", method: "POST", body: body, contentType: "application/json")
+        let data = try await send(req)
+        _ = try unwrap(JSONValue.self, from: data)
+    }
+
+    /// Torrents y descargas web con una etiqueta, en una sola consulta liviana (downloads/mylist, TorBox v9.4).
+    /// Solo trae tipo e id: el detalle de cada uno se pide con `item(_:id:)`.
+    func taggedRefs(_ tag: String) async throws -> [ItemRef] {
+        let req = try makeRequest("downloads/mylist", query: [
+            URLQueryItem(name: "bypass_cache", value: "true"),
+            URLQueryItem(name: "tag", value: tag),
+            URLQueryItem(name: "type", value: "torrent"),
+            URLQueryItem(name: "type", value: "webdl"),
+            URLQueryItem(name: "limit", value: "1000")
+        ])
+        let data = try await send(req)
+        return (try unwrap([DownloadRow].self, from: data) ?? []).compactMap(\.ref)
+    }
+
     /// Descargas en cola de TorBox (type: torrent o webdl).
     func queued(_ kind: ItemKind) async throws -> [QueuedItem] {
         let req = try makeRequest("queued/getqueued", query: [

@@ -57,7 +57,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Selección múltiple** para marcar como favoritos, proteger con AirLock, descargar o eliminar varios a la vez.
 - **Barra de actividad** flotante con lo que está bajando en TorBox y al iPhone. Desde ahí puedes eliminar lo detenido o cancelar descargas.
 - Buscar por nombre, nombre de archivo, etiqueta o hash. Eliminar y buscar más peers.
-- **Etiquetas de TorBox**: verlas, editarlas y filtrar por ellas. Se guardan en tu cuenta de TorBox, así que te siguen a todos lados.
+- **Etiquetas de TorBox**: verlas, editarlas y filtrar por ellas. Se guardan en tu cuenta de TorBox, así que te siguen a todos lados. En Cuenta › Etiquetas ves cuántos elementos tiene cada una y cuánto pesan, y puedes renombrar o borrar una etiqueta en todos sus elementos a la vez.
 - **AirLock** (planes pagados): evita que TorBox borre ítems en su limpieza de 30 días sin uso, con un 🔒 en los protegidos.
 
 ### Archivos
@@ -78,7 +78,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **T-Box en el menú Compartir** de cualquier app: envía magnets y enlaces a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)
 - **Atajos y Siri**: la acción «Agregar a TorBox» manda un enlace sin abrir la app, y «Estado de TorBox» te dice qué está bajando.
 - **Widgets en la pantalla de inicio y en la de bloqueo** con lo que TorBox está bajando ahora.
-- **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox, y en páginas de archivos compatibles. Envía uno o elige varios. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
+- **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox, y en páginas de archivos compatibles, incluidos modelos y datasets de IA (Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope, CivitAI). Envía uno o elige varios. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
 
 ### Avisos
 - Aviso dentro de la app cuando algo termina.

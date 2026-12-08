@@ -221,4 +221,52 @@ final class DecodingTests: XCTestCase {
         XCTAssertFalse(UpdateChecker.isNewer("0.3.2", than: "0.3.2"))
         XCTAssertFalse(UpdateChecker.isNewer("0.3.1", than: "0.3.2"))
     }
+
+    // MARK: Rutas nuevas de TorBox v9.4 (ejemplos de la guía oficial de etiquetas, 08-dic-2026)
+
+    func testMyTags() throws {
+        let json = """
+        {"success":true,"error":null,"detail":"ok","data":{
+          "example":{"id":12,"display_name":"Example","torrent_ids":[1,4],"usenet_ids":[],"web_ids":[7],"num_downloads":3,"total_size":120},
+          "iphone":{"id":"3","display_name":"iPhone","torrent_ids":[9],"usenet_ids":[],"web_ids":[]},
+          "archive":{"id":5,"display_name":"archive","num_downloads":0.0,"total_size":"0"}
+        }}
+        """
+        let env = try decoder.decode(APIEnvelope<TagList>.self, from: Data(json.utf8))
+        let tags = try XCTUnwrap(env.data).sorted
+        XCTAssertEqual(tags.map(\.name), ["archive", "Example", "iPhone"])
+        XCTAssertEqual(tags[1].id, 12)
+        XCTAssertEqual(tags[1].count, 3)
+        XCTAssertEqual(tags[1].totalSize, 120)
+        // Sin num_downloads: se cuentan los ids
+        XCTAssertEqual(tags[2].count, 1)
+        XCTAssertEqual(tags[2].id, 3)
+        XCTAssertTrue(tags[2].isPhoneTag)
+        XCTAssertFalse(tags[1].isPhoneTag)
+        XCTAssertEqual(tags[0].count, 0)
+    }
+
+    func testMyTagsEmpty() throws {
+        for data in ["{}", "[]", "null"] {
+            let json = "{\"success\":true,\"data\":\(data)}"
+            let env = try decoder.decode(APIEnvelope<TagList>.self, from: Data(json.utf8))
+            XCTAssertEqual(env.data?.sorted.count ?? 0, 0, data)
+        }
+    }
+
+    func testDownloadListRows() throws {
+        let json = """
+        {"success":true,"data":[
+          {"download_type":"torrent","id":12,"name":"A","tags":["iphone"]},
+          {"download_type":"webdl","id":"7","name":"B","tags":["iPhone"]},
+          {"download_type":"usenet","id":3,"name":"C"},
+          {"download_type":"torrent","name":"sin id"}
+        ]}
+        """
+        let env = try decoder.decode(APIEnvelope<[DownloadRow]>.self, from: Data(json.utf8))
+        let refs = try XCTUnwrap(env.data).compactMap(\.ref)
+        XCTAssertEqual(refs, [ItemRef(kind: .torrent, id: 12), ItemRef(kind: .web, id: 7)])
+        // La misma clave con que la descarga automática recuerda lo ya bajado
+        XCTAssertEqual(Torrent.autoKey(refs[1]), "web-7")
+    }
 }

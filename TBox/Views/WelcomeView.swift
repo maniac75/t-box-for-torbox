@@ -3,7 +3,7 @@ import SwiftUI
 /// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
 struct WelcomeView: View {
     /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "0.8.0"
+    static let edition = "0.9.0"
 
     /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
     /// y no de la versión exacta que esté instalada.
@@ -141,15 +141,13 @@ struct WelcomeView: View {
             VStack(alignment: .leading, spacing: 22) {
                 Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                     .foregroundStyle(Brand.mint)
-                Text("El servidor que más te rinde").font(.system(size: 32, weight: .bold))
-                newRow(icon: "speedometer",
-                       text: "Prueba los servidores de TorBox desde el iPhone, en Cuenta › Servidor y estado de TorBox.")
-                newRow(icon: "play.tv",
-                       text: "Te recomienda el mejor para streaming en Stremio, Infuse o VLC, y el mejor para descargar.")
-                newRow(icon: "airplane",
-                       text: "De viaje te avisa para probar de nuevo, y al volver te ofrece el de casa.")
-                newRow(icon: "checkmark.seal",
-                       text: "En Cuenta ves si TorBox está caído, y puede avisarte cuando pase.")
+                Text("Etiquetas y modelos de IA").font(.system(size: 32, weight: .bold))
+                newRow(icon: "tag",
+                       text: "Nueva pantalla de etiquetas en Cuenta: cuántos elementos y cuánto pesa cada una. Renómbralas o bórralas en todos a la vez.")
+                newRow(icon: "iphone",
+                       text: "Lo que etiquetas «iphone» empieza a bajar antes cuando la app está cerrada.")
+                newRow(icon: "safari",
+                       text: "La extensión de Safari reconoce modelos y datasets de Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope y CivitAI.")
             }
             Spacer()
             primaryButton("Entendido") { onDone() }
