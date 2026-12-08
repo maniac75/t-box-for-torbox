@@ -271,7 +271,7 @@ final class DecodingTests: XCTestCase {
     }
 
     /// Forma real de tags/mytags y downloads/mylist, comprobada contra una cuenta el 08-dic-2026
-    /// (nombres e ids inventados). Tamaños sobre 4 GB y filas completas de mylist.
+    /// (nombres e ids inventados). Tamaños sobre 4 GB y filas completas de mylist, torrent y webdl.
     func testRealShapeV94() throws {
         let tagsJSON = """
         {"success":true,"error":null,"detail":"Tags retrieved successfully.","data":{
@@ -289,10 +289,13 @@ final class DecodingTests: XCTestCase {
         {"success":true,"error":null,"detail":"Download list retrieved successfully.","data":[
           {"download_type":"torrent","id":5001,"eta":0,"hash":"abc","name":"Cancion de prueba.flac","size":110963799,"tags":["iphone"],
            "active":false,"cached":true,"magnet":null,"tracker":null,"progress":1,"airlocked":true,"cached_at":"2026-10-02T18:49:55Z",
-           "download_state":"cached","download_present":true,"download_finished":true,"alternative_hashes":["abc","def"]}
+           "download_state":"cached","download_present":true,"download_finished":true,"alternative_hashes":["abc","def"]},
+          {"download_type":"webdl","id":2001,"eta":0,"hash":"fed","name":"Video de prueba","size":322172347,"tags":["iPhone"],"error":null,
+           "active":false,"cached":true,"progress":1,"airlocked":false,"original_url":"https://example.com/v","download_state":"completed",
+           "download_present":true,"download_finished":true,"alternative_hashes":[]}
         ]}
         """
         let refs = try XCTUnwrap(decoder.decode(APIEnvelope<[DownloadRow]>.self, from: Data(listJSON.utf8)).data).compactMap(\.ref)
-        XCTAssertEqual(refs, [ItemRef(kind: .torrent, id: 5001)])
+        XCTAssertEqual(refs, [ItemRef(kind: .torrent, id: 5001), ItemRef(kind: .web, id: 2001)])
     }
 }
