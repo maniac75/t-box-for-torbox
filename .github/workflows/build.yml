@@ -27,6 +27,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Pruebas de la extensión de Safari
+        run: |
+          npm install --silent --no-save --prefix "$RUNNER_TEMP/js" jsdom@31.0.1
+          NODE_PATH="$RUNNER_TEMP/js/node_modules" node tools/test_safari.mjs
+
       - name: Herramientas
         run: |
           brew install xcodegen
