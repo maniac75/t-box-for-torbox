@@ -39,6 +39,15 @@
       ],
       "versions": [
         {
+          "version": "0.9.0",
+          "buildVersion": "81",
+          "date": "2026-12-08",
+          "localizedDescription": "• TorBox's AI assistant in its own tab\n• Tags screen: size and count, rename or delete\n• Tagged \"iphone\" items start downloading sooner\n• Safari: AI models and datasets (Hugging Face and more)\n• maniac75.com and a short link to share",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.9.0/T-Box-0.9.0.ipa",
+          "size": 2295174,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.8.2",
           "buildVersion": "79",
           "date": "2026-12-08",
@@ -189,11 +198,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.8.2",
+      "version": "0.9.0",
       "versionDate": "2026-12-08",
-      "versionDescription": "• Safari: the button shows up without reloading the page\n• Safari: the panel says when the list of sites couldn't load",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.8.2/T-Box-0.8.2.ipa",
-      "size": 2104527
+      "versionDescription": "• TorBox's AI assistant in its own tab\n• Tags screen: size and count, rename or delete\n• Tagged \"iphone\" items start downloading sooner\n• Safari: AI models and datasets (Hugging Face and more)\n• maniac75.com and a short link to share",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.9.0/T-Box-0.9.0.ipa",
+      "size": 2295174
     }
   ],
   "news": []
