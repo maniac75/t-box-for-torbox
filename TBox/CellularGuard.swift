@@ -6,7 +6,7 @@ enum CellularGuard {
     private static let key = "downloads.cellularAskOver"
 
     static var threshold: Int64 {
-        get { Int64(UserDefaults.standard.integer(forKey: key)) }
+        get { CellularRule.nearestChoice(Int64(UserDefaults.standard.integer(forKey: key))) }
         set { UserDefaults.standard.set(Int(newValue), forKey: key) }
     }
 

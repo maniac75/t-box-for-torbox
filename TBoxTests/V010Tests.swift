@@ -34,6 +34,16 @@ final class V010Tests: XCTestCase {
         XCTAssertFalse(AutoClean.coversWholeItem(oneFile, fileCount: 0))
     }
 
+    func testCellularChoicesAreRoundSizes() {
+        XCTAssertEqual(CellularRule.choices, [0, 100_000_000, 500_000_000, 1_000_000_000, 2_000_000_000])
+        // Valores binarios guardados por los primeros builds: pasan a la opción equivalente.
+        XCTAssertEqual(CellularRule.nearestChoice(100 << 20), 100_000_000)
+        XCTAssertEqual(CellularRule.nearestChoice(500 << 20), 500_000_000)
+        XCTAssertEqual(CellularRule.nearestChoice(1 << 30), 1_000_000_000)
+        XCTAssertEqual(CellularRule.nearestChoice(2 << 30), 2_000_000_000)
+        XCTAssertEqual(CellularRule.nearestChoice(0), 0)
+    }
+
     func testCellularPrompt() {
         let limit: Int64 = 500 << 20
         XCTAssertTrue(CellularRule.needsPrompt(size: 1 << 30, threshold: limit, wifiOnly: false, onCellular: true))

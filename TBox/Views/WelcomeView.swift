@@ -145,24 +145,32 @@ struct WelcomeView: View {
     private var whatsNewStep: some View {
         VStack(alignment: .leading, spacing: 0) {
             BrandCube().frame(width: 34, height: 34).frame(minHeight: 44)
-            Spacer()
-            VStack(alignment: .leading, spacing: 22) {
-                Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
-                    .foregroundStyle(Brand.mint)
-                Text("Más control, iPad y más idiomas").font(.system(size: 32, weight: .bold))
-                newRow(icon: "bolt.fill",
-                       text: "Al pegar un magnet sabrás si TorBox ya lo tiene guardado y queda listo al instante.")
-                newRow(icon: "faceid",
-                       text: "Bloquea T-Box con Face ID y revisa el uso de tu cuenta, los dos en Cuenta.")
-                newRow(icon: "folder",
-                       text: "En el iPhone: crea carpetas, renombra y mueve tus archivos.")
-                newRow(icon: "antenna.radiowaves.left.and.right",
-                       text: "Con datos móviles, T-Box puede preguntar antes de bajar archivos grandes. También puede borrar de TorBox lo que ya bajaste.")
-                newRow(icon: "globe",
-                       text: "Diseño para iPad, y ahora también en portugués, francés, alemán e italiano.")
+            // Si el texto no cabe (idiomas más largos, letra grande), se desliza; el botón queda fijo abajo.
+            GeometryReader { geo in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 22) {
+                        Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
+                            .foregroundStyle(Brand.mint)
+                        Text("Más control, iPad y más idiomas").font(.system(size: 32, weight: .bold))
+                            .fixedSize(horizontal: false, vertical: true)
+                        newRow(icon: "bolt.fill",
+                               text: "Al pegar un magnet sabrás si TorBox ya lo tiene guardado y queda listo al instante.")
+                        newRow(icon: "faceid",
+                               text: "Bloquea T-Box con Face ID y revisa el uso de tu cuenta, los dos en Cuenta.")
+                        newRow(icon: "folder",
+                               text: "En el iPhone: crea carpetas, renombra y mueve tus archivos.")
+                        newRow(icon: "antenna.radiowaves.left.and.right",
+                               text: "Con datos móviles, T-Box puede preguntar antes de bajar archivos grandes. También puede borrar de TorBox lo que ya bajaste.")
+                        newRow(icon: "globe",
+                               text: "Diseño para iPad, y ahora también en portugués, francés, alemán e italiano.")
+                    }
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollIndicators(.hidden)
             }
-            Spacer()
-            primaryButton("Entendido") { onDone() }
+            primaryButton("Entendido") { onDone() }.padding(.top, 8)
             versionFooter.padding(.top, 14)
         }
         .padding(.horizontal, 28)

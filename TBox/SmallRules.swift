@@ -3,7 +3,14 @@ import Foundation
 /// Cuándo hay que preguntar antes de bajar algo con datos móviles.
 enum CellularRule {
     /// Tamaños que se ofrecen en Ajustes, en bytes. 0 = no preguntar nunca.
-    static let choices: [Int64] = [0, 100 << 20, 500 << 20, 1 << 30, 2 << 30]
+    /// En decimal, igual que los tamaños que muestra la app (100 MB, 500 MB, 1 GB, 2 GB).
+    static let choices: [Int64] = [0, 100_000_000, 500_000_000, 1_000_000_000, 2_000_000_000]
+
+    /// Lleva un valor guardado a la opción más cercana (los primeros builds de la 0.10 guardaban tamaños binarios).
+    static func nearestChoice(_ value: Int64) -> Int64 {
+        guard value > 0 else { return 0 }
+        return choices.dropFirst().min { abs($0 - value) < abs($1 - value) } ?? 0
+    }
 
     /// Si un archivo de este tamaño necesita permiso con la red actual.
     static func needsPrompt(size: Int64, threshold: Int64, wifiOnly: Bool, onCellular: Bool) -> Bool {

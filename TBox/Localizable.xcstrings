@@ -5356,7 +5356,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Téléchargement en cours"
+            "value": "En cours"
           }
         },
         "de": {
@@ -5368,7 +5368,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "In download"
+            "value": "In corso"
           }
         }
       }
@@ -6716,13 +6716,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En file d'attente"
+            "value": "En attente"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Warteschlange"
+            "value": "Wartet"
           }
         },
         "it": {
@@ -11442,13 +11442,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Récupération des métadonnées"
+            "value": "Métadonnées…"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Metadaten werden abgerufen"
+            "value": "Metadaten laden"
           }
         },
         "it": {
@@ -17364,13 +17364,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wird geprüft"
+            "value": "Prüft"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifica in corso"
+            "value": "Verifica"
           }
         }
       }
