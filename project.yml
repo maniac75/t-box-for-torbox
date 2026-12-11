@@ -120,6 +120,9 @@ targets:
       - path: TBox/UpdateChecker.swift
       - path: TBox/CleanTitle.swift
       - path: TBox/TurboJob.swift
+      - path: TBox/CacheCheck.swift
+      - path: TBox/LocalFiles.swift
+      - path: TBox/SmallRules.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maniac75.tbox.tests

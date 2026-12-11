@@ -88,6 +88,16 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     static let linkLifetime: TimeInterval = 2.5 * 3600
     /// La app la define al iniciar: pide a TorBox un enlace nuevo para una descarga.
     static var linkProvider: ((DownloadSource) async throws -> URL)?
+    /// Se llama cuando una descarga venida de TorBox quedó completa en el iPhone (en Archivos o en Fotos).
+    static var finishedHandler: ((DownloadSource) -> Void)?
+
+    /// Avisa que la descarga `id` terminó bien, si se sabe de qué elemento de TorBox venía.
+    private func announceFinished(_ id: Int) {
+        DispatchQueue.main.async {
+            guard let source = self.items.first(where: { $0.id == id })?.source else { return }
+            Self.finishedHandler?(source)
+        }
+    }
 
     /// Una solicitud que respeta el ajuste "solo con wifi".
     static func request(_ url: URL) -> URLRequest {
@@ -428,6 +438,26 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             let linkTime = linked.timeIntervalSince(asked), probeTime = Date().timeIntervalSince(linked)
             if linkTime > 3 || probeTime > 3 {
                 Diagnostics.log(String(format: "DOWNLOAD slow start: link %.1f s, size check %.1f s", linkTime, probeTime))
+            }
+            // Con datos móviles y un archivo grande, primero se pregunta (si está activado en Ajustes).
+            if let total = probe?.1 {
+                switch await CellularGuard.check(name: filename, size: total) {
+                case .allowed:
+                    break
+                case .declined:
+                    await MainActor.run {
+                        self.items.removeAll { $0.id == placeholder }
+                        self.pump()
+                    }
+                    return
+                case .unattended:
+                    let message = String(format: L("Pesa %@ y estás con datos móviles. Tócala para bajarla igual."), Fmt.bytes(total))
+                    await MainActor.run {
+                        self.update(placeholder) { $0.url = url; $0.status = .failed(message) }
+                        self.pump()
+                    }
+                    return
+                }
             }
             await MainActor.run {
                 guard let row = self.items.firstIndex(where: { $0.id == placeholder }) else { return }   // cancelada
@@ -791,6 +821,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 case .success:
                     try? FileManager.default.removeItem(at: dest)   // ya quedó en Fotos; no duplicar espacio
                     self?.update(id) { $0.status = .savedToPhotos }
+                    self?.announceFinished(id)
                     Notifier.announce(L("Guardado en Fotos"), detail: info.name, id: "dl-\(id)")
                 case .failure(let err):
                     self?.update(id) { $0.status = .failed(L("Quedó en Archivos, pero no en Fotos: ") + err.localizedDescription) }
@@ -807,6 +838,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 try? FileManager.default.removeItem(at: dest)
             }
             self.update(id) { $0.status = .done }
+            self.announceFinished(id)
             UserDefaults.standard.set(UserDefaults.standard.integer(forKey: "support.completed") + 1, forKey: "support.completed")
             self.reloadLocalFiles()
             Notifier.announce(L("Descarga terminada"), detail: info.name, id: "dl-\(id)")

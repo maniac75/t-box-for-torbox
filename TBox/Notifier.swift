@@ -98,6 +98,12 @@ enum AppSettings {
         set { d.set(newValue, forKey: "downloads.autoTagged") }
     }
 
+    /// Borrar de TorBox lo que se bajó completo al iPhone (desactivado por omisión).
+    static var deleteAfterDownload: Bool {
+        get { d.bool(forKey: "downloads.deleteAfter") }
+        set { d.set(newValue, forKey: "downloads.deleteAfter") }
+    }
+
     static var unzipAfterDownload: Bool {
         get { d.bool(forKey: "downloads.unzip") }
         set { d.set(newValue, forKey: "downloads.unzip") }

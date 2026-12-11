@@ -90,7 +90,14 @@ struct RootView: View {
             WelcomeView(whatsNew: welcomeIsUpdate) { welcomeSeen = WelcomeView.edition }
         }
         .tint(Brand.accent)
+        .onAppear { AppLock.shared.appActive() }
         .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .active: AppLock.shared.appActive()
+            case .inactive: AppLock.shared.appInactive()
+            case .background: AppLock.shared.appLeft()
+            @unknown default: break
+            }
             if phase == .active, state.isLoggedIn {
                 Task { await state.refresh() }
                 state.startPolling()

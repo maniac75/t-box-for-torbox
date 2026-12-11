@@ -77,6 +77,9 @@ final class AppState: ObservableObject {
         DownloadManager.linkProvider = { source in
             try await client.downloadLink(source.kind, id: source.itemID, fileID: source.fileID, zip: source.zip)
         }
+        DownloadManager.finishedHandler = { [weak self] source in
+            Task { @MainActor in await self?.cleanAfterDownload(source) }
+        }
     }
 
     /// Copia la key al llavero compartido para que la extensión de Compartir pueda enviar directo.
@@ -299,6 +302,29 @@ final class AppState: ObservableObject {
     func stopPolling() {
         pollTask?.cancel()
         pollTask = nil
+    }
+
+    /// Limpieza automática (opcional): borra de TorBox un elemento que se acaba de bajar completo al iPhone.
+    /// Si no se conoce el elemento o la descarga traía solo una parte, no hace nada.
+    func cleanAfterDownload(_ source: DownloadSource) async {
+        guard AppSettings.deleteAfterDownload, !isDemo,
+              let t = item(ItemRef(kind: source.kind, id: source.itemID)),
+              AutoClean.coversWholeItem(source, fileCount: t.files.count) else { return }
+        do {
+            try await api.control(t.kind, id: t.id, operation: "delete")
+            if t.kind == .torrent { torrents.removeAll { $0.id == t.id } }
+            else { webDownloads.removeAll { $0.id == t.id } }
+            Diagnostics.log("AUTOCLEAN deleted \(t.kind.rawValue)-\(t.id) from TorBox after downloading it")
+            Toaster.shared.show(L("Borrado de TorBox"), detail: t.name)
+        } catch {
+            Diagnostics.log("AUTOCLEAN could not delete \(t.kind.rawValue)-\(t.id): \(error.localizedDescription)")
+        }
+    }
+
+    /// Vuelve a pedir los datos de la cuenta (plan, vencimiento y totales).
+    func reloadUser() async {
+        guard !isDemo, let fresh = try? await api.me() else { return }
+        user = fresh
     }
 
     func delete(_ t: Torrent) async {

@@ -7,6 +7,7 @@ struct SettingsView: View {
     @EnvironmentObject private var state: AppState
     @Environment(\.openURL) private var openURL
     @AppStorage("assistant.show") private var showAssistant = true
+    @State private var lockOn = AppLock.enabled
     @State private var confirmLogout = false
     @State private var confirmCopyKey = false
     @State private var notice: String?
@@ -57,6 +58,9 @@ struct SettingsView: View {
                     LabeledContent("Plan", value: state.user?.planName ?? "—")
                     if let exp = state.user?.premiumExpiresAt {
                         LabeledContent("Vence", value: formatted(exp))
+                    }
+                    NavigationLink { UsageView() } label: {
+                        Label("Uso de la cuenta", systemImage: "chart.bar")
                     }
                     Button("Abrir torbox.app") {
                         if let url = URL(string: "https://torbox.app/dashboard") { openURL(url) }
@@ -112,6 +116,23 @@ struct SettingsView: View {
                     Text("Ajustes")
                 } footer: {
                     Text("El asistente es de TorBox: revisa tu cuenta y hace cambios por ti. Se apaga del todo en torbox.app › Settings.")
+                }
+
+                Section {
+                    Toggle(isOn: Binding(get: { lockOn }, set: { wanted in
+                        Task {
+                            if AppLock.available {
+                                _ = await AppLock.shared.setEnabled(wanted)
+                            } else {
+                                notice = L("Para bloquear T-Box, primero ponle un código a tu iPhone en Ajustes.")
+                            }
+                            lockOn = AppLock.enabled
+                        }
+                    })) {
+                        Label(String(format: L("Bloquear con %@"), AppLock.methodName), systemImage: "lock")
+                    }
+                } footer: {
+                    Text("Pide identificarte cada vez que abres T-Box o vuelves a ella, y tapa su contenido en el selector de apps. El widget, Atajos y Compartir siguen funcionando sin desbloquear.")
                 }
 
                 Section {
@@ -228,6 +249,9 @@ struct DownloadSettingsView: View {
     @State private var unzip = AppSettings.unzipAfterDownload
     @State private var multipart = AppSettings.multipartDownloads
     @State private var wifiOnly = AppSettings.wifiOnly
+    @State private var cellularAsk = CellularGuard.threshold
+    @State private var autoClean = AppSettings.deleteAfterDownload
+    @State private var confirmAutoClean = false
 
     var body: some View {
         Form {
@@ -259,13 +283,37 @@ struct DownloadSettingsView: View {
             Section {
                 Toggle("Descargar solo con wifi", isOn: $wifiOnly)
                     .onChange(of: wifiOnly) { _, v in AppSettings.wifiOnly = v }
+                Picker("Con datos móviles, preguntar", selection: $cellularAsk) {
+                    ForEach(CellularRule.choices, id: \.self) { size in
+                        if size == 0 { Text("Nunca").tag(size) }
+                        else { Text(String(format: L("Sobre %@"), Fmt.bytes(size))).tag(size) }
+                    }
+                }
+                .onChange(of: cellularAsk) { _, v in CellularGuard.threshold = v }
+                .disabled(wifiOnly)
             } footer: {
-                Text(String(format: L("Con «solo con wifi», las descargas nuevas esperan hasta que haya wifi. Bajan %d a la vez y las demás esperan su turno. Antes de empezar, T-Box revisa que el archivo quepa en el iPhone."),
+                Text(String(format: L("Con «solo con wifi», las descargas nuevas esperan hasta que haya wifi. Si prefieres usar datos móviles pero con cuidado, elige un tamaño: sobre ese peso, T-Box pregunta antes de bajar. Bajan %d a la vez y las demás esperan su turno. Antes de empezar, T-Box revisa que el archivo quepa en el iPhone."),
                             DownloadManager.maxSimultaneous))
+            }
+
+            Section {
+                Toggle("Borrar de TorBox lo que ya bajé al iPhone", isOn: Binding(get: { autoClean }, set: { wanted in
+                    if wanted { confirmAutoClean = true }
+                    else { autoClean = false; AppSettings.deleteAfterDownload = false }
+                }))
+            } header: {
+                Text("Limpieza automática")
+            } footer: {
+                Text("Cuando una descarga al iPhone termina y trae el elemento completo (su único archivo, o todos juntos en un .zip), T-Box lo borra de tu cuenta de TorBox. Si bajas solo algunos archivos de un elemento, no borra nada. Solo actúa con la app abierta o recién usada.")
             }
         }
         .navigationTitle("Descargas")
         .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog("¿Activar la limpieza automática?", isPresented: $confirmAutoClean, titleVisibility: .visible) {
+            Button("Activar", role: .destructive) { autoClean = true; AppSettings.deleteAfterDownload = true }
+        } message: {
+            Text("Desde ahora, lo que bajes completo al iPhone se borra de TorBox al terminar. Lo borrado de TorBox no se puede recuperar; el archivo queda solo en tu iPhone.")
+        }
     }
 }
 

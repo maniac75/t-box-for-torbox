@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [Unreleased]
+
+### Added
+- Add sheet: each magnet shows whether TorBox already has it stored (ready instantly), will have to download it first, or is already in your library.
+- Account › Account usage: what your library adds up to today, TorBox's totals for your account and the days left on your plan.
+- Lock T-Box with Face ID, Touch ID or the iPhone passcode (Account). Its content is hidden in the app switcher too.
+- Downloads: on mobile data, T-Box can ask before downloading anything over a size you choose (off by default).
+- Automatic cleanup (off by default): delete from TorBox what you've downloaded in full to the iPhone.
+- On iPhone: create folders, rename, and move files and folders between them.
+
 ## [0.9.0] - 2026-12-08
 
 ### Added

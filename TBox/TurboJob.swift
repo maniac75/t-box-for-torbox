@@ -10,6 +10,14 @@ struct DownloadSource: Codable, Hashable {
     let zip: Bool
 }
 
+/// Reglas de la limpieza automática.
+enum AutoClean {
+    /// Una descarga trae el elemento completo si es el .zip con todo o si el elemento tiene un solo archivo.
+    static func coversWholeItem(_ source: DownloadSource, fileCount: Int) -> Bool {
+        source.zip || (fileCount == 1 && source.fileID != nil)
+    }
+}
+
 /// Descarga en varias partes: el archivo se divide en tramos chicos (cabeceras Range) y se bajan
 /// 4–6 a la vez, cada uno como tarea propia de la sesión de descargas. Así sigue en segundo plano y,
 /// como cada conexión hacia TorBox tiene su propio límite, el total baja varias veces más rápido.

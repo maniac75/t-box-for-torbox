@@ -466,14 +466,30 @@ struct UserInfo: Decodable {
     let email: String?
     let plan: Int?
     let premiumExpiresAt: String?
+    /// Totales desde que existe la cuenta (TorBox los entrega en user/me; nil si no vienen).
+    let createdAt: String?
+    let totalBytesDownloaded: Int64?
+    let totalBytesUploaded: Int64?
+    let torrentsDownloaded: Int?
+    let webDownloadsDownloaded: Int?
+    let usenetDownloadsDownloaded: Int?
 
-    enum CodingKeys: String, CodingKey { case email, plan, premium_expires_at }
+    enum CodingKeys: String, CodingKey {
+        case email, plan, premium_expires_at, created_at, total_bytes_downloaded, total_bytes_uploaded
+        case torrents_downloaded, web_downloads_downloaded, usenet_downloads_downloaded
+    }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         email = c.flexString(.email)
         plan = c.flexInt(.plan)
         premiumExpiresAt = c.flexString(.premium_expires_at)
+        createdAt = c.flexString(.created_at)
+        totalBytesDownloaded = c.flexInt64(.total_bytes_downloaded)
+        totalBytesUploaded = c.flexInt64(.total_bytes_uploaded)
+        torrentsDownloaded = c.flexInt(.torrents_downloaded)
+        webDownloadsDownloaded = c.flexInt(.web_downloads_downloaded)
+        usenetDownloadsDownloaded = c.flexInt(.usenet_downloads_downloaded)
     }
 
     /// Números de plan según el cliente YATBA (0 Free, 1 Essential, 2 Pro, 3 Standard).

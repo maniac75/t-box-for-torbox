@@ -55,6 +55,8 @@
 	<array>
 		<string>io.github.maniac75.tbox.refresh</string>
 	</array>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Para desbloquear T-Box si activas el bloqueo de la app.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Para guardar en Fotos las imágenes y videos que bajas desde TorBox.</string>
 	<key>UIFileSharingEnabled</key>

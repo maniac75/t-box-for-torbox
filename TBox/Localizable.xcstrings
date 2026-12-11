@@ -1221,16 +1221,6 @@
         }
       }
     },
-    "Compartir o guardar en otra carpeta…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share or save to another folder…"
-          }
-        }
-      }
-    },
     "Compartir tu enlace de referido": {
       "localizations": {
         "en": {
@@ -1297,16 +1287,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "A paid plan gives you web downloads (YouTube, Instagram, Mega…) and more simultaneous downloads. Using the T-Box referral code you get extra days when you buy."
-          }
-        }
-      }
-    },
-    "Con «solo con wifi», las descargas nuevas esperan hasta que haya wifi. Bajan %d a la vez y las demás esperan su turno. Antes de empezar, T-Box revisa que el archivo quepa en el iPhone.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With “Wi-Fi only”, new downloads wait until there is Wi-Fi. Up to %d run at a time and the rest wait their turn. Before starting, T-Box checks that the file fits on your iPhone."
           }
         }
       }
@@ -5877,6 +5857,506 @@
           "stringUnit": {
             "state": "translated",
             "value": "New Assistant tab: ask TorBox about your downloads or have it make changes to your account."
+          }
+        }
+      }
+    },
+    "%d días": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d days"
+          }
+        }
+      }
+    },
+    "Activar el bloqueo de T-Box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the T-Box lock"
+          }
+        }
+      }
+    },
+    "Bajar igual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download anyway"
+          }
+        }
+      }
+    },
+    "Bloquear con %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock with %@"
+          }
+        }
+      }
+    },
+    "Borrado de TorBox": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted from TorBox"
+          }
+        }
+      }
+    },
+    "Borrar de TorBox lo que ya bajé al iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete from TorBox what I've downloaded to the iPhone"
+          }
+        }
+      }
+    },
+    "Compartir o guardar fuera de T-Box…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share or save outside T-Box…"
+          }
+        }
+      }
+    },
+    "Con datos móviles, preguntar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On mobile data, ask"
+          }
+        }
+      }
+    },
+    "Con «solo con wifi», las descargas nuevas esperan hasta que haya wifi. Si prefieres usar datos móviles pero con cuidado, elige un tamaño: sobre ese peso, T-Box pregunta antes de bajar. Bajan %d a la vez y las demás esperan su turno. Antes de empezar, T-Box revisa que el archivo quepa en el iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With “Wi-Fi only”, new downloads wait until there is Wi-Fi. If you'd rather use mobile data carefully, pick a size: above it, T-Box asks before downloading. Up to %d run at a time and the rest wait their turn. Before starting, T-Box checks that the file fits on your iPhone."
+          }
+        }
+      }
+    },
+    "Crear": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
+          }
+        }
+      }
+    },
+    "Cuando una descarga al iPhone termina y trae el elemento completo (su único archivo, o todos juntos en un .zip), T-Box lo borra de tu cuenta de TorBox. Si bajas solo algunos archivos de un elemento, no borra nada. Solo actúa con la app abierta o recién usada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When a download to the iPhone finishes and it holds the whole item (its only file, or all of them in one .zip), T-Box deletes it from your TorBox account. If you download only some files of an item, nothing is deleted. It only acts while the app is open or was used recently."
+          }
+        }
+      }
+    },
+    "Cuenta creada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account created"
+          }
+        }
+      }
+    },
+    "Desactivar el bloqueo de T-Box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off the T-Box lock"
+          }
+        }
+      }
+    },
+    "Desbloquear": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        }
+      }
+    },
+    "Desbloquear T-Box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock T-Box"
+          }
+        }
+      }
+    },
+    "Descargado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
+          }
+        }
+      }
+    },
+    "Descargas web agregadas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web downloads added"
+          }
+        }
+      }
+    },
+    "Desde ahora, lo que bajes completo al iPhone se borra de TorBox al terminar. Lo borrado de TorBox no se puede recuperar; el archivo queda solo en tu iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From now on, whatever you download in full to the iPhone is deleted from TorBox when it finishes. What's deleted from TorBox can't be recovered; the file stays only on your iPhone."
+          }
+        }
+      }
+    },
+    "Desde que creaste la cuenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Since you created the account"
+          }
+        }
+      }
+    },
+    "En tu biblioteca ahora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In your library now"
+          }
+        }
+      }
+    },
+    "Ese nombre no sirve. Usa letras o números, sin «/».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That name won't work. Use letters or numbers, without “/”."
+          }
+        }
+      }
+    },
+    "Está aquí": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's here"
+          }
+        }
+      }
+    },
+    "Limpieza automática": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic cleanup"
+          }
+        }
+      }
+    },
+    "Listo al instante: TorBox ya lo tiene guardado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready instantly: TorBox already has it stored"
+          }
+        }
+      }
+    },
+    "Lo que suman los elementos que tienes hoy en TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What the items you have on TorBox today add up to."
+          }
+        }
+      }
+    },
+    "Mover a una carpeta…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to a folder…"
+          }
+        }
+      }
+    },
+    "Mover a…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to…"
+          }
+        }
+      }
+    },
+    "No se puede mover una carpeta dentro de sí misma.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A folder can't be moved into itself."
+          }
+        }
+      }
+    },
+    "Nueva carpeta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New folder"
+          }
+        }
+      }
+    },
+    "Nunca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never"
+          }
+        }
+      }
+    },
+    "Para bloquear T-Box, primero ponle un código a tu iPhone en Ajustes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To lock T-Box, first set a passcode on your iPhone in Settings."
+          }
+        }
+      }
+    },
+    "Pesa %@ y estás con datos móviles. Tócala para bajarla igual.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's %@ and you're on mobile data. Tap it to download anyway."
+          }
+        }
+      }
+    },
+    "Pide identificarte cada vez que abres T-Box o vuelves a ella, y tapa su contenido en el selector de apps. El widget, Atajos y Compartir siguen funcionando sin desbloquear.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks you to authenticate every time you open T-Box or come back to it, and hides its content in the app switcher. The widget, Shortcuts and Share keep working without unlocking."
+          }
+        }
+      }
+    },
+    "Quedan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left"
+          }
+        }
+      }
+    },
+    "Renombrar…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename…"
+          }
+        }
+      }
+    },
+    "Sobre %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over %@"
+          }
+        }
+      }
+    },
+    "Subido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploaded"
+          }
+        }
+      }
+    },
+    "Suscripción": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription"
+          }
+        }
+      }
+    },
+    "T-Box (carpeta principal)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box (main folder)"
+          }
+        }
+      }
+    },
+    "Todavía no hay carpetas. Crea una con el botón de arriba a la derecha en «En el iPhone».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No folders yet. Create one with the button at the top right of “On iPhone”."
+          }
+        }
+      }
+    },
+    "TorBox tendrá que descargarlo primero": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox will have to download it first"
+          }
+        }
+      }
+    },
+    "Torrents agregados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrents added"
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        }
+      }
+    },
+    "Totales que lleva TorBox. «Descargado» y «Subido» es lo que TorBox bajó y compartió por ti, no lo que bajaste al iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totals kept by TorBox. “Downloaded” and “Uploaded” are what TorBox fetched and seeded for you, not what you saved to the iPhone."
+          }
+        }
+      }
+    },
+    "Uso de la cuenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account usage"
+          }
+        }
+      }
+    },
+    "Ya está en tu biblioteca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already in your library"
+          }
+        }
+      }
+    },
+    "Ya hay algo con ese nombre en esa carpeta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's already something with that name in that folder."
+          }
+        }
+      }
+    },
+    "el código del iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the iPhone passcode"
+          }
+        }
+      }
+    },
+    "«%@» pesa %@. ¿Bajarlo igual?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is %@. Download it anyway?"
+          }
+        }
+      }
+    },
+    "¿Activar la limpieza automática?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on automatic cleanup?"
           }
         }
       }

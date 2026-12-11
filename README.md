@@ -55,6 +55,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Live result** for each link (added, cached, queued, or error with its reason) and its progress in TorBox until it's ready.
 - Tapping a **magnet in Safari** opens T-Box directly.
 - **"Only if cached"** option, so you don't spend slots on downloads from scratch.
+- **Cached or not, before you add**: each magnet says whether TorBox already has it stored (ready instantly), will have to download it first, or is already in your library.
 - **Supported site detection** when you paste a link, with a warning if the site is down. Fixes some problematic links automatically (Scribd).
 
 ### Library
@@ -72,10 +73,11 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Pick several files** of a torrent and download them in one go.
 - **Preview** small PDFs, images, documents and audio without saving them.
 - **Download to iPhone** in the background, even if you close the app, to **Files › On My iPhone › T-Box**.
-- **Faster downloads**: big files download in several parts at once (can be turned off). **Pause and resume**, and a **Wi-Fi only** option.
+- **Faster downloads**: big files download in several parts at once (can be turned off). **Pause and resume**, and a **Wi-Fi only** option. Prefer mobile data with care? T-Box can **ask before downloading anything over a size you choose**.
 - **Auto-download**: tag something "iphone" on TorBox and it downloads to the iPhone when it's ready (off by default).
 - **Sturdy downloads**: T-Box checks free space first, runs 3 at a time, and a download that gets cut off keeps what it already had and gets a fresh link from TorBox if the old one expired.
-- **On iPhone**: press and hold a file for all its actions, browse folders, and see the space used and free.
+- **On iPhone**: press and hold a file for all its actions, browse folders, and see the space used and free. **Create folders, rename, and move** files between them.
+- **Automatic cleanup** (off by default): delete from TorBox what you've downloaded in full to the iPhone.
 - **Live progress in the Dynamic Island** and on the Lock Screen.
 - **Save photos and videos straight to Photos**, e.g. from Instagram or X.
 - **Download everything as .zip** and **unzip** automatically or on demand.
@@ -108,6 +110,10 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Is TorBox down?** The same screen (and its row in Account) shows a summary from [TorBox's status page](https://status.torbox.app), counting only what the app uses and your account's server, plus any open incident that affects you.
 - If the library fails to load while TorBox reports problems, it tells you it's not your internet.
 - Optional **outage alerts** (Account › Alerts): a notification when TorBox reports the API, torrents, web downloads or your server as down, and when it's back.
+
+### Account and privacy
+- **Account usage**: what your library adds up to today, TorBox's totals for your account and the days left on your plan.
+- **Lock with Face ID**, Touch ID or the iPhone passcode. T-Box's content is hidden in the app switcher too.
 
 ### Updates
 - **Update notice** in Account, checked every hour, with a **Check for updates** button. It also catches a newer build of the same version.

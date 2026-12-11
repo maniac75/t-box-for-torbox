@@ -107,6 +107,16 @@ final class TorBoxAPI: @unchecked Sendable {
         return env.data
     }
 
+    /// Para las extensiones de esta clase en otros archivos: una consulta GET con la sesión de la cuenta.
+    func sendRequest(_ path: String, query: [URLQueryItem] = []) async throws -> Data {
+        try await send(makeRequest(path, query: query))
+    }
+
+    /// Para las extensiones de esta clase en otros archivos: saca `data` del sobre de TorBox.
+    func decodeEnvelope<T: Decodable>(_ type: T.Type, from data: Data) throws -> T? {
+        try unwrap(type, from: data)
+    }
+
     // MARK: Usuario
 
     func me() async throws -> UserInfo {

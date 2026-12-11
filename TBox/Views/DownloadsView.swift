@@ -97,7 +97,14 @@ struct DownloadsView: View {
             .navigationDestination(for: URL.self) { LocalFolderView(folder: $0) }
             .refreshable { downloads.reloadLocalFiles() }
             .onAppear { downloads.reloadLocalFiles() }
-            .modifier(LocalFilePresentation(ui: ui))
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { ui.askNewFolder(in: DownloadManager.downloadsDir) } label: {
+                        Label("Nueva carpeta", systemImage: "folder.badge.plus")
+                    }
+                }
+            }
+            .modifier(LocalFilePresentation(ui: ui) { downloads.reloadLocalFiles() })
         }
     }
 
@@ -117,6 +124,39 @@ final class LocalFileUI: ObservableObject {
     @Published var previewURL: URL?
     @Published var shareURL: IdentifiedURL?
     @Published var notice: String?
+    /// Archivo o carpeta que se está renombrando.
+    @Published var renaming: URL?
+    /// Carpeta donde se va a crear una carpeta nueva.
+    @Published var newFolderParent: URL?
+    /// Archivo o carpeta que se está moviendo.
+    @Published var moving: IdentifiedURL?
+    @Published var nameDraft = ""
+
+    func askRename(_ url: URL) {
+        nameDraft = url.lastPathComponent
+        renaming = url
+    }
+
+    func askNewFolder(in parent: URL) {
+        nameDraft = ""
+        newFolderParent = parent
+    }
+
+    func commitRename() {
+        guard let url = renaming else { return }
+        renaming = nil
+        do { try LocalFiles.rename(url, to: nameDraft) } catch { notice = error.localizedDescription }
+    }
+
+    func commitNewFolder() {
+        guard let parent = newFolderParent else { return }
+        newFolderParent = nil
+        do { try LocalFiles.createFolder(named: nameDraft, in: parent) } catch { notice = error.localizedDescription }
+    }
+
+    func move(_ url: URL, to folder: URL) {
+        do { try LocalFiles.move(url, to: folder) } catch { notice = error.localizedDescription }
+    }
 
     static let playable: Set<String> = ["mp4", "m4v", "mov", "mp3", "m4a", "aac", "wav"]
 
@@ -164,9 +204,29 @@ final class LocalFileUI: ObservableObject {
 /// Reproductor, vista previa, hoja de compartir y avisos de una lista de archivos locales.
 struct LocalFilePresentation: ViewModifier {
     @ObservedObject var ui: LocalFileUI
+    /// Vuelve a leer la lista después de renombrar, mover o crear una carpeta.
+    var reload: () -> Void = {}
 
     func body(content: Content) -> some View {
         content
+            .alert("Renombrar", isPresented: Binding(get: { ui.renaming != nil }, set: { if !$0 { ui.renaming = nil } })) {
+                TextField("Nombre", text: $ui.nameDraft)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Button("Cancelar", role: .cancel) { ui.renaming = nil }
+                Button("Renombrar") { ui.commitRename(); reload() }
+            }
+            .alert("Nueva carpeta", isPresented: Binding(get: { ui.newFolderParent != nil }, set: { if !$0 { ui.newFolderParent = nil } })) {
+                TextField("Nombre", text: $ui.nameDraft)
+                Button("Cancelar", role: .cancel) { ui.newFolderParent = nil }
+                Button("Crear") { ui.commitNewFolder(); reload() }
+            }
+            .sheet(item: $ui.moving) { item in
+                MoveSheet(item: item.url) { folder in
+                    ui.move(item.url, to: folder)
+                    reload()
+                }
+            }
             .quickLookPreview($ui.previewURL)
             .alert(ui.notice ?? "", isPresented: Binding(get: { ui.notice != nil }, set: { if !$0 { ui.notice = nil } })) {
                 Button("OK", role: .cancel) {}
@@ -233,7 +293,9 @@ struct LocalFileCell: View {
             if ext == "zip" {
                 Button { ui.unzip(url, then: reload) } label: { Label("Descomprimir", systemImage: "doc.zipper") }
             }
-            Button { ui.share(url) } label: { Label("Compartir o guardar en otra carpeta…", systemImage: "square.and.arrow.up") }
+            Button { ui.askRename(url) } label: { Label("Renombrar…", systemImage: "pencil") }
+            Button { ui.moving = IdentifiedURL(url: url) } label: { Label("Mover a una carpeta…", systemImage: "folder") }
+            Button { ui.share(url) } label: { Label("Compartir o guardar fuera de T-Box…", systemImage: "square.and.arrow.up") }
             if isFolder {
                 Button {
                     if let files = URL(string: "shareddocuments://" + url.path) { openURL(files) }
@@ -274,7 +336,17 @@ struct LocalFolderView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { load() }
         .refreshable { load() }
-        .modifier(LocalFilePresentation(ui: ui))
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { ui.askNewFolder(in: folder) } label: {
+                    Label("Nueva carpeta", systemImage: "folder.badge.plus")
+                }
+            }
+        }
+        .modifier(LocalFilePresentation(ui: ui) {
+            load()
+            downloads.reloadLocalFiles()
+        })
     }
 
     /// Carpetas primero; después archivos por nombre.
@@ -310,5 +382,64 @@ struct LocalFileRow: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Carpetas
+
+/// Hoja para elegir a qué carpeta mover un archivo o una carpeta.
+struct MoveSheet: View {
+    let item: URL
+    let onPick: (URL) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var folders: [URL] = []
+
+    private var root: URL { DownloadManager.downloadsDir }
+    private var current: String { item.deletingLastPathComponent().standardizedFileURL.path }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    row(root, title: L("T-Box (carpeta principal)"), depth: 0)
+                    ForEach(folders, id: \.self) { folder in
+                        row(folder, title: folder.lastPathComponent, depth: depth(of: folder))
+                    }
+                } footer: {
+                    if folders.isEmpty {
+                        Text("Todavía no hay carpetas. Crea una con el botón de arriba a la derecha en «En el iPhone».")
+                    }
+                }
+            }
+            .navigationTitle("Mover a…")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
+            }
+            .onAppear { folders = LocalFiles.folders(in: root, excluding: item.hasDirectoryPath ? item : nil) }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func depth(of folder: URL) -> Int {
+        max(0, folder.standardizedFileURL.pathComponents.count - root.standardizedFileURL.pathComponents.count)
+    }
+
+    private func row(_ folder: URL, title: String, depth: Int) -> some View {
+        let isHere = folder.standardizedFileURL.path == current
+        return Button {
+            onPick(folder)
+            dismiss()
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "folder.fill").foregroundStyle(Brand.accent).frame(width: 24)
+                Text(verbatim: title).lineLimit(1)
+                Spacer()
+                if isHere { Text("Está aquí").font(.caption).foregroundStyle(.secondary) }
+            }
+            .padding(.leading, CGFloat(depth) * 16)
+        }
+        .tint(.primary)
+        .disabled(isHere)
     }
 }

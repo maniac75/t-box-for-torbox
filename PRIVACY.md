@@ -9,7 +9,7 @@ T-Box is an unofficial, open-source TorBox client for iPhone. It has **no server
 | Data | Why | Where it is stored | Who receives it |
 |---|---|---|---|
 | **Your TorBox API key** | To talk to the TorBox API on your behalf | Only on your iPhone, in the iOS **Keychain** (also in a keychain group shared with T-Box's own Share extension and its Home Screen and Lock Screen widgets) | Only **TorBox** (`api.torbox.app`), in the `Authorization` header or as the `token` parameter TorBox requires to create download links |
-| Your TorBox email, plan and expiry date | Shown in the Account tab | Memory only, while the app runs | Read from TorBox; not sent anywhere else |
+| Your TorBox email, plan, expiry date and account totals (how much TorBox downloaded and uploaded for you, how many items you added) | Shown in the Account tab | Memory only, while the app runs | Read from TorBox; not sent anywhere else |
 | Your TorBox items (names, sizes, progress) and your referral code | To show your library and your referral link | Memory only | Read from TorBox; not sent anywhere else |
 | Files you download | Because you asked to download them | Your iPhone: Files › On My iPhone › T-Box, or Photos if you choose | Nobody, unless you share them |
 | App settings (notifications on/off, outage alerts on/off, unzip after download, your ntfy topic if enabled), the IDs of items still in progress, a count of completed downloads, and the results of your last 5 server tests (speeds, latency, data used, your account's server) | To remember your preferences, notify you when an item is ready, and show the support card once | On your iPhone (app settings) | Nobody |
@@ -20,7 +20,9 @@ T-Box **does not** collect or store passwords, payment data, contacts, location,
 
 ## Third parties
 
-- **TorBox** receives every API request, as with any TorBox client. See [TorBox's privacy policy](https://torbox.app/privacy).
+- **TorBox** receives every API request, as with any TorBox client. See [TorBox's privacy policy](https://torbox.app/privacy). When you paste a magnet in the Add sheet, T-Box asks TorBox whether it already has that torrent stored, so TorBox sees its identifier (hash) even if you end up not adding it.
+- **App lock** (optional, off by default): Face ID, Touch ID or the passcode are checked by iOS. T-Box only learns whether it worked; it never sees or stores your face, fingerprint or passcode.
+- **Automatic cleanup** (optional, off by default): when you turn it on, T-Box asks TorBox to delete the items you've downloaded in full to the iPhone.
 - **TorBox assistant** (Assistant tab, only when you use it): your messages go to `api.torbox.app`, and TorBox answers them with an AI model. According to TorBox, the AI provider keeps no data and doesn't train on it, and your name is replaced before the AI sees it. TorBox keeps each conversation for 30 days after its last message; you can delete them in the app. T-Box only stores, on your iPhone, the id of the open conversation (removed when you sign out). The assistant can make changes to your TorBox account when you ask it to.
 - **ntfy.sh** (optional, off by default): if you turn on *Instant alerts with ntfy*, T-Box configures your TorBox account's webhook to a random ntfy topic. TorBox then sends notifications (including item names) to `ntfy.sh`. You can turn it off at any time in Account.
 - **TorBox test servers (`tb-cdn.io`)**: only when you tap *Test servers* (Account › TorBox server and status), T-Box downloads TorBox's public test files from each server to measure speed, then throws them away. No API key or personal data is sent; each server sees your IP address. When you open Account, T-Box may also ask `api.torbox.app` (without your key) which server is closest, to suggest testing again if you're traveling. The result of the last test (speeds, which server was closest and which one you used) stays on your iPhone.

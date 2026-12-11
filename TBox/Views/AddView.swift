@@ -19,6 +19,8 @@ struct AddView: View {
     @State private var sending = false
     @State private var hosters: [Hoster] = []
     @State private var entries: [AddEntry] = []
+    /// Por hash de magnet: si TorBox ya lo tiene guardado (true) o tendría que descargarlo (false).
+    @State private var cacheInfo: [String: Bool] = [:]
     @FocusState private var editorFocused: Bool
 
     private static let torrentType = UTType(filenameExtension: "torrent") ?? .data
@@ -26,6 +28,10 @@ struct AddView: View {
     private var parsed: (links: [ParsedLink], ignored: [String]) { LinkParser.parse(text) }
     private var pendingCount: Int { parsed.links.count + files.count }
     private var hasWeb: Bool { parsed.links.contains { $0.kind == .web } }
+    /// Hashes de los magnets pegados, sin repetir y en orden estable (identifica la consulta de caché).
+    private var magnetHashes: [String] {
+        Array(Set(parsed.links.filter { $0.kind == .magnet }.compactMap { MagnetHash.extract($0.value) })).sorted()
+    }
 
     var body: some View {
         NavigationStack {
@@ -86,7 +92,7 @@ struct AddView: View {
                 if !parsed.links.isEmpty || !parsed.ignored.isEmpty {
                     Section("Detectado") {
                         ForEach(parsed.links, id: \.self) { link in
-                            DetectedRow(link: link, hoster: hoster(for: link))
+                            DetectedRow(link: link, hoster: hoster(for: link), cache: cacheState(for: link))
                         }
                         ForEach(parsed.ignored, id: \.self) { token in
                             Label {
@@ -150,6 +156,7 @@ struct AddView: View {
                 if initialText == nil && initialFile == nil { editorFocused = true }
             }
             .task { hosters = (try? await state.api.hosters()) ?? [] }
+            .task(id: magnetHashes) { await checkCache() }
         }
     }
 
@@ -178,6 +185,27 @@ struct AddView: View {
     private func hoster(for link: ParsedLink) -> Hoster? {
         guard link.kind == .web, let host = URL(string: link.value)?.host else { return nil }
         return hosters.first { $0.matches(host: host) }
+    }
+
+    /// Lo que se sabe de un magnet antes de agregarlo: si ya está en la biblioteca o guardado en TorBox.
+    private func cacheState(for link: ParsedLink) -> DetectedRow.Cache {
+        guard link.kind == .magnet, let hash = MagnetHash.extract(link.value) else { return .unknown }
+        if state.torrents.contains(where: { $0.hash?.lowercased() == hash }) { return .inLibrary }
+        switch cacheInfo[hash] {
+        case .some(true): return .cached
+        case .some(false): return .notCached
+        case .none: return .unknown
+        }
+    }
+
+    /// Pregunta a TorBox por los magnets que aún no se han consultado. Espera un momento por si se sigue
+    /// pegando o escribiendo; si la consulta falla no se muestra nada (agregar funciona igual).
+    private func checkCache() async {
+        let missing = magnetHashes.filter { cacheInfo[$0] == nil }
+        guard !missing.isEmpty else { return }
+        try? await Task.sleep(nanoseconds: 500_000_000)
+        guard !Task.isCancelled, let cached = try? await state.api.cachedHashes(missing) else { return }
+        for hash in missing { cacheInfo[hash] = cached.contains(hash) }
     }
 
     // MARK: Envío
@@ -285,8 +313,12 @@ struct AddEntry: Identifiable {
 }
 
 private struct DetectedRow: View {
+    /// Lo que se sabe de un magnet antes de agregarlo.
+    enum Cache { case unknown, inLibrary, cached, notCached }
+
     let link: ParsedLink
     let hoster: Hoster?
+    var cache: Cache = .unknown
 
     var body: some View {
         HStack(spacing: 12) {
@@ -298,7 +330,16 @@ private struct DetectedRow: View {
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2)
                 if link.isTorrent {
-                    Text("Torrent").font(.caption).foregroundStyle(.secondary)
+                    switch cache {
+                    case .inLibrary:
+                        Text("Ya está en tu biblioteca").font(.caption).foregroundStyle(.orange)
+                    case .cached:
+                        Text("Listo al instante: TorBox ya lo tiene guardado").font(.caption).foregroundStyle(Brand.accent)
+                    case .notCached:
+                        Text("TorBox tendrá que descargarlo primero").font(.caption).foregroundStyle(.secondary)
+                    case .unknown:
+                        Text("Torrent").font(.caption).foregroundStyle(.secondary)
+                    }
                 } else if let h = hoster, !h.status {
                     Text("TorBox tiene este sitio desactivado por ahora: lo más probable es que falle.")
                         .font(.caption).foregroundStyle(.orange)
@@ -315,6 +356,12 @@ private struct DetectedRow: View {
             if let h = hoster {
                 Image(systemName: h.status ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                     .foregroundStyle(h.status ? Brand.accent : .orange)
+            } else if cache == .cached {
+                Image(systemName: "bolt.fill").foregroundStyle(Brand.accent)
+                    .accessibilityHidden(true)
+            } else if cache == .notCached {
+                Image(systemName: "clock").foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
             }
         }
     }
