@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [0.10.0] - 2026-12-11
 
 ### Added
 - Add sheet: each magnet shows whether TorBox already has it stored (ready instantly), will have to download it first, or is already in your library.

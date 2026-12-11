@@ -1,0 +1,8 @@
+• See if a magnet is already cached before adding it
+• Lock T-Box with Face ID
+• Account usage screen
+• Folders on iPhone: create, rename, move
+• Ask before big downloads on mobile data
+• Automatic cleanup of what you downloaded (optional)
+• iPad layout
+• Portuguese, French, German and Italian
