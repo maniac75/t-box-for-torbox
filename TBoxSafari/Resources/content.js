@@ -5,23 +5,59 @@
   window.__tboxLoaded = true;
 
   const B = typeof browser !== 'undefined' ? browser : chrome;
-  const ES = (navigator.language || '').toLowerCase().startsWith('es');
-  const T = ES ? {
-    big: 'Bajar con T-Box', small: 'Sitio compatible con T-Box', hide: 'Ocultar en este sitio', cancel: 'Cancelar',
-    pick: 'Elige qué mandar a T-Box', pickNote: 'Se abre T-Box para que confirmes.', page: 'Esta página',
-    send: n => `Mandar a T-Box (${n})`, badge: 'Mandar a T-Box', magnet: 'Magnet', torrent: 'Archivo .torrent',
-    paused: 'En pausa en TorBox', pausedTitle: 'TorBox tiene este sitio en pausa',
-    pausedNote: 'Está en la lista de TorBox, pero por ahora desactivado, así que mandar el enlace fallaría. Cuando TorBox lo reactive, este botón vuelve a funcionar solo.',
-    ok: 'Entendido'
-  } : {
-    big: 'Download with T-Box', small: 'Works with T-Box', hide: 'Hide on this site', cancel: 'Cancel',
-    pick: 'Choose what to send to T-Box', pickNote: 'T-Box opens so you can confirm.', page: 'This page',
-    send: n => `Send to T-Box (${n})`, badge: 'Send to T-Box', magnet: 'Magnet', torrent: '.torrent file',
-    paused: 'Paused on TorBox', pausedTitle: 'TorBox has this site paused',
-    pausedNote: "It's on TorBox's list but turned off for now, so sending the link would fail. When TorBox turns it back on, this button will work again by itself.",
-    ok: 'Got it'
+  // Idioma del navegador: español, portugués, francés, alemán o italiano; cualquier otro, inglés.
+  const LANG = (navigator.language || '').toLowerCase().slice(0, 2);
+  const TEXTS = {
+    es: {
+      big: 'Bajar con T-Box', small: 'Sitio compatible con T-Box', hide: 'Ocultar en este sitio', cancel: 'Cancelar',
+      pick: 'Elige qué mandar a T-Box', pickNote: 'Se abre T-Box para que confirmes.', page: 'Esta página',
+      send: n => `Mandar a T-Box (${n})`, badge: 'Mandar a T-Box', magnet: 'Magnet', torrent: 'Archivo .torrent',
+      paused: 'En pausa en TorBox', pausedTitle: 'TorBox tiene este sitio en pausa',
+      pausedNote: 'Está en la lista de TorBox, pero por ahora desactivado, así que mandar el enlace fallaría. Cuando TorBox lo reactive, este botón vuelve a funcionar solo.',
+      ok: 'Entendido'
+    },
+    en: {
+      big: 'Download with T-Box', small: 'Works with T-Box', hide: 'Hide on this site', cancel: 'Cancel',
+      pick: 'Choose what to send to T-Box', pickNote: 'T-Box opens so you can confirm.', page: 'This page',
+      send: n => `Send to T-Box (${n})`, badge: 'Send to T-Box', magnet: 'Magnet', torrent: '.torrent file',
+      paused: 'Paused on TorBox', pausedTitle: 'TorBox has this site paused',
+      pausedNote: "It's on TorBox's list but turned off for now, so sending the link would fail. When TorBox turns it back on, this button will work again by itself.",
+      ok: 'Got it'
+    },
+    pt: {
+      big: 'Baixar com o T-Box', small: 'Site compatível com o T-Box', hide: 'Ocultar neste site', cancel: 'Cancelar',
+      pick: 'Escolha o que enviar para o T-Box', pickNote: 'O T-Box abre para você confirmar.', page: 'Esta página',
+      send: n => `Enviar para o T-Box (${n})`, badge: 'Enviar para o T-Box', magnet: 'Magnet', torrent: 'Arquivo .torrent',
+      paused: 'Em pausa no TorBox', pausedTitle: 'O TorBox pausou este site',
+      pausedNote: 'Ele está na lista do TorBox, mas desativado por enquanto, então enviar o link daria erro. Quando o TorBox o reativar, este botão volta a funcionar sozinho.',
+      ok: 'Entendi'
+    },
+    fr: {
+      big: 'Télécharger avec T-Box', small: 'Site compatible avec T-Box', hide: 'Masquer sur ce site', cancel: 'Annuler',
+      pick: 'Choisissez quoi envoyer à T-Box', pickNote: "T-Box s'ouvre pour que vous confirmiez.", page: 'Cette page',
+      send: n => `Envoyer à T-Box (${n})`, badge: 'Envoyer à T-Box', magnet: 'Magnet', torrent: 'Fichier .torrent',
+      paused: 'En pause sur TorBox', pausedTitle: 'TorBox a mis ce site en pause',
+      pausedNote: "Il est dans la liste de TorBox, mais désactivé pour le moment : l'envoi du lien échouerait. Quand TorBox le réactivera, ce bouton fonctionnera de nouveau tout seul.",
+      ok: 'Compris'
+    },
+    de: {
+      big: 'Mit T-Box laden', small: 'Funktioniert mit T-Box', hide: 'Auf dieser Seite ausblenden', cancel: 'Abbrechen',
+      pick: 'Wähle, was an T-Box gesendet wird', pickNote: 'T-Box öffnet sich, damit du bestätigen kannst.', page: 'Diese Seite',
+      send: n => `An T-Box senden (${n})`, badge: 'An T-Box senden', magnet: 'Magnet-Link', torrent: '.torrent-Datei',
+      paused: 'Bei TorBox pausiert', pausedTitle: 'TorBox hat diese Seite pausiert',
+      pausedNote: 'Sie steht auf der TorBox-Liste, ist aber vorerst deaktiviert. Das Senden des Links würde also fehlschlagen. Sobald TorBox sie wieder aktiviert, funktioniert diese Taste von selbst wieder.',
+      ok: 'Verstanden'
+    },
+    it: {
+      big: 'Scarica con T-Box', small: 'Sito compatibile con T-Box', hide: 'Nascondi su questo sito', cancel: 'Annulla',
+      pick: 'Scegli cosa inviare a T-Box', pickNote: 'Si apre T-Box per farti confermare.', page: 'Questa pagina',
+      send: n => `Invia a T-Box (${n})`, badge: 'Invia a T-Box', magnet: 'Magnet', torrent: 'File .torrent',
+      paused: 'In pausa su TorBox', pausedTitle: 'TorBox ha messo in pausa questo sito',
+      pausedNote: "È nell'elenco di TorBox, ma per ora è disattivato, quindi l'invio del link non riuscirebbe. Quando TorBox lo riattiverà, questo pulsante tornerà a funzionare da solo.",
+      ok: 'Ho capito'
+    }
   };
-
+  const T = TEXTS[LANG] || TEXTS.en;
   // Hugging Face: /org/modelo, /datasets/org/dataset y sus archivos (resolve, blob, tree).
   // Las primeras partes reservadas del sitio (spaces, docs, blog…) no son modelos.
   const HF = /^\/(datasets\/)?(?!(models|datasets|spaces|docs|blog|pricing|login|join|settings|organizations|collections|papers|posts|learn|tasks|chat|enterprise|new|search|api|notifications|inference-endpoints|changelog|terms-of-service|privacy)\/)[\w.-]+\/[\w.-]+(\/(resolve|blob|tree)\/.*)?\/?$/;

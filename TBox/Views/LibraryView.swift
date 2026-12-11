@@ -46,6 +46,11 @@ struct LibraryView: View {
     @State private var confirmBulkDelete = false
     @State private var working = false
     @State private var notice: String?
+    /// En iPad: el elemento abierto en la columna derecha.
+    @State private var opened: ItemRef?
+    @State private var columns: NavigationSplitViewVisibility = .all
+
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
     // MARK: Datos
 
@@ -110,8 +115,27 @@ struct LibraryView: View {
 
     // MARK: Vista
 
+    /// En iPhone, una pila: la lista y, al tocar, el detalle encima. En iPad, dos columnas: la lista a la
+    /// izquierda y el elemento abierto a la derecha.
     var body: some View {
-        NavigationStack {
+        if isPad {
+            NavigationSplitView(columnVisibility: $columns) {
+                listContent
+            } detail: {
+                if let ref = opened, state.item(ref) != nil {
+                    NavigationStack { TorrentDetailView(ref: ref) }.id(ref)
+                } else {
+                    ContentUnavailableView("Elige algo de tu biblioteca", systemImage: "books.vertical",
+                                           description: Text("Aquí verás sus archivos y lo que puedes hacer con ellos."))
+                }
+            }
+            .navigationSplitViewStyle(.balanced)
+        } else {
+            NavigationStack { listContent }
+        }
+    }
+
+    private var listContent: some View {
             List(selection: selecting ? $selection : nil) {
                 if !selecting {
                     Picker("Tipo", selection: $scope) {
@@ -226,6 +250,8 @@ struct LibraryView: View {
             .onChange(of: visible.map(\.ref)) { _, refs in
                 // Si algo seleccionado desaparece (otro filtro, se borró), deja de contar.
                 selection.formIntersection(refs)
+                // En iPad, si lo abierto ya no existe (se borró), la columna derecha vuelve a quedar vacía.
+                if let ref = opened, state.item(ref) == nil { opened = nil }
             }
             .task {
                 await state.refresh()
@@ -240,7 +266,6 @@ struct LibraryView: View {
                 }
             }
             #endif
-        }
     }
 
     @ViewBuilder
@@ -250,6 +275,10 @@ struct LibraryView: View {
         Group {
             if selecting {
                 content
+            } else if isPad {
+                Button { opened = t.ref } label: { content }
+                    .tint(.primary)
+                    .listRowBackground(opened == t.ref ? Brand.accent.opacity(0.18) : nil)
             } else {
                 NavigationLink(value: t.ref) { content }
             }

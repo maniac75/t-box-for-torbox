@@ -3,7 +3,7 @@ import SwiftUI
 /// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
 struct WelcomeView: View {
     /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "0.9.0"
+    static let edition = "0.10.0"
 
     /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
     /// y no de la versión exacta que esté instalada.
@@ -149,15 +149,17 @@ struct WelcomeView: View {
             VStack(alignment: .leading, spacing: 22) {
                 Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                     .foregroundStyle(Brand.mint)
-                Text("Asistente y etiquetas").font(.system(size: 32, weight: .bold))
-                newRow(icon: "sparkles",
-                       text: "Nueva pestaña Asistente: pregúntale a TorBox por tus descargas o pídele cambios en tu cuenta.")
-                newRow(icon: "tag",
-                       text: "Nueva pantalla de etiquetas en Cuenta: cuántos elementos y cuánto pesa cada una. Renómbralas o bórralas en todos a la vez.")
-                newRow(icon: "iphone",
-                       text: "Lo que etiquetas «iphone» empieza a bajar antes cuando la app está cerrada.")
-                newRow(icon: "safari",
-                       text: "La extensión de Safari reconoce modelos y datasets de Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope y CivitAI.")
+                Text("Más control, iPad y más idiomas").font(.system(size: 32, weight: .bold))
+                newRow(icon: "bolt.fill",
+                       text: "Al pegar un magnet sabrás si TorBox ya lo tiene guardado y queda listo al instante.")
+                newRow(icon: "faceid",
+                       text: "Bloquea T-Box con Face ID y revisa el uso de tu cuenta, los dos en Cuenta.")
+                newRow(icon: "folder",
+                       text: "En el iPhone: crea carpetas, renombra y mueve tus archivos.")
+                newRow(icon: "antenna.radiowaves.left.and.right",
+                       text: "Con datos móviles, T-Box puede preguntar antes de bajar archivos grandes. También puede borrar de TorBox lo que ya bajaste.")
+                newRow(icon: "globe",
+                       text: "Diseño para iPad, y ahora también en portugués, francés, alemán e italiano.")
             }
             Spacer()
             primaryButton("Entendido") { onDone() }
@@ -165,6 +167,8 @@ struct WelcomeView: View {
         }
         .padding(.horizontal, 28)
         .padding(.vertical, 20)
+        // En iPad el texto no se estira de borde a borde.
+        .frame(maxWidth: 620)
     }
 
     private func newRow(icon: String, text: LocalizedStringKey) -> some View {

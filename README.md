@@ -5,7 +5,7 @@
 # T-Box
 
 **Unofficial [TorBox](https://torbox.app) client for iPhone.**
-Native, fast, in English and Spanish. Built to be sideloaded.
+Native, fast, for iPhone and iPad, in English, Spanish, Portuguese, French, German and Italian. Built to be sideloaded.
 
 [![Latest release](https://img.shields.io/github/v/release/maniac75/t-box-for-torbox?label=release)](https://github.com/maniac75/t-box-for-torbox/releases/latest)
 [![Build](https://github.com/maniac75/t-box-for-torbox/actions/workflows/build.yml/badge.svg)](https://github.com/maniac75/t-box-for-torbox/actions/workflows/build.yml)
@@ -110,6 +110,10 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Is TorBox down?** The same screen (and its row in Account) shows a summary from [TorBox's status page](https://status.torbox.app), counting only what the app uses and your account's server, plus any open incident that affects you.
 - If the library fails to load while TorBox reports problems, it tells you it's not your internet.
 - Optional **outage alerts** (Account › Alerts): a notification when TorBox reports the API, torrents, web downloads or your server as down, and when it's back.
+
+### iPad and languages
+- **iPad layout**: the library on the left and the item you open on the right.
+- **Six languages**: English, Spanish, Portuguese (Brazil), French, German and Italian, following your iPhone's language. The Safari extension too.
 
 ### Account and privacy
 - **Account usage**: what your library adds up to today, TorBox's totals for your account and the days left on your plan.

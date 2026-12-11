@@ -8,6 +8,10 @@
 	<array>
 		<string>es</string>
 		<string>en</string>
+		<string>pt-BR</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>it</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>T-Box</string>

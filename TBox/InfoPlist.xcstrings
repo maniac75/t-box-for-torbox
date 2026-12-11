@@ -1,0 +1,88 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para desbloquear T-Box si activas el bloqueo de la app."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To unlock T-Box if you turn on the app lock."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para desbloquear o T-Box se você ativar o bloqueio do app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour déverrouiller T-Box si vous activez le verrouillage de l’app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Entsperren von T-Box, wenn du die App-Sperre aktivierst."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per sbloccare T-Box se attivi il blocco dell’app."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para guardar en Fotos las imágenes y videos que bajas desde TorBox."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To save the photos and videos you download from TorBox to Photos."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para salvar no Fotos as imagens e os vídeos que você baixa do TorBox."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour enregistrer dans Photos les images et vidéos que vous téléchargez depuis TorBox."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um Bilder und Videos, die du von TorBox lädst, in Fotos zu sichern."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per salvare in Foto le immagini e i video che scarichi da TorBox."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

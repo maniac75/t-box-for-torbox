@@ -1,21 +1,58 @@
 // Ventana del botón de extensiones de Safari: lo encontrado en la página y el botón por sitio.
 const B = typeof browser !== 'undefined' ? browser : chrome;
-const ES = (navigator.language || '').toLowerCase().startsWith('es');
-const T = ES ? {
-  compatible: n => `Este sitio funciona con T-Box (${n}).`, notCompatible: 'Este sitio no está en la lista de TorBox.',
-  noList: 'No pude cargar la lista de sitios de TorBox. Recarga la página para intentarlo de nuevo.',
-  paused: n => `TorBox tiene ${n} en pausa por ahora: mandar esta página fallaría.`,
-  nothing: 'No encontré magnets, .torrent ni archivos de sitios compatibles en esta página.',
-  noAccess: 'Da permiso a la extensión en este sitio para que pueda revisarlo (botón "aA" › Administrar extensiones).',
-  page: 'Esta página', send: n => `Mandar a T-Box (${n})`, show: 'Mostrar el botón en este sitio', hide: 'Ocultar el botón en este sitio'
-} : {
-  compatible: n => `This site works with T-Box (${n}).`, notCompatible: "This site isn't on TorBox's list.",
-  noList: "Couldn't load TorBox's list of sites. Reload the page to try again.",
-  paused: n => `TorBox has ${n} paused for now: sending this page would fail.`,
-  nothing: 'No magnets, .torrent files or supported-site files found on this page.',
-  noAccess: 'Allow the extension on this site so it can check it ("aA" button › Manage Extensions).',
-  page: 'This page', send: n => `Send to T-Box (${n})`, show: 'Show the button on this site', hide: 'Hide the button on this site'
+// Idioma del navegador: español, portugués, francés, alemán o italiano; cualquier otro, inglés.
+const LANG = (navigator.language || '').toLowerCase().slice(0, 2);
+const TEXTS = {
+  es: {
+    compatible: n => `Este sitio funciona con T-Box (${n}).`, notCompatible: 'Este sitio no está en la lista de TorBox.',
+    noList: 'No pude cargar la lista de sitios de TorBox. Recarga la página para intentarlo de nuevo.',
+    paused: n => `TorBox tiene ${n} en pausa por ahora: mandar esta página fallaría.`,
+    nothing: 'No encontré magnets, .torrent ni archivos de sitios compatibles en esta página.',
+    noAccess: 'Da permiso a la extensión en este sitio para que pueda revisarlo (botón "aA" › Administrar extensiones).',
+    page: 'Esta página', send: n => `Mandar a T-Box (${n})`, show: 'Mostrar el botón en este sitio', hide: 'Ocultar el botón en este sitio'
+  },
+  en: {
+    compatible: n => `This site works with T-Box (${n}).`, notCompatible: "This site isn't on TorBox's list.",
+    noList: "Couldn't load TorBox's list of sites. Reload the page to try again.",
+    paused: n => `TorBox has ${n} paused for now: sending this page would fail.`,
+    nothing: 'No magnets, .torrent files or supported-site files found on this page.',
+    noAccess: 'Allow the extension on this site so it can check it ("aA" button › Manage Extensions).',
+    page: 'This page', send: n => `Send to T-Box (${n})`, show: 'Show the button on this site', hide: 'Hide the button on this site'
+  },
+  pt: {
+    compatible: n => `Este site funciona com o T-Box (${n}).`, notCompatible: 'Este site não está na lista do TorBox.',
+    noList: 'Não consegui carregar a lista de sites do TorBox. Recarregue a página para tentar de novo.',
+    paused: n => `O TorBox pausou ${n} por enquanto: enviar esta página daria erro.`,
+    nothing: 'Não encontrei magnets, arquivos .torrent nem arquivos de sites compatíveis nesta página.',
+    noAccess: 'Permita a extensão neste site para que ela possa verificá-lo (botão "aA" › Gerenciar Extensões).',
+    page: 'Esta página', send: n => `Enviar para o T-Box (${n})`, show: 'Mostrar o botão neste site', hide: 'Ocultar o botão neste site'
+  },
+  fr: {
+    compatible: n => `Ce site fonctionne avec T-Box (${n}).`, notCompatible: "Ce site n'est pas dans la liste de TorBox.",
+    noList: "Impossible de charger la liste des sites de TorBox. Rechargez la page pour réessayer.",
+    paused: n => `TorBox a mis ${n} en pause pour le moment : l'envoi de cette page échouerait.`,
+    nothing: 'Aucun magnet, fichier .torrent ni fichier de site compatible sur cette page.',
+    noAccess: "Autorisez l'extension sur ce site pour qu'elle puisse l'analyser (bouton « aA » › Gérer les extensions).",
+    page: 'Cette page', send: n => `Envoyer à T-Box (${n})`, show: 'Afficher le bouton sur ce site', hide: 'Masquer le bouton sur ce site'
+  },
+  de: {
+    compatible: n => `Diese Seite funktioniert mit T-Box (${n}).`, notCompatible: 'Diese Seite steht nicht auf der TorBox-Liste.',
+    noList: 'Die TorBox-Liste der Seiten konnte nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.',
+    paused: n => `TorBox hat ${n} vorerst pausiert: Das Senden dieser Seite würde fehlschlagen.`,
+    nothing: 'Keine Magnet-Links, .torrent-Dateien oder Dateien unterstützter Seiten auf dieser Seite gefunden.',
+    noAccess: 'Erlaube die Erweiterung auf dieser Seite, damit sie sie prüfen kann (Taste „aA“ › Erweiterungen verwalten).',
+    page: 'Diese Seite', send: n => `An T-Box senden (${n})`, show: 'Taste auf dieser Seite anzeigen', hide: 'Taste auf dieser Seite ausblenden'
+  },
+  it: {
+    compatible: n => `Questo sito funziona con T-Box (${n}).`, notCompatible: "Questo sito non è nell'elenco di TorBox.",
+    noList: "Non sono riuscito a caricare l'elenco dei siti di TorBox. Ricarica la pagina per riprovare.",
+    paused: n => `TorBox ha messo in pausa ${n} per ora: l'invio di questa pagina non riuscirebbe.`,
+    nothing: 'Nessun magnet, file .torrent o file di siti compatibili in questa pagina.',
+    noAccess: "Consenti l'estensione su questo sito perché possa controllarlo (pulsante \"aA\" › Gestisci estensioni).",
+    page: 'Questa pagina', send: n => `Invia a T-Box (${n})`, show: 'Mostra il pulsante su questo sito', hide: 'Nascondi il pulsante su questo sito'
+  }
 };
+const T = TEXTS[LANG] || TEXTS.en;
 
 const $ = id => document.getElementById(id);
 

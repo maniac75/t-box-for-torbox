@@ -5,7 +5,7 @@
 # T-Box
 
 **Cliente no oficial de [TorBox](https://torbox.app) para iPhone.**
-Nativo, rápido, en español e inglés. Pensado para instalar por sideload.
+Nativo, rápido, para iPhone y iPad, en español, inglés, portugués, francés, alemán e italiano. Pensado para instalar por sideload.
 
 **[⬇️ Descargar T-Box.ipa](https://github.com/maniac75/t-box-for-torbox/releases/latest/download/T-Box.ipa)** · [Novedades (en inglés)](CHANGELOG.md) · [Sitios compatibles](docs/SITES.md) · **[🇬🇧 English](README.md)**
 
@@ -105,6 +105,10 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **¿Está caído TorBox?** La misma pantalla (y su fila en Cuenta) muestra un resumen de la [página de estado de TorBox](https://status.torbox.app), contando solo lo que usa la app y el servidor de tu cuenta, más los incidentes abiertos que te afectan.
 - Si la biblioteca no carga y TorBox reporta problemas, te dice que no es tu internet.
 - Opcional: **avisos de caídas** (Cuenta › Avisos): una notificación cuando TorBox marca como caída la API, los torrents, las descargas web o tu servidor, y cuando vuelve.
+
+### iPad e idiomas
+- **Diseño para iPad**: la biblioteca a la izquierda y lo que abres a la derecha.
+- **Seis idiomas**: español, inglés, portugués (Brasil), francés, alemán e italiano, según el idioma de tu iPhone. La extensión de Safari también.
 
 ### Cuenta y privacidad
 - **Uso de la cuenta**: cuánto suma hoy tu biblioteca, los totales que TorBox lleva de tu cuenta y los días que le quedan a tu plan.

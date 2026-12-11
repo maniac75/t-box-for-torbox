@@ -11,6 +11,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Downloads: on mobile data, T-Box can ask before downloading anything over a size you choose (off by default).
 - Automatic cleanup (off by default): delete from TorBox what you've downloaded in full to the iPhone.
 - On iPhone: create folders, rename, and move files and folders between them.
+- iPad layout: the library on the left and the item you open on the right.
+- Portuguese (Brazil), French, German and Italian, in the app and in the Safari extension.
+
+### Fixed
+- The permission prompts (Photos, Face ID) are no longer in Spanish for everyone: they follow the iPhone's language.
 
 ## [0.9.0] - 2026-12-08
 
