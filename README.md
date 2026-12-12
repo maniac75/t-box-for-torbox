@@ -172,6 +172,7 @@ If the extension doesn't work for you, an iOS Shortcut does the same:
 - 🐞 **[Report a bug](https://github.com/maniac75/t-box-for-torbox/issues/new?template=bug_report.yml)**. Attach the diagnostics from Account › Help and diagnostics › Export diagnostics: the API key is redacted automatically.
 - 💡 **[Suggest an improvement](https://github.com/maniac75/t-box-for-torbox/issues/new?template=feature_request.yml)**
 - 💬 **[Questions and conversation](https://github.com/maniac75/t-box-for-torbox/discussions)**
+- 🎧 **[Discord server](https://discord.gg/PQDuAUjMCt)**: help, ideas and news of every new version.
 
 You can also do it from the app: Account › Feedback. Writing in English or Spanish is fine.
 

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 🎧 Discord server / Servidor de Discord
+    url: https://discord.gg/PQDuAUjMCt
+    about: Help, ideas and release news, in English or Spanish. / Ayuda, ideas y novedades, en inglés o español.
   - name: 💬 Questions and conversation / Preguntas y conversación
     url: https://github.com/maniac75/t-box-for-torbox/discussions
     about: For questions or ideas that aren't a bug yet. / Para preguntas o ideas que todavía no son un error.

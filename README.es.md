@@ -167,6 +167,7 @@ Si la extensión no te funciona, un Atajo de iOS hace lo mismo:
 - 🐞 **[Reportar un error](https://github.com/maniac75/t-box-for-torbox/issues/new?template=bug_report.yml)**. Adjunta el diagnóstico de Cuenta › Ayuda y diagnóstico › Exportar diagnóstico: la API key va censurada automáticamente.
 - 💡 **[Sugerir una mejora](https://github.com/maniac75/t-box-for-torbox/issues/new?template=feature_request.yml)**
 - 💬 **[Preguntas y conversación](https://github.com/maniac75/t-box-for-torbox/discussions)**
+- 🎧 **[Servidor de Discord](https://discord.gg/PQDuAUjMCt)**: ayuda, ideas y novedades de cada versión.
 
 También desde la app: Cuenta › Opina. Puedes escribir en español o en inglés.
 
