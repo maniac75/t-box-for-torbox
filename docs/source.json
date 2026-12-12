@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "0.10.1",
+          "buildVersion": "86",
+          "date": "2026-12-12",
+          "localizedDescription": "• T-Box has a Discord server",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.10.1/T-Box-0.10.1.ipa",
+          "size": 2839326,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.10.0",
           "buildVersion": "85",
           "date": "2026-12-12",
@@ -211,11 +220,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.10.0",
+      "version": "0.10.1",
       "versionDate": "2026-12-12",
-      "versionDescription": "• See if a magnet is already cached before adding it\n• Lock T-Box with Face ID\n• Account usage screen\n• Folders on iPhone: create, rename, move\n• Ask before big downloads on mobile data\n• Automatic cleanup of what you downloaded (optional)\n• iPad layout\n• Portuguese, French, German and Italian",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.10.0/T-Box-0.10.0.ipa",
-      "size": 2822491
+      "versionDescription": "• T-Box has a Discord server",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.10.1/T-Box-0.10.1.ipa",
+      "size": 2839326
     }
   ],
   "news": []
