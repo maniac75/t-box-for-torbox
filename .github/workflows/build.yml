@@ -165,6 +165,15 @@ jobs:
         run: |
           VER=$(grep -m1 MARKETING_VERSION project.yml | sed -E 's/.*"(.*)".*/\1/')
           gh release edit "v$VER" --prerelease=false --latest
+      - name: Announce on Discord
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+        run: |
+          VER=$(grep -m1 MARKETING_VERSION project.yml | sed -E 's/.*"(.*)".*/\1/')
+          gh release view "v$VER" --json name,url,body > rel.json
+          python3 tools/discord_announce.py rel.json
       - name: Update Feather/AltStore source
         env:
           GH_TOKEN: ${{ github.token }}
