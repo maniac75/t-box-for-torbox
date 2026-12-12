@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "0.10.0",
+          "buildVersion": "85",
+          "date": "2026-12-12",
+          "localizedDescription": "• See if a magnet is already cached before adding it\n• Lock T-Box with Face ID\n• Account usage screen\n• Folders on iPhone: create, rename, move\n• Ask before big downloads on mobile data\n• Automatic cleanup of what you downloaded (optional)\n• iPad layout\n• Portuguese, French, German and Italian",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.10.0/T-Box-0.10.0.ipa",
+          "size": 2822491,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.9.0",
           "buildVersion": "81",
           "date": "2026-12-08",
@@ -202,11 +211,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.9.0",
-      "versionDate": "2026-12-08",
-      "versionDescription": "• TorBox's AI assistant in its own tab\n• Tags screen: size and count, rename or delete\n• Tagged \"iphone\" items start downloading sooner\n• Safari: AI models and datasets (Hugging Face and more)\n• maniac75.com and a short link to share",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.9.0/T-Box-0.9.0.ipa",
-      "size": 2295174
+      "version": "0.10.0",
+      "versionDate": "2026-12-12",
+      "versionDescription": "• See if a magnet is already cached before adding it\n• Lock T-Box with Face ID\n• Account usage screen\n• Folders on iPhone: create, rename, move\n• Ask before big downloads on mobile data\n• Automatic cleanup of what you downloaded (optional)\n• iPad layout\n• Portuguese, French, German and Italian",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.10.0/T-Box-0.10.0.ipa",
+      "size": 2822491
     }
   ],
   "news": []
