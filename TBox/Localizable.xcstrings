@@ -21760,6 +21760,74 @@
           }
         }
       }
+    },
+    "Servidor de Discord": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discord server"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor do Discord"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur Discord"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discord-Server"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server Discord"
+          }
+        }
+      }
+    },
+    "Ayuda, ideas y novedades de cada versión, en español o en inglés.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help, ideas and news of every new version, in English or Spanish."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuda, ideias e novidades de cada versão, em inglês ou espanhol."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide, idées et nouveautés de chaque version, en anglais ou en espagnol."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe, Ideen und Neuigkeiten zu jeder Version, auf Englisch oder Spanisch."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aiuto, idee e novità di ogni versione, in inglese o spagnolo."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

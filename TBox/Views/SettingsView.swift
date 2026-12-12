@@ -590,6 +590,14 @@ struct HelpSettingsView: View {
                 Text("Se abre GitHub (necesitas una cuenta gratuita). Al reportar un error, la versión de la app y de iOS ya van completadas. Ayuda mucho adjuntar el diagnóstico de más abajo: la API key va censurada.")
             }
 
+            Section {
+                Link(destination: AppConfig.discordURL) {
+                    Label("Servidor de Discord", systemImage: "bubble.left.and.text.bubble.right")
+                }
+            } footer: {
+                Text("Ayuda, ideas y novedades de cada versión, en español o en inglés.")
+            }
+
             Section("Diagnóstico") {
                 Button {
                     if let file = Diagnostics.shared.exportFile(plan: state.user?.planName, background: [BackgroundCheck.summary, ServerPrefs.diagnosticsLine, "TorBox status: " + ServiceSummary.lastSeen].joined(separator: "\n")) {

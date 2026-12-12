@@ -27,6 +27,7 @@ enum AppConfig {
     }
     static let featureRequestURL = URL(string: "https://github.com/maniac75/t-box-for-torbox/issues/new?template=feature_request.yml")!
     static let discussionsURL = URL(string: "https://github.com/maniac75/t-box-for-torbox/discussions")!
+    static let discordURL = URL(string: "https://discord.gg/PQDuAUjMCt")!
     static let repoURL = URL(string: "https://github.com/maniac75/t-box-for-torbox")!
     /// Enlace corto para compartir T-Box (lleva al repositorio en GitHub).
     static let shareURL = URL(string: "https://t-box.maniac75.com")!
