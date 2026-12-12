@@ -127,4 +127,15 @@ final class V010Tests: XCTestCase {
         XCTAssertEqual(AccountDates.daysLeft(until: now.addingTimeInterval(86_400 * 3 + 60), from: now), 3)
         XCTAssertNil(AccountDates.daysLeft(until: now.addingTimeInterval(-5), from: now))
     }
+
+    func testWelcomeNoticeOnly() {
+        // Ya vio las novedades de la 0.10: con la 0.10.1 ve solo el aviso corto.
+        XCTAssertTrue(WelcomeRule.isNoticeOnly(seen: "0.10.0", edition: "0.10.1"))
+        // Viene de una versión grande anterior: ve las novedades completas.
+        XCTAssertFalse(WelcomeRule.isNoticeOnly(seen: "0.9.0", edition: "0.10.1"))
+        XCTAssertFalse(WelcomeRule.isNoticeOnly(seen: "0.1.0", edition: "0.10.1"))
+        // Instalación nueva o ya al día: no aplica.
+        XCTAssertFalse(WelcomeRule.isNoticeOnly(seen: "", edition: "0.10.1"))
+        XCTAssertFalse(WelcomeRule.isNoticeOnly(seen: "0.10.1", edition: "0.10.1"))
+    }
 }

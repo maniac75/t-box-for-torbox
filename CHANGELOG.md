@@ -2,10 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [0.10.1] - 2026-12-11
 
 ### Added
-- Account › Help and diagnostics: link to the T-Box Discord server.
+- T-Box has a Discord server: after updating, a one-time notice with a button to join. The link is also in Account › Help and diagnostics and on the welcome and what's-new screens.
 
 ## [0.10.0] - 2026-12-11
 

@@ -3,7 +3,7 @@ import SwiftUI
 /// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
 struct WelcomeView: View {
     /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "0.10.0"
+    static let edition = "0.10.1"
 
     /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
     /// y no de la versión exacta que esté instalada.
@@ -15,6 +15,13 @@ struct WelcomeView: View {
 
     /// true: quien ya vio una bienvenida anterior ve solo la tarjeta de novedades.
     var whatsNew = false
+    /// true: ya vio las novedades de esta versión grande; ve solo el aviso corto (el servidor de Discord).
+    var noticeOnly = false
+
+    /// Quien ya vio una edición de la misma versión grande ("0.10.0" con la "0.10.1") no repite sus novedades.
+    static func isNoticeOnly(seen: String) -> Bool {
+        WelcomeRule.isNoticeOnly(seen: seen, edition: edition)
+    }
     let onDone: () -> Void
 
     @State private var step = 0
@@ -44,7 +51,9 @@ struct WelcomeView: View {
         ZStack {
             Brand.background
             MovingGrid()
-            if whatsNew {
+            if whatsNew && noticeOnly {
+                noticeStep
+            } else if whatsNew {
                 whatsNewStep
             } else {
                 switch step {
@@ -130,6 +139,12 @@ struct WelcomeView: View {
                 .foregroundStyle(Brand.mint)
                 .frame(minHeight: 44)
                 .accessibilityHint(Text("Más proyectos de maniac75"))
+                Button { openURL(AppConfig.discordURL) } label: {
+                    Label("Servidor de Discord", systemImage: "bubble.left.and.text.bubble.right")
+                        .font(.subheadline.weight(.medium))
+                }
+                .foregroundStyle(Brand.mint)
+                .frame(minHeight: 44)
             }
             .frame(maxWidth: .infinity)
             .padding(16)
@@ -172,7 +187,8 @@ struct WelcomeView: View {
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollIndicators(.hidden)
             }
-            primaryButton("Entendido") { onDone() }.padding(.top, 8)
+            discordButton.padding(.top, 8)
+            primaryButton("Entendido") { onDone() }.padding(.top, 10)
             // Siempre a la vista, fuera de la lista que se desliza.
             Button {
                 SupportRule.markTapped()
@@ -191,6 +207,65 @@ struct WelcomeView: View {
         .padding(.vertical, 20)
         // En iPad el texto no se estira de borde a borde.
         .frame(maxWidth: 620)
+    }
+
+    /// Aviso corto tras una actualización menor: T-Box ya tiene servidor de Discord.
+    private var noticeStep: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            BrandCube().frame(width: 34, height: 34).frame(minHeight: 44)
+            GeometryReader { geo in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Image(systemName: "bubble.left.and.text.bubble.right.fill")
+                            .font(.system(size: 42, weight: .medium))
+                            .foregroundStyle(Brand.mint)
+                            .frame(width: 96, height: 96)
+                            .background(LinearGradient(colors: [Brand.deep, Color(red: 0.05, green: 0.23, blue: 0.14)],
+                                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                                        in: RoundedRectangle(cornerRadius: 28))
+                            .overlay(RoundedRectangle(cornerRadius: 28).stroke(Brand.mint.opacity(0.35)))
+                            .shadow(color: Brand.mint.opacity(0.25), radius: 20)
+                            .accessibilityHidden(true)
+                        Text("Comunidad").font(.footnote.weight(.semibold)).textCase(.uppercase)
+                            .foregroundStyle(Brand.mint)
+                        Text("T-Box ya tiene servidor de Discord").font(.system(size: 32, weight: .bold))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text("Ayuda, ideas y novedades de cada versión, en español o en inglés.")
+                            .font(.title3).foregroundStyle(Brand.soft)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollIndicators(.hidden)
+            }
+            primaryButton("Unirme al Discord") {
+                openURL(AppConfig.discordURL)
+                onDone()
+            }
+            .padding(.top, 8)
+            Button("Ahora no") { onDone() }
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Brand.soft)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .padding(.top, 6)
+            versionFooter.padding(.top, 2)
+        }
+        .padding(.horizontal, 28)
+        .padding(.vertical, 20)
+        .frame(maxWidth: 620)
+    }
+
+    /// Botón secundario hacia el servidor de Discord, en la pantalla de novedades.
+    private var discordButton: some View {
+        Button { openURL(AppConfig.discordURL) } label: {
+            Label("Unirme al Discord", systemImage: "bubble.left.and.text.bubble.right")
+                .font(.headline).frame(maxWidth: .infinity, minHeight: 50)
+        }
+        .foregroundStyle(Brand.mint)
+        .background(Brand.mint.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Brand.mint.opacity(0.4)))
     }
 
     private func newRow(icon: String, text: LocalizedStringKey) -> some View {

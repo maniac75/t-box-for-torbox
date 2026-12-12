@@ -53,3 +53,14 @@ enum SupportRule {
     /// La persona abrió una opción de apoyo (desde cualquier pantalla): no se le vuelve a pedir.
     static func markTapped() { UserDefaults.standard.set(true, forKey: tappedKey) }
 }
+
+/// Qué ve quien actualiza: las novedades completas o solo el aviso corto.
+enum WelcomeRule {
+    /// true si ya vio otra edición de la misma versión grande ("0.10.0" al llegar la "0.10.1"):
+    /// no repite las novedades, ve solo el aviso corto.
+    static func isNoticeOnly(seen: String, edition: String) -> Bool {
+        guard !seen.isEmpty, seen != edition else { return false }
+        let major = edition.split(separator: ".").prefix(2).joined(separator: ".")
+        return seen.hasPrefix(major + ".")
+    }
+}
