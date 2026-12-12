@@ -518,9 +518,11 @@ struct SupportSettingsView: View {
                 Link(destination: AppConfig.koFiURL) {
                     Label("Invítame un café", systemImage: "cup.and.saucer")
                 }
+                .simultaneousGesture(TapGesture().onEnded { SupportRule.markTapped() })
                 Link(destination: AppConfig.sponsorsURL) {
                     Label("Patrocinar en GitHub", systemImage: "heart")
                 }
+                .simultaneousGesture(TapGesture().onEnded { SupportRule.markTapped() })
                 Button { confirmReferral = true } label: {
                     Label("Agregar código de referido de T-Box", systemImage: "gift")
                 }

@@ -7,7 +7,9 @@ struct WelcomeView: View {
 
     /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
     /// y no de la versión exacta que esté instalada.
-    private static var editionName: String {
+    private static var editionName: String { majorEdition }
+    /// "0.10" para la edición "0.10.0": identifica la versión grande.
+    static var majorEdition: String {
         edition.split(separator: ".").prefix(2).joined(separator: ".")
     }
 
@@ -148,7 +150,7 @@ struct WelcomeView: View {
             // Si el texto no cabe (idiomas más largos, letra grande), se desliza; el botón queda fijo abajo.
             GeometryReader { geo in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
+                    VStack(alignment: .leading, spacing: 18) {
                         Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                             .foregroundStyle(Brand.mint)
                         Text("Más control, iPad y más idiomas").font(.system(size: 32, weight: .bold))
@@ -164,14 +166,26 @@ struct WelcomeView: View {
                         newRow(icon: "globe",
                                text: "Diseño para iPad, y ahora también en portugués, francés, alemán e italiano.")
                     }
-                    .padding(.vertical, 12)
+                    .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollIndicators(.hidden)
             }
             primaryButton("Entendido") { onDone() }.padding(.top, 8)
-            versionFooter.padding(.top, 14)
+            // Siempre a la vista, fuera de la lista que se desliza.
+            Button {
+                SupportRule.markTapped()
+                openURL(AppConfig.koFiURL)
+            } label: {
+                Label("T-Box es gratis. Si te sirve, puedes invitarme un café.", systemImage: "cup.and.saucer")
+                    .font(.footnote).underline().multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .foregroundStyle(Brand.mint)
+            .padding(.top, 6)
+            versionFooter.padding(.top, 2)
         }
         .padding(.horizontal, 28)
         .padding(.vertical, 20)

@@ -21726,6 +21726,40 @@
           }
         }
       }
+    },
+    "T-Box es gratis. Si te sirve, puedes invitarme un café.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box is free. If you find it useful, you can buy me a coffee."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O T-Box é gratuito. Se ele é útil para você, pode me pagar um café."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box est gratuit. S'il vous est utile, vous pouvez m'offrir un café."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box ist kostenlos. Wenn es dir hilft, kannst du mir einen Kaffee spendieren."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box è gratis. Se ti è utile, puoi offrirmi un caffè."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

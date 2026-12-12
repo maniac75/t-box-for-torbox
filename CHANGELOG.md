@@ -14,6 +14,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - iPad layout: the library on the left and the item you open on the right.
 - Portuguese (Brazil), French, German and Italian, in the app and in the Safari extension.
 
+### Changed
+- The support card can come back once per major version (at most every three months), never again once you've opened one of its options. The what's-new screen has a small Ko-fi link.
+
 ### Fixed
 - The permission prompts (Photos, Face ID) are no longer in Spanish for everyone: they follow the iPhone's language.
 

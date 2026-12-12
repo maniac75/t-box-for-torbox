@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Tarjeta que invita a apoyar el proyecto. Aparece una sola vez, tras la décima descarga completada.
+/// Tarjeta que invita a apoyar el proyecto. Aparece tras la décima descarga completada y, después,
+/// una vez por versión grande (ver `SupportRule`).
 struct SupportCard: View {
     let onClose: () -> Void
     @Environment(\.openURL) private var openURL
@@ -24,6 +25,7 @@ struct SupportCard: View {
 
     private func button(_ title: String, _ icon: String, _ url: URL) -> some View {
         Button {
+            SupportRule.markTapped()
             onClose()
             openURL(url)
         } label: {

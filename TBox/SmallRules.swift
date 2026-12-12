@@ -35,3 +35,21 @@ enum AccountDates {
         return seconds > 0 ? Int(seconds / 86_400) : nil
     }
 }
+
+/// Cuándo se muestra la tarjeta que invita a apoyar el proyecto: tras la décima descarga, una vez por
+/// versión grande, con al menos tres meses entre una y otra, y nunca más a quien ya abrió una de sus opciones.
+enum SupportRule {
+    static let minDownloads = 10
+    static let minGap: TimeInterval = 90 * 86_400
+    static let tappedKey = "support.tapped"
+
+    static func shouldAsk(completed: Int, tapped: Bool, askedEdition: String, edition: String,
+                          lastAsked: Date?, now: Date) -> Bool {
+        guard completed >= minDownloads, !tapped, askedEdition != edition else { return false }
+        if let lastAsked, now.timeIntervalSince(lastAsked) < minGap { return false }
+        return true
+    }
+
+    /// La persona abrió una opción de apoyo (desde cualquier pantalla): no se le vuelve a pedir.
+    static func markTapped() { UserDefaults.standard.set(true, forKey: tappedKey) }
+}

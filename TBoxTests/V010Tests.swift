@@ -44,6 +44,21 @@ final class V010Tests: XCTestCase {
         XCTAssertEqual(CellularRule.nearestChoice(0), 0)
     }
 
+    func testSupportCardOncePerBigVersion() {
+        let now = Date(timeIntervalSince1970: 2_000_000_000)
+        func ask(_ completed: Int, tapped: Bool = false, asked: String = "", last: Date? = nil) -> Bool {
+            SupportRule.shouldAsk(completed: completed, tapped: tapped, askedEdition: asked, edition: "0.10",
+                                  lastAsked: last, now: now)
+        }
+        XCTAssertFalse(ask(9))                       // todavía no llega a diez descargas
+        XCTAssertTrue(ask(10))                       // primera vez
+        XCTAssertFalse(ask(50, asked: "0.10"))       // ya se mostró en esta versión grande
+        XCTAssertTrue(ask(50, asked: "0.9"))         // versión grande nueva
+        XCTAssertFalse(ask(50, asked: "0.9", last: now.addingTimeInterval(-30 * 86_400)))   // hace un mes: muy pronto
+        XCTAssertTrue(ask(50, asked: "0.9", last: now.addingTimeInterval(-91 * 86_400)))
+        XCTAssertFalse(ask(50, tapped: true, asked: "0.9"))   // ya abrió una opción de apoyo
+    }
+
     func testCellularPrompt() {
         let limit: Int64 = 500 << 20
         XCTAssertTrue(CellularRule.needsPrompt(size: 1 << 30, threshold: limit, wifiOnly: false, onCellular: true))

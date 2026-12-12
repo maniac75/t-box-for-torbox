@@ -83,9 +83,11 @@ struct AboutView: View {
                 Link(destination: AppConfig.koFiURL) {
                     Label("Invítame un café", systemImage: "cup.and.saucer")
                 }
+                .simultaneousGesture(TapGesture().onEnded { SupportRule.markTapped() })
                 Link(destination: AppConfig.sponsorsURL) {
                     Label("Patrocinar en GitHub", systemImage: "heart")
                 }
+                .simultaneousGesture(TapGesture().onEnded { SupportRule.markTapped() })
             }
 
             Section {
