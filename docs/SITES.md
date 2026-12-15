@@ -1,7 +1,7 @@
 # Sites supported by web downloads
 
 Sites TorBox can download from (the **Web** tab in T-Box). *Sitios desde los que TorBox puede descargar (pestaña **Web**).*
-Updated automatically from the TorBox API: 2026-12-07.
+Updated automatically from the TorBox API: 2026-12-15.
 
 - ✅ available · ⚠️ having issues or down right now
 - **Daily limit**: links per day per account (— = no limit).
@@ -96,7 +96,7 @@ Updated automatically from the TorBox API: 2026-12-07.
 | Dropapk | drop.download, dropapk.to, dropapk.com, fastclick.to | ✅ | 5 |  |
 | Dropbox | dropbox.com | ✅ | 100 | Only public files are supported. |
 | ExtMatrix | extmatrix.com | ✅ | 100 |  |
-| Filecrypt | filecrypt.cc, filecrypt.co | ✅ | 100 | Cannot bypass captchas. |
+| Filecrypt | filecrypt.cc, filecrypt.co | ⚠️ | 100 | Cannot bypass captchas. |
 | FileFactory | filefactory.com | ✅ | 100 |  |
 | Filepress | filepress.live, filepress.shop, filebee.xyz, filepress.today | ⚠️ | 100 | If not working, send us the updated domains. They switch often. Large downloads often fail. Use the direct download Telegram option instead on their website. |
 | FileQ | fileq.net | ✅ | 100 |  |
