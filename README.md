@@ -148,6 +148,8 @@ No account yet? **[Create one with the author's referral code](https://torbox.ap
      ```
 3. Open T-Box and tap **Get access code**: approve it on torbox.app and the app receives your API key by itself. You can also paste the key manually.
 
+**LiveContainer is not recommended.** Install T-Box with one of the methods above. Inside LiveContainer, iOS doesn't load app extensions, so you lose the widgets, the Dynamic Island, the Safari extension and the Share sheet, and big downloads may freeze. If you use it anyway, turn off Account › Downloads › Fast download in several parts.
+
 New versions appear in [Releases](https://github.com/maniac75/t-box-for-torbox/releases) with their changes. Each one includes `T-Box-X.Y.Z.ipa` (version in the name) and `T-Box.ipa` (same file, fixed name, for the direct download button). Versions marked **Pre-release** are test builds.
 
 ## Share from other apps

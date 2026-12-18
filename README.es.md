@@ -143,6 +143,8 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
      ```
 3. Abre T-Box y toca **Obtener código de acceso**: lo apruebas en torbox.app y la app recibe tu API key sola. También puedes pegar la key a mano.
 
+**No se recomienda LiveContainer.** Instala T-Box con uno de los métodos de arriba. Dentro de LiveContainer, iOS no carga las extensiones de la app: pierdes los widgets, la Dynamic Island, la extensión de Safari y el menú Compartir, y las descargas grandes pueden congelarse. Si igual lo usas, apaga Cuenta › Descargas › Descarga rápida en varias partes.
+
 Las versiones nuevas aparecen en [Releases](https://github.com/maniac75/t-box-for-torbox/releases). Cada una trae `T-Box-X.Y.Z.ipa` (con la versión en el nombre) y `T-Box.ipa` (el mismo archivo con nombre fijo, para el botón de descarga directa). Las marcadas **Pre-release** son versiones de prueba.
 
 ## Compartir desde otras apps
