@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [0.11.0] - 2026-12-23
 
 ### Added
 - Report a problem: tell TorBox's Safety team that a download doesn't work, is missing files, is slow, or has malware or illegal content (item › ⋯).
