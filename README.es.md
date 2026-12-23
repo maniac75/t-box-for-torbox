@@ -60,6 +60,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Selección múltiple** para marcar como favoritos, proteger con AirLock, descargar o eliminar varios a la vez.
 - **Barra de actividad** flotante con lo que está bajando en TorBox y al iPhone. Desde ahí puedes eliminar lo detenido o cancelar descargas.
 - Buscar por nombre, nombre de archivo, etiqueta o hash. Eliminar y buscar más peers.
+- **Reportar un problema** con una descarga (no funciona, faltan archivos, va lenta, malware, contenido ilegal) al equipo de seguridad de TorBox.
 - **Etiquetas de TorBox**: verlas, editarlas y filtrar por ellas. Se guardan en tu cuenta de TorBox, así que te siguen a todos lados. En Cuenta › Etiquetas ves cuántos elementos tiene cada una y cuánto pesan, y puedes renombrar o borrar una etiqueta en todos sus elementos a la vez.
 - **AirLock** (planes pagados): evita que TorBox borre ítems en su limpieza de 30 días sin uso, con un 🔒 en los protegidos.
 

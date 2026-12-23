@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Se activa con argumentos de arranque:
 ///   -demo 1                      activa el modo
-///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, tag-list, assistant, downloads, account
+///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, tag-list, assistant, downloads, account
 /// Los filtros de la biblioteca también se pueden fijar así: -library.filter Favoritos, -library.type Video.
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
@@ -24,7 +24,7 @@ enum Demo {
 
     /// El elemento que se abre directo en las pantallas de detalle (nil en las demás).
     static var detailRef: ItemRef? {
-        guard isOn, ["detail", "file-menu", "pick", "tags"].contains(screen), let t = torrents.first else { return nil }
+        guard isOn, ["detail", "file-menu", "pick", "tags", "report"].contains(screen), let t = torrents.first else { return nil }
         return t.ref
     }
 

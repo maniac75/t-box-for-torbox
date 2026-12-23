@@ -46,6 +46,7 @@ targets:
       - path: TBox/Models.swift
       - path: TBox/TorBoxAPI.swift
       - path: TBox/Assistant.swift
+      - path: TBox/Report.swift
       - path: TBox/ServerChoice.swift
       - path: TBox/Config.swift
       - path: TBox/Diagnostics.swift
@@ -71,6 +72,7 @@ targets:
       - path: TBox/Models.swift
       - path: TBox/TorBoxAPI.swift
       - path: TBox/Assistant.swift
+      - path: TBox/Report.swift
       - path: TBox/ServerChoice.swift
       - path: TBox/Config.swift
       - path: TBox/Diagnostics.swift
@@ -113,6 +115,7 @@ targets:
       - path: TBox/Models.swift
       - path: TBox/TorBoxAPI.swift
       - path: TBox/Assistant.swift
+      - path: TBox/Report.swift
       - path: TBox/ServerChoice.swift
       - path: TBox/ServiceStatus.swift
       - path: TBox/Config.swift

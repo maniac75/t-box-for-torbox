@@ -164,6 +164,8 @@ enum ItemKind: String, Hashable, CaseIterable, Codable {
     var requestPath: String { self == .torrent ? "torrents/requestdl" : "webdl/requestdl" }
     var requestIDKey: String { self == .torrent ? "torrent_id" : "web_id" }
     var editPath: String { self == .torrent ? "torrents/edittorrent" : "webdl/editwebdownload" }
+    /// Nombre del tipo en las rutas downloads/.
+    var reportType: String { self == .torrent ? "torrent" : "webdl" }
     var title: String { self == .torrent ? "Torrents" : "Web" }
 }
 

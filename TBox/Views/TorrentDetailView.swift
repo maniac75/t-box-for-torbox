@@ -24,6 +24,7 @@ struct TorrentDetailView: View {
     @State private var newName = ""
     @State private var airlockError: String?
     @State private var editingTags = false
+    @State private var reporting = false
     /// Modo "elegir archivos": se marcan varios y se bajan juntos.
     @State private var picking = false
     @State private var picked = Set<Int>()
@@ -51,6 +52,7 @@ struct TorrentDetailView: View {
                     picking = true
                     picked = Set(t.files.prefix(3).map(\.id))
                 case "tags": editingTags = true
+                case "report": reporting = true
                 default: break
                 }
             }
@@ -229,6 +231,9 @@ struct TorrentDetailView: View {
                         }
                     }
                     Divider()
+                    Button { reporting = true } label: {
+                        Label("Reportar un problema", systemImage: "exclamationmark.bubble")
+                    }
                     Button(role: .destructive) { confirmDelete = true } label: {
                         Label("Eliminar de TorBox", systemImage: "trash")
                     }
@@ -240,6 +245,9 @@ struct TorrentDetailView: View {
         }
         .sheet(isPresented: $editingTags) {
             TagEditor(item: t)
+        }
+        .sheet(isPresented: $reporting) {
+            ReportSheet(item: t) { flash(L("Reporte enviado a TorBox")) }
         }
         .alert("Renombrar", isPresented: $renaming) {
             TextField("Nombre", text: $newName)

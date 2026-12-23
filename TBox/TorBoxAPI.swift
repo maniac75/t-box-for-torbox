@@ -246,6 +246,15 @@ final class TorBoxAPI: @unchecked Sendable {
         _ = try unwrap(JSONValue.self, from: data)
     }
 
+    /// Reporta una descarga al equipo de seguridad de TorBox. 409: ya hay un reporte pendiente de esa descarga.
+    func report(_ kind: ItemKind, id: Int, reason: ReportReason, comment: String) async throws {
+        let body = try JSONSerialization.data(
+            withJSONObject: ReportRules.body(kind: kind, id: id, reason: reason, comment: comment))
+        let req = try makeRequest("downloads/report", method: "POST", body: body, contentType: "application/json")
+        let data = try await send(req)
+        _ = try unwrap(JSONValue.self, from: data)
+    }
+
     // MARK: Etiquetas de la cuenta (rutas tags/, TorBox v9.4)
 
     /// Todas las etiquetas de la cuenta, con cuántos elementos y cuánto pesan, en orden alfabético.
