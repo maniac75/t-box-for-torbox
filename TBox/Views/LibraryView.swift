@@ -41,6 +41,7 @@ struct LibraryView: View {
     /// Se recuerda entre aperturas, igual que el filtro "Mostrar".
     @AppStorage("library.type") private var typeFilter = ""
     @State private var toDelete: Torrent?
+    @State private var toReport: Torrent?
     @State private var selecting = false
     @State private var selection = Set<ItemRef>()
     @State private var confirmBulkDelete = false
@@ -222,6 +223,9 @@ struct LibraryView: View {
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Buscar por nombre, archivo o etiqueta")
             .refreshable { await state.refresh() }
             .toolbar { toolbar }
+            .sheet(item: $toReport) { t in
+                ReportSheet(item: t) { flash(L("Reporte enviado a TorBox")) }
+            }
             .confirmationDialog("¿Eliminar de TorBox?",
                                 isPresented: Binding(get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }),
                                 titleVisibility: .visible,
@@ -322,6 +326,9 @@ struct LibraryView: View {
                     withAnimation { selecting = true }
                 } label: { Label("Seleccionar", systemImage: "checkmark.circle") }
                 Divider()
+                Button { toReport = t } label: {
+                    Label("Reportar un problema", systemImage: "exclamationmark.bubble")
+                }
                 Button(role: .destructive) { toDelete = t } label: { Label("Eliminar", systemImage: "trash") }
             }
         }
