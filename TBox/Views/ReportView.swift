@@ -51,7 +51,7 @@ struct ReportSheet: View {
                 }
             }
             .disabled(sending)
-            .navigationTitle("Reportar un problema")
+            .navigationTitle("Reportar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
