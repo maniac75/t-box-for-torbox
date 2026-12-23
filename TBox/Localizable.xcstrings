@@ -21523,210 +21523,6 @@
         }
       }
     },
-    "Más control, iPad y más idiomas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More control, iPad and more languages"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mais controle, iPad e mais idiomas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plus de contrôle, iPad et plus de langues"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mehr Kontrolle, iPad und mehr Sprachen"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Più controllo, iPad e più lingue"
-          }
-        }
-      }
-    },
-    "Al pegar un magnet sabrás si TorBox ya lo tiene guardado y queda listo al instante.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste a magnet and see whether TorBox already has it stored and ready instantly."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ao colar um magnet, você fica sabendo se o TorBox já o tem guardado e pronto na hora."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En collant un magnet, vous saurez si TorBox l'a déjà en stock, prêt tout de suite."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beim Einfügen eines Magnet-Links siehst du, ob TorBox ihn schon gespeichert hat und er sofort bereit ist."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Incollando un magnet saprai se TorBox lo ha già salvato ed è pronto all'istante."
-          }
-        }
-      }
-    },
-    "Bloquea T-Box con Face ID y revisa el uso de tu cuenta, los dos en Cuenta.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lock T-Box with Face ID and check your account usage, both in Account."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bloqueie o T-Box com o Face ID e veja o uso da sua conta, os dois em Conta."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verrouillez T-Box avec Face ID et consultez l'utilisation de votre compte, les deux dans Compte."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sperre T-Box mit Face ID und sieh dir die Nutzung deines Accounts an, beides unter Account."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blocca T-Box con Face ID e controlla l'utilizzo del tuo account, entrambi in Account."
-          }
-        }
-      }
-    },
-    "En el iPhone: crea carpetas, renombra y mueve tus archivos.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On iPhone: create folders, rename and move your files."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No iPhone: crie pastas, renomeie e mova seus arquivos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sur l'iPhone : créez des dossiers, renommez et déplacez vos fichiers."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auf dem iPhone: Ordner anlegen, Dateien umbenennen und verschieben."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Su iPhone: crea cartelle, rinomina e sposta i tuoi file."
-          }
-        }
-      }
-    },
-    "Con datos móviles, T-Box puede preguntar antes de bajar archivos grandes. También puede borrar de TorBox lo que ya bajaste.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On mobile data, T-Box can ask before downloading big files. It can also delete from TorBox what you've already downloaded."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Com dados celulares, o T-Box pode perguntar antes de baixar arquivos grandes. Também pode apagar do TorBox o que você já baixou."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En données cellulaires, T-Box peut demander avant de télécharger de gros fichiers. Il peut aussi supprimer de TorBox ce que vous avez déjà téléchargé."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mit mobilen Daten kann T-Box vor großen Downloads nachfragen. Außerdem kann es bei TorBox löschen, was du schon geladen hast."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con i dati cellulare, T-Box può chiedere prima di scaricare file grandi. Può anche eliminare da TorBox ciò che hai già scaricato."
-          }
-        }
-      }
-    },
-    "Diseño para iPad, y ahora también en portugués, francés, alemán e italiano.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An iPad layout, and now also in Portuguese, French, German and Italian."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layout para iPad, e agora também em português, francês, alemão e italiano."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une interface pour iPad, et désormais aussi en portugais, français, allemand et italien."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layout fürs iPad, und jetzt auch auf Portugiesisch, Französisch, Deutsch und Italienisch."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layout per iPad, e ora anche in portoghese, francese, tedesco e italiano."
-          }
-        }
-      }
-    },
     "T-Box es gratis. Si te sirve, puedes invitarme un café.": {
       "localizations": {
         "en": {
@@ -22403,6 +22199,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "Segnala"
+          }
+        }
+      }
+    },
+    "Reporta descargas con problemas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report problem downloads"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relate downloads com problemas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signalez les téléchargements à problème"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problematische Downloads melden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnala i download con problemi"
+          }
+        }
+      }
+    },
+    "¿Una descarga no funciona, le faltan archivos o trae malware? Avísale al equipo de TorBox sin salir de la app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A download doesn't work, is missing files or contains malware? Tell the TorBox team without leaving the app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um download não funciona, está sem arquivos ou contém malware? Avise a equipe do TorBox sem sair do app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un téléchargement ne fonctionne pas, est incomplet ou contient un malware ? Prévenez l'équipe de TorBox sans quitter l'app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Download funktioniert nicht, ist unvollständig oder enthält Malware? Sag dem TorBox-Team Bescheid, ohne die App zu verlassen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un download non funziona, è incompleto o contiene malware? Avvisa il team di TorBox senza uscire dall'app."
+          }
+        }
+      }
+    },
+    "Mantén presionada la descarga en la biblioteca, o ábrela y toca ⋯, y elige «Reportar un problema».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold the download in your library, or open it and tap ⋯, then choose “Report a problem”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha o download pressionado na biblioteca, ou abra-o e toque em ⋯, e escolha “Relatar um problema”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez le téléchargement appuyé dans la bibliothèque, ou ouvrez-le et touchez ⋯, puis choisissez « Signaler un problème »."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte den Download in der Bibliothek gedrückt oder öffne ihn und tippe auf ⋯, dann wähle „Problem melden“."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuto il download nella libreria, oppure aprilo e tocca ⋯, poi scegli “Segnala un problema”."
+          }
+        }
+      }
+    },
+    "No se envía nada hasta que lo confirmas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is sent until you confirm."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada é enviado até você confirmar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n'est envoyé avant votre confirmation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts wird gesendet, bevor du es bestätigst."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non viene inviato nulla finché non confermi."
           }
         }
       }

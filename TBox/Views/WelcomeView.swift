@@ -3,7 +3,7 @@ import SwiftUI
 /// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
 struct WelcomeView: View {
     /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "0.10.1"
+    static let edition = "0.11.0"
 
     /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
     /// y no de la versión exacta que esté instalada.
@@ -168,18 +168,14 @@ struct WelcomeView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                             .foregroundStyle(Brand.mint)
-                        Text("Más control, iPad y más idiomas").font(.system(size: 32, weight: .bold))
+                        Text("Reporta descargas con problemas").font(.system(size: 32, weight: .bold))
                             .fixedSize(horizontal: false, vertical: true)
-                        newRow(icon: "bolt.fill",
-                               text: "Al pegar un magnet sabrás si TorBox ya lo tiene guardado y queda listo al instante.")
-                        newRow(icon: "faceid",
-                               text: "Bloquea T-Box con Face ID y revisa el uso de tu cuenta, los dos en Cuenta.")
-                        newRow(icon: "folder",
-                               text: "En el iPhone: crea carpetas, renombra y mueve tus archivos.")
-                        newRow(icon: "antenna.radiowaves.left.and.right",
-                               text: "Con datos móviles, T-Box puede preguntar antes de bajar archivos grandes. También puede borrar de TorBox lo que ya bajaste.")
-                        newRow(icon: "globe",
-                               text: "Diseño para iPad, y ahora también en portugués, francés, alemán e italiano.")
+                        newRow(icon: "exclamationmark.bubble",
+                               text: "¿Una descarga no funciona, le faltan archivos o trae malware? Avísale al equipo de TorBox sin salir de la app.")
+                        newRow(icon: "hand.tap",
+                               text: "Mantén presionada la descarga en la biblioteca, o ábrela y toca ⋯, y elige «Reportar un problema».")
+                        newRow(icon: "checkmark.shield",
+                               text: "No se envía nada hasta que lo confirmas.")
                     }
                     .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
