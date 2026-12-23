@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "0.11.0",
+          "buildVersion": "88",
+          "date": "2026-12-23",
+          "localizedDescription": "• Report a problem with a download to TorBox",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.11.0/T-Box-0.11.0.ipa",
+          "size": 2883809,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.10.1",
           "buildVersion": "86",
           "date": "2026-12-12",
@@ -220,11 +229,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "0.10.1",
-      "versionDate": "2026-12-12",
-      "versionDescription": "• T-Box has a Discord server",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.10.1/T-Box-0.10.1.ipa",
-      "size": 2839326
+      "version": "0.11.0",
+      "versionDate": "2026-12-23",
+      "versionDescription": "• Report a problem with a download to TorBox",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v0.11.0/T-Box-0.11.0.ipa",
+      "size": 2883809
     }
   ],
   "news": []
