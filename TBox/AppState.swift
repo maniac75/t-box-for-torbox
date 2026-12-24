@@ -49,6 +49,8 @@ final class AppState: ObservableObject {
     @Published var pendingOpen: ItemRef?
     @Published var incomingText: String?
     @Published var incomingTorrentFile: URL?
+    /// Por qué no se pudo leer un archivo que llegó desde otra app; la hoja Agregar lo muestra.
+    @Published var incomingFileError: String?
 
     private var tracker = ReadyTracker()
 
@@ -440,7 +442,14 @@ final class AppState: ObservableObject {
         if url.scheme?.lowercased() == "magnet" {
             openAdd(text: url.absoluteString)
         } else if url.isFileURL, url.pathExtension.lowercased() == "torrent" {
-            openAdd(file: url)
+            // Se copia de inmediato: el permiso del sistema sobre el archivo original es temporal.
+            do {
+                openAdd(file: try IncomingFiles.adopt(url))
+            } catch {
+                Diagnostics.log("FILE open-in: \(error.localizedDescription)")
+                incomingFileError = "\(url.lastPathComponent): \(error.localizedDescription)"
+                openAdd()
+            }
         } else if url.scheme?.lowercased() == "tbox",
                   let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                     .queryItems?.first(where: { $0.name == "url" || $0.name == "link" || $0.name == "text" })?.value {

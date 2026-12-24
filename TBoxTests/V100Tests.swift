@@ -187,3 +187,44 @@ final class V100Tests: XCTestCase {
         XCTAssertNil(jobs[3].link)                    // ni uno que no es una dirección web
     }
 }
+
+final class IncomingFilesTests: XCTestCase {
+    private var base: URL!
+
+    override func setUpWithError() throws {
+        base = FileManager.default.temporaryDirectory.appendingPathComponent("tbox-tests-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+    }
+
+    override func tearDown() { try? FileManager.default.removeItem(at: base) }
+
+    func testAdoptCopiesTheFileAndKeepsItsName() throws {
+        let source = base.appendingPathComponent("some@name with spaces.torrent")
+        try Data("d4:infod4:name1:aee".utf8).write(to: source)
+        let copy = try IncomingFiles.adopt(source, into: base.appendingPathComponent("in"))
+        XCTAssertEqual(copy.lastPathComponent, "some@name with spaces.torrent")
+        XCTAssertNotEqual(copy.path, source.path)
+        XCTAssertEqual(try Data(contentsOf: copy), try Data(contentsOf: source))
+    }
+
+    func testAdoptThrowsWhenTheFileCannotBeRead() {
+        let missing = base.appendingPathComponent("missing.torrent")
+        XCTAssertThrowsError(try IncomingFiles.adopt(missing, into: base.appendingPathComponent("in")))
+    }
+
+    func testPurgeRemovesOnlyOldCopies() throws {
+        let dir = base.appendingPathComponent("in")
+        let copy = try IncomingFiles.adopt({
+            let s = base.appendingPathComponent("a.torrent"); try Data("d".utf8).write(to: s); return s
+        }(), into: dir)
+        IncomingFiles.purge(in: dir)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: copy.path))
+        IncomingFiles.purge(in: dir, now: Date().addingTimeInterval(2 * 86_400))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: copy.path))
+    }
+
+    func testSafeName() {
+        XCTAssertEqual(IncomingFiles.safeName("a/b:c.torrent"), "a_b_c.torrent")
+        XCTAssertEqual(IncomingFiles.safeName(""), "file.torrent")
+    }
+}

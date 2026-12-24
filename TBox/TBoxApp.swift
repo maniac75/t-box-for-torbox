@@ -13,6 +13,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         Task { @MainActor in LiveDownloads.shared.start() }
         SpotlightCleanup.run()
         QuickActions.install()
+        IncomingFiles.purge()
         return true
     }
 

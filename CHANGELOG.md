@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [1.0.1] - 2026-12-24
+
+### Fixed
+- Picking a .torrent file: on some iPhones tapping Open did nothing. T-Box now asks for a copy of the file, and says why when a file can't be read.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added

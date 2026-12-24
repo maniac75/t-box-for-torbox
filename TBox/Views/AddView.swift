@@ -15,7 +15,6 @@ struct AddView: View {
     @State private var files: [URL] = []
     @State private var password = ""
     @State private var onlyCached = false
-    @State private var showImporter = false
     @State private var sending = false
     @State private var hosters: [Hoster] = []
     @State private var entries: [AddEntry] = []
@@ -23,7 +22,8 @@ struct AddView: View {
     @State private var cacheInfo: [String: Bool] = [:]
     @FocusState private var editorFocused: Bool
 
-    private static let torrentType = UTType(filenameExtension: "torrent") ?? .data
+    /// Lo que falló al recibir un archivo: se muestra tal cual lo entrega el iPhone.
+    @State private var fileError: String?
 
     private var parsed: (links: [ParsedLink], ignored: [String]) { LinkParser.parse(text) }
     private var pendingCount: Int { parsed.links.count + files.count }
@@ -70,7 +70,12 @@ struct AddView: View {
                         } label: { Label("Pegar", systemImage: "doc.on.clipboard") }
                         .buttonStyle(.borderless)
                         Spacer()
-                        Button { showImporter = true } label: { Label("Archivo .torrent", systemImage: "folder") }
+                        Button {
+                            editorFocused = false
+                            if !TorrentFilePicker.present(onPick: { urls in take(urls) }) {
+                                Diagnostics.log("FILE picker: no screen to present on")
+                            }
+                        } label: { Label("Archivo .torrent", systemImage: "folder") }
                             .buttonStyle(.borderless)
                     }
                 } header: {
@@ -159,15 +164,16 @@ struct AddView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { dismiss() } }
             }
             .safeAreaInset(edge: .bottom) { submitBar }
-            .fileImporter(isPresented: $showImporter, allowedContentTypes: [Self.torrentType, .data],
-                          allowsMultipleSelection: true) { result in
-                if case .success(let urls) = result {
-                    for u in urls where !files.contains(u) { files.append(u) }
-                }
+            .alert("No se pudo abrir el archivo", isPresented: Binding(get: { fileError != nil },
+                                                                     set: { if !$0 { fileError = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(fileError ?? "")
             }
             .onAppear {
                 if let initialText, text.isEmpty { text = initialText }
                 if let initialFile, !files.contains(initialFile) { files.append(initialFile) }
+                if let problem = state.incomingFileError { fileError = problem; state.incomingFileError = nil }
                 if initialText == nil && initialFile == nil { editorFocused = true }
             }
             .task { hosters = (try? await state.api.hosters()) ?? [] }
@@ -292,6 +298,21 @@ struct AddView: View {
         text = (failedOriginals + ignored).joined(separator: "\n")
         files = failedFiles
         await state.refresh()
+    }
+
+    /// Guarda una copia propia de cada archivo elegido; lo que no se pudo leer se avisa y queda en el diagnóstico.
+    private func take(_ urls: [URL]) {
+        var problems: [String] = []
+        for url in urls {
+            do {
+                let copy = try IncomingFiles.adopt(url)
+                if !files.contains(where: { $0.lastPathComponent == copy.lastPathComponent }) { files.append(copy) }
+            } catch {
+                Diagnostics.log("FILE picker \(url.pathExtension): \(error.localizedDescription)")
+                problems.append("\(url.lastPathComponent): \(error.localizedDescription)")
+            }
+        }
+        if !problems.isEmpty { fileError = problems.joined(separator: "\n") }
     }
 
     private func update(_ id: UUID, with r: CreateResult) {
