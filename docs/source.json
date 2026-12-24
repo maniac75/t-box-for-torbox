@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "1.0.1",
+          "buildVersion": "93",
+          "date": "2026-12-24",
+          "localizedDescription": "• Picking a .torrent file\n• Sharing a .torrent file from Files to T-Box",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v1.0.1/T-Box-1.0.1.ipa",
+          "size": 3101157,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.0.0",
           "buildVersion": "91",
           "date": "2026-12-24",
@@ -238,11 +247,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "versionDate": "2026-12-24",
-      "versionDescription": "• Add sheet\n• Add sheet\n• Copy or share the magnet of a torrent in your library\n• Send a file or a whole download to Gofile or 1fichier from TorBox and get a link that lasts longer\n• Downloads TorBox has expired now say \"Expired\" instead of \"Ready\", with a filter to see them, and can be added again or deleted\n• Transfers\n• Quick actions on the app icon\n• Account usage",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v1.0.0/T-Box-1.0.0.ipa",
-      "size": 3083966
+      "versionDescription": "• Picking a .torrent file\n• Sharing a .torrent file from Files to T-Box",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v1.0.1/T-Box-1.0.1.ipa",
+      "size": 3101157
     }
   ],
   "news": []
