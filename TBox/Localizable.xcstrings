@@ -23596,6 +23596,210 @@
           }
         }
       }
+    },
+    "Entregando la lista al iPhone…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handing the list to the iPhone…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entregando a lista ao iPhone…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoi de la liste à l'iPhone…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste wird ans iPhone übergeben…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invio dell'elenco all'iPhone…"
+          }
+        }
+      }
+    },
+    "El iPhone tiene %d descargas para buscar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone has %d downloads to search."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone tem %d downloads para buscar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone a %d téléchargements à rechercher."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das iPhone hat %d Downloads für die Suche."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone ha %d download da cercare."
+          }
+        }
+      }
+    },
+    "El iPhone no aceptó la lista (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone didn't accept the list (%@)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone não aceitou a lista (%@)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone n'a pas accepté la liste (%@)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das iPhone hat die Liste nicht angenommen (%@)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone non ha accettato l'elenco (%@)."
+          }
+        }
+      }
+    },
+    "TorBox ya no tiene este archivo guardado. Agrega la descarga de nuevo y vuelve a enviarlo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox no longer has this file stored. Add the download again and send it once more."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox não tem mais este arquivo guardado. Adicione o download de novo e envie outra vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox n'a plus ce fichier en stock. Ajoutez à nouveau le téléchargement et renvoyez-le."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox hat diese Datei nicht mehr gespeichert. Füge den Download erneut hinzu und sende sie noch einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox non ha più questo file salvato. Aggiungi di nuovo il download e invialo un'altra volta."
+          }
+        }
+      }
+    },
+    "TorBox ya no tiene este archivo guardado, así que no puede enviarlo a Gofile ni a 1fichier. Agrega la descarga de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox no longer has this file stored, so it can't send it to Gofile or 1fichier. Add the download again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox não tem mais este arquivo guardado, então não pode enviá-lo ao Gofile nem ao 1fichier. Adicione o download de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox n'a plus ce fichier en stock et ne peut donc pas l'envoyer vers Gofile ou 1fichier. Ajoutez à nouveau le téléchargement."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox hat diese Datei nicht mehr gespeichert und kann sie daher nicht an Gofile oder 1fichier senden. Füge den Download erneut hinzu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox non ha più questo file salvato, quindi non può inviarlo a Gofile né a 1fichier. Aggiungi di nuovo il download."
+          }
+        }
+      }
+    },
+    "Enviar a otro servicio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to another service"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar a outro serviço"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer vers un autre service"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An anderen Dienst senden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia a un altro servizio"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

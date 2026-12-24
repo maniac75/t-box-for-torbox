@@ -243,6 +243,22 @@ struct TorrentDetailView: View {
                             Label("Copiar hash", systemImage: "number")
                         }
                     }
+                    if t.isReady && t.downloadPresent && !t.files.isEmpty {
+                        // Un solo archivo se manda tal cual; varios van juntos en un .zip.
+                        let only = t.files.count == 1 ? t.files.first : nil
+                        Menu {
+                            Button(String(format: L("Enviar a %@"), "Gofile")) {
+                                pendingTransfer = PendingTransfer(service: .gofile, file: only, name: only?.displayName ?? t.name)
+                            }
+                            if TransferService.onefichier.accepts(size: t.size) {
+                                Button(String(format: L("Enviar a %@"), "1fichier")) {
+                                    pendingTransfer = PendingTransfer(service: .onefichier, file: only, name: only?.displayName ?? t.name)
+                                }
+                            }
+                        } label: {
+                            Label("Enviar a otro servicio", systemImage: "paperplane")
+                        }
+                    }
                     Divider()
                     Button { reporting = true } label: {
                         Label("Reportar un problema", systemImage: "exclamationmark.bubble")
@@ -269,10 +285,10 @@ struct TorrentDetailView: View {
             Button(String(format: L("Enviar a %@"), p.service.title)) { Task { await startTransfer(p, t) } }
         } message: { p in
             Text(String(format: L("TorBox subirá «%@» a %@ y te dará un enlace. Cualquiera que tenga ese enlace podrá bajar el archivo."),
-                        p.file.displayName, p.service.title))
+                        p.name, p.service.title))
         }
         .sheet(item: $selectedFile) { f in
-            FileActionsSheet(file: f) { action in perform(action, t, f) }
+            FileActionsSheet(file: f, canTransfer: t.downloadPresent) { action in perform(action, t, f) }
         }
         .sheet(isPresented: $editingTags) {
             TagEditor(item: t)
@@ -378,16 +394,16 @@ struct TorrentDetailView: View {
         case .shareLink:
             run(t, f) { url in shareURL = IdentifiedURL(url: url) }
         case .gofile:
-            pendingTransfer = PendingTransfer(service: .gofile, file: f)
+            pendingTransfer = PendingTransfer(service: .gofile, file: f, name: f.displayName)
         case .onefichier:
-            pendingTransfer = PendingTransfer(service: .onefichier, file: f)
+            pendingTransfer = PendingTransfer(service: .onefichier, file: f, name: f.displayName)
         }
     }
 
     /// Pide el envío a TorBox y abre la pantalla donde se ve su avance.
     private func startTransfer(_ p: PendingTransfer, _ t: Torrent) async {
         do {
-            _ = try await state.api.startTransfer(p.service, kind: t.kind, id: t.id, fileID: p.file.id)
+            _ = try await state.api.startTransfer(p.service, kind: t.kind, id: t.id, fileID: p.file?.id)
             showTransfers = true
         } catch {
             flash(error.localizedDescription)
@@ -526,6 +542,8 @@ enum FileAction: String, Hashable {
 /// Hoja con las acciones de un archivo, agrupadas y con íconos. El reproductor preferido va primero.
 struct FileActionsSheet: View {
     let file: TorrentFile
+    /// Falso cuando TorBox ya no guarda la descarga (venció): no tiene qué subir.
+    var canTransfer = true
     let onPick: (FileAction) -> Void
     @Environment(\.dismiss) private var dismiss
     @AppStorage("player.preferred") private var preferred = "builtin"
@@ -560,12 +578,18 @@ struct FileActionsSheet: View {
                     Text("El enlace de TorBox dura unas 3 horas.")
                 }
                 Section {
-                    row(.gofile)
-                    if TransferService.onefichier.accepts(size: file.size) { row(.onefichier) }
+                    if canTransfer {
+                        row(.gofile)
+                        if TransferService.onefichier.accepts(size: file.size) { row(.onefichier) }
+                    }
                 } header: {
                     Text("Enlace que no vence tan pronto")
                 } footer: {
-                    Text("TorBox sube el archivo a ese servicio y te da un enlace para compartir. No necesitas cuenta ahí.")
+                    if canTransfer {
+                        Text("TorBox sube el archivo a ese servicio y te da un enlace para compartir. No necesitas cuenta ahí.")
+                    } else {
+                        Text("TorBox ya no tiene este archivo guardado, así que no puede enviarlo a Gofile ni a 1fichier. Agrega la descarga de nuevo.")
+                    }
                 }
             }
             .navigationTitle("Archivo")
@@ -706,8 +730,10 @@ struct FileRow: View {
 /// Un archivo que se va a mandar a otro servicio, a la espera de la confirmación.
 struct PendingTransfer: Identifiable {
     let service: TransferService
-    let file: TorrentFile
-    var id: String { service.rawValue + "-\(file.id)" }
+    /// Sin archivo se manda la descarga completa, en un .zip.
+    let file: TorrentFile?
+    let name: String
+    var id: String { service.rawValue + "-\(file?.id ?? -1)" }
 }
 
 /// Una URL para presentar en una hoja o en el reproductor. `key` identifica el video para recordar dónde quedó.

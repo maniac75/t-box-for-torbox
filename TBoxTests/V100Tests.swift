@@ -104,6 +104,27 @@ final class V100Tests: XCTestCase {
         XCTAssertEqual(TransferRules.body(kind: .web, id: 1, fileID: 0)["type"] as? String, "webdownload")
     }
 
+    func testTransferBodyForAWholeItemIsAZip() {
+        let whole = TransferRules.body(kind: .torrent, id: 7, fileID: nil)
+        XCTAssertEqual(whole["zip"] as? Bool, true)
+        XCTAssertNil(whole["file_id"])
+        XCTAssertEqual(whole["id"] as? Int, 7)
+    }
+
+    /// Con la forma de un envío fallido real: sin nombre de archivo y con el hash de la descarga.
+    func testFailedTransferBecauseTorBoxNoLongerHasTheFile() throws {
+        let jobs = try decode([TransferJob].self, """
+        [{"id":1,"hash":"EB52BBE3AB0F3D9780A4FD74AA0C91D2","type":"webdownload","integration":"gofile","file_id":0,
+          "progress":0,"detail":"Failed to get file for upload. Please try again.","download_url":null,
+          "status":"failed","file_name":null},
+         {"id":2,"status":"failed","detail":"Invalid token"}]
+        """)
+        XCTAssertTrue(jobs[0].fileIsGone)
+        XCTAssertNil(jobs[0].shortName)
+        XCTAssertEqual(jobs[0].hash, "eb52bbe3ab0f3d9780a4fd74aa0c91d2")
+        XCTAssertFalse(jobs[1].fileIsGone)
+    }
+
     func testTransferServices() {
         XCTAssertEqual(TransferService.gofile.path, "integration/gofile")
         XCTAssertEqual(TransferService.onefichier.path, "integration/1fichier")

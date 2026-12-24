@@ -28,8 +28,10 @@ struct TransferJob: Decodable, Identifiable, Equatable {
     let integration: String?
     let fileName: String?
     let createdAt: String?
+    /// El hash de la descarga de la que salió el archivo; sirve para ponerle nombre cuando TorBox no manda uno.
+    let hash: String?
 
-    enum CodingKeys: String, CodingKey { case id, status, detail, progress, download_url, integration, file_name, created_at }
+    enum CodingKeys: String, CodingKey { case id, status, detail, progress, download_url, integration, file_name, created_at, hash }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -41,7 +43,11 @@ struct TransferJob: Decodable, Identifiable, Equatable {
         integration = c.flexString(.integration)
         fileName = c.flexString(.file_name)
         createdAt = c.flexString(.created_at)
+        hash = c.flexString(.hash)?.lowercased()
     }
+
+    /// TorBox no encontró el archivo: la descarga venció o ya no está guardada.
+    var fileIsGone: Bool { isFailed && (detail ?? "").lowercased().contains("failed to get file") }
 
     /// TorBox manda el nombre con su carpeta ("Carpeta/archivo.mp4"); aquí va solo el archivo.
     var shortName: String? {
@@ -61,14 +67,17 @@ struct TransferJob: Decodable, Identifiable, Equatable {
 
 enum TransferRules {
     /// El cuerpo que espera TorBox para subir un archivo de una descarga.
-    static func body(kind: ItemKind, id: Int, fileID: Int) -> [String: Any] {
-        ["id": id, "file_id": fileID, "zip": false, "type": kind == .torrent ? "torrent" : "webdownload"]
+    /// Sin `fileID` se sube la descarga completa como un .zip.
+    static func body(kind: ItemKind, id: Int, fileID: Int?) -> [String: Any] {
+        var body: [String: Any] = ["id": id, "zip": fileID == nil, "type": kind == .torrent ? "torrent" : "webdownload"]
+        if let fileID { body["file_id"] = fileID }
+        return body
     }
 }
 
 extension TorBoxAPI {
     /// Pide a TorBox que suba un archivo a otro servicio. Devuelve el número del envío.
-    func startTransfer(_ service: TransferService, kind: ItemKind, id: Int, fileID: Int) async throws -> Int? {
+    func startTransfer(_ service: TransferService, kind: ItemKind, id: Int, fileID: Int?) async throws -> Int? {
         let body = try JSONSerialization.data(withJSONObject: TransferRules.body(kind: kind, id: id, fileID: fileID))
         let data = try await sendJSON(service.path, method: "POST", body: body)
         return try decodeEnvelope(JSONValue.self, from: data)?["job_id"]?.intValue

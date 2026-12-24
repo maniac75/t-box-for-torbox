@@ -57,7 +57,7 @@ struct TransfersView: View {
 
     @ViewBuilder private func row(_ job: TransferJob) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(job.shortName ?? L("Archivo")).font(.subheadline.weight(.semibold)).lineLimit(2)
+            Text(name(job)).font(.subheadline.weight(.semibold)).lineLimit(2)
             HStack(spacing: 6) {
                 Text(TransferService.named(job.integration))
                 Text(verbatim: "·")
@@ -67,6 +67,9 @@ struct TransfersView: View {
             if job.isActive {
                 ProgressView(value: job.progress)
                     .accessibilityValue(Text(verbatim: "\(Int(job.progress * 100)) %"))
+            } else if job.fileIsGone {
+                Text("TorBox ya no tiene este archivo guardado. Agrega la descarga de nuevo y vuelve a enviarlo.")
+                    .font(.caption).foregroundStyle(.secondary)
             } else if job.isFailed, let detail = job.detail, !detail.isEmpty {
                 Text(detail).font(.caption).foregroundStyle(.secondary)
             } else if let link = job.link {
@@ -84,6 +87,16 @@ struct TransfersView: View {
             }
         }
         .padding(.vertical, 2)
+    }
+
+    /// El nombre del archivo; si TorBox no lo manda (pasa cuando falla), el de la descarga de la biblioteca.
+    private func name(_ job: TransferJob) -> String {
+        if let short = job.shortName { return short }
+        if let hash = job.hash,
+           let item = (state.torrents + state.webDownloads).first(where: { $0.hash?.lowercased() == hash }) {
+            return item.name
+        }
+        return L("Archivo")
     }
 
     static func statusText(_ job: TransferJob) -> String {

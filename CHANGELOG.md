@@ -8,7 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Add sheet: tap a magnet to see its files, size and sources before adding it.
 - Add sheet: web links say when TorBox already has them stored (ready instantly) or when they're already in your library.
 - Copy or share the magnet of a torrent in your library (item › ⋯).
-- Send a file to Gofile or 1fichier from TorBox and get a link that lasts longer (file menu); follow it in Account › Transfers to other services.
+- Send a file or a whole download to Gofile or 1fichier from TorBox and get a link that lasts longer (item › ⋯, or the file menu); follow it in Account › Transfers to other services.
 - Quick actions on the app icon: Add, On iPhone and Assistant.
 - Find your downloads from the iPhone's search (Spotlight). Off by default: Account › Library and playback.
 - Account usage: your subscription and your payments.
