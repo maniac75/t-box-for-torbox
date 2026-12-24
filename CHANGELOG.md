@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-24
 
 ### Added
 - Add sheet: tap a magnet to see its files, size and sources before adding it.
