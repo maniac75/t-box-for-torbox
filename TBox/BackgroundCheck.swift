@@ -117,7 +117,7 @@ enum BackgroundCheck {
         let list = items, complete = kinds
         let started = await MainActor.run { AutoDownload.run(list, complete: complete) } + (quickStarted ?? 0)
         if AppSettings.autoDownloadTagged {
-            let waiting = list.filter { $0.isTaggedForPhone && !$0.isReady && $0.failureText == nil }.count
+            let waiting = list.filter { $0.isTaggedForPhone && $0.isInProgress }.count
             if started > 0 {
                 Diagnostics.log("BG check: started \(started) download(s) to the iPhone")
             } else {

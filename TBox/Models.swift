@@ -243,6 +243,8 @@ struct Torrent: Decodable, Identifiable, Hashable {
     let active: Bool
     let createdAt: String?
     let errorText: String?
+    /// El enlace con que se agregó una descarga web; sirve para pedirla de nuevo si venció.
+    let originalURL: String?
     let files: [TorrentFile]
     /// En AirLock: TorBox no lo borra en la purga de 30 días sin actividad (planes pagados).
     var airlocked: Bool
@@ -253,7 +255,7 @@ struct Torrent: Decodable, Identifiable, Hashable {
 
     enum CodingKeys: String, CodingKey {
         case id, hash, name, size, progress, eta, seeds, peers, active, files, error, airlocked, tags
-        case download_speed, upload_speed, download_state, download_finished, download_present, created_at
+        case download_speed, upload_speed, download_state, download_finished, download_present, created_at, original_url
     }
 
     init(from decoder: Decoder) throws {
@@ -275,13 +277,20 @@ struct Torrent: Decodable, Identifiable, Hashable {
         active = c.flexBool(.active) ?? false
         createdAt = c.flexString(.created_at)
         errorText = c.flexString(.error)
+        originalURL = c.flexString(.original_url)
         airlocked = c.flexBool(.airlocked) ?? false
         files = (try? c.decodeIfPresent([TorrentFile].self, forKey: .files)) ?? []
         tags = ((try? c.decodeIfPresent([String].self, forKey: .tags)) ?? [])
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
     }
 
-    var isReady: Bool { downloadPresent || downloadFinished }
+    /// TorBox borró el archivo por falta de uso, pero dejó la ficha en la lista.
+    var isExpired: Bool { !downloadPresent && downloadState.lowercased() == "expired" }
+
+    var isReady: Bool { (downloadPresent || downloadFinished) && !isExpired }
+
+    /// Bajando o en cola: ni listo, ni vencido, ni con error.
+    var isInProgress: Bool { !isReady && !isExpired && failureText == nil }
 
     /// Motivo de la falla. TorBox a veces lo manda en "error" y a veces dentro del estado
     /// (las descargas web fallidas traen el mensaje de yt-dlp en download_state).

@@ -23630,6 +23630,278 @@
           }
         }
       }
+    },
+    "Vencidos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vencidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expirés"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelaufen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scaduti"
+          }
+        }
+      }
+    },
+    "Vencido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expired"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vencido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expiré"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelaufen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scaduto"
+          }
+        }
+      }
+    },
+    "TorBox ya no tiene los archivos de esta descarga: los borró por falta de uso y dejó solo la ficha.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox no longer has the files of this download: it removed them for lack of use and kept only the entry."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox não tem mais os arquivos deste download: apagou-os por falta de uso e deixou só a ficha."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox n'a plus les fichiers de ce téléchargement : il les a supprimés faute d'utilisation et n'a gardé que la fiche."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox hat die Dateien dieses Downloads nicht mehr: Sie wurden wegen Nichtnutzung gelöscht, nur der Eintrag ist geblieben."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox non ha più i file di questo download: li ha rimossi per inutilizzo e ha lasciato solo la scheda."
+          }
+        }
+      }
+    },
+    "Agregar de nuevo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add again"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar de novo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à nouveau"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut hinzufügen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi di nuovo"
+          }
+        }
+      }
+    },
+    "«Agregar de nuevo» le pide a TorBox que la baje otra vez desde el enlace original. Lo que guardas en AirLock no vence.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Add again” asks TorBox to download it once more from the original link. What you keep in AirLock doesn't expire."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Adicionar de novo” pede ao TorBox que baixe outra vez a partir do link original. O que você guarda no AirLock não vence."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Ajouter à nouveau » demande à TorBox de le retélécharger depuis le lien d'origine. Ce que vous gardez dans AirLock n'expire pas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Erneut hinzufügen“ lässt TorBox den Download noch einmal vom ursprünglichen Link laden. Was du in AirLock aufbewahrst, läuft nicht ab."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Aggiungi di nuovo» chiede a TorBox di riscaricarlo dal link originale. Ciò che tieni in AirLock non scade."
+          }
+        }
+      }
+    },
+    "TorBox la está bajando de nuevo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox is downloading it again"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox está baixando de novo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox le télécharge à nouveau"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lädt es erneut herunter"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lo sta scaricando di nuovo"
+          }
+        }
+      }
+    },
+    "Quitar los fallidos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove failed ones"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover os que falharam"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer les échecs"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlgeschlagene entfernen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi quelli non riusciti"
+          }
+        }
+      }
+    },
+    "Desliza un envío hacia la izquierda para cancelarlo o quitarlo de la lista. Si uno se queda en «Preparando» varios minutos, quítalo y envíalo de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe a transfer to the left to cancel it or remove it from the list. If one stays on “Preparing” for several minutes, remove it and send it again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslize um envio para a esquerda para cancelá-lo ou removê-lo da lista. Se um ficar em “Preparando” por vários minutos, remova-o e envie de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balayez un envoi vers la gauche pour l'annuler ou le retirer de la liste. Si l'un reste sur « Préparation » plusieurs minutes, retirez-le et renvoyez-le."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wische eine Übertragung nach links, um sie abzubrechen oder aus der Liste zu entfernen. Bleibt eine mehrere Minuten bei „Vorbereiten“, entferne sie und sende sie erneut."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scorri un invio verso sinistra per annullarlo o toglierlo dall'elenco. Se uno resta su «Preparazione» per diversi minuti, toglilo e invialo di nuovo."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -81,6 +81,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Descargar todo como .zip** y **descomprimir** automáticamente o a pedido.
 - Copiar o compartir el enlace temporal (no expone tu API key).
 - **Enviar un archivo a Gofile o 1fichier**: TorBox lo sube por ti y te da un enlace que dura más que el suyo. No necesitas cuenta ahí. Los envíos se siguen en Cuenta › Envíos a otros servicios.
+- **Descargas vencidas**: lo que TorBox borró por falta de uso aparece como «Vencido» en vez de «Listo», con un filtro para verlas juntas. Se puede agregar de nuevo desde su enlace original o eliminar.
 
 ### Compartir
 - **T-Box en el menú Compartir** de cualquier app: envía magnets y enlaces a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)

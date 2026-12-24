@@ -9,6 +9,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Add sheet: web links say when TorBox already has them stored (ready instantly) or when they're already in your library.
 - Copy or share the magnet of a torrent in your library (item › ⋯).
 - Send a file or a whole download to Gofile or 1fichier from TorBox and get a link that lasts longer (item › ⋯, or the file menu); follow it in Account › Transfers to other services.
+- Downloads TorBox has expired now say "Expired" instead of "Ready", with a filter to see them, and can be added again or deleted.
+- Transfers: swipe to remove a finished, failed or stuck one, or remove all the failed ones at once.
 - Quick actions on the app icon: Add, On iPhone and Assistant.
 - Account usage: your subscription and your payments.
 

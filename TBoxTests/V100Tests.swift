@@ -125,6 +125,26 @@ final class V100Tests: XCTestCase {
         XCTAssertFalse(jobs[1].fileIsGone)
     }
 
+    /// Con la forma real de una descarga web vencida y de una lista.
+    func testExpiredItemIsNotReady() throws {
+        let items = try decode([Torrent].self, """
+        [{"id":1,"hash":"aa","name":"Vencida","size":10,"progress":1,"download_state":"expired","active":false,
+          "cached":false,"download_present":false,"download_finished":true,"original_url":"https://example.com/a.pdf"},
+         {"id":2,"hash":"bb","name":"Lista","size":10,"progress":1,"download_state":"completed","active":false,
+          "cached":true,"download_present":true,"download_finished":true},
+         {"id":3,"hash":"cc","name":"Bajando","size":10,"progress":0.4,"download_state":"downloading","active":true,
+          "download_present":false,"download_finished":false}]
+        """)
+        XCTAssertTrue(items[0].isExpired)
+        XCTAssertFalse(items[0].isReady)
+        XCTAssertFalse(items[0].isInProgress)
+        XCTAssertNil(items[0].failureText)
+        XCTAssertEqual(items[0].originalURL, "https://example.com/a.pdf")
+        XCTAssertTrue(items[1].isReady)
+        XCTAssertFalse(items[1].isExpired)
+        XCTAssertTrue(items[2].isInProgress)
+    }
+
     func testTransferServices() {
         XCTAssertEqual(TransferService.gofile.path, "integration/gofile")
         XCTAssertEqual(TransferService.onefichier.path, "integration/1fichier")

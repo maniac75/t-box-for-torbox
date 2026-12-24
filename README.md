@@ -86,6 +86,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Download everything as .zip** and **unzip** automatically or on demand.
 - Copy or share the temporary link (it doesn't expose your API key).
 - **Send a file to Gofile or 1fichier**: TorBox uploads it for you and gives you a link that lasts longer than its own. No account needed there. Follow the uploads in Account › Transfers to other services.
+- **Expired downloads**: what TorBox removed for lack of use shows as "Expired" instead of "Ready", with a filter to see them together. Add it again from its original link or delete it.
 
 ### Share
 - **T-Box in the Share sheet** of any app: send magnets and links to TorBox from wherever you are. [Details](#share-from-other-apps)

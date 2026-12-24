@@ -17,10 +17,12 @@ struct TransfersView: View {
             ForEach(jobs) { job in
                 row(job)
                     .swipeActions {
-                        if job.isActive {
-                            Button { Task { await cancel(job) } } label: { Label("Cancelar", systemImage: "xmark") }
-                                .tint(.red)
+                        // TorBox borra el envío de su lista, esté en curso, listo o fallido.
+                        Button { Task { await cancel(job) } } label: {
+                            if job.isActive { Label("Cancelar", systemImage: "xmark") }
+                            else { Label("Quitar", systemImage: "trash") }
                         }
+                        .tint(.red)
                     }
             }
             if loaded && jobs.isEmpty && errorText == nil {
@@ -28,6 +30,16 @@ struct TransfersView: View {
                                        description: Text("Abre un archivo de tu biblioteca y elige «Enviar a Gofile» o «Enviar a 1fichier». TorBox lo sube por ti y aquí aparece el enlace."))
             }
             if !jobs.isEmpty {
+                if jobs.contains(where: \.isFailed) {
+                    Section {
+                        Button(role: .destructive) { Task { await clearFailed() } } label: {
+                            Label("Quitar los fallidos", systemImage: "trash")
+                        }
+                    }
+                }
+                Section {} footer: {
+                    Text("Desliza un envío hacia la izquierda para cancelarlo o quitarlo de la lista. Si uno se queda en «Preparando» varios minutos, quítalo y envíalo de nuevo.")
+                }
                 Section {} footer: {
                     Text("TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. El enlace lo puede abrir cualquiera que lo tenga.")
                 }
@@ -126,6 +138,11 @@ struct TransfersView: View {
     private func cancel(_ job: TransferJob) async {
         do { try await state.api.cancelTransfer(id: job.id) }
         catch { errorText = error.localizedDescription }
+        await load()
+    }
+
+    private func clearFailed() async {
+        for job in jobs where job.isFailed { try? await state.api.cancelTransfer(id: job.id) }
         await load()
     }
 

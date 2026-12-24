@@ -27,7 +27,7 @@ struct TorrentRow: View {
                     if showKind { KindIcon(kind: torrent.kind) }
                     // El tamaño nunca se corta; si no cabe todo, primero se omite el tiempo restante.
                     Text(Fmt.bytes(torrent.size)).fixedSize()
-                    if !torrent.isReady {
+                    if !torrent.isReady && !torrent.isExpired {
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: 8) {
                                 speedText
@@ -70,14 +70,16 @@ struct ItemIcon: View {
     let torrent: Torrent
 
     var body: some View {
-        let failed = torrent.failureText != nil && !torrent.isReady
+        let expired = torrent.isExpired
+        let failed = torrent.failureText != nil && !torrent.isReady && !expired
+        let tint: Color = failed ? .red : (expired ? .orange : Brand.accent)
         ZStack {
-            if torrent.isReady || failed {
+            if torrent.isReady || failed || expired {
                 RoundedRectangle(cornerRadius: 10)
-                    .fill((failed ? Color.red : Brand.accent).opacity(0.14))
-                Image(systemName: failed ? "exclamationmark.triangle" : torrent.symbol)
+                    .fill(tint.opacity(0.14))
+                Image(systemName: failed ? "exclamationmark.triangle" : (expired ? "clock.badge.xmark" : torrent.symbol))
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(failed ? Color.red : Brand.accent)
+                    .foregroundStyle(tint)
             } else {
                 Circle().stroke(Color.secondary.opacity(0.2), lineWidth: 4)
                 Circle()
@@ -121,10 +123,11 @@ struct StateBadge: View {
 
     var body: some View {
         let ready = torrent.isReady
-        let failed = torrent.failureText != nil && !ready
+        let expired = torrent.isExpired
+        let failed = torrent.failureText != nil && !ready && !expired
         let stalled = torrent.downloadState.lowercased().hasPrefix("stalled")
-        let color: Color = ready ? Brand.accent : (failed ? .red : (stalled ? .orange : .blue))
-        Text(ready ? L("Listo") : (failed ? L("Error") : Fmt.state(torrent.downloadState)))
+        let color: Color = ready ? Brand.accent : (expired ? .orange : (failed ? .red : (stalled ? .orange : .blue)))
+        Text(ready ? L("Listo") : (expired ? L("Vencido") : (failed ? L("Error") : Fmt.state(torrent.downloadState))))
             .font(.caption2.weight(.bold))
             .lineLimit(1)
             .fixedSize()

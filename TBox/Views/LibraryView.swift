@@ -8,7 +8,7 @@ struct LibraryView: View {
     }
 
     enum Filter: String, CaseIterable, Identifiable {
-        case all = "Todos", active = "En curso", ready = "Listos", favorites = "Favoritos"
+        case all = "Todos", active = "En curso", ready = "Listos", favorites = "Favoritos", expired = "Vencidos"
         var id: String { rawValue }
         var icon: String {
             switch self {
@@ -16,6 +16,7 @@ struct LibraryView: View {
             case .active: return "arrow.down.circle"
             case .ready: return "checkmark.circle"
             case .favorites: return "star"
+            case .expired: return "clock.badge.xmark"
             }
         }
     }
@@ -64,14 +65,17 @@ struct LibraryView: View {
         }
     }
 
+    private var hasExpired: Bool { (state.torrents + state.webDownloads).contains(where: \.isExpired) }
+
     private func passesFilter(_ t: Torrent) -> Bool {
         if !tagFilter.isEmpty && !t.tags.contains(tagFilter) { return false }
         if !typeFilter.isEmpty && t.contentType.rawValue != typeFilter { return false }
         switch filter {
         case .all: return true
-        case .active: return !t.isReady
+        case .active: return !t.isReady && !t.isExpired
         case .ready: return t.isReady
         case .favorites: return state.isFavorite(t)
+        case .expired: return t.isExpired
         }
     }
 
@@ -202,7 +206,7 @@ struct LibraryView: View {
                     }
                 }
 
-                if !queue.isEmpty && !selecting && filter != .ready && filter != .favorites {
+                if !queue.isEmpty && !selecting && filter != .ready && filter != .favorites && filter != .expired {
                     queueSection
                 }
 
@@ -421,7 +425,8 @@ struct LibraryView: View {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
                     Picker("Mostrar", selection: $filter) {
-                        ForEach(Filter.allCases) { f in
+                        // «Vencidos» solo aparece cuando hay alguno.
+                        ForEach(Filter.allCases.filter { $0 != .expired || filter == .expired || hasExpired }) { f in
                             Label(LocalizedStringKey(f.rawValue), systemImage: f.icon).tag(f)
                         }
                     }

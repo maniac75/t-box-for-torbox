@@ -70,7 +70,7 @@ struct TorBoxStatusIntent: AppIntent {
     /// "2 bajando en TorBox: Nombre (42 %), Otro (10 %). 12 listos."
     static func summary(of items: [Torrent]) -> String {
         let ready = items.filter { $0.isReady }.count
-        let active = items.filter { !$0.isReady && $0.failureText == nil }.sorted { $0.progress > $1.progress }
+        let active = items.filter(\.isInProgress).sorted { $0.progress > $1.progress }
         guard !active.isEmpty else {
             return String(format: L("Nada bajando en TorBox. %d listos."), ready)
         }

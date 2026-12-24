@@ -18,6 +18,8 @@ struct TorrentDetailView: View {
     @State private var shareURL: IdentifiedURL?
     @State private var toast: String?
     @State private var confirmDelete = false
+    @State private var readding = false
+    @State private var readdError: String?
     @State private var previewURL: URL?
     @State private var airlockBusy = false
     @State private var renaming = false
@@ -105,7 +107,7 @@ struct TorrentDetailView: View {
                     }
                 }
                 HStack { StateBadge(torrent: t); Spacer(); Text(Fmt.bytes(t.size)).foregroundStyle(.secondary) }
-                if !t.isReady && t.failureText == nil {
+                if t.isInProgress {
                     ProgressView(value: min(max(t.progress, 0), 1))
                     LabeledContent("Velocidad", value: "↓ \(Fmt.speed(t.downloadSpeed))  ↑ \(Fmt.speed(t.uploadSpeed))")
                     if let eta = Fmt.eta(t.eta) { LabeledContent("Tiempo restante", value: eta) }
@@ -179,6 +181,29 @@ struct TorrentDetailView: View {
                         Text("Toca un archivo para ver qué hacer con él, o «Elegir» para bajar varios de una vez.")
                     }
                 }
+            } else if t.isExpired {
+                Section {
+                    Label("TorBox ya no tiene los archivos de esta descarga: los borró por falta de uso y dejó solo la ficha.",
+                          systemImage: "clock.badge.xmark")
+                        .foregroundStyle(.orange)
+                    if readdSource(t) != nil {
+                        Button { Task { await readd(t) } } label: {
+                            HStack {
+                                Label("Agregar de nuevo", systemImage: "arrow.clockwise")
+                                if readding { Spacer(); ProgressView() }
+                            }
+                        }
+                        .disabled(readding)
+                    }
+                    Button(role: .destructive) { confirmDelete = true } label: {
+                        Label("Eliminar de TorBox", systemImage: "trash")
+                    }
+                    if let readdError {
+                        Text(readdError).font(.caption).foregroundStyle(.red)
+                    }
+                } footer: {
+                    Text("«Agregar de nuevo» le pide a TorBox que la baje otra vez desde el enlace original. Lo que guardas en AirLock no vence.")
+                }
             } else {
                 Section {
                     if let err = t.failureText {
@@ -215,7 +240,7 @@ struct TorrentDetailView: View {
                             Label("Descargar todo (.zip)", systemImage: "doc.zipper")
                         }
                     }
-                    if !t.isReady && t.kind == .torrent {
+                    if !t.isReady && !t.isExpired && t.kind == .torrent {
                         Button { Task { await state.reannounce(t) } } label: {
                             Label("Buscar más peers", systemImage: "arrow.triangle.2.circlepath")
                         }
@@ -401,6 +426,30 @@ struct TorrentDetailView: View {
     }
 
     /// Pide el envío a TorBox y abre la pantalla donde se ve su avance.
+    /// De dónde volver a pedir una descarga vencida: el magnet (por su hash) o el enlace original.
+    private func readdSource(_ t: Torrent) -> String? {
+        if t.kind == .torrent { return t.hash.flatMap { MagnetLink.build(hash: $0, name: t.name) } }
+        return t.originalURL.flatMap { $0.isEmpty ? nil : $0 }
+    }
+
+    private func readd(_ t: Torrent) async {
+        guard let source = readdSource(t) else { return }
+        readding = true
+        readdError = nil
+        do {
+            if t.kind == .torrent {
+                _ = try await state.api.addMagnet(source, onlyIfCached: false)
+            } else {
+                _ = try await state.api.addWebDownload(link: source, password: nil, name: nil, onlyIfCached: false)
+            }
+            await state.refresh()
+            flash(L("TorBox la está bajando de nuevo"))
+        } catch {
+            readdError = error.localizedDescription
+        }
+        readding = false
+    }
+
     private func startTransfer(_ p: PendingTransfer, _ t: Torrent) async {
         do {
             _ = try await state.api.startTransfer(p.service, kind: t.kind, id: t.id, fileID: p.file?.id)
