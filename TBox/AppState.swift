@@ -147,7 +147,6 @@ final class AppState: ObservableObject {
         UserDefaults.standard.removeObject(forKey: AssistantView.sessionKey)
         AppSettings.ntfyTopic = nil
         Diagnostics.shared.setSecret(nil)
-        SpotlightIndex.clear()
     }
 
     // MARK: Datos

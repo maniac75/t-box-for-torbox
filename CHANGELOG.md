@@ -10,7 +10,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Copy or share the magnet of a torrent in your library (item › ⋯).
 - Send a file or a whole download to Gofile or 1fichier from TorBox and get a link that lasts longer (item › ⋯, or the file menu); follow it in Account › Transfers to other services.
 - Quick actions on the app icon: Add, On iPhone and Assistant.
-- Find your downloads from the iPhone's search (Spotlight). Off by default: Account › Library and playback.
 - Account usage: your subscription and your payments.
 
 ### Changed

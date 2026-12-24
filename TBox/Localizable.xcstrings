@@ -23359,74 +23359,6 @@
         }
       }
     },
-    "Buscar tus descargas desde el iPhone": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find your downloads from the iPhone"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buscar seus downloads pelo iPhone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chercher vos téléchargements depuis l'iPhone"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Downloads über die iPhone-Suche finden"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cerca i tuoi download dall'iPhone"
-          }
-        }
-      }
-    },
-    "Tus descargas aparecen en la búsqueda del iPhone (Spotlight) y al tocarlas se abren en T-Box. Sus nombres quedan visibles ahí aunque T-Box esté bloqueada con Face ID.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your downloads show up in the iPhone's search (Spotlight) and open in T-Box when you tap them. Their names are visible there even if T-Box is locked with Face ID."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seus downloads aparecem na busca do iPhone (Spotlight) e abrem no T-Box ao tocar. Os nomes ficam visíveis lá mesmo que o T-Box esteja bloqueado com Face ID."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vos téléchargements apparaissent dans la recherche de l'iPhone (Spotlight) et s'ouvrent dans T-Box quand vous les touchez. Leurs noms y restent visibles même si T-Box est verrouillée avec Face ID."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Downloads erscheinen in der iPhone-Suche (Spotlight) und öffnen sich beim Antippen in T-Box. Ihre Namen sind dort sichtbar, auch wenn T-Box mit Face ID gesperrt ist."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I tuoi download compaiono nella ricerca dell'iPhone (Spotlight) e si aprono in T-Box quando li tocchi. I nomi restano visibili lì anche se T-Box è bloccata con Face ID."
-          }
-        }
-      }
-    },
     "T-Box llega a la versión 1.0": {
       "localizations": {
         "en": {
@@ -23529,40 +23461,6 @@
         }
       }
     },
-    "Mantén presionado el ícono de T-Box para agregar más rápido, y busca tus descargas desde el iPhone si lo activas en Cuenta.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Press and hold the T-Box icon to add faster, and find your downloads from the iPhone's search if you turn it on in Account."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantenha pressionado o ícone do T-Box para adicionar mais rápido, e busque seus downloads pelo iPhone se ativar em Conta."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maintenez l'icône de T-Box pour ajouter plus vite, et cherchez vos téléchargements depuis l'iPhone si vous l'activez dans Compte."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Halte das T-Box-Symbol gedrückt, um schneller hinzuzufügen, und finde deine Downloads über die iPhone-Suche, wenn du es unter Account einschaltest."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tieni premuta l'icona di T-Box per aggiungere più in fretta, e cerca i tuoi download dall'iPhone se lo attivi in Account."
-          }
-        }
-      }
-    },
     "Buscando los archivos… Puede tardar hasta medio minuto.": {
       "localizations": {
         "en": {
@@ -23593,108 +23491,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ricerca dei file… Può richiedere fino a mezzo minuto."
-          }
-        }
-      }
-    },
-    "Entregando la lista al iPhone…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Handing the list to the iPhone…"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entregando a lista ao iPhone…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoi de la liste à l'iPhone…"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Liste wird ans iPhone übergeben…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invio dell'elenco all'iPhone…"
-          }
-        }
-      }
-    },
-    "El iPhone tiene %d descargas para buscar.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The iPhone has %d downloads to search."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O iPhone tem %d downloads para buscar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'iPhone a %d téléchargements à rechercher."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das iPhone hat %d Downloads für die Suche."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'iPhone ha %d download da cercare."
-          }
-        }
-      }
-    },
-    "El iPhone no aceptó la lista (%@).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The iPhone didn't accept the list (%@)."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O iPhone não aceitou a lista (%@)."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'iPhone n'a pas accepté la liste (%@)."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das iPhone hat die Liste nicht angenommen (%@)."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'iPhone non ha accettato l'elenco (%@)."
           }
         }
       }
@@ -23797,6 +23593,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invia a un altro servizio"
+          }
+        }
+      }
+    },
+    "Mantén presionado el ícono de T-Box para agregar algo, abrir tus descargas del iPhone o el asistente.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold the T-Box icon to add something, or to open your iPhone downloads or the assistant."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha pressionado o ícone do T-Box para adicionar algo, abrir seus downloads do iPhone ou o assistente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez l'icône de T-Box pour ajouter quelque chose, ouvrir vos téléchargements sur l'iPhone ou l'assistant."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte das T-Box-Symbol gedrückt, um etwas hinzuzufügen oder deine iPhone-Downloads oder den Assistenten zu öffnen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuta l'icona di T-Box per aggiungere qualcosa, aprire i tuoi download sull'iPhone o l'assistente."
           }
         }
       }

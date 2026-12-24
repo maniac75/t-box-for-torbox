@@ -1,6 +1,5 @@
 import SwiftUI
 import AVFoundation
-import CoreSpotlight
 import Combine
 import UserNotifications
 
@@ -12,6 +11,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         BackgroundCheck.register()
         Task { @MainActor in LiveDownloads.shared.start() }
+        SpotlightCleanup.run()
         QuickActions.install()
         return true
     }
@@ -121,15 +121,6 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: QuickActions.didTrigger)) { _ in applyQuickAction() }
         .onChange(of: state.isLoggedIn) { _, _ in applyQuickAction() }
-        .onContinueUserActivity(CSSearchableItemActionType) { activity in
-            guard let ref = SpotlightIndex.ref(from: activity) else { return }
-            tab = 0
-            state.pendingOpen = ref
-        }
-        .onReceive(state.$torrents.combineLatest(state.$webDownloads)
-            .debounce(for: .seconds(2), scheduler: RunLoop.main)) { torrents, web in
-            if state.isLoggedIn { SpotlightIndex.update(torrents + web) }
-        }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .active: AppLock.shared.appActive()

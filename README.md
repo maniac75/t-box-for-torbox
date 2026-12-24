@@ -68,7 +68,6 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - Floating **activity bar** with what's downloading in TorBox and to the iPhone. Delete stalled items or cancel downloads from there.
 - Search by name, file name, tag or hash. Delete and reannounce.
 - **Copy or share the magnet** of any torrent in your library.
-- **Find your downloads from the iPhone's search** (Spotlight), if you turn it on in Account › Library and playback (off by default).
 - **Report a problem** with a download (doesn't work, missing files, slow, malware, illegal content) to TorBox's Safety team.
 - **AirLock** (paid plans): keep items out of TorBox's 30-day inactivity cleanup, with a 🔒 on protected items.
 

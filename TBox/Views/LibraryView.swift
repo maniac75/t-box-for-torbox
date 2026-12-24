@@ -115,7 +115,7 @@ struct LibraryView: View {
         return L("Biblioteca")
     }
 
-    /// Abre la descarga que se tocó en la búsqueda del iPhone.
+    /// Abre la descarga que otra parte de la app pidió mostrar (`state.pendingOpen`).
     private func openPending() {
         guard let ref = state.pendingOpen else { return }
         state.pendingOpen = nil

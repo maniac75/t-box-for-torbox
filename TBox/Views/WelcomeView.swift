@@ -175,7 +175,7 @@ struct WelcomeView: View {
                         newRow(icon: "link",
                                text: "Copia o comparte el magnet de lo que ya tienes, o pide a TorBox que suba un archivo a Gofile o 1fichier para compartirlo con un enlace.")
                         newRow(icon: "hand.tap",
-                               text: "Mantén presionado el ícono de T-Box para agregar más rápido, y busca tus descargas desde el iPhone si lo activas en Cuenta.")
+                               text: "Mantén presionado el ícono de T-Box para agregar algo, abrir tus descargas del iPhone o el asistente.")
                     }
                     .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
