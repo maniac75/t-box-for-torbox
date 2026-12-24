@@ -48,7 +48,7 @@ final class AppState: ObservableObject {
     /// Descarga que hay que abrir en la biblioteca (viene de la búsqueda del iPhone).
     @Published var pendingOpen: ItemRef?
     @Published var incomingText: String?
-    @Published var incomingTorrentFile: URL?
+    @Published var incomingTorrentFiles: [URL] = []
     /// Por qué no se pudo leer un archivo que llegó desde otra app; la hoja Agregar lo muestra.
     @Published var incomingFileError: String?
 
@@ -429,27 +429,34 @@ final class AppState: ObservableObject {
 
     // MARK: Entradas externas
 
-    func openAdd(text: String? = nil, file: URL? = nil) {
+    func openAdd(text: String? = nil, files: [URL] = []) {
         incomingText = text
-        incomingTorrentFile = file
+        incomingTorrentFiles = files
         showAdd = true
     }
 
     /// magnet:…            → agregar (se detecta solo)
     /// archivo .torrent     → agregar torrent
     /// tbox://add?url=…     → magnet o enlace web (para usar desde un Atajo en el menú Compartir)
+    /// tbox://add?name=…&torrent=… → archivos .torrent que manda la extensión de Compartir
     func handle(url: URL) {
         if url.scheme?.lowercased() == "magnet" {
             openAdd(text: url.absoluteString)
         } else if url.isFileURL, url.pathExtension.lowercased() == "torrent" {
             // Se copia de inmediato: el permiso del sistema sobre el archivo original es temporal.
+            Diagnostics.log("FILE open-in: received")
             do {
-                openAdd(file: try IncomingFiles.adopt(url))
+                openAdd(files: [try IncomingFiles.adopt(url)])
             } catch {
                 Diagnostics.log("FILE open-in: \(error.localizedDescription)")
                 incomingFileError = "\(url.lastPathComponent): \(error.localizedDescription)"
                 openAdd()
             }
+        } else if url.scheme?.lowercased() == "tbox", case let shared = IncomingFiles.payloads(in: url), !shared.isEmpty {
+            // Archivos .torrent que manda la extensión de Compartir dentro del enlace.
+            let saved = shared.compactMap { try? IncomingFiles.store($0.data, name: $0.name) }
+            Diagnostics.log("FILE share: \(saved.count)/\(shared.count)")
+            openAdd(files: saved)
         } else if url.scheme?.lowercased() == "tbox",
                   let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                     .queryItems?.first(where: { $0.name == "url" || $0.name == "link" || $0.name == "text" })?.value {

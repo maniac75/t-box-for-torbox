@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 
 ### Fixed
 - Picking a .torrent file: on some iPhones tapping Open did nothing. T-Box now asks for a copy of the file, and says why when a file can't be read.
+- Sharing a .torrent file from Files to T-Box: on some iPhones T-Box opened without the file. T-Box's Share sheet now takes .torrent files too.
 
 ## [1.0.0] - 2026-12-24
 

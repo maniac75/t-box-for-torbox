@@ -35,6 +35,60 @@ enum IncomingFiles {
         return target
     }
 
+    /// Guarda en la carpeta propia un .torrent que llegó como datos y devuelve dónde quedó.
+    static func store(_ data: Data, name: String, into base: URL? = nil) throws -> URL {
+        let dir = (base ?? folder).appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let target = dir.appendingPathComponent(torrentName(name))
+        try data.write(to: target)
+        return target
+    }
+
+    /// El nombre con el que se guarda y se envía: seguro y terminado en .torrent.
+    static func torrentName(_ name: String) -> String {
+        let clean = safeName(name)
+        return clean.lowercased().hasSuffix(".torrent") ? clean : clean + ".torrent"
+    }
+
+    /// Los .torrent que la extensión de Compartir manda dentro de `tbox://add?name=…&torrent=…`
+    /// (pares repetidos; el contenido va en base64 para URL). Lo que no parece un .torrent se descarta.
+    static func payloads(in url: URL) -> [(name: String, data: Data)] {
+        guard let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return [] }
+        var out: [(name: String, data: Data)] = []
+        var pendingName: String?
+        for item in items {
+            if item.name == "name" {
+                pendingName = item.value
+            } else if item.name == "torrent", let data = decode(item.value ?? ""), data.first == UInt8(ascii: "d") {
+                out.append((torrentName(pendingName ?? ""), data))
+                pendingName = nil
+            }
+        }
+        return out
+    }
+
+    /// El enlace `tbox://add?…` que lleva esos archivos a la app.
+    static func shareURL(for files: [(name: String, data: Data)]) -> URL? {
+        var comps = URLComponents()
+        comps.scheme = "tbox"
+        comps.host = "add"
+        comps.queryItems = files.flatMap {
+            [URLQueryItem(name: "name", value: $0.name), URLQueryItem(name: "torrent", value: encode($0.data))]
+        }
+        return comps.url
+    }
+
+    static func encode(_ data: Data) -> String {
+        data.base64EncodedString().replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+    }
+
+    static func decode(_ text: String) -> Data? {
+        var s = text.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        while s.count % 4 != 0 { s += "=" }
+        return Data(base64Encoded: s)
+    }
+
     /// Borra las copias de más de un día (las que nunca se enviaron).
     static func purge(olderThan age: TimeInterval = 86_400, in base: URL? = nil, now: Date = Date()) {
         let dir = base ?? folder

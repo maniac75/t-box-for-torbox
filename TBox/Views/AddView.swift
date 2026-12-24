@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 /// Cada línea se reconoce sola y va a donde corresponde (Torrents o Web).
 struct AddView: View {
     let initialText: String?
-    let initialFile: URL?
+    let initialFiles: [URL]
 
     @EnvironmentObject private var state: AppState
     @EnvironmentObject private var downloads: DownloadManager
@@ -172,9 +172,9 @@ struct AddView: View {
             }
             .onAppear {
                 if let initialText, text.isEmpty { text = initialText }
-                if let initialFile, !files.contains(initialFile) { files.append(initialFile) }
+                for file in initialFiles where !files.contains(file) { files.append(file) }
                 if let problem = state.incomingFileError { fileError = problem; state.incomingFileError = nil }
-                if initialText == nil && initialFile == nil { editorFocused = true }
+                if initialText == nil && initialFiles.isEmpty { editorFocused = true }
             }
             .task { hosters = (try? await state.api.hosters()) ?? [] }
             .task(id: magnetHashes) { await checkCache() }

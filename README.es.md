@@ -84,7 +84,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Descargas vencidas**: lo que TorBox borró por falta de uso aparece como «Vencido» en vez de «Listo», con un filtro para verlas juntas. Se puede agregar de nuevo desde su enlace original o eliminar.
 
 ### Compartir
-- **T-Box en el menú Compartir** de cualquier app: envía magnets y enlaces a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)
+- **T-Box en el menú Compartir** de cualquier app: envía magnets, enlaces y archivos `.torrent` a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)
 - **Atajos y Siri**: la acción «Agregar a TorBox» manda un enlace sin abrir la app, y «Estado de TorBox» te dice qué está bajando.
 - **Widgets en la pantalla de inicio y en la de bloqueo** con lo que TorBox está bajando ahora.
 - **Accesos rápidos**: mantén presionado el ícono de T-Box para agregar algo, abrir tus descargas del iPhone o el asistente.
@@ -156,7 +156,7 @@ Las versiones nuevas aparecen en [Releases](https://github.com/maniac75/t-box-fo
 
 ## Compartir desde otras apps
 
-**T-Box aparece en el menú Compartir** de Safari, Instagram, YouTube, X, Scribd y cualquier app que comparta enlaces. Al tocarlo **se abre T-Box con la hoja Agregar ya completada**: revisas lo detectado y tocas **Agregar**, como al compartir a WhatsApp.
+**T-Box aparece en el menú Compartir** de Safari, Instagram, YouTube, X, Scribd y cualquier app que comparta enlaces, y para archivos `.torrent` en Archivos. Al tocarlo **se abre T-Box con la hoja Agregar ya completada**: revisas lo detectado y tocas **Agregar**, como al compartir a WhatsApp.
 
 Si T-Box no aparece en Compartir, tu app de firma quitó la extensión: revisa que **"Eliminar extensiones / Remove PlugIns"** esté desactivado y vuelve a firmar, o usa el Atajo de abajo.
 

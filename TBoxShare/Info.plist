@@ -30,12 +30,7 @@
 		<key>NSExtensionAttributes</key>
 		<dict>
 			<key>NSExtensionActivationRule</key>
-			<dict>
-				<key>NSExtensionActivationSupportsWebURLWithMaxCount</key>
-				<integer>20</integer>
-				<key>NSExtensionActivationSupportsText</key>
-				<true/>
-			</dict>
+			<string>SUBQUERY(extensionItems, $e, SUBQUERY($e.attachments, $a, (ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO &quot;org.bittorrent.torrent&quot;) OR (ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO &quot;public.plain-text&quot;) OR ((ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO &quot;public.url&quot;) AND NOT (ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO &quot;public.file-url&quot;))).@count > 0).@count > 0</string>
 		</dict>
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.share-services</string>

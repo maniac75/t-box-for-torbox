@@ -227,4 +227,26 @@ final class IncomingFilesTests: XCTestCase {
         XCTAssertEqual(IncomingFiles.safeName("a/b:c.torrent"), "a_b_c.torrent")
         XCTAssertEqual(IncomingFiles.safeName(""), "file.torrent")
     }
+
+    func testSharedFilesTravelInsideTheLink() throws {
+        let one = Data("d4:infod4:name1:aee".utf8)
+        let two = Data([UInt8(ascii: "d"), 0xFF, 0xFE, 0x3E, 0x3F, UInt8(ascii: "e")])
+        let url = try XCTUnwrap(IncomingFiles.shareURL(for: [("a b+c.torrent", one), ("sin-extension", two)]))
+        let back = IncomingFiles.payloads(in: url)
+        XCTAssertEqual(back.map(\.name), ["a b+c.torrent", "sin-extension.torrent"])
+        XCTAssertEqual(back.map(\.data), [one, two])
+    }
+
+    func testPayloadsIgnoreWhatIsNotATorrent() throws {
+        let url = try XCTUnwrap(IncomingFiles.shareURL(for: [("x.torrent", Data("hola".utf8))]))
+        XCTAssertTrue(IncomingFiles.payloads(in: url).isEmpty)
+        XCTAssertTrue(IncomingFiles.payloads(in: URL(string: "tbox://add?text=magnet:?xt=urn:btih:abc")!).isEmpty)
+    }
+
+    func testStoreWritesTheData() throws {
+        let data = Data("d4:infod4:name1:aee".utf8)
+        let saved = try IncomingFiles.store(data, name: "uno/dos", into: base)
+        XCTAssertEqual(saved.lastPathComponent, "uno_dos.torrent")
+        XCTAssertEqual(try Data(contentsOf: saved), data)
+    }
 }

@@ -51,10 +51,19 @@ final class ShareModel: ObservableObject {
 
     struct Row: Identifiable {
         let id = UUID()
-        let link: ParsedLink
+        let link: ParsedLink?
+        /// Un archivo .torrent compartido (cuando no es un enlace).
+        var file: (name: String, data: Data)?
         var status: String?
         var ok: Bool?
+
+        var title: String { file?.name ?? link?.displayName ?? "" }
+        var isTorrent: Bool { file != nil || link?.isTorrent == true }
     }
+
+    static let torrentType = "org.bittorrent.torrent"
+    /// Tope para mandar los archivos a la app dentro del enlace; sobre eso se envían desde aquí.
+    static let maxInURL = 700_000
 
     @Published var phase: Phase = .loading
     @Published var rows: [Row] = []
@@ -67,10 +76,15 @@ final class ShareModel: ObservableObject {
 
     func load(from items: [NSExtensionItem]) async {
         var collected: [String] = []
+        var files: [Row] = []
         for item in items {
             if let text = item.attributedContentText?.string { collected.append(text) }
             for provider in item.attachments ?? [] {
-                if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier),
+                if let file = await Self.torrentFile(from: provider) {
+                    files.append(Row(link: nil, file: file))
+                } else if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
+                    continue   // otro tipo de archivo: no es para TorBox
+                } else if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier),
                    let url = try? await provider.loadItem(forTypeIdentifier: UTType.url.identifier) as? URL {
                     collected.append(url.absoluteString)
                 } else if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
@@ -79,7 +93,7 @@ final class ShareModel: ObservableObject {
                 }
             }
         }
-        rows = LinkParser.parse(collected.joined(separator: "\n")).links.map { Row(link: $0) }
+        rows = files + LinkParser.parse(collected.joined(separator: "\n")).links.map { Row(link: $0) }
         if let key = SharedKeychain.load(), !key.isEmpty {
             api = TorBoxAPI(apiKey: key)
             hasKey = true
@@ -90,22 +104,44 @@ final class ShareModel: ObservableObject {
         phase = .ready
     }
 
+    /// El .torrent de un elemento compartido, ya leído (la extensión recibe una copia), o nil si no es uno.
+    static func torrentFile(from provider: NSItemProvider) async -> (name: String, data: Data)? {
+        let isOurs = provider.hasItemConformingToTypeIdentifier(torrentType)
+        guard isOurs || provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) else { return nil }
+        let type = isOurs ? torrentType : UTType.data.identifier
+        // El sistema entrega una copia temporal que solo vive dentro de este bloque: se lee ahí mismo.
+        let loaded: (name: String, data: Data)? = await withCheckedContinuation { done in
+            _ = provider.loadFileRepresentation(forTypeIdentifier: type) { url, error in
+                if let error { Diagnostics.log("FILE share-ext: \(error.localizedDescription)") }
+                guard let url, isOurs || url.pathExtension.lowercased() == "torrent",
+                      let data = try? Data(contentsOf: url) else { return done.resume(returning: nil) }
+                done.resume(returning: (url.lastPathComponent, data))
+            }
+        }
+        guard let loaded, loaded.data.first == UInt8(ascii: "d"), loaded.data.count < 20 * 1024 * 1024 else { return nil }
+        let base = loaded.name.isEmpty ? (provider.suggestedName ?? "file") : loaded.name
+        return (base.lowercased().hasSuffix(".torrent") ? base : base + ".torrent", loaded.data)
+    }
+
     func send(onlyIfCached: Bool) async {
         guard let api else { return }
         phase = .sending
         for i in rows.indices {
             do {
                 let r: CreateResult
-                if rows[i].link.kind == .magnet {
-                    r = try await api.addMagnet(rows[i].link.value, onlyIfCached: onlyIfCached)
-                } else if rows[i].link.kind == .torrentURL {
-                    r = try await api.addTorrentURL(rows[i].link.value, onlyIfCached: onlyIfCached)
+                if let file = rows[i].file {
+                    r = try await api.addTorrentFile(file.data, filename: file.name, onlyIfCached: onlyIfCached)
+                } else if let link = rows[i].link, link.kind == .magnet {
+                    r = try await api.addMagnet(link.value, onlyIfCached: onlyIfCached)
+                } else if let link = rows[i].link, link.kind == .torrentURL {
+                    r = try await api.addTorrentURL(link.value, onlyIfCached: onlyIfCached)
                 } else {
-                    r = try await api.addWebDownload(link: rows[i].link.value, password: nil, name: nil,
+                    r = try await api.addWebDownload(link: rows[i].link?.value ?? "", password: nil, name: nil,
                                                      onlyIfCached: onlyIfCached)
                 }
                 rows[i].ok = true
-                rows[i].status = r.queuedID != nil && r.itemID == nil
+                rows[i].status = r.async ? L("Enviado. Aparecerá en la lista en unos segundos.")
+                    : r.queuedID != nil && r.itemID == nil
                     ? L("En cola de TorBox: no hay cupos libres ahora") : (r.message ?? L("Agregado"))
             } catch {
                 rows[i].ok = false
@@ -117,18 +153,37 @@ final class ShareModel: ObservableObject {
 
     @discardableResult
     func openInTBox() -> Bool {
-        let text = rows.map(\.link.original).joined(separator: "\n")
+        let text = rows.compactMap(\.link?.original).joined(separator: "\n")
+        let files = rows.compactMap(\.file)
         var comps = URLComponents()
         comps.scheme = "tbox"
         comps.host = "add"
-        comps.queryItems = [URLQueryItem(name: "text", value: text)]
-        if let url = comps.url, openApp(url) {
+        var query: [URLQueryItem] = text.isEmpty ? [] : [URLQueryItem(name: "text", value: text)]
+        // Los archivos viajan dentro del enlace (no hay carpeta compartida entre la extensión y la app).
+        let fits = files.reduce(0) { $0 + $1.data.count } <= Self.maxInURL
+        if fits {
+            for file in files {
+                query.append(URLQueryItem(name: "name", value: file.name))
+                query.append(URLQueryItem(name: "torrent", value: Self.encode(file.data)))
+            }
+        }
+        comps.queryItems = query
+        if fits || files.isEmpty, let url = comps.url, openApp(url) {
             close()
             return true
         }
-        UIPasteboard.general.string = text
-        message = L("No se pudo abrir T-Box. Copié el enlace: abre T-Box y toca +.")
+        if files.isEmpty {
+            UIPasteboard.general.string = text
+            message = L("No se pudo abrir T-Box. Copié el enlace: abre T-Box y toca +.")
+        } else {
+            message = L("No se pudo abrir T-Box con el archivo. Envíalo desde aquí o elígelo en T-Box con + › Archivo .torrent.")
+        }
         return false
+    }
+
+    static func encode(_ data: Data) -> String {
+        data.base64EncodedString().replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
     }
 }
 
@@ -144,16 +199,16 @@ struct ShareView: View {
                 if model.phase == .loading {
                     ProgressView()
                 } else if model.rows.isEmpty {
-                    Text("No encontré un magnet ni un enlace para TorBox en lo que compartiste.")
+                    Text("No encontré un magnet, un enlace ni un archivo .torrent para TorBox en lo que compartiste.")
                         .foregroundStyle(.secondary)
                 } else {
                     Section {
                         ForEach(model.rows) { row in
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack {
-                                    Image(systemName: row.link.isTorrent ? "link.badge.plus" : "globe")
+                                    Image(systemName: row.file != nil ? "doc.fill" : row.isTorrent ? "link.badge.plus" : "globe")
                                         .foregroundStyle(ShareView.accent)
-                                    Text(row.link.displayName).font(.subheadline.weight(.semibold)).lineLimit(2)
+                                    Text(row.title).font(.subheadline.weight(.semibold)).lineLimit(2)
                                     Spacer()
                                     if let ok = row.ok {
                                         Image(systemName: ok ? "checkmark.circle.fill" : "xmark.circle.fill")
@@ -166,7 +221,7 @@ struct ShareView: View {
                             }
                         }
                     } header: {
-                        Text(model.rows.count == 1 ? L("Para TorBox") : String(format: L("%d enlaces para TorBox"), model.rows.count))
+                        Text(L("Para TorBox"))
                     }
                     if model.hasKey && model.phase == .ready {
                         Toggle("Solo si ya está en caché", isOn: $onlyCached)

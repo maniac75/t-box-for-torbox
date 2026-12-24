@@ -89,7 +89,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Expired downloads**: what TorBox removed for lack of use shows as "Expired" instead of "Ready", with a filter to see them together. Add it again from its original link or delete it.
 
 ### Share
-- **T-Box in the Share sheet** of any app: send magnets and links to TorBox from wherever you are. [Details](#share-from-other-apps)
+- **T-Box in the Share sheet** of any app: send magnets, links and `.torrent` files to TorBox from wherever you are. [Details](#share-from-other-apps)
 - **Shortcuts and Siri**: an "Add to TorBox" action that sends a link without opening the app, and a "TorBox status" action that tells you what is downloading.
 - **Home Screen and Lock Screen widgets** with what TorBox is downloading now.
 - **Quick actions**: press and hold the T-Box icon to add something, open your iPhone downloads or the assistant.
@@ -161,7 +161,7 @@ New versions appear in [Releases](https://github.com/maniac75/t-box-for-torbox/r
 
 ## Share from other apps
 
-**T-Box appears in the Share sheet** of Safari, Instagram, YouTube, X, Scribd and any app that shares links. Tapping it **opens T-Box with the Add sheet already filled in**: check what was detected and tap **Add**, like sharing to WhatsApp.
+**T-Box appears in the Share sheet** of Safari, Instagram, YouTube, X, Scribd and any app that shares links, and for `.torrent` files in Files. Tapping it **opens T-Box with the Add sheet already filled in**: check what was detected and tap **Add**, like sharing to WhatsApp.
 
 If T-Box doesn't appear in the Share sheet, your signing app removed the extension: make sure **"Remove PlugIns / Remove extensions"** is off and sign again, or use the Shortcut below.
 

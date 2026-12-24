@@ -477,40 +477,6 @@
         }
       }
     },
-    "%d enlaces para TorBox": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%d links for TorBox"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%d links para o TorBox"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%d liens pour TorBox"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%d Links für TorBox"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%d link per TorBox"
-          }
-        }
-      }
-    },
     "%d enviados a TorBox.": {
       "localizations": {
         "en": {
@@ -10673,40 +10639,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non ho trovato né un magnet né un link in ciò che ho ricevuto."
-          }
-        }
-      }
-    },
-    "No encontré un magnet ni un enlace para TorBox en lo que compartiste.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I couldn't find a magnet or a link for TorBox in what you shared."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não encontrei um magnet nem um link para o TorBox no que você compartilhou."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je n'ai trouvé ni magnet ni lien pour TorBox dans ce que vous avez partagé."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich habe in dem, was du geteilt hast, weder einen Magnet-Link noch einen Link für TorBox gefunden."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non ho trovato né un magnet né un link per TorBox in ciò che hai condiviso."
           }
         }
       }
@@ -23933,6 +23865,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossibile aprire il file"
+          }
+        }
+      }
+    },
+    "No se pudo abrir T-Box con el archivo. Envíalo desde aquí o elígelo en T-Box con + › Archivo .torrent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open T-Box with the file. Send it from here, or pick it in T-Box with + › .torrent file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir o T-Box com o arquivo. Envie daqui ou escolha-o no T-Box com + › Arquivo .torrent."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'ouvrir T-Box avec le fichier. Envoyez-le d'ici ou choisissez-le dans T-Box avec + › Fichier .torrent."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box konnte mit der Datei nicht geöffnet werden. Sende sie von hier oder wähle sie in T-Box mit + › .torrent-Datei."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aprire T-Box con il file. Invialo da qui o sceglilo in T-Box con + › File .torrent."
+          }
+        }
+      }
+    },
+    "No encontré un magnet, un enlace ni un archivo .torrent para TorBox en lo que compartiste.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I couldn't find a magnet, a link or a .torrent file for TorBox in what you shared."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não encontrei um magnet, um link nem um arquivo .torrent para o TorBox no que você compartilhou."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je n'ai trouvé ni magnet, ni lien, ni fichier .torrent pour TorBox dans ce que vous avez partagé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dem, was du geteilt hast, habe ich weder einen Magnet-Link, einen Link noch eine .torrent-Datei für TorBox gefunden."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ho trovato un magnet, un link né un file .torrent per TorBox in ciò che hai condiviso."
           }
         }
       }
