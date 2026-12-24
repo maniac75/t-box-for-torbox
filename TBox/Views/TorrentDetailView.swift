@@ -25,6 +25,9 @@ struct TorrentDetailView: View {
     @State private var airlockError: String?
     @State private var editingTags = false
     @State private var reporting = false
+    /// Envío a otro servicio que espera confirmación, y la pantalla de envíos abierta después.
+    @State private var pendingTransfer: PendingTransfer?
+    @State private var showTransfers = false
     /// Modo "elegir archivos": se marcan varios y se bajan juntos.
     @State private var picking = false
     @State private var picked = Set<Int>()
@@ -225,6 +228,16 @@ struct TorrentDetailView: View {
                             Label("Etiquetas", systemImage: "tag")
                         }
                     }
+                    if t.kind == .torrent, let hash = t.hash, let magnet = MagnetLink.build(hash: hash, name: t.name) {
+                        Button { UIPasteboard.general.string = magnet; flash(L("Magnet copiado")) } label: {
+                            Label("Copiar magnet", systemImage: "link")
+                        }
+                        if let url = URL(string: magnet) {
+                            Button { shareURL = IdentifiedURL(url: url) } label: {
+                                Label("Compartir magnet…", systemImage: "square.and.arrow.up")
+                            }
+                        }
+                    }
                     if let hash = t.hash {
                         Button { UIPasteboard.general.string = hash; flash(L("Hash copiado")) } label: {
                             Label("Copiar hash", systemImage: "number")
@@ -238,7 +251,25 @@ struct TorrentDetailView: View {
                         Label("Eliminar de TorBox", systemImage: "trash")
                     }
                 } label: { Image(systemName: "ellipsis.circle") }
+                    .accessibilityLabel(Text("Más acciones"))
             }
+        }
+        .sheet(isPresented: $showTransfers) {
+            NavigationStack {
+                TransfersView()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { showTransfers = false } }
+                    }
+            }
+        }
+        .confirmationDialog(pendingTransfer.map { String(format: L("¿Enviar a %@?"), $0.service.title) } ?? "",
+                            isPresented: Binding(get: { pendingTransfer != nil },
+                                                 set: { if !$0 { pendingTransfer = nil } }),
+                            titleVisibility: .visible, presenting: pendingTransfer) { p in
+            Button(String(format: L("Enviar a %@"), p.service.title)) { Task { await startTransfer(p, t) } }
+        } message: { p in
+            Text(String(format: L("TorBox subirá «%@» a %@ y te dará un enlace. Cualquiera que tenga ese enlace podrá bajar el archivo."),
+                        p.file.displayName, p.service.title))
         }
         .sheet(item: $selectedFile) { f in
             FileActionsSheet(file: f) { action in perform(action, t, f) }
@@ -346,6 +377,20 @@ struct TorrentDetailView: View {
             }
         case .shareLink:
             run(t, f) { url in shareURL = IdentifiedURL(url: url) }
+        case .gofile:
+            pendingTransfer = PendingTransfer(service: .gofile, file: f)
+        case .onefichier:
+            pendingTransfer = PendingTransfer(service: .onefichier, file: f)
+        }
+    }
+
+    /// Pide el envío a TorBox y abre la pantalla donde se ve su avance.
+    private func startTransfer(_ p: PendingTransfer, _ t: Torrent) async {
+        do {
+            _ = try await state.api.startTransfer(p.service, kind: t.kind, id: t.id, fileID: p.file.id)
+            showTransfers = true
+        } catch {
+            flash(error.localizedDescription)
         }
     }
 
@@ -433,7 +478,7 @@ struct TorrentDetailView: View {
 
 /// Lo que se puede hacer con un archivo que está en TorBox.
 enum FileAction: String, Hashable {
-    case play, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink
+    case play, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink, gofile, onefichier
 
     var title: String {
         switch self {
@@ -446,6 +491,8 @@ enum FileAction: String, Hashable {
         case .files: return L("Descargar a Archivos")
         case .copyLink: return L("Copiar enlace")
         case .shareLink: return L("Compartir enlace…")
+        case .gofile: return String(format: L("Enviar a %@"), "Gofile")
+        case .onefichier: return String(format: L("Enviar a %@"), "1fichier")
         }
     }
 
@@ -458,6 +505,7 @@ enum FileAction: String, Hashable {
         case .files: return "arrow.down.circle"
         case .copyLink: return "link"
         case .shareLink: return "square.and.arrow.up"
+        case .gofile, .onefichier: return "paperplane"
         }
     }
 
@@ -503,9 +551,21 @@ struct FileActionsSheet: View {
                         row(.preview)
                     }
                 }
-                Section("Enlace") {
+                Section {
                     row(.copyLink)
                     row(.shareLink)
+                } header: {
+                    Text("Enlace")
+                } footer: {
+                    Text("El enlace de TorBox dura unas 3 horas.")
+                }
+                Section {
+                    row(.gofile)
+                    if TransferService.onefichier.accepts(size: file.size) { row(.onefichier) }
+                } header: {
+                    Text("Enlace que no vence tan pronto")
+                } footer: {
+                    Text("TorBox sube el archivo a ese servicio y te da un enlace para compartir. No necesitas cuenta ahí.")
                 }
             }
             .navigationTitle("Archivo")
@@ -641,6 +701,13 @@ struct FileRow: View {
             }
         }
     }
+}
+
+/// Un archivo que se va a mandar a otro servicio, a la espera de la confirmación.
+struct PendingTransfer: Identifiable {
+    let service: TransferService
+    let file: TorrentFile
+    var id: String { service.rawValue + "-\(file.id)" }
 }
 
 /// Una URL para presentar en una hoja o en el reproductor. `key` identifica el video para recordar dónde quedó.

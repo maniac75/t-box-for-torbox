@@ -50,7 +50,8 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Resultado en vivo** de cada enlace (agregado, en caché, en cola o error con su motivo) y su progreso en TorBox hasta que está listo.
 - Tocar un **magnet en Safari** abre T-Box directamente.
 - Opción **"solo si ya está en caché"** para no gastar cupos en descargas desde cero.
-- **En caché o no, antes de agregar**: cada magnet dice si TorBox ya lo tiene guardado (listo al instante), si tendrá que descargarlo primero o si ya está en tu biblioteca.
+- **En caché o no, antes de agregar**: cada magnet dice si TorBox ya lo tiene guardado (listo al instante), si tendrá que descargarlo primero o si ya está en tu biblioteca. Los enlaces web también lo dicen cuando TorBox ya los tiene.
+- **Mira qué trae un magnet** antes de agregarlo: sus archivos, cuánto pesa y cuántas fuentes tiene.
 - Detección de **sitios compatibles** al pegar un enlace, con aviso si el sitio está caído. Corrige solo algunos enlaces problemáticos (Scribd).
 
 ### Biblioteca
@@ -60,6 +61,8 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Selección múltiple** para marcar como favoritos, proteger con AirLock, descargar o eliminar varios a la vez.
 - **Barra de actividad** flotante con lo que está bajando en TorBox y al iPhone. Desde ahí puedes eliminar lo detenido o cancelar descargas.
 - Buscar por nombre, nombre de archivo, etiqueta o hash. Eliminar y buscar más peers.
+- **Copia o comparte el magnet** de cualquier torrent de tu biblioteca.
+- **Busca tus descargas desde el iPhone** (Spotlight), si lo activas en Cuenta › Biblioteca y reproducción (desactivado por omisión).
 - **Reportar un problema** con una descarga (no funciona, faltan archivos, va lenta, malware, contenido ilegal) al equipo de seguridad de TorBox.
 - **Etiquetas de TorBox**: verlas, editarlas y filtrar por ellas. Se guardan en tu cuenta de TorBox, así que te siguen a todos lados. En Cuenta › Etiquetas ves cuántos elementos tiene cada una y cuánto pesan, y puedes renombrar o borrar una etiqueta en todos sus elementos a la vez.
 - **AirLock** (planes pagados): evita que TorBox borre ítems en su limpieza de 30 días sin uso, con un 🔒 en los protegidos.
@@ -78,11 +81,13 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Guardar fotos y videos directo en Fotos**, por ejemplo de Instagram o X.
 - **Descargar todo como .zip** y **descomprimir** automáticamente o a pedido.
 - Copiar o compartir el enlace temporal (no expone tu API key).
+- **Enviar un archivo a Gofile o 1fichier**: TorBox lo sube por ti y te da un enlace que dura más que el suyo. No necesitas cuenta ahí. Los envíos se siguen en Cuenta › Envíos a otros servicios.
 
 ### Compartir
 - **T-Box en el menú Compartir** de cualquier app: envía magnets y enlaces a TorBox desde donde estés. [Detalles](#compartir-desde-otras-apps)
 - **Atajos y Siri**: la acción «Agregar a TorBox» manda un enlace sin abrir la app, y «Estado de TorBox» te dice qué está bajando.
 - **Widgets en la pantalla de inicio y en la de bloqueo** con lo que TorBox está bajando ahora.
+- **Accesos rápidos**: mantén presionado el ícono de T-Box para agregar algo, abrir tus descargas del iPhone o el asistente.
 - **Extensión para Safari**: aparece un botón de T-Box junto a magnets, enlaces `.torrent` y archivos de sitios compatibles con TorBox, y en páginas de archivos compatibles, incluidos modelos y datasets de IA (Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope, CivitAI). Envía uno o elige varios. Con un toque los mandas a T-Box. Se activa en Ajustes › Apps › Safari › Extensiones.
 
 ### Asistente de TorBox
@@ -110,9 +115,10 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 ### iPad e idiomas
 - **Diseño para iPad**: la biblioteca a la izquierda y lo que abres a la derecha.
 - **Seis idiomas**: español, inglés, portugués (Brasil), francés, alemán e italiano, según el idioma de tu iPhone. La extensión de Safari también.
+- **VoiceOver**: los botones y las filas tienen descripción para usar la app con el lector de pantalla.
 
 ### Cuenta y privacidad
-- **Uso de la cuenta**: cuánto suma hoy tu biblioteca, los totales que TorBox lleva de tu cuenta y los días que le quedan a tu plan.
+- **Uso de la cuenta**: cuánto suma hoy tu biblioteca, los totales que TorBox lleva de tu cuenta, los días que le quedan a tu plan, tu suscripción y tus pagos.
 - **Bloqueo con Face ID**, Touch ID o el código del iPhone. El contenido de T-Box tampoco se ve en el selector de apps.
 
 ### Actualizaciones

@@ -49,6 +49,7 @@ struct LibraryView: View {
     @State private var notice: String?
     /// En iPad: el elemento abierto en la columna derecha.
     @State private var opened: ItemRef?
+    @State private var path = NavigationPath()
     @State private var columns: NavigationSplitViewVisibility = .all
 
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
@@ -114,6 +115,17 @@ struct LibraryView: View {
         return L("Biblioteca")
     }
 
+    /// Abre la descarga que se tocó en la búsqueda del iPhone.
+    private func openPending() {
+        guard let ref = state.pendingOpen else { return }
+        state.pendingOpen = nil
+        if isPad {
+            opened = ref
+        } else {
+            path = NavigationPath([ref])
+        }
+    }
+
     // MARK: Vista
 
     /// En iPhone, una pila: la lista y, al tocar, el detalle encima. En iPad, dos columnas: la lista a la
@@ -131,8 +143,12 @@ struct LibraryView: View {
                 }
             }
             .navigationSplitViewStyle(.balanced)
+            .onAppear { openPending() }
+            .onChange(of: state.pendingOpen) { _, _ in openPending() }
         } else {
-            NavigationStack { listContent }
+            NavigationStack(path: $path) { listContent }
+                .onAppear { openPending() }
+                .onChange(of: state.pendingOpen) { _, _ in openPending() }
         }
     }
 

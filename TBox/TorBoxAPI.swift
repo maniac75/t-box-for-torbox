@@ -108,8 +108,17 @@ final class TorBoxAPI: @unchecked Sendable {
     }
 
     /// Para las extensiones de esta clase en otros archivos: una consulta GET con la sesión de la cuenta.
-    func sendRequest(_ path: String, query: [URLQueryItem] = []) async throws -> Data {
-        try await send(makeRequest(path, query: query))
+    func sendRequest(_ path: String, query: [URLQueryItem] = [], auth: Bool = true,
+                     timeout: TimeInterval? = nil) async throws -> Data {
+        var req = try makeRequest(path, query: query, auth: auth)
+        if let timeout { req.timeoutInterval = timeout }
+        return try await send(req)
+    }
+
+    /// Para las extensiones de esta clase en otros archivos: una consulta con cuerpo JSON (o sin cuerpo).
+    func sendJSON(_ path: String, method: String, body: Data?) async throws -> Data {
+        try await send(makeRequest(path, method: method, body: body,
+                                   contentType: body == nil ? nil : "application/json"))
     }
 
     /// Para las extensiones de esta clase en otros archivos: saca `data` del sobre de TorBox.

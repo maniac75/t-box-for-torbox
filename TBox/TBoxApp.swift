@@ -1,5 +1,7 @@
 import SwiftUI
 import AVFoundation
+import CoreSpotlight
+import Combine
 import UserNotifications
 
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
@@ -10,7 +12,16 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         BackgroundCheck.register()
         Task { @MainActor in LiveDownloads.shared.start() }
+        QuickActions.install()
         return true
+    }
+
+    /// La escena usa un delegado propio para recibir los accesos rápidos del ícono.
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let config = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
+        config.delegateClass = SceneDelegate.self
+        return config
     }
 
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
@@ -104,7 +115,21 @@ struct RootView: View {
             WelcomeView(whatsNew: welcomeIsUpdate, noticeOnly: welcomeNoticeOnly) { welcomeSeen = WelcomeView.edition }
         }
         .tint(Brand.accent)
-        .onAppear { AppLock.shared.appActive() }
+        .onAppear {
+            AppLock.shared.appActive()
+            applyQuickAction()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: QuickActions.didTrigger)) { _ in applyQuickAction() }
+        .onChange(of: state.isLoggedIn) { _, _ in applyQuickAction() }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            guard let ref = SpotlightIndex.ref(from: activity) else { return }
+            tab = 0
+            state.pendingOpen = ref
+        }
+        .onReceive(state.$torrents.combineLatest(state.$webDownloads)
+            .debounce(for: .seconds(2), scheduler: RunLoop.main)) { torrents, web in
+            if state.isLoggedIn { SpotlightIndex.update(torrents + web) }
+        }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .active: AppLock.shared.appActive()
@@ -118,7 +143,20 @@ struct RootView: View {
             } else if phase == .background {
                 state.stopPolling()
                 if state.isLoggedIn { BackgroundCheck.schedule() }
+                QuickActions.install()
             }
+        }
+    }
+
+    /// Atiende el acceso rápido del ícono que esté pendiente. Sin sesión iniciada espera a que la haya.
+    private func applyQuickAction() {
+        guard state.isLoggedIn, let type = QuickActions.pending else { return }
+        QuickActions.pending = nil
+        switch type {
+        case QuickActions.add: state.openAdd()
+        case QuickActions.downloads: tab = 1
+        case QuickActions.assistant: tab = showAssistant ? 3 : 0
+        default: break
         }
     }
 

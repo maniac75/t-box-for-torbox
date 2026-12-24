@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.11.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -124,6 +124,9 @@ targets:
       - path: TBox/CleanTitle.swift
       - path: TBox/TurboJob.swift
       - path: TBox/CacheCheck.swift
+      - path: TBox/MagnetInfo.swift
+      - path: TBox/Billing.swift
+      - path: TBox/Transfers.swift
       - path: TBox/LocalFiles.swift
       - path: TBox/SmallRules.swift
     settings:

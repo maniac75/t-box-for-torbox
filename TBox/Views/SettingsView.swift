@@ -62,6 +62,9 @@ struct SettingsView: View {
                     NavigationLink { UsageView() } label: {
                         Label("Uso de la cuenta", systemImage: "chart.bar")
                     }
+                    NavigationLink { TransfersView() } label: {
+                        Label("Envíos a otros servicios", systemImage: "paperplane")
+                    }
                     Button("Abrir torbox.app") {
                         if let url = URL(string: "https://torbox.app/dashboard") { openURL(url) }
                     }
@@ -323,6 +326,7 @@ struct LibrarySettingsView: View {
     @EnvironmentObject private var state: AppState
     @AppStorage("library.cleanTitles") private var cleanTitles = true
     @AppStorage("player.preferred") private var preferred = "builtin"
+    @AppStorage(SpotlightIndex.enabledKey) private var spotlight = false
 
     var body: some View {
         Form {
@@ -332,6 +336,15 @@ struct LibrarySettingsView: View {
                 LabeledContent("Descargas web", value: "\(state.webDownloads.count)")
             } footer: {
                 Text("Los títulos limpios muestran «Nombre (2024)» en vez del nombre técnico. El nombre original sigue visible al abrir cada elemento.")
+            }
+
+            Section {
+                Toggle("Buscar tus descargas desde el iPhone", isOn: $spotlight)
+                    .onChange(of: spotlight) { _, on in
+                        if on { SpotlightIndex.update(state.torrents + state.webDownloads) } else { SpotlightIndex.clear() }
+                    }
+            } footer: {
+                Text("Tus descargas aparecen en la búsqueda del iPhone (Spotlight) y al tocarlas se abren en T-Box. Sus nombres quedan visibles ahí aunque T-Box esté bloqueada con Face ID.")
             }
 
             Section {

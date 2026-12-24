@@ -55,7 +55,8 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Live result** for each link (added, cached, queued, or error with its reason) and its progress in TorBox until it's ready.
 - Tapping a **magnet in Safari** opens T-Box directly.
 - **"Only if cached"** option, so you don't spend slots on downloads from scratch.
-- **Cached or not, before you add**: each magnet says whether TorBox already has it stored (ready instantly), will have to download it first, or is already in your library.
+- **Cached or not, before you add**: each magnet says whether TorBox already has it stored (ready instantly), will have to download it first, or is already in your library. Web links say it too when TorBox already has them.
+- **See what's inside a magnet** before adding it: its files, how big it is and how many sources it has.
 - **Supported site detection** when you paste a link, with a warning if the site is down. Fixes some problematic links automatically (Scribd).
 
 ### Library
@@ -66,6 +67,8 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Select several items** to favorite, AirLock, download or delete them at once.
 - Floating **activity bar** with what's downloading in TorBox and to the iPhone. Delete stalled items or cancel downloads from there.
 - Search by name, file name, tag or hash. Delete and reannounce.
+- **Copy or share the magnet** of any torrent in your library.
+- **Find your downloads from the iPhone's search** (Spotlight), if you turn it on in Account › Library and playback (off by default).
 - **Report a problem** with a download (doesn't work, missing files, slow, malware, illegal content) to TorBox's Safety team.
 - **AirLock** (paid plans): keep items out of TorBox's 30-day inactivity cleanup, with a 🔒 on protected items.
 
@@ -83,11 +86,13 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Save photos and videos straight to Photos**, e.g. from Instagram or X.
 - **Download everything as .zip** and **unzip** automatically or on demand.
 - Copy or share the temporary link (it doesn't expose your API key).
+- **Send a file to Gofile or 1fichier**: TorBox uploads it for you and gives you a link that lasts longer than its own. No account needed there. Follow the uploads in Account › Transfers to other services.
 
 ### Share
 - **T-Box in the Share sheet** of any app: send magnets and links to TorBox from wherever you are. [Details](#share-from-other-apps)
 - **Shortcuts and Siri**: an "Add to TorBox" action that sends a link without opening the app, and a "TorBox status" action that tells you what is downloading.
 - **Home Screen and Lock Screen widgets** with what TorBox is downloading now.
+- **Quick actions**: press and hold the T-Box icon to add something, open your iPhone downloads or the assistant.
 - **Safari extension**: a T-Box button appears next to magnets, `.torrent` links and files from TorBox-supported sites, and on supported file pages, including AI models and datasets (Hugging Face, Ollama, Docker Hub, Kaggle, ModelScope, CivitAI). Send one or pick several. One tap sends them to T-Box. Turn it on in Settings › Apps › Safari › Extensions.
 
 ### TorBox assistant
@@ -115,9 +120,10 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 ### iPad and languages
 - **iPad layout**: the library on the left and the item you open on the right.
 - **Six languages**: English, Spanish, Portuguese (Brazil), French, German and Italian, following your iPhone's language. The Safari extension too.
+- **VoiceOver**: buttons and rows are labeled so the app can be used with the screen reader.
 
 ### Account and privacy
-- **Account usage**: what your library adds up to today, TorBox's totals for your account and the days left on your plan.
+- **Account usage**: what your library adds up to today, TorBox's totals for your account, the days left on your plan, your subscription and your payments.
 - **Lock with Face ID**, Touch ID or the iPhone passcode. T-Box's content is hidden in the app switcher too.
 
 ### Updates

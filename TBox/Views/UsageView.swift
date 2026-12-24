@@ -6,6 +6,8 @@ struct UsageView: View {
 
     private var torrentBytes: Int64 { state.torrents.reduce(0) { $0 + $1.size } }
     private var webBytes: Int64 { state.webDownloads.reduce(0) { $0 + $1.size } }
+    @State private var subscriptions: [Subscription] = []
+    @State private var payments: [Payment] = []
 
     var body: some View {
         Form {
@@ -44,11 +46,50 @@ struct UsageView: View {
                         LabeledContent("Quedan", value: String(format: L("%d días"), days))
                     }
                 }
+                ForEach(subscriptions) { sub in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(sub.planName).font(.subheadline)
+                        Text(Billing.gatewayName(sub.gateway) + " · " + (sub.isActive ? L("Activa") : L("Inactiva")))
+                            .font(.caption).foregroundStyle(sub.isActive ? Brand.accent : .secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+
+            if !payments.isEmpty {
+                Section {
+                    ForEach(payments) { pay in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(Billing.gatewayName(pay.type)).font(.subheadline)
+                                if let at = pay.at, let date = AccountDates.date(at) {
+                                    Text(date.formatted(date: .abbreviated, time: .omitted))
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                            Spacer()
+                            Text(pay.amount > 0 ? pay.amount.formatted(.currency(code: "USD")) : L("Gratis"))
+                                .font(.subheadline.monospacedDigit())
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                } header: {
+                    Text("Pagos")
+                } footer: {
+                    Text("Lo que TorBox tiene registrado, en dólares. Para cambiar o cancelar tu plan, entra a torbox.app.")
+                }
             }
         }
         .navigationTitle("Uso de la cuenta")
         .navigationBarTitleDisplayMode(.inline)
         .task { await state.reloadUser() }
+        .task {
+            #if DEBUG
+            if Demo.isOn { subscriptions = Demo.subscriptions; payments = Demo.payments; return }
+            #endif
+            subscriptions = (try? await state.api.subscriptions()) ?? []
+            payments = (try? await state.api.payments()) ?? []
+        }
         .refreshable {
             await state.reloadUser()
             await state.refresh()

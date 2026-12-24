@@ -22203,138 +22203,1396 @@
         }
       }
     },
-    "Reporta descargas con problemas": {
+    "Archivos": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Report problem downloads"
+            "value": "Files"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relate downloads com problemas"
+            "value": "Arquivos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Signalez les téléchargements à problème"
+            "value": "Fichiers"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Problematische Downloads melden"
+            "value": "Dateien"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Segnala i download con problemi"
+            "value": "File"
           }
         }
       }
     },
-    "¿Una descarga no funciona, le faltan archivos o trae malware? Avísale al equipo de TorBox sin salir de la app.": {
+    "Fuentes": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A download doesn't work, is missing files or contains malware? Tell the TorBox team without leaving the app."
+            "value": "Sources"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um download não funciona, está sem arquivos ou contém malware? Avise a equipe do TorBox sem sair do app."
+            "value": "Fontes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un téléchargement ne fonctionne pas, est incomplet ou contient un malware ? Prévenez l'équipe de TorBox sans quitter l'app."
+            "value": "Sources"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Download funktioniert nicht, ist unvollständig oder enthält Malware? Sag dem TorBox-Team Bescheid, ohne die App zu verlassen."
+            "value": "Quellen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un download non funziona, è incompleto o contiene malware? Avvisa il team di TorBox senza uscire dall'app."
+            "value": "Fonti"
           }
         }
       }
     },
-    "Mantén presionada la descarga en la biblioteca, o ábrela y toca ⋯, y elige «Reportar un problema».": {
+    "%d con el archivo completo · %d bajando": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Press and hold the download in your library, or open it and tap ⋯, then choose “Report a problem”."
+            "value": "%d with the full file · %d downloading"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantenha o download pressionado na biblioteca, ou abra-o e toque em ⋯, e escolha “Relatar um problema”."
+            "value": "%d com o arquivo completo · %d baixando"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maintenez le téléchargement appuyé dans la bibliothèque, ou ouvrez-le et touchez ⋯, puis choisissez « Signaler un problème »."
+            "value": "%d avec le fichier complet · %d en téléchargement"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halte den Download in der Bibliothek gedrückt oder öffne ihn und tippe auf ⋯, dann wähle „Problem melden“."
+            "value": "%d mit der ganzen Datei · %d laden"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tieni premuto il download nella libreria, oppure aprilo e tocca ⋯, poi scegli “Segnala un problema”."
+            "value": "%d con il file completo · %d in download"
           }
         }
       }
     },
-    "No se envía nada hasta que lo confirmas.": {
+    "Y %d archivos más.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing is sent until you confirm."
+            "value": "And %d more files."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nada é enviado até você confirmar."
+            "value": "E mais %d arquivos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rien n'est envoyé avant votre confirmation."
+            "value": "Et %d autres fichiers."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nichts wird gesendet, bevor du es bestätigst."
+            "value": "Und %d weitere Dateien."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non viene inviato nulla finché non confermi."
+            "value": "E altri %d file."
+          }
+        }
+      }
+    },
+    "No se pudo leer este torrent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read this torrent"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler este torrent"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire ce torrent"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Torrent konnte nicht gelesen werden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere questo torrent"
+          }
+        }
+      }
+    },
+    "TorBox no encontró sus datos en la red ahora. Puedes agregarlo igual.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox couldn't find its data on the network right now. You can still add it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox não encontrou os dados dele na rede agora. Você pode adicioná-lo mesmo assim."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox n'a pas trouvé ses données sur le réseau pour l'instant. Vous pouvez quand même l'ajouter."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox hat seine Daten gerade nicht im Netz gefunden. Du kannst ihn trotzdem hinzufügen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox non ha trovato i suoi dati in rete in questo momento. Puoi aggiungerlo comunque."
+          }
+        }
+      }
+    },
+    "Qué trae": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's inside"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que tem"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inhalt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa contiene"
+          }
+        }
+      }
+    },
+    "Muestra los archivos y el tamaño antes de agregarlo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the files and the size before you add it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra os arquivos e o tamanho antes de adicionar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche les fichiers et la taille avant l'ajout."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt Dateien und Größe vor dem Hinzufügen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra i file e la dimensione prima di aggiungerlo."
+          }
+        }
+      }
+    },
+    "Sitio compatible": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supported site"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site compatível"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site compatible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterstützte Seite"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sito supportato"
+          }
+        }
+      }
+    },
+    "Sitio desactivado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site disabled"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site desativado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site désactivé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite deaktiviert"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sito disattivato"
+          }
+        }
+      }
+    },
+    "Activa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiv"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva"
+          }
+        }
+      }
+    },
+    "Inactiva": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inativa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaktiv"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non attiva"
+          }
+        }
+      }
+    },
+    "Gratis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grátis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostenlos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis"
+          }
+        }
+      }
+    },
+    "Pagos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payments"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagamentos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paiements"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahlungen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagamenti"
+          }
+        }
+      }
+    },
+    "Lo que TorBox tiene registrado, en dólares. Para cambiar o cancelar tu plan, entra a torbox.app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What TorBox has on record, in US dollars. To change or cancel your plan, go to torbox.app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que o TorBox tem registrado, em dólares. Para mudar ou cancelar seu plano, acesse torbox.app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que TorBox a enregistré, en dollars. Pour changer ou annuler votre abonnement, allez sur torbox.app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was TorBox gespeichert hat, in US-Dollar. Um deinen Tarif zu ändern oder zu kündigen, geh auf torbox.app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quello che TorBox ha registrato, in dollari. Per cambiare o annullare il piano, vai su torbox.app."
+          }
+        }
+      }
+    },
+    "Sin envíos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No transfers"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum envio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun envoi"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Übertragungen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun invio"
+          }
+        }
+      }
+    },
+    "Abre un archivo de tu biblioteca y elige «Enviar a Gofile» o «Enviar a 1fichier». TorBox lo sube por ti y aquí aparece el enlace.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a file in your library and choose “Send to Gofile” or “Send to 1fichier”. TorBox uploads it for you and the link shows up here."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra um arquivo da sua biblioteca e escolha “Enviar para Gofile” ou “Enviar para 1fichier”. O TorBox envia por você e o link aparece aqui."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez un fichier de votre bibliothèque et choisissez « Envoyer vers Gofile » ou « Envoyer vers 1fichier ». TorBox l'envoie pour vous et le lien apparaît ici."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne eine Datei in deiner Mediathek und wähle „An Gofile senden“ oder „An 1fichier senden“. TorBox lädt sie für dich hoch und der Link erscheint hier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri un file della tua libreria e scegli «Invia a Gofile» o «Invia a 1fichier». TorBox lo carica per te e il link compare qui."
+          }
+        }
+      }
+    },
+    "TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. El enlace lo puede abrir cualquiera que lo tenga.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox keeps finished transfers for about 7 days and failed ones for an hour. Anyone with the link can open it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox guarda os envios concluídos por cerca de 7 dias e os que falharam por uma hora. Qualquer pessoa com o link pode abri-lo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox conserve les envois terminés environ 7 jours et les envois échoués une heure. Toute personne ayant le lien peut l'ouvrir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox behält fertige Übertragungen etwa 7 Tage und fehlgeschlagene eine Stunde. Jeder mit dem Link kann ihn öffnen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox conserva gli invii completati per circa 7 giorni e quelli falliti per un'ora. Chiunque abbia il link può aprirlo."
+          }
+        }
+      }
+    },
+    "Envíos a otros servicios": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfers to other services"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envios para outros serviços"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envois vers d'autres services"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übertragungen an andere Dienste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invii ad altri servizi"
+          }
+        }
+      }
+    },
+    "Enlace copiado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link copied"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link copiado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lien copié"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link kopiert"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link copiato"
+          }
+        }
+      }
+    },
+    "En espera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em espera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In attesa"
+          }
+        }
+      }
+    },
+    "Preparando": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird vorbereitet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparazione"
+          }
+        }
+      }
+    },
+    "Subiendo %d %%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploading %d%%"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviando %d%%"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoi %d %%"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lädt hoch %d %%"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caricamento %d%%"
+          }
+        }
+      }
+    },
+    "Falló": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falhou"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlgeschlagen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non riuscito"
+          }
+        }
+      }
+    },
+    "Magnet copiado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet copied"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet copiado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet copié"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet kopiert"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet copiato"
+          }
+        }
+      }
+    },
+    "Copiar magnet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy magnet"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar magnet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le magnet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet kopieren"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia magnet"
+          }
+        }
+      }
+    },
+    "Compartir magnet…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share magnet…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhar magnet…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager le magnet…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet teilen…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi magnet…"
+          }
+        }
+      }
+    },
+    "Más acciones": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More actions"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais ações"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus d'actions"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Aktionen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre azioni"
+          }
+        }
+      }
+    },
+    "¿Enviar a %@?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to %@?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar para %@?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer vers %@ ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An %@ senden?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviare a %@?"
+          }
+        }
+      }
+    },
+    "Enviar a %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar para %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer vers %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An %@ senden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia a %@"
+          }
+        }
+      }
+    },
+    "TorBox subirá «%@» a %@ y te dará un enlace. Cualquiera que tenga ese enlace podrá bajar el archivo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox will upload “%1$@” to %2$@ and give you a link. Anyone with that link will be able to download the file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox vai enviar “%1$@” para %2$@ e te dar um link. Qualquer pessoa com esse link poderá baixar o arquivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox enverra « %1$@ » vers %2$@ et vous donnera un lien. Toute personne ayant ce lien pourra télécharger le fichier."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lädt „%1$@“ zu %2$@ hoch und gibt dir einen Link. Jeder mit diesem Link kann die Datei herunterladen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox caricherà «%1$@» su %2$@ e ti darà un link. Chiunque abbia quel link potrà scaricare il file."
+          }
+        }
+      }
+    },
+    "El enlace de TorBox dura unas 3 horas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox's link lasts about 3 hours."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O link do TorBox dura cerca de 3 horas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le lien de TorBox dure environ 3 heures."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Link von TorBox gilt etwa 3 Stunden."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il link di TorBox dura circa 3 ore."
+          }
+        }
+      }
+    },
+    "Enlace que no vence tan pronto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A link that lasts longer"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link que dura mais"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un lien qui dure plus longtemps"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Link, der länger hält"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un link che dura di più"
+          }
+        }
+      }
+    },
+    "TorBox sube el archivo a ese servicio y te da un enlace para compartir. No necesitas cuenta ahí.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox uploads the file to that service and gives you a link to share. You don't need an account there."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox envia o arquivo para esse serviço e te dá um link para compartilhar. Você não precisa de conta lá."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox envoie le fichier vers ce service et vous donne un lien à partager. Vous n'avez pas besoin de compte là-bas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lädt die Datei zu diesem Dienst hoch und gibt dir einen Link zum Teilen. Du brauchst dort kein Konto."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox carica il file su quel servizio e ti dà un link da condividere. Non ti serve un account lì."
+          }
+        }
+      }
+    },
+    "Buscar tus descargas desde el iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find your downloads from the iPhone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar seus downloads pelo iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher vos téléchargements depuis l'iPhone"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads über die iPhone-Suche finden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca i tuoi download dall'iPhone"
+          }
+        }
+      }
+    },
+    "Tus descargas aparecen en la búsqueda del iPhone (Spotlight) y al tocarlas se abren en T-Box. Sus nombres quedan visibles ahí aunque T-Box esté bloqueada con Face ID.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your downloads show up in the iPhone's search (Spotlight) and open in T-Box when you tap them. Their names are visible there even if T-Box is locked with Face ID."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus downloads aparecem na busca do iPhone (Spotlight) e abrem no T-Box ao tocar. Os nomes ficam visíveis lá mesmo que o T-Box esteja bloqueado com Face ID."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos téléchargements apparaissent dans la recherche de l'iPhone (Spotlight) et s'ouvrent dans T-Box quand vous les touchez. Leurs noms y restent visibles même si T-Box est verrouillée avec Face ID."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Downloads erscheinen in der iPhone-Suche (Spotlight) und öffnen sich beim Antippen in T-Box. Ihre Namen sind dort sichtbar, auch wenn T-Box mit Face ID gesperrt ist."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi download compaiono nella ricerca dell'iPhone (Spotlight) e si aprono in T-Box quando li tocchi. I nomi restano visibili lì anche se T-Box è bloccata con Face ID."
+          }
+        }
+      }
+    },
+    "T-Box llega a la versión 1.0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box reaches version 1.0"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O T-Box chega à versão 1.0"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box passe à la version 1.0"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box erreicht Version 1.0"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box arriva alla versione 1.0"
+          }
+        }
+      }
+    },
+    "Mira qué trae un magnet antes de agregarlo: sus archivos y cuánto pesa. Los enlaces web también avisan si quedan listos al instante.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See what's in a magnet before you add it: its files and how big it is. Web links now say if they'll be ready instantly too."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja o que tem em um magnet antes de adicionar: os arquivos e o tamanho. Os links da web também avisam se ficam prontos na hora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voyez ce que contient un magnet avant de l'ajouter : ses fichiers et sa taille. Les liens web indiquent aussi s'ils seront prêts tout de suite."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh dir an, was in einem Magnet steckt, bevor du ihn hinzufügst: Dateien und Größe. Auch Weblinks zeigen jetzt, ob sie sofort bereit sind."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda cosa contiene un magnet prima di aggiungerlo: i file e quanto pesa. Anche i link web dicono se saranno pronti subito."
+          }
+        }
+      }
+    },
+    "Copia o comparte el magnet de lo que ya tienes, o pide a TorBox que suba un archivo a Gofile o 1fichier para compartirlo con un enlace.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy or share the magnet of what you already have, or ask TorBox to upload a file to Gofile or 1fichier and share it with a link."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie ou compartilhe o magnet do que você já tem, ou peça ao TorBox para enviar um arquivo ao Gofile ou 1fichier e compartilhe com um link."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez ou partagez le magnet de ce que vous avez déjà, ou demandez à TorBox d'envoyer un fichier vers Gofile ou 1fichier pour le partager avec un lien."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiere oder teile den Magnet von dem, was du schon hast, oder lass TorBox eine Datei zu Gofile oder 1fichier hochladen und teile sie per Link."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia o condividi il magnet di ciò che hai già, oppure chiedi a TorBox di caricare un file su Gofile o 1fichier per condividerlo con un link."
+          }
+        }
+      }
+    },
+    "Mantén presionado el ícono de T-Box para agregar más rápido, y busca tus descargas desde el iPhone si lo activas en Cuenta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold the T-Box icon to add faster, and find your downloads from the iPhone's search if you turn it on in Account."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha pressionado o ícone do T-Box para adicionar mais rápido, e busque seus downloads pelo iPhone se ativar em Conta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez l'icône de T-Box pour ajouter plus vite, et cherchez vos téléchargements depuis l'iPhone si vous l'activez dans Compte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte das T-Box-Symbol gedrückt, um schneller hinzuzufügen, und finde deine Downloads über die iPhone-Suche, wenn du es unter Account einschaltest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuta l'icona di T-Box per aggiungere più in fretta, e cerca i tuoi download dall'iPhone se lo attivi in Account."
+          }
+        }
+      }
+    },
+    "Buscando los archivos… Puede tardar hasta medio minuto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking up the files… This can take up to half a minute."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando os arquivos… Pode levar até meio minuto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des fichiers… Cela peut prendre jusqu'à une demi-minute."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien werden gesucht… Das kann bis zu einer halben Minute dauern."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca dei file… Può richiedere fino a mezzo minuto."
           }
         }
       }

@@ -19,7 +19,7 @@ struct AddView: View {
     @State private var sending = false
     @State private var hosters: [Hoster] = []
     @State private var entries: [AddEntry] = []
-    /// Por hash de magnet: si TorBox ya lo tiene guardado (true) o tendría que descargarlo (false).
+    /// Por hash (de magnet o de enlace web): si TorBox ya lo tiene guardado (true) o tendría que descargarlo (false).
     @State private var cacheInfo: [String: Bool] = [:]
     @FocusState private var editorFocused: Bool
 
@@ -31,6 +31,11 @@ struct AddView: View {
     /// Hashes de los magnets pegados, sin repetir y en orden estable (identifica la consulta de caché).
     private var magnetHashes: [String] {
         Array(Set(parsed.links.filter { $0.kind == .magnet }.compactMap { MagnetHash.extract($0.value) })).sorted()
+    }
+
+    /// Hashes de los enlaces web pegados, en orden estable.
+    private var webHashes: [String] {
+        Array(Set(parsed.links.filter { $0.kind == .web }.map { WebHash.make($0.value) })).sorted()
     }
 
     var body: some View {
@@ -84,6 +89,7 @@ struct AddView: View {
                                     Image(systemName: "xmark.circle.fill")
                                 }
                                 .buttonStyle(.borderless)
+                                .accessibilityLabel(Text("Quitar"))
                             }
                         }
                     }
@@ -92,7 +98,16 @@ struct AddView: View {
                 if !parsed.links.isEmpty || !parsed.ignored.isEmpty {
                     Section("Detectado") {
                         ForEach(parsed.links, id: \.self) { link in
-                            DetectedRow(link: link, hoster: hoster(for: link), cache: cacheState(for: link))
+                            if link.kind == .magnet, let hash = MagnetHash.extract(link.value) {
+                                NavigationLink {
+                                    MagnetPreviewView(hash: hash, title: link.displayName)
+                                } label: {
+                                    DetectedRow(link: link, hoster: nil, cache: cacheState(for: link))
+                                }
+                                .accessibilityHint(Text("Muestra los archivos y el tamaño antes de agregarlo."))
+                            } else {
+                                DetectedRow(link: link, hoster: hoster(for: link), cache: cacheState(for: link))
+                            }
                         }
                         ForEach(parsed.ignored, id: \.self) { token in
                             Label {
@@ -157,6 +172,7 @@ struct AddView: View {
             }
             .task { hosters = (try? await state.api.hosters()) ?? [] }
             .task(id: magnetHashes) { await checkCache() }
+            .task(id: webHashes) { await checkWebCache() }
         }
     }
 
@@ -189,6 +205,11 @@ struct AddView: View {
 
     /// Lo que se sabe de un magnet antes de agregarlo: si ya está en la biblioteca o guardado en TorBox.
     private func cacheState(for link: ParsedLink) -> DetectedRow.Cache {
+        if link.kind == .web {
+            let hash = WebHash.make(link.value)
+            if state.webDownloads.contains(where: { $0.hash?.lowercased() == hash && $0.downloadPresent }) { return .inLibrary }
+            return cacheInfo[hash] == true ? .cached : .unknown
+        }
         guard link.kind == .magnet, let hash = MagnetHash.extract(link.value) else { return .unknown }
         if state.torrents.contains(where: { $0.hash?.lowercased() == hash }) { return .inLibrary }
         switch cacheInfo[hash] {
@@ -205,6 +226,15 @@ struct AddView: View {
         guard !missing.isEmpty else { return }
         try? await Task.sleep(nanoseconds: 500_000_000)
         guard !Task.isCancelled, let cached = try? await state.api.cachedHashes(missing) else { return }
+        for hash in missing { cacheInfo[hash] = cached.contains(hash) }
+    }
+
+    /// Lo mismo para los enlaces web: TorBox los reconoce por el MD5 del enlace.
+    private func checkWebCache() async {
+        let missing = webHashes.filter { cacheInfo[$0] == nil }
+        guard !missing.isEmpty else { return }
+        try? await Task.sleep(nanoseconds: 500_000_000)
+        guard !Task.isCancelled, let cached = try? await state.api.cachedWebHashes(missing) else { return }
         for hash in missing { cacheInfo[hash] = cached.contains(hash) }
     }
 
@@ -325,6 +355,7 @@ private struct DetectedRow: View {
             Image(systemName: link.isTorrent ? "link.badge.plus" : "globe")
                 .foregroundStyle(Brand.accent)
                 .frame(width: 24)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(link.isTorrent ? link.displayName : (hoster?.name ?? link.displayName))
                     .font(.subheadline.weight(.semibold))
@@ -340,6 +371,10 @@ private struct DetectedRow: View {
                     case .unknown:
                         Text("Torrent").font(.caption).foregroundStyle(.secondary)
                     }
+                } else if cache == .inLibrary {
+                    Text("Ya está en tu biblioteca").font(.caption).foregroundStyle(.orange)
+                } else if cache == .cached {
+                    Text("Listo al instante: TorBox ya lo tiene guardado").font(.caption).foregroundStyle(Brand.accent)
                 } else if let h = hoster, !h.status {
                     Text("TorBox tiene este sitio desactivado por ahora: lo más probable es que falle.")
                         .font(.caption).foregroundStyle(.orange)
@@ -353,12 +388,13 @@ private struct DetectedRow: View {
                 }
             }
             Spacer()
-            if let h = hoster {
-                Image(systemName: h.status ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(h.status ? Brand.accent : .orange)
-            } else if cache == .cached {
+            if cache == .cached {
                 Image(systemName: "bolt.fill").foregroundStyle(Brand.accent)
                     .accessibilityHidden(true)
+            } else if let h = hoster {
+                Image(systemName: h.status ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                    .foregroundStyle(h.status ? Brand.accent : .orange)
+                    .accessibilityLabel(Text(h.status ? "Sitio compatible" : "Sitio desactivado"))
             } else if cache == .notCached {
                 Image(systemName: "clock").foregroundStyle(.secondary)
                     .accessibilityHidden(true)
@@ -375,7 +411,7 @@ private struct EntryRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                statusIcon
+                statusIcon.accessibilityHidden(true)
                 Text(live?.name ?? entry.title).font(.subheadline.weight(.semibold)).lineLimit(2)
             }
             statusText
@@ -470,6 +506,7 @@ struct HostersView: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     Image(systemName: h.status ? "checkmark.circle.fill" : "xmark.circle")
                         .foregroundStyle(h.status ? Brand.accent : .secondary)
+                        .accessibilityLabel(Text(h.status ? "Sitio compatible" : "Sitio desactivado"))
                     if let limit = h.dailyLinkLimit, limit > 0 {
                         Text(String(format: L("%d/%d hoy"), h.dailyLinkUsed ?? 0, limit)).font(.caption2).foregroundStyle(.secondary)
                     }

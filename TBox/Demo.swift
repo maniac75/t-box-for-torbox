@@ -71,6 +71,23 @@ enum Demo {
         ]
     }
 
+    // MARK: Pagos y envíos
+
+    static let subscriptions: [Subscription] = (try? JSONDecoder().decode([Subscription].self, from: Data("""
+    [{"created_at":"2026-06-30T12:00:00Z","status":"active","gateway":"stripe","plan_name":"Yearly Standard Plan"}]
+    """.utf8))) ?? []
+
+    static let payments: [Payment] = Billing.sorted((try? JSONDecoder().decode([Payment].self, from: Data("""
+    [{"at":"2026-06-30T12:00:00Z","type":"stripe","amount":48,"transaction_id":"demo-2"},
+     {"at":"2026-06-23T12:00:00Z","type":"torbox","amount":0,"transaction_id":"demo-1"}]
+    """.utf8))) ?? [])
+
+    static let transfers: [TransferJob] = (try? JSONDecoder().decode([TransferJob].self, from: Data("""
+    [{"id":2,"status":"uploading","progress":0.42,"integration":"gofile","file_name":"Tears of Steel (2012).mkv"},
+     {"id":1,"status":"completed","progress":1,"integration":"1fichier","file_name":"Big Buck Bunny.mp4",
+      "download_url":"https://1fichier.com/?demo"}]
+    """.utf8))) ?? []
+
     // MARK: Lo guardado en el iPhone
 
     /// Archivos vacíos pero con tamaño (dispersos): se ven como descargas reales sin ocupar espacio.

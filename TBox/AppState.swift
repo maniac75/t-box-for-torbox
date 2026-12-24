@@ -45,6 +45,8 @@ final class AppState: ObservableObject {
 
     /// Entradas desde Safari, Archivos o un Atajo; abren la hoja única de "Agregar".
     @Published var showAdd = false
+    /// Descarga que hay que abrir en la biblioteca (viene de la búsqueda del iPhone).
+    @Published var pendingOpen: ItemRef?
     @Published var incomingText: String?
     @Published var incomingTorrentFile: URL?
 
@@ -145,6 +147,7 @@ final class AppState: ObservableObject {
         UserDefaults.standard.removeObject(forKey: AssistantView.sessionKey)
         AppSettings.ntfyTopic = nil
         Diagnostics.shared.setSecret(nil)
+        SpotlightIndex.clear()
     }
 
     // MARK: Datos

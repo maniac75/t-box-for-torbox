@@ -1,0 +1,133 @@
+import XCTest
+
+final class V100Tests: XCTestCase {
+    private func decode<T: Decodable>(_ type: T.Type, _ json: String) throws -> T {
+        try JSONDecoder().decode(type, from: Data(json.utf8))
+    }
+
+    // MARK: Qué trae un magnet
+
+    func testMagnetInfoDecodes() throws {
+        let info = try decode(MagnetInfo.self, """
+        {"name":"Big Buck Bunny","hash":"abc","size":300,"trackers":[],"seeds":4,"peers":1,
+         "files":[{"name":"Big Buck Bunny/video.mp4","size":250},{"name":"Big Buck Bunny/poster.jpg","size":50}]}
+        """)
+        XCTAssertEqual(info.name, "Big Buck Bunny")
+        XCTAssertEqual(info.size, 300)
+        XCTAssertEqual(info.files.count, 2)
+        XCTAssertEqual(info.files[0].shortName, "video.mp4")
+        XCTAssertEqual(info.files[0].ext, "mp4")
+        XCTAssertEqual(info.seeds, 4)
+    }
+
+    func testMagnetInfoSumsFilesWhenSizeIsMissing() throws {
+        let info = try decode(MagnetInfo.self, #"{"files":[{"name":"a.mkv","size":"10"},{"name":"b.srt","size":5}]}"#)
+        XCTAssertEqual(info.size, 15)
+        XCTAssertNil(info.name)
+    }
+
+    func testMagnetInfoWithoutFiles() throws {
+        let info = try decode(MagnetInfo.self, #"{"name":"x","size":7}"#)
+        XCTAssertTrue(info.files.isEmpty)
+        XCTAssertEqual(info.size, 7)
+    }
+
+    // MARK: Magnet para compartir
+
+    func testMagnetLinkBuilds() {
+        let hash = "629A2B55B95CBC7A1FEC4A2937B38020A20D496F"
+        XCTAssertEqual(MagnetLink.build(hash: hash, name: "Mi video (2026).mp4"),
+                       "magnet:?xt=urn:btih:629a2b55b95cbc7a1fec4a2937b38020a20d496f&dn=Mi%20video%20%282026%29.mp4")
+    }
+
+    func testMagnetLinkSkipsNameEqualToHash() {
+        let hash = "629a2b55b95cbc7a1fec4a2937b38020a20d496f"
+        XCTAssertEqual(MagnetLink.build(hash: hash, name: hash), "magnet:?xt=urn:btih:" + hash)
+        XCTAssertEqual(MagnetLink.build(hash: hash, name: nil), "magnet:?xt=urn:btih:" + hash)
+    }
+
+    func testMagnetLinkRejectsWhatIsNotATorrentHash() {
+        XCTAssertNil(MagnetLink.build(hash: "9a4bd0e362ef21c9d95bd9d615fb3607", name: "web"))   // MD5 de un enlace web
+        XCTAssertNil(MagnetLink.build(hash: "zz", name: nil))
+        XCTAssertNil(MagnetLink.build(hash: "", name: nil))
+    }
+
+    func testBuiltMagnetIsReadBackByTheParser() {
+        let hash = "629a2b55b95cbc7a1fec4a2937b38020a20d496f"
+        let magnet = MagnetLink.build(hash: hash, name: "Hola & chao")!
+        XCTAssertEqual(MagnetHash.extract(magnet), hash)
+        XCTAssertEqual(LinkParser.parse(magnet).links.first?.kind, .magnet)
+    }
+
+    // MARK: Caché de enlaces web
+
+    func testWebHashIsTheMD5OfTheLink() {
+        // Valor que entrega TorBox para este enlace de ejemplo de su documentación.
+        XCTAssertEqual(WebHash.make("https://website.site/download/123456?filename=hello.png"),
+                       "484b93eac20cddf3cdd379754a4cc9df")
+        XCTAssertEqual(WebHash.make("https://website.site/download/123456"), "d69e0b720f24907f348fd9ef1b8f624b")
+    }
+
+    // MARK: Pagos
+
+    func testSubscriptionDecodes() throws {
+        let subs = try decode([Subscription].self, """
+        [{"created_at":"2026-06-30T23:13:48Z","subscription_code":"x","plan_code":"247","status":"active",
+          "gateway":"patreon","plan_name":"Yearly Standard Plan"}]
+        """)
+        XCTAssertEqual(subs.first?.planName, "Yearly Standard Plan")
+        XCTAssertEqual(subs.first?.isActive, true)
+        XCTAssertEqual(Billing.gatewayName(subs[0].gateway), "Patreon")
+    }
+
+    func testPaymentsDecodeAndSortNewestFirst() throws {
+        let list = try decode([Payment].self, """
+        [{"at":"2026-06-30T23:05:56Z","type":"torbox","amount":0,"transaction_id":"a"},
+         {"at":"2026-08-05T17:35:43Z","type":"patreon","amount":48,"transaction_id":"c"},
+         {"at":"2026-06-30T23:13:48Z","type":"patreon","amount":"28.5","transaction_id":"b"}]
+        """)
+        let sorted = Billing.sorted(list)
+        XCTAssertEqual(sorted.map(\.transactionID), ["c", "b", "a"])
+        XCTAssertEqual(sorted[1].amount, 28.5)
+        XCTAssertEqual(Billing.gatewayName("torbox"), "TorBox")
+        XCTAssertEqual(Billing.gatewayName(""), "—")
+    }
+
+    // MARK: Envíos a otros servicios
+
+    func testTransferBody() {
+        let torrent = TransferRules.body(kind: .torrent, id: 7, fileID: 2)
+        XCTAssertEqual(torrent["type"] as? String, "torrent")
+        XCTAssertEqual(torrent["id"] as? Int, 7)
+        XCTAssertEqual(torrent["file_id"] as? Int, 2)
+        XCTAssertEqual(torrent["zip"] as? Bool, false)
+        XCTAssertEqual(TransferRules.body(kind: .web, id: 1, fileID: 0)["type"] as? String, "webdownload")
+    }
+
+    func testTransferServices() {
+        XCTAssertEqual(TransferService.gofile.path, "integration/gofile")
+        XCTAssertEqual(TransferService.onefichier.path, "integration/1fichier")
+        XCTAssertTrue(TransferService.gofile.accepts(size: 50_000_000_000))
+        XCTAssertTrue(TransferService.onefichier.accepts(size: 2_147_483_647))
+        XCTAssertFalse(TransferService.onefichier.accepts(size: 2_147_483_648))
+        XCTAssertEqual(TransferService.named("1fichier"), "1fichier")
+        XCTAssertEqual(TransferService.named("GOFILE"), "Gofile")
+        XCTAssertEqual(TransferService.named(nil), "—")
+    }
+
+    func testTransferJobStates() throws {
+        let jobs = try decode([TransferJob].self, """
+        [{"id":1,"status":"uploading","progress":0.4,"integration":"gofile","file_name":"a.mp4","download_url":null},
+         {"id":2,"status":"completed","progress":1,"integration":"1fichier","file_name":"b.zip","download_url":"https://1fichier.com/?abc"},
+         {"id":3,"status":"FAILED","progress":7,"detail":"No file","download_url":"https://xxxx"},
+         {"id":4,"status":"completed","progress":1,"download_url":"notalink"}]
+        """)
+        XCTAssertTrue(jobs[0].isActive)
+        XCTAssertNil(jobs[0].link)
+        XCTAssertEqual(jobs[1].link?.host, "1fichier.com")
+        XCTAssertTrue(jobs[2].isFailed)
+        XCTAssertEqual(jobs[2].progress, 1)          // fuera de rango: se acota
+        XCTAssertNil(jobs[2].link)                    // un envío fallido no ofrece enlace
+        XCTAssertNil(jobs[3].link)                    // ni uno que no es una dirección web
+    }
+}
