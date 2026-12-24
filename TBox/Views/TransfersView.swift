@@ -57,7 +57,7 @@ struct TransfersView: View {
 
     @ViewBuilder private func row(_ job: TransferJob) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(job.fileName ?? L("Archivo")).font(.subheadline.weight(.semibold)).lineLimit(2)
+            Text(job.shortName ?? L("Archivo")).font(.subheadline.weight(.semibold)).lineLimit(2)
             HStack(spacing: 6) {
                 Text(TransferService.named(job.integration))
                 Text(verbatim: "·")

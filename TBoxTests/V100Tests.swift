@@ -115,6 +115,21 @@ final class V100Tests: XCTestCase {
         XCTAssertEqual(TransferService.named(nil), "—")
     }
 
+    /// Con la forma exacta de lo que devolvió TorBox en una subida real a Gofile (24-dic-2026).
+    func testTransferJobAsTorBoxSendsIt() throws {
+        let jobs = try decode([TransferJob].self, """
+        [{"id":425004,"created_at":"2026-12-24T12:17:47.541382+00:00","updated_at":"2026-12-24T12:17:55.907612+00:00",
+          "hash":"abc","type":"torrent","integration":"gofile","file_id":0,"zip":false,"progress":1,
+          "detail":"Upload complete.","download_url":"https://gofile.io/d/AbCd1234","status":"completed",
+          "task_id":"x","file_name":"Some Album/Some Song.m4a"}]
+        """)
+        XCTAssertEqual(jobs[0].id, 425004)
+        XCTAssertTrue(jobs[0].isDone)
+        XCTAssertEqual(jobs[0].shortName, "Some Song.m4a")
+        XCTAssertEqual(jobs[0].link?.absoluteString, "https://gofile.io/d/AbCd1234")
+        XCTAssertEqual(TransferService.named(jobs[0].integration), "Gofile")
+    }
+
     func testTransferJobStates() throws {
         let jobs = try decode([TransferJob].self, """
         [{"id":1,"status":"uploading","progress":0.4,"integration":"gofile","file_name":"a.mp4","download_url":null},

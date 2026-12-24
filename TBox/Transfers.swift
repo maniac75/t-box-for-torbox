@@ -43,6 +43,12 @@ struct TransferJob: Decodable, Identifiable, Equatable {
         createdAt = c.flexString(.created_at)
     }
 
+    /// TorBox manda el nombre con su carpeta ("Carpeta/archivo.mp4"); aquí va solo el archivo.
+    var shortName: String? {
+        guard let last = fileName?.split(separator: "/").last, !last.isEmpty else { return nil }
+        return String(last)
+    }
+
     var isDone: Bool { status == "completed" }
     var isFailed: Bool { status == "failed" }
     var isActive: Bool { !isDone && !isFailed }
