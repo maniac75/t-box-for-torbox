@@ -209,9 +209,40 @@ struct SettingsView: View {
 
 // MARK: - Descargas
 
+extension DownloadSettingsView {
+    /// Activa la descarga automática. Si ya hay varias cosas con la etiqueta, pregunta antes de bajarlas todas.
+    fileprivate func startAuto() {
+        let items = state.torrents + state.webDownloads
+        let count = AutoDownload.waiting(items).count
+        if count >= 2 {
+            askExisting = count
+        } else {
+            AppSettings.autoDownloadTagged = true
+            AutoDownload.run(items)
+        }
+    }
+
+    /// Guarda la etiqueta elegida. Al cambiarla con la descarga activa, pregunta por lo que ya la tiene.
+    fileprivate func saveAutoTag() {
+        let clean = autoTag.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard clean.caseInsensitiveCompare(AppSettings.autoDownloadTag) != .orderedSame else {
+            autoTag = AppSettings.autoDownloadTag
+            return
+        }
+        AppSettings.autoDownloadTag = clean
+        autoTag = AppSettings.autoDownloadTag
+        guard AppSettings.autoDownloadTagged else { return }
+        let items = state.torrents + state.webDownloads
+        let count = AutoDownload.waiting(items).count
+        if count >= 2 { AppSettings.autoDownloadTagged = false; askExisting = count } else { AutoDownload.run(items) }
+    }
+}
+
 struct DownloadSettingsView: View {
     @EnvironmentObject private var state: AppState
     @State private var autoTagged = AppSettings.autoDownloadTagged
+    @State private var autoTag = AppSettings.autoDownloadTag
+    @State private var askExisting = 0
     @State private var unzip = AppSettings.unzipAfterDownload
     @State private var multipart = AppSettings.multipartDownloads
     @State private var wifiOnly = AppSettings.wifiOnly
@@ -237,14 +268,41 @@ struct DownloadSettingsView: View {
             }
 
             Section {
-                Toggle("Bajar automáticamente lo etiquetado «iphone»", isOn: $autoTagged)
+                Toggle("Bajar automáticamente lo etiquetado", isOn: $autoTagged)
                     .onChange(of: autoTagged) { _, v in
-                        AppSettings.autoDownloadTagged = v
-                        if v { AutoDownload.run(state.torrents + state.webDownloads) }
+                        if v {
+                            startAuto()
+                        } else {
+                            AppSettings.autoDownloadTagged = false
+                        }
                     }
+                LabeledContent("Etiqueta") {
+                    TextField("iphone", text: $autoTag)
+                        .multilineTextAlignment(.trailing)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.done)
+                        .onSubmit { saveAutoTag() }
+                }
             } footer: {
-                Text("Ponle la etiqueta «iphone» a algo en TorBox y T-Box lo baja al iPhone apenas esté listo. Con la app abierta parte al tiro; con la app cerrada, cuando iOS le da un momento (de minutos a horas). Si trae varios archivos baja como .zip.")
+                Text(String(format: L("Ponle la etiqueta «%@» a algo en TorBox y T-Box lo baja al iPhone apenas esté listo. Con la app abierta parte al tiro; con la app cerrada, cuando iOS le da un momento (de minutos a horas). Si trae varios archivos baja como .zip."), AppSettings.autoDownloadTag))
             }
+            .confirmationDialog(String(format: L("Ya hay %d descargas listas con esa etiqueta"), askExisting),
+                                isPresented: Binding(get: { askExisting > 0 }, set: { if !$0 { askExisting = 0 } }),
+                                titleVisibility: .visible) {
+                Button("Bajarlas ahora") {
+                    AppSettings.autoDownloadTagged = true
+                    AutoDownload.run(state.torrents + state.webDownloads)
+                }
+                Button("Solo las nuevas") {
+                    AutoDownload.skipExisting(state.torrents + state.webDownloads)
+                    AppSettings.autoDownloadTagged = true
+                }
+                Button("Cancelar", role: .cancel) {
+                    if !AppSettings.autoDownloadTagged { autoTagged = false }
+                }
+            }
+            .onDisappear { saveAutoTag() }
 
             Section {
                 Toggle("Descargar solo con wifi", isOn: $wifiOnly)
@@ -381,7 +439,7 @@ struct NotificationSettingsView: View {
                     }
                     .disabled(!notificationsOn)
             } footer: {
-                Text("Un aviso tres días antes de que venza tu plan de TorBox. Queda programado en el iPhone, así que llega aunque no abras la app.")
+                Text("Tres avisos antes de que venza tu plan de TorBox: siete días antes, el día anterior y el día que vence. Quedan programados en el iPhone, así que llegan aunque no abras la app.")
             }
 
             Section {

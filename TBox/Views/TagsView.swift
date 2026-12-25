@@ -123,6 +123,8 @@ struct TagsView: View {
         defer { working = false }
         do {
             try await state.api.renameTag(id: tag.id, to: clean)
+            // Si era la etiqueta de la descarga automática, el ajuste la sigue con su nombre nuevo.
+            if tag.isPhoneTag { AppSettings.autoDownloadTag = clean }
             failure = nil
         } catch APIError.http(let code, _) where code == 409 {
             failure = String(format: L("Ya tienes una etiqueta llamada «%@»."), clean)

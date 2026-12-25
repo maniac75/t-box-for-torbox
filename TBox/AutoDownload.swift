@@ -34,6 +34,21 @@ enum AutoDownload {
         return pending.count
     }
 
+    /// Lo que ya está listo con la etiqueta y todavía no se bajó.
+    @MainActor
+    static func waiting(_ items: [Torrent]) -> [Torrent] {
+        Torrent.pendingForPhone(items, done: Set(UserDefaults.standard.stringArray(forKey: doneKey) ?? []))
+    }
+
+    /// Da por atendido lo que ya tiene la etiqueta, para bajar solo lo que se etiquete desde ahora.
+    @MainActor
+    static func skipExisting(_ items: [Torrent]) {
+        let store = UserDefaults.standard
+        var done = Set(store.stringArray(forKey: doneKey) ?? [])
+        for t in items where t.isTaggedForPhone { done.insert(t.autoKey) }
+        store.set(Array(done), forKey: doneKey)
+    }
+
     /// Cuántos elementos se piden en detalle como máximo en una revisión liviana.
     static let quickLimit = 20
 

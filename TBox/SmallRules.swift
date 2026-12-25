@@ -65,21 +65,30 @@ enum WelcomeRule {
     }
 }
 
-/// Cuándo avisar que el plan está por vencer: tres días antes, una sola vez por fecha de vencimiento.
+/// Cuándo avisar que el plan está por vencer: siete días antes, el día anterior y el día que vence.
 enum PlanAlertRule {
-    static let daysBefore = 3
+    /// Días antes del vencimiento en que se avisa (0 = el mismo día).
+    static let stages = [7, 1, 0]
 
-    enum Plan: Equatable { case clear, keep, schedule(Date) }
+    struct Schedule: Equatable {
+        /// Avisos que quedan por delante: cuántos días antes y en qué momento.
+        var upcoming: [Entry]
+        /// Ya pasó el primer aviso sin que se hubiera programado (la app se instaló tarde): se avisa una vez, ahora.
+        var soonNow: Bool
+    }
+    struct Entry: Equatable {
+        let daysBefore: Int
+        let date: Date
+    }
 
     /// Marca de un vencimiento, para no avisar dos veces del mismo.
     static func tag(_ expiry: Date) -> Int { Int(expiry.timeIntervalSince1970) }
 
-    /// `handled` es la marca del último vencimiento para el que ya se programó un aviso.
-    static func plan(expiry: Date?, isFree: Bool, handled: Int?, now: Date = Date()) -> Plan {
-        guard let expiry, !isFree, expiry > now else { return .clear }
-        let wanted = expiry.addingTimeInterval(-Double(daysBefore) * 86_400)
-        if wanted > now { return .schedule(wanted) }
-        // Ya faltan menos de tres días: se avisa una vez, apenas se sabe.
-        return handled == tag(expiry) ? .keep : .schedule(now.addingTimeInterval(60))
+    /// `handled` es la marca del último vencimiento para el que ya se avisó o programó. nil = no hay nada que avisar.
+    static func schedule(expiry: Date?, isFree: Bool, handled: Int?, now: Date = Date()) -> Schedule? {
+        guard let expiry, !isFree, expiry > now else { return nil }
+        let all = stages.map { Entry(daysBefore: $0, date: expiry.addingTimeInterval(-Double($0) * 86_400)) }
+        let late = all[0].date <= now && handled != tag(expiry)
+        return Schedule(upcoming: all.filter { $0.date > now }, soonNow: late)
     }
 }

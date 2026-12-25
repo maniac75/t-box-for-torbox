@@ -3061,40 +3061,6 @@
         }
       }
     },
-    "Bajar automáticamente lo etiquetado «iphone»": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auto-download what's tagged “iphone”"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baixar automaticamente o que tiver a etiqueta “iphone”"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Télécharger automatiquement ce qui porte l'étiquette « iphone »"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mit „iphone“ Getaggtes automatisch laden"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scarica automaticamente ciò che ha l'etichetta «iphone»"
-          }
-        }
-      }
-    },
     "Base de datos": {
       "localizations": {
         "en": {
@@ -12135,40 +12101,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aggiungi etichette ai tuoi download dalla schermata dei dettagli. Qui vedi quanti elementi ha ognuna e quanto spazio occupano."
-          }
-        }
-      }
-    },
-    "Ponle la etiqueta «iphone» a algo en TorBox y T-Box lo baja al iPhone apenas esté listo. Con la app abierta parte al tiro; con la app cerrada, cuando iOS le da un momento (de minutos a horas). Si trae varios archivos baja como .zip.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tag something “iphone” on TorBox and T-Box downloads it to the iPhone as soon as it's ready. With the app open it starts right away; with the app closed, when iOS gives it a moment (minutes to hours). Items with several files come as a .zip."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coloque a etiqueta “iphone” em algo no TorBox e o T-Box baixa para o iPhone assim que estiver pronto. Com o app aberto começa na hora; com o app fechado, quando o iOS der um tempinho (de minutos a horas). Se tiver vários arquivos, baixa como .zip."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mettez l'étiquette « iphone » sur un élément dans TorBox et T-Box le télécharge sur l'iPhone dès qu'il est prêt. App ouverte, ça démarre tout de suite ; app fermée, quand iOS lui accorde un moment (de quelques minutes à plusieurs heures). S'il contient plusieurs fichiers, il arrive en .zip."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gib etwas bei TorBox den Tag „iphone“ und T-Box lädt es aufs iPhone, sobald es fertig ist. Bei geöffneter App startet es sofort; bei geschlossener App, wenn iOS ihr einen Moment gibt (Minuten bis Stunden). Bei mehreren Dateien wird es als .zip geladen."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metti l'etichetta «iphone» a qualcosa su TorBox e T-Box lo scarica su iPhone appena è pronto. Con l'app aperta parte subito; con l'app chiusa, quando iOS le concede un momento (da minuti a ore). Se contiene più file, viene scaricato come .zip."
           }
         }
       }
@@ -24379,40 +24311,6 @@
         }
       }
     },
-    "Un aviso tres días antes de que venza tu plan de TorBox. Queda programado en el iPhone, así que llega aunque no abras la app.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One alert three days before your TorBox plan expires. It's scheduled on the iPhone, so it arrives even if you don't open the app."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um aviso três dias antes de o seu plano do TorBox vencer. Fica agendado no iPhone, então chega mesmo que você não abra o app."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une alerte trois jours avant l'expiration de votre forfait TorBox. Elle est programmée sur l'iPhone, elle arrive donc même si vous n'ouvrez pas l'app."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine Mitteilung drei Tage, bevor dein TorBox-Tarif abläuft. Sie ist auf dem iPhone geplant und kommt auch, wenn du die App nicht öffnest."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un avviso tre giorni prima che scada il tuo piano TorBox. È programmato sull'iPhone, quindi arriva anche se non apri l'app."
-          }
-        }
-      }
-    },
     "Respaldo de ajustes": {
       "localizations": {
         "en": {
@@ -26113,40 +26011,6 @@
         }
       }
     },
-    "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. T-Box también te avisa tres días antes de que venza tu plan.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The “Ready on TorBox” alert has buttons to download to the iPhone or open the download. T-Box also alerts you three days before your plan expires."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O aviso “Pronto no TorBox” traz botões para baixar no iPhone ou abrir o download. O T-Box também avisa três dias antes de o seu plano vencer."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'alerte « Prêt sur TorBox » a des boutons pour télécharger sur l'iPhone ou ouvrir le téléchargement. T-Box vous alerte aussi trois jours avant l'expiration de votre forfait."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Mitteilung „Fertig bei TorBox“ hat Tasten, um aufs iPhone zu laden oder den Download zu öffnen. T-Box meldet sich auch drei Tage, bevor dein Tarif abläuft."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'avviso «Pronto su TorBox» ha pulsanti per scaricare su iPhone o aprire il download. T-Box ti avvisa anche tre giorni prima che scada il tuo piano."
-          }
-        }
-      }
-    },
     "Envía archivos a Pixeldrain e inicia de una vez todo lo que está en la cola de TorBox.": {
       "localizations": {
         "en": {
@@ -26381,6 +26245,346 @@
           "stringUnit": {
             "state": "translated",
             "value": "Niente audio? Alcuni dispositivi non riproducono l'audio di questo tipo di file. Prova su un altro dispositivo."
+          }
+        }
+      }
+    },
+    "Bajar automáticamente lo etiquetado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-download what's tagged"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar automaticamente o que tiver a etiqueta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger automatiquement ce qui porte l'étiquette"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getaggtes automatisch laden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica automaticamente ciò che ha l'etichetta"
+          }
+        }
+      }
+    },
+    "Ponle la etiqueta «%@» a algo en TorBox y T-Box lo baja al iPhone apenas esté listo. Con la app abierta parte al tiro; con la app cerrada, cuando iOS le da un momento (de minutos a horas). Si trae varios archivos baja como .zip.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag something “%@” on TorBox and T-Box downloads it to the iPhone as soon as it's ready. With the app open it starts right away; with the app closed, when iOS gives it a moment (minutes to hours). Items with several files come as a .zip."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloque a etiqueta “%@” em algo no TorBox e o T-Box baixa para o iPhone assim que estiver pronto. Com o app aberto começa na hora; com o app fechado, quando o iOS der um tempinho (de minutos a horas). Se tiver vários arquivos, baixa como .zip."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettez l'étiquette « %@ » sur un élément dans TorBox et T-Box le télécharge sur l'iPhone dès qu'il est prêt. App ouverte, ça démarre tout de suite ; app fermée, quand iOS lui accorde un moment (de quelques minutes à plusieurs heures). S'il contient plusieurs fichiers, il arrive en .zip."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib etwas bei TorBox den Tag „%@“ und T-Box lädt es aufs iPhone, sobald es fertig ist. Bei geöffneter App startet es sofort; bei geschlossener App, wenn iOS ihr einen Moment gibt (Minuten bis Stunden). Bei mehreren Dateien wird es als .zip geladen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metti l'etichetta «%@» a qualcosa su TorBox e T-Box lo scarica su iPhone appena è pronto. Con l'app aperta parte subito; con l'app chiusa, quando iOS le concede un momento (da minuti a ore). Se contiene più file, viene scaricato come .zip."
+          }
+        }
+      }
+    },
+    "Tres avisos antes de que venza tu plan de TorBox: siete días antes, el día anterior y el día que vence. Quedan programados en el iPhone, así que llegan aunque no abras la app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three alerts before your TorBox plan expires: seven days before, the day before and on the day. They're scheduled on the iPhone, so they arrive even if you don't open the app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Três avisos antes de o seu plano do TorBox vencer: sete dias antes, na véspera e no dia. Ficam agendados no iPhone, então chegam mesmo que você não abra o app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois alertes avant l'expiration de votre forfait TorBox : sept jours avant, la veille et le jour même. Elles sont programmées sur l'iPhone, elles arrivent donc même si vous n'ouvrez pas l'app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drei Mitteilungen, bevor dein TorBox-Tarif abläuft: sieben Tage vorher, am Vortag und am Tag selbst. Sie sind auf dem iPhone geplant und kommen auch, wenn du die App nicht öffnest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tre avvisi prima che scada il tuo piano TorBox: sette giorni prima, il giorno prima e il giorno stesso. Sono programmati sull'iPhone, quindi arrivano anche se non apri l'app."
+          }
+        }
+      }
+    },
+    "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. T-Box también te avisa antes de que venza tu plan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The “Ready on TorBox” alert has buttons to download to the iPhone or open the download. T-Box also alerts you before your plan expires."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aviso “Pronto no TorBox” traz botões para baixar no iPhone ou abrir o download. O T-Box também avisa antes de o seu plano vencer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'alerte « Prêt sur TorBox » a des boutons pour télécharger sur l'iPhone ou ouvrir le téléchargement. T-Box vous alerte aussi avant l'expiration de votre forfait."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mitteilung „Fertig bei TorBox“ hat Tasten, um aufs iPhone zu laden oder den Download zu öffnen. T-Box meldet sich auch, bevor dein Tarif abläuft."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'avviso «Pronto su TorBox» ha pulsanti per scaricare su iPhone o aprire il download. T-Box ti avvisa anche prima che scada il tuo piano."
+          }
+        }
+      }
+    },
+    "Ya hay %d descargas listas con esa etiqueta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d downloads with that tag are already ready"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já há %d downloads prontos com essa etiqueta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d téléchargements avec cette étiquette sont déjà prêts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Downloads mit diesem Tag sind schon fertig"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci sono già %d download pronti con quell'etichetta"
+          }
+        }
+      }
+    },
+    "Bajarlas ahora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download them now"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar agora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les télécharger maintenant"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt laden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scaricali ora"
+          }
+        }
+      }
+    },
+    "Solo las nuevas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only new ones"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só os novos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement les nouveaux"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur neue"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo i nuovi"
+          }
+        }
+      }
+    },
+    "El equipo no empezó a reproducir el archivo. Prueba de nuevo o con otro equipo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The device didn't start playing the file. Try again or use another device."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aparelho não começou a reproduzir o arquivo. Tente de novo ou em outro aparelho."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appareil n'a pas commencé la lecture du fichier. Réessayez ou utilisez un autre appareil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Gerät hat die Datei nicht abgespielt. Versuch es noch einmal oder mit einem anderen Gerät."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il dispositivo non ha avviato la riproduzione del file. Riprova o usa un altro dispositivo."
+          }
+        }
+      }
+    },
+    "Tu plan de TorBox vence hoy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your TorBox plan expires today"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano do TorBox vence hoje"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre forfait TorBox expire aujourd'hui"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein TorBox-Tarif läuft heute ab"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano TorBox scade oggi"
+          }
+        }
+      }
+    },
+    "Tu plan de TorBox vence mañana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your TorBox plan expires tomorrow"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano do TorBox vence amanhã"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre forfait TorBox expire demain"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein TorBox-Tarif läuft morgen ab"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano TorBox scade domani"
           }
         }
       }

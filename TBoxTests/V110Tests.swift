@@ -5,27 +5,37 @@ final class PlanAlertRuleTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
     private func days(_ n: Double) -> Date { now.addingTimeInterval(n * 86_400) }
 
-    func testSchedulesThreeDaysBefore() {
-        XCTAssertEqual(PlanAlertRule.plan(expiry: days(10), isFree: false, handled: nil, now: now), .schedule(days(7)))
+    private typealias Entry = PlanAlertRule.Entry
+
+    func testSchedulesTheThreeAlerts() {
+        let plan = PlanAlertRule.schedule(expiry: days(10), isFree: false, handled: nil, now: now)
+        XCTAssertEqual(plan?.upcoming, [Entry(daysBefore: 7, date: days(3)), Entry(daysBefore: 1, date: days(9)),
+                                        Entry(daysBefore: 0, date: days(10))])
+        XCTAssertEqual(plan?.soonNow, false)
     }
 
     func testInsideTheWindowAlertsOnce() {
         let expiry = days(2)
-        XCTAssertEqual(PlanAlertRule.plan(expiry: expiry, isFree: false, handled: nil, now: now),
-                       .schedule(now.addingTimeInterval(60)))
-        XCTAssertEqual(PlanAlertRule.plan(expiry: expiry, isFree: false, handled: PlanAlertRule.tag(expiry), now: now), .keep)
+        let first = PlanAlertRule.schedule(expiry: expiry, isFree: false, handled: nil, now: now)
+        XCTAssertEqual(first?.soonNow, true)
+        XCTAssertEqual(first?.upcoming, [Entry(daysBefore: 1, date: days(1)), Entry(daysBefore: 0, date: days(2))])
+        XCTAssertEqual(PlanAlertRule.schedule(expiry: expiry, isFree: false, handled: PlanAlertRule.tag(expiry), now: now)?.soonNow, false)
+    }
+
+    func testLastDayKeepsOnlyTheExpiryAlert() {
+        let plan = PlanAlertRule.schedule(expiry: days(0.5), isFree: false, handled: PlanAlertRule.tag(days(0.5)), now: now)
+        XCTAssertEqual(plan?.upcoming, [Entry(daysBefore: 0, date: days(0.5))])
     }
 
     func testARenewedPlanAlertsAgain() {
         let old = days(2), renewed = days(2.5)
-        XCTAssertEqual(PlanAlertRule.plan(expiry: renewed, isFree: false, handled: PlanAlertRule.tag(old), now: now),
-                       .schedule(now.addingTimeInterval(60)))
+        XCTAssertEqual(PlanAlertRule.schedule(expiry: renewed, isFree: false, handled: PlanAlertRule.tag(old), now: now)?.soonNow, true)
     }
 
     func testNothingForFreeExpiredOrUnknown() {
-        XCTAssertEqual(PlanAlertRule.plan(expiry: days(10), isFree: true, handled: nil, now: now), .clear)
-        XCTAssertEqual(PlanAlertRule.plan(expiry: days(-1), isFree: false, handled: nil, now: now), .clear)
-        XCTAssertEqual(PlanAlertRule.plan(expiry: nil, isFree: false, handled: nil, now: now), .clear)
+        XCTAssertNil(PlanAlertRule.schedule(expiry: days(10), isFree: true, handled: nil, now: now))
+        XCTAssertNil(PlanAlertRule.schedule(expiry: days(-1), isFree: false, handled: nil, now: now))
+        XCTAssertNil(PlanAlertRule.schedule(expiry: nil, isFree: false, handled: nil, now: now))
     }
 }
 

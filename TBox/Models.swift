@@ -345,7 +345,12 @@ struct Torrent: Decodable, Identifiable, Hashable {
     }
 
     /// Etiqueta de TorBox que marca lo que debe bajar solo al iPhone.
-    static let phoneTag = "iphone"
+    /// La etiqueta que el usuario eligió para la descarga automática («iphone» si no cambió nada).
+    static var phoneTag: String {
+        let saved = (UserDefaults.standard.string(forKey: autoTagKey) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        return saved.isEmpty ? "iphone" : saved
+    }
+    static let autoTagKey = "downloads.autoTag"
 
     /// Lo que está listo, etiquetado para el iPhone y todavía no se ha bajado solo.
     static func pendingForPhone(_ items: [Torrent], done: Set<String>) -> [Torrent] {

@@ -468,14 +468,19 @@ final class AppState: ObservableObject {
     /// Devuelve cuántos partieron; los que no caben siguen en la cola.
     func startAllQueued() async -> Int {
         var started = 0
-        for (kind, list) in [(ItemKind.torrent, queuedTorrents), (.web, queuedWeb)] {
+        // Dos rechazos seguidos significan que no quedan cupos: no se insiste con el resto de la cola.
+        var refusals = 0
+        outer: for (kind, list) in [(ItemKind.torrent, queuedTorrents), (.web, queuedWeb)] {
             for q in list {
                 do {
                     try await api.controlQueued(id: q.id, operation: "start")
                     started += 1
+                    refusals = 0
                     if kind == .torrent { queuedTorrents.removeAll { $0.id == q.id } } else { queuedWeb.removeAll { $0.id == q.id } }
                 } catch {
                     Diagnostics.log("QUEUE start \(q.id) failed: \(error.localizedDescription)")
+                    refusals += 1
+                    if refusals >= 2 { break outer }
                 }
             }
         }

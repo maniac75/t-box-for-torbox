@@ -5,16 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 ## [2.0.0] - 2026-12-25
 
 ### Added
-- Chromecast: send a video or song to a Chromecast or a TV with Google Cast and control it from the iPhone (file menu › Send to Chromecast). MP4 and WebM play well; MKV depends on the device, and the controls say so in case there is no sound.
+- Chromecast: send a video or song to a Chromecast or a TV with Google Cast and control it from the iPhone (file menu › Send to Chromecast). MP4 and WebM play well; MKV depends on the device, and the controls say so in case there is no sound. Reopening the app brings back the controls of a video T-Box left playing.
 - Several TorBox accounts: add them and switch between them in Account › Accounts.
 - Back up your settings, favorites and video positions to a file and restore them later (Account › Settings backup). The file never has your API keys.
 - The "Ready on TorBox" notification has two buttons: Download to iPhone and Open.
-- A notification three days before your TorBox plan expires (Account › Alerts, on by default).
+- Notifications before your TorBox plan expires: seven days before, the day before and on the day (Account › Alerts, on by default).
 - Send a file or a whole download to Pixeldrain, with the API key of your Pixeldrain account (kept in the iPhone keychain).
-- TorBox queue: "Start all" button, and how many download slots are in use.
+- TorBox queue: "Start all" button, which stops when there are no free slots left, and how many download slots are in use.
 
 ### Changed
 - New app icon: a glass cube with a glowing download arrow.
+- Auto-download by tag: choose the tag (it was always "iphone") and decide what happens with items that already have it.
 - Account tab reorganized into four groups: your account, your TorBox, app settings and T-Box. Copy API key moved to Accounts, the referral code to Support T-Box and the update check to About.
 
 ### Fixed

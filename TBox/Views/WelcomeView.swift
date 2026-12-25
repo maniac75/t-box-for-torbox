@@ -177,7 +177,7 @@ struct WelcomeView: View {
                         newRow(icon: "externaldrive",
                                text: "Respalda tus ajustes y favoritos en un archivo (Cuenta › Respaldo de ajustes).")
                         newRow(icon: "bell.badge",
-                               text: "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. T-Box también te avisa tres días antes de que venza tu plan.")
+                               text: "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. T-Box también te avisa antes de que venza tu plan.")
                         newRow(icon: "paperplane",
                                text: "Envía archivos a Pixeldrain e inicia de una vez todo lo que está en la cola de TorBox.")
                     }

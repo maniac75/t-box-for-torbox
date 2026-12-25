@@ -79,7 +79,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Preview** small PDFs, images, documents and audio without saving them.
 - **Download to iPhone** in the background, even if you close the app, to **Files › On My iPhone › T-Box**.
 - **Faster downloads**: big files download in several parts at once (can be turned off). **Pause and resume**, and a **Wi-Fi only** option. Prefer mobile data with care? T-Box can **ask before downloading anything over a size you choose**.
-- **Auto-download**: tag something "iphone" on TorBox and it downloads to the iPhone when it's ready (off by default).
+- **Auto-download**: tag something "iphone" on TorBox (or the tag you choose) and it downloads to the iPhone when it's ready (off by default).
 - **Sturdy downloads**: T-Box checks free space first, runs 3 at a time, and a download that gets cut off keeps what it already had and gets a fresh link from TorBox if the old one expired.
 - **On iPhone**: press and hold a file for all its actions, browse folders, and see the space used and free. **Create folders, rename, and move** files between them.
 - **Automatic cleanup** (off by default): delete from TorBox what you've downloaded in full to the iPhone.
@@ -106,7 +106,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - In-app alert when something finishes.
 - **TorBox notifications** from your account, inside the app.
 - **Notifications** when a download to iPhone finishes or something is ready in TorBox. The "Ready on TorBox" one has **Download to iPhone** and **Open** buttons. **Test notification** button in Account › Alerts.
-- **Plan alert**: a notification three days before your TorBox plan expires (can be turned off).
+- **Plan alerts**: notifications seven days before, the day before and on the day your TorBox plan expires (can be turned off).
 - Optional: **instant alerts with [ntfy](https://ntfy.sh)** (experimental), set up with one tap.
 
 ### TorBox server and status

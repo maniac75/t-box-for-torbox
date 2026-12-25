@@ -127,6 +127,7 @@ enum ReadyAction {
 /// no se abra la app.
 enum PlanAlert {
     static let id = "plan-expiry"
+    private static var allIDs: [String] { [id] + PlanAlertRule.stages.map { "\(id)-\($0)" } }
     private static let handledKey = "plan.alertHandled"
 
     static func update(user: UserInfo?) {
@@ -134,28 +135,36 @@ enum PlanAlert {
         let store = UserDefaults.standard
         let expiry = user?.premiumExpiresAt.flatMap(AccountDates.date)
         guard Notifier.enabled, AppSettings.planAlert, let user else {
-            center.removePendingNotificationRequests(withIdentifiers: [id])
+            center.removePendingNotificationRequests(withIdentifiers: allIDs)
             return
         }
         let handled = store.object(forKey: handledKey) as? Int
-        switch PlanAlertRule.plan(expiry: expiry, isFree: user.isFree, handled: handled) {
-        case .clear:
+        // Se quita lo programado y se vuelve a programar con la fecha de hoy: si el plan se renovó, los avisos se mueven solos.
+        // (El aviso inmediato, de identificador simple, no se quita: está por salir.)
+        center.removePendingNotificationRequests(withIdentifiers: allIDs.filter { $0 != id })
+        guard let expiry, let plan = PlanAlertRule.schedule(expiry: expiry, isFree: user.isFree, handled: handled) else {
             center.removePendingNotificationRequests(withIdentifiers: [id])
             store.removeObject(forKey: handledKey)
-        case .keep:
-            break
-        case .schedule(let date):
-            guard let expiry else { return }
+            return
+        }
+        func add(_ identifier: String, title: String, at date: Date) {
             let content = UNMutableNotificationContent()
-            content.title = L("Tu plan de TorBox vence pronto")
+            content.title = title
             content.body = String(format: L("Vence el %@. Si se renueva solo, no tienes que hacer nada."),
                                   expiry.formatted(date: .abbreviated, time: .omitted))
             content.sound = .default
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(date.timeIntervalSinceNow, 1), repeats: false)
-            // Mismo identificador: si el plan se renovó, el aviso anterior se reemplaza por el de la fecha nueva.
-            center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
-            store.set(PlanAlertRule.tag(expiry), forKey: handledKey)
+            center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
         }
+        for entry in plan.upcoming {
+            let title = entry.daysBefore == 0 ? L("Tu plan de TorBox vence hoy")
+                : entry.daysBefore == 1 ? L("Tu plan de TorBox vence mañana") : L("Tu plan de TorBox vence pronto")
+            add("\(id)-\(entry.daysBefore)", title: title, at: entry.date)
+        }
+        if plan.soonNow {
+            add(id, title: L("Tu plan de TorBox vence pronto"), at: Date().addingTimeInterval(60))
+        }
+        store.set(PlanAlertRule.tag(expiry), forKey: handledKey)
     }
 }
 
@@ -187,6 +196,12 @@ enum AppSettings {
         set { d.set(newValue, forKey: "downloads.autoTagged") }
     }
 
+    /// La etiqueta de TorBox que dispara la descarga automática.
+    static var autoDownloadTag: String {
+        get { Torrent.phoneTag }
+        set { UserDefaults.standard.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: Torrent.autoTagKey) }
+    }
+
     /// Borrar de TorBox lo que se bajó completo al iPhone (desactivado por omisión).
     static var deleteAfterDownload: Bool {
         get { d.bool(forKey: "downloads.deleteAfter") }
@@ -204,7 +219,7 @@ enum AppSettings {
         set { d.set(newValue, forKey: "status.outageAlerts") }
     }
 
-    /// Avisar tres días antes de que venza el plan de TorBox (activado por omisión).
+    /// Avisar antes de que venza el plan de TorBox: a siete días, a un día y el mismo día (activado por omisión).
     static var planAlert: Bool {
         get { d.object(forKey: "plan.expiryAlert") as? Bool ?? true }
         set { d.set(newValue, forKey: "plan.expiryAlert") }

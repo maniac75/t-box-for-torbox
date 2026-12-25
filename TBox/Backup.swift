@@ -17,6 +17,7 @@ enum Backup {
         ("downloads.multipart", .bool),
         ("downloads.wifiOnly", .bool),
         ("downloads.autoTagged", .bool),
+        ("downloads.autoTag", .string),
         ("downloads.deleteAfter", .bool),
         ("downloads.unzip", .bool),
         ("downloads.cellularAskOver", .int),
