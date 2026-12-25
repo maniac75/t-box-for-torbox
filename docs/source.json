@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "2.0.0",
+          "buildVersion": "100",
+          "date": "2026-12-25",
+          "localizedDescription": "• Built-in player for MKV, AVI, WebM and most formats iOS doesn't open\n• Chromecast\n• Several TorBox accounts\n• Back up your settings, favorites and video positions to a file and restore them later\n• The \"Ready on TorBox\" notification has two buttons\n• Notifications before your TorBox plan expires\n• Send a file or a whole download to Pixeldrain, with the API key of your Pixeldrain account\n• Pro plan, built from TorBox's documentation and waiting for testers with Pro",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.0.0/T-Box-2.0.0.ipa",
+          "size": 17991663,
+          "minOSVersion": "17.4"
+        },
+        {
           "version": "1.0.1",
           "buildVersion": "93",
           "date": "2026-12-24",
@@ -247,11 +256,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "1.0.1",
-      "versionDate": "2026-12-24",
-      "versionDescription": "• Picking a .torrent file\n• Sharing a .torrent file from Files to T-Box",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v1.0.1/T-Box-1.0.1.ipa",
-      "size": 3101157
+      "version": "2.0.0",
+      "versionDate": "2026-12-25",
+      "versionDescription": "• Built-in player for MKV, AVI, WebM and most formats iOS doesn't open\n• Chromecast\n• Several TorBox accounts\n• Back up your settings, favorites and video positions to a file and restore them later\n• The \"Ready on TorBox\" notification has two buttons\n• Notifications before your TorBox plan expires\n• Send a file or a whole download to Pixeldrain, with the API key of your Pixeldrain account\n• Pro plan, built from TorBox's documentation and waiting for testers with Pro",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.0.0/T-Box-2.0.0.ipa",
+      "size": 17991663
     }
   ],
   "news": []
