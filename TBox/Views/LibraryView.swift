@@ -46,6 +46,7 @@ struct LibraryView: View {
     @State private var startingQueue = false
     @ObservedObject private var cast = CastManager.shared
     @State private var showCast = false
+    @State private var demoPlaying: IdentifiedURL?
     @State private var toDelete: Torrent?
     @State private var toReport: Torrent?
     @State private var selecting = false
@@ -251,6 +252,7 @@ struct LibraryView: View {
             .refreshable { await state.refresh() }
             .toolbar { toolbar }
             .sheet(isPresented: $showCast) { CastView() }
+            .fullScreenCover(item: $demoPlaying) { PlayerHost(item: $0) }
             .sheet(item: $toReport) { t in
                 ReportSheet(item: t) { flash(L("Reporte enviado a TorBox")) }
             }
@@ -292,6 +294,9 @@ struct LibraryView: View {
             #if DEBUG
             .onAppear {
                 // Modo demostración: la captura de selección múltiple.
+                if Demo.isOn, Demo.screen == "mkv", let url = Demo.mkvURL {
+                    demoPlaying = IdentifiedURL(url: url, key: "demo-mkv", title: url.lastPathComponent, engine: true)
+                }
                 if Demo.isOn, Demo.screen == "select" {
                     selecting = true
                     selection = Set(visible.prefix(3).map(\.ref))

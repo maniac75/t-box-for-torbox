@@ -95,9 +95,7 @@ struct TorrentDetailView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .fullScreenCover(item: $playing) { item in
-            PlayerView(url: item.url, resumeKey: item.key)
-        }
+        .fullScreenCover(item: $playing) { item in PlayerHost(item: item) }
         .quickLookPreview($previewURL)
         .sheet(item: $shareURL) { item in
             ShareSheet(items: [item.url])
@@ -433,7 +431,8 @@ struct TorrentDetailView: View {
             preview(t, f)
         case .play:
             run(t, f) { url in
-                playing = IdentifiedURL(url: url, key: "\(t.kind.rawValue)-\(t.id)-\(f.id)")
+                playing = IdentifiedURL(url: url, key: "\(t.kind.rawValue)-\(t.id)-\(f.id)",
+                                        title: f.displayName, engine: !f.isNativelyPlayable)
             }
         case .cast:
             run(t, f) { url in castRequest = CastRequest(url: url, title: f.displayName, fileName: f.name) }
@@ -655,7 +654,8 @@ enum FileAction: String, Hashable {
     /// Reproductores que sirven para este archivo, con el preferido primero.
     static func players(for file: TorrentFile, preferred: String, pro: Bool = false) -> [FileAction] {
         var list: [FileAction] = []
-        if file.isNativelyPlayable { list.append(.play) }
+        // Lo que el reproductor de Apple no abre (MKV, AVI, FLAC…) se ve aquí con el motor propio.
+        if file.isNativelyPlayable || file.isVideo || file.isAudio { list.append(.play) }
         if file.isVideo || file.isNativelyPlayable { list += [.infuse, .vlc, .vidhub] }
         let byName: [String: FileAction] = ["builtin": .play, "infuse": .infuse, "vlc": .vlc, "vidhub": .vidhub]
         if let first = byName[preferred], let i = list.firstIndex(of: first) {
@@ -873,6 +873,10 @@ struct PendingTransfer: Identifiable {
 struct IdentifiedURL: Identifiable {
     let url: URL
     var key: String? = nil
+    /// Nombre que se muestra en el reproductor propio.
+    var title: String = ""
+    /// El archivo no lo abre el reproductor de Apple (MKV, AVI…): va al motor propio.
+    var engine = false
     var id: String { url.absoluteString }
 }
 

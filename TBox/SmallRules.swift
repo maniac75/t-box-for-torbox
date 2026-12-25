@@ -92,3 +92,34 @@ enum PlanAlertRule {
         return Schedule(upcoming: all.filter { $0.date > now }, soonNow: late)
     }
 }
+
+/// Cómo se nombra una pista en el menú: idioma, título y formato.
+enum EngineTrackLabel {
+    static var preferredLanguages: [String] {
+        var seen: [String] = []
+        for id in Locale.preferredLanguages {
+            if let code = Locale(identifier: id).language.languageCode?.identifier, !seen.contains(code) { seen.append(code) }
+        }
+        return seen
+    }
+
+    static func text(name: String, language: String?, codec: String, channels: Int, locale: Locale = .current) -> String {
+        var parts: [String] = []
+        if let language, !language.isEmpty, language != "und" {
+            parts.append(locale.localizedString(forLanguageCode: language)?.capitalized(with: locale) ?? language)
+        }
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !clean.isEmpty, !parts.contains(where: { $0.caseInsensitiveCompare(clean) == .orderedSame }) { parts.append(clean) }
+        var tech = codec.uppercased()
+        switch channels {
+        case 0: break
+        case 1: tech += " 1.0"
+        case 2: tech += " 2.0"
+        case 6: tech += " 5.1"
+        case 8: tech += " 7.1"
+        default: tech += " \(channels)ch"
+        }
+        if !tech.isEmpty { parts.append(tech) }
+        return parts.joined(separator: " · ")
+    }
+}

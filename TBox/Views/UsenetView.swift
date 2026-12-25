@@ -123,7 +123,7 @@ struct UsenetDetailView: View {
                     ForEach(item.files) { file in
                         Menu {
                             Button { Task { await save(file) } } label: { Label("Descargar a Archivos", systemImage: "arrow.down.circle") }
-                            if file.isNativelyPlayable {
+                            if file.isNativelyPlayable || file.isVideo {
                                 Button { Task { await play(file) } } label: { Label("Reproducir aquí", systemImage: "play.fill") }
                             }
                             Button { Task { await copy(file) } } label: { Label("Copiar enlace", systemImage: "link") }
@@ -148,7 +148,7 @@ struct UsenetDetailView: View {
         }
         .navigationTitle("Usenet")
         .navigationBarTitleDisplayMode(.inline)
-        .fullScreenCover(item: $playing) { PlayerView(url: $0.url, resumeKey: $0.key) }
+        .fullScreenCover(item: $playing) { PlayerHost(item: $0) }
         .confirmationDialog("¿Eliminar de TorBox?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Eliminar", role: .destructive) {
                 Task {
@@ -176,7 +176,8 @@ struct UsenetDetailView: View {
 
     private func play(_ file: TorrentFile) async {
         guard let url = await link(file) else { return }
-        playing = IdentifiedURL(url: url, key: "usenet-\(item.id)-\(file.id)")
+        playing = IdentifiedURL(url: url, key: "usenet-\(item.id)-\(file.id)",
+                                title: file.displayName, engine: !file.isNativelyPlayable)
     }
 
     private func copy(_ file: TorrentFile) async {

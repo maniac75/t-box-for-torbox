@@ -11,6 +11,11 @@ import Foundation
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
     static var screen: String { UserDefaults.standard.string(forKey: "demo.screen") ?? "library" }
+    /// Para probar el reproductor propio: -demo.screen mkv -demo.mkv <dirección o ruta de un video>.
+    static var mkvURL: URL? {
+        guard let s = UserDefaults.standard.string(forKey: "demo.mkv") else { return nil }
+        return s.hasPrefix("/") ? URL(fileURLWithPath: s) : URL(string: s)
+    }
 
     /// Pestaña inicial: 0 biblioteca, 1 en el iPhone, 2 cuenta, 3 asistente.
     static var tab: Int {

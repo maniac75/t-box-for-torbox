@@ -44,7 +44,7 @@ def main():
         "localizedDescription": notes_for(version),
         "downloadURL": f"{REPO}/releases/download/v{version}/T-Box-{version}.ipa",
         "size": size,
-        "minOSVersion": "17.0",
+        "minOSVersion": "17.4",
     }
     app["versions"] = [entry] + [v for v in app.get("versions", []) if v["version"] != version]
     # Legacy fields read by older Feather/ESign versions.

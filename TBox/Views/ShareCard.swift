@@ -137,6 +137,9 @@ struct AboutView: View {
                 Link(destination: AppConfig.privacyURL) {
                     Label("Política de privacidad", systemImage: "hand.raised")
                 }
+                NavigationLink { LicensesView() } label: {
+                    Label("Créditos y licencias", systemImage: "doc.text")
+                }
             } footer: {
                 Text("App gratuita y de código abierto. No oficial: no está afiliada a TorBox.")
             }

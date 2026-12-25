@@ -161,8 +161,13 @@ final class LocalFileUI: ObservableObject {
     static let playable: Set<String> = ["mp4", "m4v", "mov", "mp3", "m4a", "aac", "wav"]
 
     func open(_ url: URL) {
-        if Self.playable.contains(url.pathExtension.lowercased()) {
+        let ext = url.pathExtension.lowercased()
+        if Self.playable.contains(ext) {
             playing = IdentifiedURL(url: url, key: "local-" + url.lastPathComponent)
+        } else if MediaKind.videoFiles.contains(ext) || MediaKind.audioFiles.contains(ext) {
+            // MKV, AVI, FLAC…: el reproductor de Apple no los abre; van al motor propio.
+            playing = IdentifiedURL(url: url, key: "local-" + url.lastPathComponent,
+                                    title: url.lastPathComponent, engine: true)
         } else {
             previewURL = url
         }
@@ -231,9 +236,7 @@ struct LocalFilePresentation: ViewModifier {
             .alert(ui.notice ?? "", isPresented: Binding(get: { ui.notice != nil }, set: { if !$0 { ui.notice = nil } })) {
                 Button("OK", role: .cancel) {}
             }
-            .fullScreenCover(item: $ui.playing) { item in
-                PlayerView(url: item.url, resumeKey: item.key)
-            }
+            .fullScreenCover(item: $ui.playing) { item in PlayerHost(item: item) }
             .sheet(item: $ui.shareURL) { item in
                 ShareSheet(items: [item.url])
             }

@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 ## [2.0.0] - 2026-12-25
 
 ### Added
+- Built-in player for MKV, AVI, WebM and most formats iOS doesn't open: Play here, with audio and subtitle choice, Picture in Picture, AirPlay and resume. Needs iOS 17.4 (was 17.0); the installer grows from 6 to 18 MB.
 - Chromecast: send a video or song to a Chromecast or a TV with Google Cast and control it from the iPhone (file menu › Send to Chromecast). MP4 and WebM play well; MKV depends on the device, and the controls say so in case there is no sound. Reopening the app brings back the controls of a video T-Box left playing.
 - Several TorBox accounts: add them and switch between them in Account › Accounts.
 - Back up your settings, favorites and video positions to a file and restore them later (Account › Settings backup). The file never has your API keys.
@@ -21,6 +22,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 ### Changed
 - New app icon: a glass cube with a glowing download arrow.
 - Auto-download by tag: choose the tag (it was always "iphone") and decide what happens with items that already have it.
+- Credits and licenses of the components T-Box includes (Account › About).
 - Account tab reorganized into four groups: your account, your TorBox, app settings and T-Box. Copy API key moved to Accounts, the referral code to Support T-Box and the update check to About.
 
 ### Fixed

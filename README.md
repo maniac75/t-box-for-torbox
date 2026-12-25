@@ -9,7 +9,7 @@ Native, fast, for iPhone and iPad, in English, Spanish, Portuguese, French, Germ
 
 [![Latest release](https://img.shields.io/github/v/release/maniac75/t-box-for-torbox?label=release)](https://github.com/maniac75/t-box-for-torbox/releases/latest)
 [![Build](https://github.com/maniac75/t-box-for-torbox/actions/workflows/build.yml/badge.svg)](https://github.com/maniac75/t-box-for-torbox/actions/workflows/build.yml)
-![iOS 17+](https://img.shields.io/badge/iOS-17%2B-black?logo=apple)
+![iOS 17.4+](https://img.shields.io/badge/iOS-17.4%2B-black?logo=apple)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-native-orange?logo=swift)
 
 **[⬇️ Download T-Box.ipa](https://github.com/maniac75/t-box-for-torbox/releases/latest/download/T-Box.ipa)** · [What's new](CHANGELOG.md) · [Supported sites](docs/SITES.md) · **[🇪🇸 Español](README.es.md)**
@@ -73,7 +73,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **AirLock** (paid plans): keep items out of TorBox's 30-day inactivity cleanup, with a 🔒 on protected items.
 
 ### Files
-- **Play** MP4/MOV with Picture in Picture and AirPlay, picking up where you left off. **Open in Infuse, VLC or VidHub** for MKV and other formats. Your **preferred player** goes first.
+- **Play inside the app**, MKV included: MP4/MOV with the iOS player, and MKV, AVI, WebM and most other formats with a built-in player where you choose audio and subtitles (new in 2.0). Picture in Picture, AirPlay, and it picks up where you left off. **Open in Infuse, VLC or VidHub** is still there, and your **preferred player** goes first.
 - **Chromecast**: send a video or song to a Chromecast or a TV with Google Cast and control it from the iPhone (play, pause, seek, volume). MP4 and WebM play well; MKV depends on the device. No Google account or SDK involved.
 - **Pick several files** of a torrent and download them in one go.
 - **Preview** small PDFs, images, documents and audio without saving them.
@@ -225,8 +225,8 @@ Full details in the **[Privacy Policy](PRIVACY.md)**.
 **Why use this instead of the TorBox website?**
 The website works on iPhone, but it's clunky. T-Box lets you send magnets and links straight from Safari (with the extension or the Share sheet), download in the background to Files with pause/resume, follow progress in the Dynamic Island, and open files in Infuse, VLC or VidHub with one tap.
 
-**Why won't an MKV play inside the app?**
-The iOS player doesn't open MKV. Use **Open in Infuse**, **Open in VLC** or **Open in VidHub** with the corresponding player installed. A built-in MKV player is on the roadmap.
+**Does an MKV play inside the app?**
+Yes, since 2.0: tap **Play here**. T-Box brings its own player for MKV and the other formats iOS doesn't open, with audio and subtitle choice. If a file gives trouble, **Open in Infuse**, **Open in VLC** and **Open in VidHub** are still in the same menu.
 
 **Where are my downloads?**
 In the Files app › On My iPhone › T-Box. To move a file to iCloud or another folder, swipe it in "On iPhone" › Save to… › Save to Files.
@@ -243,13 +243,14 @@ Yes. The referral code and links are in [`TBox/Config.swift`](TBox/Config.swift)
 ## Roadmap
 
 - [ ] Usenet inside the library, next to torrents and web downloads
-- [ ] Watch: catalog with AIOStreams/Torrentio sources and an MKV player (including watching while it downloads)
+- [x] Built-in MKV player (2.0)
+- [ ] Watch: catalog with AIOStreams/Torrentio sources (including watching while it downloads)
 
 ## Build
 
 Each change to `main` is built and tested on GitHub Actions and published as a pre-release. Stable versions are promoted manually. Release notes come from [CHANGELOG.md](CHANGELOG.md).
 
-On a Mac:
+On a Mac with Xcode 27 or later (the video player needs it):
 
 ```
 brew install xcodegen
@@ -262,3 +263,5 @@ The [supported sites](docs/SITES.md) list updates itself weekly from the TorBox 
 ## License
 
 T-Box is released under the [MIT License](LICENSE).
+
+The built-in video player uses [AetherEngine](https://github.com/superuser404notfound/AetherEngine/tree/7.86.0) (LGPL-3.0) and [FFmpeg](https://github.com/superuser404notfound/FFmpegBuild/tree/4.2.2) (LGPL-2.1), plus dav1d, zimg, libzvbi, libdovi and Anime4K. The app lists every component with its license and the exact source in Account › About › Credits and licenses; the license texts are in [TBox/Licenses](TBox/Licenses).

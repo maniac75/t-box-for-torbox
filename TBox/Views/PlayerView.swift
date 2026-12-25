@@ -1,8 +1,21 @@
 import SwiftUI
 import AVKit
 
+/// Elige el reproductor: el de Apple para lo que iOS abre solo, el motor propio para MKV y demás.
+struct PlayerHost: View {
+    let item: IdentifiedURL
+
+    var body: some View {
+        if item.engine {
+            EnginePlayerView(url: item.url, title: item.title, resumeKey: item.key)
+        } else {
+            PlayerView(url: item.url, resumeKey: item.key)
+        }
+    }
+}
+
 /// Reproductor nativo: pantalla completa, PiP y AirPlay.
-/// Sirve para MP4/MOV/M4V. MKV y otros contenedores se abren en Infuse, VLC o VidHub.
+/// Sirve para MP4/MOV/M4V. MKV y otros contenedores van a `EnginePlayerView`.
 /// Con `resumeKey`, recuerda dónde quedó el video y sigue desde ahí la próxima vez.
 struct PlayerView: View {
     let url: URL

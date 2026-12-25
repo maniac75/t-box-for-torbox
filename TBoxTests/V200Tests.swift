@@ -292,3 +292,61 @@ final class ProFeaturesTests: XCTestCase {
         XCTAssertFalse(item.ignored)
     }
 }
+
+/// El reproductor propio (MKV y demás): nombres de pistas y créditos de las piezas que trae.
+final class EnginePlayerTests: XCTestCase {
+    private let es = Locale(identifier: "es")
+
+    func testTrackLabelShowsLanguageNameAndFormat() {
+        XCTAssertEqual(EngineTrackLabel.text(name: "", language: "spa", codec: "srt", channels: 0, locale: es), "Español · SRT")
+        XCTAssertEqual(EngineTrackLabel.text(name: "Commentary", language: "eng", codec: "aac", channels: 1, locale: es),
+                       "Inglés · Commentary · AAC 1.0")
+    }
+
+    func testTrackLabelSkipsUnknownLanguageAndRepeatedName() {
+        XCTAssertEqual(EngineTrackLabel.text(name: "Track 1", language: "und", codec: "ac3", channels: 6, locale: es), "Track 1 · AC3 5.1")
+        XCTAssertEqual(EngineTrackLabel.text(name: " español ", language: "es", codec: "eac3", channels: 8, locale: es), "Español · EAC3 7.1")
+        XCTAssertEqual(EngineTrackLabel.text(name: "", language: nil, codec: "dts", channels: 3, locale: es), "DTS 3ch")
+    }
+
+    func testPreferredLanguagesAreCodesWithoutRepeats() {
+        let codes = EngineTrackLabel.preferredLanguages
+        XCTAssertEqual(codes.count, Set(codes).count)
+        XCTAssertFalse(codes.contains { $0.contains("-") || $0.contains("_") })
+    }
+
+    private var root: URL {
+        URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    }
+
+    func testEveryCreditBringsItsLicenseText() throws {
+        let folder = root.appendingPathComponent("TBox/Licenses")
+        for file in Credits.files {
+            let text = try String(contentsOf: folder.appendingPathComponent(file + ".txt"), encoding: .utf8)
+            XCTAssertGreaterThan(text.count, 300, file)
+        }
+        let onDisk = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+            .filter { $0.hasSuffix(".txt") }.map { String($0.dropLast(4)) }
+        XCTAssertEqual(Set(onDisk), Set(Credits.files))
+    }
+
+    func testCreditsNameTheVersionsTheProjectPins() throws {
+        let project = try String(contentsOf: root.appendingPathComponent("project.yml"), encoding: .utf8)
+        for (package, version) in [("AetherEngine", Credits.engineVersion), ("FFmpegBuild", Credits.ffmpegBuildVersion),
+                                   ("LibDovi", Credits.dolbyVisionVersion)] {
+            XCTAssertTrue(project.contains("/\(package)\n    exactVersion: \(version)\n"), package)
+        }
+    }
+
+    func testCreditsLinkToTheExactSource() {
+        XCTAssertEqual(Set(Credits.all.map(\.id)).count, Credits.all.count)
+        for credit in Credits.all {
+            XCTAssertEqual(credit.source.scheme, "https")
+            XCTAssertFalse(credit.files.isEmpty, credit.name)
+        }
+        let engine = Credits.all.first { $0.name == "AetherEngine" }
+        XCTAssertEqual(engine?.source.lastPathComponent, Credits.engineVersion)
+        XCTAssertEqual(engine?.files, ["AetherEngine.LGPL-3.0", "GPL-3.0"])
+        XCTAssertEqual(Credits.items(.player).count + Credits.items(.app).count, Credits.all.count)
+    }
+}

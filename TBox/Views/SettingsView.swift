@@ -407,7 +407,7 @@ struct LibrarySettingsView: View {
                     Text(verbatim: "VidHub").tag("vidhub")
                 }
             } footer: {
-                Text("Aparece primero al tocar un video. T-Box reproduce MP4, MOV y M4V y recuerda dónde quedaste; para MKV hace falta Infuse, VLC o VidHub.")
+                Text("Aparece primero al tocar un video. T-Box reproduce MP4, MKV y la mayoría de los formatos, y recuerda dónde quedaste.")
             }
 
             Section {
