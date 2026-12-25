@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Install T-Box with Feather</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#05170e;color:#f2f2f2;font:16px -apple-system,system-ui,sans-serif;text-align:center}
+main{max-width:340px;padding:24px}
+h1{font-size:22px;margin:0 0 6px}
+p{color:#a9c4b4;margin:0 0 18px;line-height:1.4}
+a.b{display:block;min-height:50px;line-height:50px;border-radius:14px;background:#1b8248;color:#fff;font-weight:600;text-decoration:none;margin-bottom:12px}
+a.s{color:#7aeba2;font-size:14px}
+small{display:block;margin-top:18px;color:#6f8a7a}
+</style>
+</head>
+<body>
+<main>
+<h1>T-Box</h1>
+<p id="what">Opening Feather… / Abriendo Feather…</p>
+<a class="b" id="feather" href="#">Install with Feather / Instalar con Feather</a>
+<a class="s" id="ipa" href="https://github.com/maniac75/t-box-for-torbox/releases">Download the .ipa / Bajar la .ipa</a>
+<small>Unofficial app for TorBox · maniac75</small>
+</main>
+<script>
+(async () => {
+  const repo = 'maniac75/t-box-for-torbox';
+  // ?v=stable manda la última estable; sin nada, la más nueva (incluye las de prueba).
+  const want = new URLSearchParams(location.search).get('v');
+  let url = 'https://github.com/' + repo + '/releases/latest/download/T-Box.ipa';
+  let name = '';
+  if (want !== 'stable') {
+    try {
+      const r = await fetch('https://api.github.com/repos/' + repo + '/releases?per_page=5');
+      if (r.ok) {
+        const list = await r.json();
+        const rel = want ? list.find(x => x.tag_name === want) : list[0];
+        const asset = rel && rel.assets.find(a => a.name === 'T-Box.ipa');
+        if (asset) { url = asset.browser_download_url; name = rel.name + (rel.prerelease ? ' (pre-release)' : ''); }
+      }
+    } catch (e) {}
+  }
+  const link = 'feather://install/' + url;
+  document.getElementById('feather').href = link;
+  document.getElementById('ipa').href = url;
+  if (name) document.getElementById('what').textContent = name;
+  location.href = link;
+})();
+</script>
+</body>
+</html>

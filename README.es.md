@@ -128,7 +128,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Actualizaciones
 - **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización** en Cuenta › Acerca de T-Box. También avisa si hay una compilación más nueva de la misma versión.
-- **Actualizar en Feather** con un toque.
+- **Actualizar en Feather** con un toque. Desde el navegador, [esta página](https://maniac75.github.io/t-box-for-torbox/install.html) abre Feather con la versión más nueva.
 
 ## Qué funciona en cada plan de TorBox
 

@@ -133,7 +133,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Updates
 - **Update notice** in Account, checked every hour, with a **Check for updates** button in Account › About T-Box. It also catches a newer build of the same version.
-- **Update in Feather** with one tap.
+- **Update in Feather** with one tap. From a browser, [this page](https://maniac75.github.io/t-box-for-torbox/install.html) opens Feather with the newest build.
 
 ## What works on each TorBox plan
 
