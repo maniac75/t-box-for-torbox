@@ -154,6 +154,8 @@ enum CastWire {
         var duration: Double?
         /// Por qué quedó en IDLE: FINISHED, CANCELLED, INTERRUPTED o ERROR.
         var idleReason: String?
+        /// La marca que T-Box puso al mandar el video, para reconocerlo como propio al volver.
+        var mark: String?
     }
 
     enum Event: Equatable {
@@ -165,7 +167,8 @@ enum CastWire {
         /// El equipo no tiene nada reproduciéndose.
         case noMedia
         case launchFailed
-        case loadFailed
+        /// El equipo rechazó una carga; trae el número del pedido rechazado, si lo informa.
+        case loadFailed(Int?)
         case other
     }
 
@@ -177,7 +180,9 @@ enum CastWire {
         case "PONG": return .pong
         case "CLOSE": return .closed
         case "LAUNCH_ERROR": return .launchFailed
-        case "LOAD_FAILED", "LOAD_CANCELLED", "INVALID_REQUEST": return m.namespace == Channel.media ? .loadFailed : .other
+        // LOAD_CANCELLED no es un rechazo: otra carga la reemplazó.
+        case "LOAD_FAILED", "INVALID_REQUEST":
+            return m.namespace == Channel.media ? .loadFailed((json["requestId"] as? NSNumber)?.intValue) : .other
         case "RECEIVER_STATUS":
             let status = json["status"] as? [String: Any] ?? [:]
             var out = ReceiverStatus()
@@ -200,6 +205,7 @@ enum CastWire {
             out.idleReason = first["idleReason"] as? String
             if let media = first["media"] as? [String: Any] {
                 out.duration = (media["duration"] as? NSNumber)?.doubleValue
+                out.mark = (media["customData"] as? [String: Any])?["tbox"] as? String
             }
             return .media(out)
         default:
@@ -228,7 +234,8 @@ enum CastWire {
         }
     }
 
-    static func loadRequest(url: URL, title: String, contentType: String, startAt: Double, requestID: Int) -> [String: Any] {
+    static func loadRequest(url: URL, title: String, contentType: String, startAt: Double, requestID: Int,
+                            mark: String = "") -> [String: Any] {
         [
             "type": "LOAD",
             "requestId": requestID,
@@ -238,7 +245,8 @@ enum CastWire {
                 "contentId": url.absoluteString,
                 "contentType": contentType,
                 "streamType": "BUFFERED",
-                "metadata": ["metadataType": 0, "title": title]
+                "metadata": ["metadataType": 0, "title": title],
+                "customData": ["tbox": mark]
             ] as [String: Any]
         ]
     }

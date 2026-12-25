@@ -109,7 +109,18 @@ final class CastWireTests: XCTestCase {
 
     func testOtherEvents() {
         XCTAssertEqual(event(CastWire.Channel.heartbeat, #"{"type":"PING"}"#), .ping)
-        XCTAssertEqual(event(CastWire.Channel.media, #"{"type":"LOAD_FAILED"}"#), .loadFailed)
+        XCTAssertEqual(event(CastWire.Channel.media, #"{"type":"LOAD_FAILED"}"#), .loadFailed(nil))
+        XCTAssertEqual(event(CastWire.Channel.media, #"{"type":"LOAD_FAILED","requestId":7}"#), .loadFailed(7))
+        // Una carga reemplazada por otra no es un rechazo.
+        XCTAssertEqual(event(CastWire.Channel.media, #"{"type":"LOAD_CANCELLED","requestId":7}"#), .other)
+        // La marca que T-Box puso al mandar el video vuelve en el estado.
+        if case .media(let s) = event(CastWire.Channel.media, #"{"type":"MEDIA_STATUS","status":[{"mediaSessionId":1,"playerState":"PLAYING","media":{"duration":10,"customData":{"tbox":"abc"}}}]}"#) {
+            XCTAssertEqual(s.mark, "abc")
+        } else { XCTFail("no media status") }
+        XCTAssertEqual(CastManager.Saved(deviceID: "a", deviceName: "b", title: "c", mark: "d", mayLackAudio: false,
+                                         at: Date().addingTimeInterval(-13 * 3600)).isFresh(), false)
+        XCTAssertEqual(CastManager.Saved(deviceID: "a", deviceName: "b", title: "c", mark: "d", mayLackAudio: false,
+                                         at: Date().addingTimeInterval(-3600)).isFresh(), true)
         XCTAssertEqual(event(CastWire.Channel.receiver, #"{"type":"INVALID_REQUEST"}"#), .other)
         XCTAssertEqual(event(CastWire.Channel.receiver, #"{"type":"LAUNCH_ERROR"}"#), .launchFailed)
         XCTAssertEqual(event(CastWire.Channel.connection, #"{"type":"CLOSE"}"#), .closed)

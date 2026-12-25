@@ -155,7 +155,7 @@ struct RootView: View {
             case .background: AppLock.shared.appLeft()
             @unknown default: break
             }
-            if phase == .active { CastManager.shared.resume() }
+            if phase == .active { CastManager.shared.resume(); CastManager.shared.restore() }
             if phase == .active, state.isLoggedIn {
                 Task { await state.refresh() }
                 state.startPolling()
