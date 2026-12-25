@@ -140,6 +140,13 @@ struct CastView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    /// Manda al equipo el punto elegido con la barra, una sola vez.
+    private func commitScrub() {
+        guard let target = scrub else { return }
+        scrub = nil
+        cast.seek(to: target)
+    }
+
     private var playing: some View {
         let length = max(cast.duration, 1)
         let now = (dragging ? scrub : nil) ?? min(cast.position, length)
@@ -159,11 +166,18 @@ struct CastView: View {
                     if dragging { scrub = value } else { cast.seek(to: value) }
                 }), in: 0...length) { editing in
                     dragging = editing
-                    if !editing, let target = scrub {
-                        scrub = nil
-                        cast.seek(to: target)
-                    }
+                    if !editing { commitScrub() }
                 }
+                // En algunos iPhone la barra no avisa que la soltaron: el gesto de levantar el dedo lo asegura.
+                .simultaneousGesture(DragGesture(minimumDistance: 0)
+                    .onChanged { _ in dragging = true }
+                    .onEnded { _ in
+                        // Un instante después, para que la barra ya haya entregado su último valor.
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                            dragging = false
+                            commitScrub()
+                        }
+                    })
                 .disabled(cast.duration <= 0 || cast.finished)
                 .accessibilityLabel(Text("Posición"))
                 HStack {
