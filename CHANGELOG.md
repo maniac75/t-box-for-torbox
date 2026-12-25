@@ -20,6 +20,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 ### Fixed
 - Safari extension: posts from Instagram, YouTube, TikTok, X, Reddit, Vimeo or SoundCloud embedded in another site no longer bring up the T-Box button. It still appears on those sites themselves.
 - Safari extension: the list of links was unreadable on some sites.
+- YouTube videos opened inside a mix or playlist are sent as the single video, instead of being rejected as a playlist.
 
 ## [1.0.1] - 2026-12-24
 

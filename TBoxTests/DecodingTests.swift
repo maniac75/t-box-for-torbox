@@ -175,6 +175,15 @@ final class DecodingTests: XCTestCase {
         XCTAssertEqual(LinkParser.normalizeWeb("https://www.scribd.com/document/123456/Some-Title"),
                        "https://www.scribd.com/document/123456")
         XCTAssertEqual(LinkParser.normalizeWeb("https://mega.nz/file/x"), "https://mega.nz/file/x")
+        // YouTube dentro de un mix: queda solo el video.
+        XCTAssertEqual(LinkParser.normalizeWeb("https://m.youtube.com/watch?v=aqz-KE-bpKQ&list=RDaqz-KE-bpKQ&start_radio=1&ra=m"),
+                       "https://m.youtube.com/watch?v=aqz-KE-bpKQ")
+        XCTAssertEqual(LinkParser.normalizeWeb("https://www.youtube.com/watch?v=aqz-KE-bpKQ&list=PLx&index=3&t=42s"),
+                       "https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=42s")
+        XCTAssertEqual(LinkParser.normalizeWeb("https://www.youtube.com/watch?v=aqz-KE-bpKQ"),
+                       "https://www.youtube.com/watch?v=aqz-KE-bpKQ")
+        XCTAssertEqual(LinkParser.normalizeWeb("https://www.youtube.com/playlist?list=PLx"),
+                       "https://www.youtube.com/playlist?list=PLx")
     }
 
     func testReadyTracker() throws {

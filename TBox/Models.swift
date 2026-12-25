@@ -753,10 +753,20 @@ enum LinkParser {
         return (links, ignored)
     }
 
-    /// Corrige enlaces conocidos que TorBox rechaza. Hoy: Scribd (enlaces internos con doc=ID).
+    /// Corrige enlaces conocidos que TorBox rechaza: Scribd (enlaces internos con doc=ID) y
+    /// videos de YouTube abiertos dentro de un mix o lista (TorBox los toma por lista y los rechaza).
     static func normalizeWeb(_ link: String) -> String {
-        guard let comps = URLComponents(string: link), let host = comps.host?.lowercased(),
-              host == "scribd.com" || host.hasSuffix(".scribd.com") else { return link }
+        guard let comps = URLComponents(string: link), let host = comps.host?.lowercased() else { return link }
+        if host == "youtube.com" || host.hasSuffix(".youtube.com") {
+            // Solo cuando hay un video: una lista sola (/playlist?list=…) se deja como viene.
+            guard comps.path == "/watch", let items = comps.queryItems,
+                  items.contains(where: { $0.name == "v" && !($0.value ?? "").isEmpty }),
+                  items.contains(where: { $0.name == "list" }) else { return link }
+            var clean = comps
+            clean.queryItems = items.filter { ["v", "t"].contains($0.name) }
+            return clean.string ?? link
+        }
+        guard host == "scribd.com" || host.hasSuffix(".scribd.com") else { return link }
         if let doc = comps.queryItems?.first(where: { $0.name == "doc" })?.value, Int(doc) != nil {
             return "https://www.scribd.com/document/\(doc)"
         }
