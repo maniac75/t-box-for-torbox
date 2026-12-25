@@ -139,9 +139,11 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 | Torrents, biblioteca, descargas al iPhone, reproducir y ver | ✅ | ✅ | ✅ |
 | Descargas web (YouTube, Instagram, Mega…) | — | ✅ | ✅ |
 | Asistente de TorBox (el límite diario crece con el plan) | ⚠️ | ✅ | ✅ |
-| Usenet, streaming de TorBox, RSS *(próximamente en T-Box)* | — | — | ✅ |
+| Usenet, streaming de TorBox, RSS *(nuevo en 2.0, ver la nota de abajo)* | — | — | ✅ |
 
 ⚠️ Según la documentación de TorBox, el plan gratis no puede usar el asistente o tiene unos pocos mensajes al día.
+
+**Las funciones Pro necesitan quien las pruebe.** Usenet (Cuenta › Usenet), las fuentes RSS con probador de filtros (Cuenta › RSS) y el streaming de TorBox con elección de audio, subtítulos y calidad (menú del archivo › Streaming de TorBox) se hicieron con la documentación de TorBox: el autor no tiene plan Pro. Si tienes Pro, pruébalas y cuenta cómo te fue en [Discord](https://discord.gg/PQDuAUjMCt) o en un issue.
 
 ¿No tienes cuenta? **[Créala con el código de referido del autor](https://torbox.app/subscription?referral=7b4a584a-00a5-430e-aa31-809aa4934cb0)**. Según TorBox, al comprar un plan pagado ambos reciben 7 días extra por cada mes comprado.
 
@@ -235,9 +237,8 @@ Sí. El código de referido y los enlaces están en [`TBox/Config.swift`](TBox/C
 
 ## Hoja de ruta
 
-- [ ] Usenet
-- [ ] Ver: catálogo con fuentes de AIOStreams/Torrentio, reproductor MKV (también para ver mientras baja) y streaming de TorBox (Pro)
-- [ ] Estadísticas de la cuenta y RSS (Pro)
+- [ ] Usenet dentro de la biblioteca, junto a torrents y descargas web
+- [ ] Ver: catálogo con fuentes de AIOStreams/Torrentio y reproductor MKV (también para ver mientras baja)
 
 ## Licencia
 

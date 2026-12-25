@@ -121,6 +121,11 @@ final class TorBoxAPI: @unchecked Sendable {
                                    contentType: body == nil ? nil : "application/json"))
     }
 
+    /// Para las extensiones de esta clase en otros archivos: un formulario con archivos (multipart).
+    func sendForm(_ path: String, form: MultipartForm) async throws -> Data {
+        try await send(makeRequest(path, method: "POST", body: form.finalize(), contentType: form.contentType))
+    }
+
     /// Para las extensiones de esta clase en otros archivos: saca `data` del sobre de TorBox.
     func decodeEnvelope<T: Decodable>(_ type: T.Type, from data: Data) throws -> T? {
         try unwrap(type, from: data)

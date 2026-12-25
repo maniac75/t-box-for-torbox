@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Se activa con argumentos de arranque:
 ///   -demo 1                      activa el modo
-///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings
+///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings, usenet, rss, rss-edit
 /// Los filtros de la biblioteca también se pueden fijar así: -library.filter Favoritos, -library.type Video.
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
@@ -16,7 +16,7 @@ enum Demo {
     static var tab: Int {
         switch screen {
         case "downloads": return 1
-        case "account", "tag-list", "usage", "torbox-settings": return 2
+        case "account", "tag-list", "usage", "torbox-settings", "usenet", "rss", "rss-edit": return 2
         case "assistant": return 3
         default: return 0
         }
@@ -83,6 +83,16 @@ enum Demo {
         s.airlockUsed = 29_300_000_000
         s.airlockLimit = 536_870_912_000
         return s
+    }
+
+    static var rssFeeds: [RSSFeed] {
+        var a = RSSFeed(id: 1, name: "Linux ISOs", url: "https://example.org/rss")
+        a.doRegex = "amd64|arm64"
+        a.status = "active"
+        a.statusMessage = "Checked 12 minutes ago"
+        var b = RSSFeed(id: 2, name: "Public domain films", url: "https://example.org/films.xml")
+        b.status = "paused"
+        return [a, b]
     }
 
     // MARK: Pagos y envíos

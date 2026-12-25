@@ -221,3 +221,74 @@ final class AccountExtrasTests: XCTestCase {
         XCTAssertEqual(TorrentFileCheck.fileName(for: "  "), "torrent.torrent")
     }
 }
+
+final class ProFeaturesTests: XCTestCase {
+    private func json(_ s: String) throws -> JSONValue { try JSONDecoder().decode(JSONValue.self, from: Data(s.utf8)) }
+
+    func testStreamInfoReadsTracksQualityAndIntro() throws {
+        let info = StreamInfo(try json("""
+        {"hls_url":"https://example.com/a/master.m3u8","intro_information":{"start_time":60,"end_time":95},
+         "metadata":{"video":{"height":1080},
+           "audios":[{"codec":"truehd","channel_layout":"7.1","language_full":"English","title":"English"},
+                     {"codec":"aac","language":"spa","default":true}],
+           "subtitles":[{"language_full":"Spanish","title":"Forced","codec":"subrip"}]}}
+        """))
+        XCTAssertEqual(info.hlsURL?.absoluteString, "https://example.com/a/master.m3u8")
+        XCTAssertEqual(info.audios.map(\.label), ["English · TRUEHD 7.1", "spa · AAC"])
+        XCTAssertEqual(info.defaultAudio, 1)
+        XCTAssertEqual(info.subtitles.first?.label, "Spanish · Forced · SUBRIP")
+        XCTAssertEqual(info.lowerQualities.map(\.height), [720, 480, 360, 240, 144])
+        XCTAssertEqual(info.lowerQualities.first?.index, 4)
+        XCTAssertEqual(info.introEnd, 95)
+    }
+
+    func testStreamInfoWithoutData() throws {
+        let info = StreamInfo(try json(#"{"intro_information":{"start_time":0,"end_time":0},"metadata":{}}"#))
+        XCTAssertNil(info.hlsURL)
+        XCTAssertNil(info.introEnd)
+        XCTAssertEqual(info.defaultAudio, 0)
+        XCTAssertEqual(info.lowerQualities.count, 8)
+    }
+
+    func testCastAudioByCodec() {
+        XCTAssertTrue(StreamInfo.castPlaysAudio("aac"))
+        XCTAssertTrue(StreamInfo.castPlaysAudio(nil))
+        XCTAssertFalse(StreamInfo.castPlaysAudio("truehd"))
+        XCTAssertFalse(StreamInfo.castPlaysAudio("dts"))
+    }
+
+    func testRSSFeedReadsAndBuildsPayload() throws {
+        let feed = try XCTUnwrap(RSSFeed(try json("""
+        {"id":4,"name":"Feed","url":"https://example.org/rss","do_regex":"1080p","dont_regex":null,"scan_interval":5,
+         "dont_older_than":null,"type":"usenet","torrent_seeding":7,"status":"paused"}
+        """)))
+        XCTAssertEqual(feed.scanInterval, 10)
+        XCTAssertEqual(feed.torrentSeeding, 1)
+        XCTAssertTrue(feed.isPaused)
+        let edit = feed.payload(creating: false)
+        XCTAssertEqual(edit["rss_feed_id"] as? Int, 4)
+        XCTAssertNil(edit["url"])
+        XCTAssertNil(edit["dont_older_than"])
+        XCTAssertEqual(edit["rss_type"] as? String, "usenet")
+        let new = feed.payload(creating: true)
+        XCTAssertEqual(new["url"] as? String, "https://example.org/rss")
+        XCTAssertNil(new["rss_feed_id"])
+        XCTAssertNil(RSSFeed(try json(#"{"name":"x"}"#)))
+    }
+
+    func testRSSFilterVerdicts() {
+        XCTAssertEqual(RSSFilter.verdict(name: "Show.S01E01.1080p", wanted: "1080p|2160p", unwanted: "CAM|TS"), .accepted)
+        XCTAssertEqual(RSSFilter.verdict(name: "Show.S01E01.720p", wanted: "1080p|2160p", unwanted: ""), .notWanted)
+        XCTAssertEqual(RSSFilter.verdict(name: "Show.1080p.cam", wanted: "1080p", unwanted: "CAM"), .excluded)
+        XCTAssertEqual(RSSFilter.verdict(name: "Anything", wanted: "", unwanted: ""), .accepted)
+        XCTAssertEqual(RSSFilter.verdict(name: "Anything", wanted: "(", unwanted: ""), .badPattern)
+        XCTAssertFalse(RSSFilter.isValid("["))
+        XCTAssertTrue(RSSFilter.isValid(""))
+    }
+
+    func testRSSItem() throws {
+        let item = try XCTUnwrap(RSSItem(try json(#"{"id":1,"name":"A","downloaded":true,"ignored":false,"status":"ok"}"#)))
+        XCTAssertTrue(item.downloaded)
+        XCTAssertFalse(item.ignored)
+    }
+}

@@ -13,9 +13,19 @@ struct SettingsView: View {
     @State private var travel: TravelHint = .none
     @State private var openServer = false
     @State private var openTags = false
+    /// Usenet y RSS son del plan Pro de TorBox: solo se muestran a quien lo tiene.
+    private var showsPro: Bool {
+        #if DEBUG
+        if Demo.isOn { return true }
+        #endif
+        return state.user?.isPro == true
+    }
     #if DEBUG
     @State private var demoUsage = false
     @State private var demoTorBoxSettings = false
+    @State private var demoUsenet = false
+    @State private var demoRSS = false
+    @State private var demoRSSEdit = false
     #endif
     @StateObject private var status = ServiceStatusModel()
     @State private var serverCode: String? = ServerPrefs.accountCDN
@@ -79,6 +89,14 @@ struct SettingsView: View {
                     }
                     NavigationLink { TorBoxSettingsView() } label: {
                         Label("Ajustes de TorBox", systemImage: "slider.horizontal.3")
+                    }
+                    if showsPro {
+                        NavigationLink { UsenetView() } label: {
+                            Label("Usenet", systemImage: "newspaper")
+                        }
+                        NavigationLink { RSSView() } label: {
+                            Label("RSS", systemImage: "dot.radiowaves.up.forward")
+                        }
                     }
                     Button {
                         if let url = URL(string: "https://torbox.app/dashboard") { openURL(url) }
@@ -162,6 +180,9 @@ struct SettingsView: View {
             #if DEBUG
             .navigationDestination(isPresented: $demoUsage) { UsageView() }
             .navigationDestination(isPresented: $demoTorBoxSettings) { TorBoxSettingsView() }
+            .navigationDestination(isPresented: $demoUsenet) { UsenetView() }
+            .navigationDestination(isPresented: $demoRSS) { RSSView() }
+            .sheet(isPresented: $demoRSSEdit) { RSSEditView(feed: Demo.rssFeeds[0], creating: true) {} }
             #endif
             #if DEBUG
             .task { if Demo.isOn, Demo.screen == "tag-list" { openTags = true } }
@@ -169,6 +190,9 @@ struct SettingsView: View {
             .task {
                 if Demo.isOn, Demo.screen == "usage" { demoUsage = true }
                 if Demo.isOn, Demo.screen == "torbox-settings" { demoTorBoxSettings = true }
+                if Demo.isOn, Demo.screen == "usenet" { demoUsenet = true }
+                if Demo.isOn, Demo.screen == "rss" { demoRSS = true }
+                if Demo.isOn, Demo.screen == "rss-edit" { demoRSSEdit = true }
             }
             #endif
             #endif

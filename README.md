@@ -144,9 +144,11 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 | Torrents, library, downloads to iPhone, play and preview | ✅ | ✅ | ✅ |
 | Web downloads (YouTube, Instagram, Mega…) | — | ✅ | ✅ |
 | TorBox assistant (daily limit grows with the plan) | ⚠️ | ✅ | ✅ |
-| Usenet, TorBox streaming, RSS *(coming to T-Box)* | — | — | ✅ |
+| Usenet, TorBox streaming, RSS *(new in 2.0, see the note below)* | — | — | ✅ |
 
 ⚠️ TorBox's documentation says the free plan either can't use the assistant or gets a few messages a day.
+
+**Pro features need testers.** Usenet (Account › Usenet), RSS feeds with a filter tester (Account › RSS) and TorBox streaming with audio, subtitle and quality choice (file menu › TorBox streaming) were built from TorBox's documentation: the author has no Pro plan. If you have Pro, please try them and say how it went on [Discord](https://discord.gg/PQDuAUjMCt) or in an issue.
 
 No account yet? **[Create one with the author's referral code](https://torbox.app/subscription?referral=7b4a584a-00a5-430e-aa31-809aa4934cb0)**. According to TorBox, when you buy a paid plan you both get 7 extra days for each month purchased.
 
@@ -240,9 +242,8 @@ Yes. The referral code and links are in [`TBox/Config.swift`](TBox/Config.swift)
 
 ## Roadmap
 
-- [ ] Usenet
-- [ ] Watch: catalog with AIOStreams/Torrentio sources, MKV player (including watching while it downloads) and TorBox streaming (Pro)
-- [ ] Account stats and RSS (Pro)
+- [ ] Usenet inside the library, next to torrents and web downloads
+- [ ] Watch: catalog with AIOStreams/Torrentio sources and an MKV player (including watching while it downloads)
 
 ## Build
 

@@ -31,6 +31,7 @@ struct TorrentDetailView: View {
     @State private var pendingTransfer: PendingTransfer?
     @State private var showTransfers = false
     @State private var castRequest: CastRequest?
+    @State private var streamRequest: StreamRequest?
     /// Envío a Pixeldrain que espera a que el usuario pegue su API key.
     @State private var needsPixeldrainKey: PendingTransfer?
     @State private var pixeldrainKeyText = ""
@@ -345,8 +346,14 @@ struct TorrentDetailView: View {
             Text("Pixeldrain solo recibe archivos en una cuenta. Crea una API key en pixeldrain.com/user/api_keys y pégala aquí. Se guarda en el llavero del iPhone y se manda a TorBox solo al enviar un archivo.")
         }
         .sheet(item: $castRequest) { request in CastView(request: request) }
+        .sheet(item: $streamRequest) { request in
+            // El video convertido es HLS: el reproductor y el Chromecast lo reciben como lista .m3u8.
+            StreamView(request: request,
+                       onPlay: { url in playing = IdentifiedURL(url: url, key: "stream-\(request.id)") },
+                       onCast: { url in castRequest = CastRequest(url: url, title: request.file.displayName, fileName: "stream.m3u8") })
+        }
         .sheet(item: $selectedFile) { f in
-            FileActionsSheet(file: f, canTransfer: t.downloadPresent) { action in perform(action, t, f) }
+            FileActionsSheet(file: f, canTransfer: t.downloadPresent, canStream: state.user?.isPro == true) { action in perform(action, t, f) }
         }
         .sheet(isPresented: $editingTags) {
             TagEditor(item: t)
@@ -430,6 +437,8 @@ struct TorrentDetailView: View {
             }
         case .cast:
             run(t, f) { url in castRequest = CastRequest(url: url, title: f.displayName, fileName: f.name) }
+        case .stream:
+            streamRequest = StreamRequest(kind: t.kind, itemID: t.id, file: f)
         case .infuse:
             run(t, f) { url in openExternal("infuse://x-callback-url/play?url=", url) }
         case .vlc:
@@ -607,11 +616,12 @@ struct TorrentDetailView: View {
 
 /// Lo que se puede hacer con un archivo que está en TorBox.
 enum FileAction: String, Hashable {
-    case play, cast, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain
+    case play, stream, cast, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain
 
     var title: String {
         switch self {
         case .play: return L("Reproducir aquí")
+        case .stream: return L("Streaming de TorBox (Pro)")
         case .cast: return L("Enviar a Chromecast")
         case .infuse: return L("Abrir en Infuse")
         case .vlc: return L("Abrir en VLC")
@@ -630,6 +640,7 @@ enum FileAction: String, Hashable {
     var icon: String {
         switch self {
         case .play: return "play.fill"
+        case .stream: return "wand.and.stars"
         case .cast: return "tv"
         case .infuse, .vlc, .vidhub: return "arrow.up.forward.app"
         case .preview: return "eye"
@@ -642,7 +653,7 @@ enum FileAction: String, Hashable {
     }
 
     /// Reproductores que sirven para este archivo, con el preferido primero.
-    static func players(for file: TorrentFile, preferred: String) -> [FileAction] {
+    static func players(for file: TorrentFile, preferred: String, pro: Bool = false) -> [FileAction] {
         var list: [FileAction] = []
         if file.isNativelyPlayable { list.append(.play) }
         if file.isVideo || file.isNativelyPlayable { list += [.infuse, .vlc, .vidhub] }
@@ -652,6 +663,8 @@ enum FileAction: String, Hashable {
             list.insert(first, at: 0)
         }
         if file.isVideo || file.isAudio || file.isNativelyPlayable { list.append(.cast) }
+        // TorBox convierte el video: sirve para lo que el reproductor del iPhone o el Chromecast no abren.
+        if pro, file.isVideo { list.append(.stream) }
         return list
     }
 }
@@ -661,12 +674,14 @@ struct FileActionsSheet: View {
     let file: TorrentFile
     /// Falso cuando TorBox ya no guarda la descarga (venció): no tiene qué subir.
     var canTransfer = true
+    /// La cuenta tiene plan Pro: se ofrece el streaming convertido de TorBox.
+    var canStream = false
     let onPick: (FileAction) -> Void
     @Environment(\.dismiss) private var dismiss
     @AppStorage("player.preferred") private var preferred = "builtin"
 
     var body: some View {
-        let players = FileAction.players(for: file, preferred: preferred)
+        let players = FileAction.players(for: file, preferred: preferred, pro: canStream)
         NavigationStack {
             List {
                 Section {
