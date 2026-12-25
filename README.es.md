@@ -127,7 +127,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Respaldo de ajustes**: guarda tus ajustes, favoritos y dónde quedaste en cada video en un archivo, y recupéralos al reinstalar (Cuenta › Respaldo de ajustes). El archivo nunca lleva tus API keys.
 
 ### Actualizaciones
-- **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización**. También avisa si hay una compilación más nueva de la misma versión.
+- **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización** en Cuenta › Acerca de T-Box. También avisa si hay una compilación más nueva de la misma versión.
 - **Actualizar en Feather** con un toque.
 
 ## Qué funciona en cada plan de TorBox

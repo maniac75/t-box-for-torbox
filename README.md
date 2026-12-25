@@ -132,7 +132,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Settings backup**: save your settings, favorites and video positions to a file and restore them after reinstalling (Account › Settings backup). The file never has your API keys.
 
 ### Updates
-- **Update notice** in Account, checked every hour, with a **Check for updates** button. It also catches a newer build of the same version.
+- **Update notice** in Account, checked every hour, with a **Check for updates** button in Account › About T-Box. It also catches a newer build of the same version.
 - **Update in Feather** with one tap.
 
 ## What works on each TorBox plan
