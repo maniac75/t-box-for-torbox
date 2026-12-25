@@ -1,5 +1,4 @@
 import XCTest
-@testable import TBox
 
 final class AccountListTests: XCTestCase {
     func testAddsAndUpdates() {
