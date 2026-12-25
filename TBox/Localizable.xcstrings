@@ -24855,138 +24855,1328 @@
         }
       }
     },
-    "Respaldo, avisos con botones y más": {
+    "No se pudo cambiar de cuenta.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup, alerts with buttons and more"
+            "value": "Couldn't switch accounts."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup, avisos com botões e mais"
+            "value": "Não foi possível trocar de conta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sauvegarde, alertes avec boutons et plus"
+            "value": "Impossible de changer de compte."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup, Mitteilungen mit Tasten und mehr"
+            "value": "Der Account konnte nicht gewechselt werden."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup, avvisi con pulsanti e altro"
+            "value": "Impossibile cambiare account."
           }
         }
       }
     },
-    "Respalda tus ajustes y favoritos en un archivo y recupéralos cuando reinstales T-Box (Cuenta › Respaldo de ajustes).": {
+    "Toca una cuenta para usarla. Desliza a la izquierda para quitarla del iPhone. Los ajustes, los favoritos y lo que ya bajaste al iPhone son los mismos para todas.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back up your settings and favorites to a file and get them back when you reinstall T-Box (Account › Settings backup)."
+            "value": "Tap an account to use it. Swipe left to remove it from the iPhone. Settings, favorites and what you already downloaded to the iPhone are the same for all of them."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faça backup dos seus ajustes e favoritos em um arquivo e recupere-os quando reinstalar o T-Box (Conta › Backup dos ajustes)."
+            "value": "Toque em uma conta para usá-la. Deslize para a esquerda para removê-la do iPhone. Os ajustes, os favoritos e o que você já baixou no iPhone são os mesmos para todas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sauvegardez vos réglages et favoris dans un fichier et retrouvez-les quand vous réinstallez T-Box (Compte › Sauvegarde des réglages)."
+            "value": "Touchez un compte pour l'utiliser. Balayez vers la gauche pour le retirer de l'iPhone. Les réglages, les favoris et ce que vous avez déjà téléchargé sur l'iPhone sont les mêmes pour tous."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sichere deine Einstellungen und Favoriten in einer Datei und hol sie zurück, wenn du T-Box neu installierst (Account › Einstellungen sichern)."
+            "value": "Tippe auf einen Account, um ihn zu verwenden. Wische nach links, um ihn vom iPhone zu entfernen. Einstellungen, Favoriten und bereits aufs iPhone Geladenes sind für alle gleich."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salva impostazioni e preferiti in un file e recuperali quando reinstalli T-Box (Account › Backup delle impostazioni)."
+            "value": "Tocca un account per usarlo. Scorri verso sinistra per rimuoverlo dall'iPhone. Impostazioni, preferiti e ciò che hai già scaricato sull'iPhone sono gli stessi per tutti."
           }
         }
       }
     },
-    "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. Y T-Box te avisa tres días antes de que venza tu plan.": {
+    "Agregar otra cuenta": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The “Ready on TorBox” alert has buttons to download to the iPhone or open the download. And T-Box alerts you three days before your plan expires."
+            "value": "Add another account"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O aviso “Pronto no TorBox” traz botões para baixar no iPhone ou abrir o download. E o T-Box avisa três dias antes de o seu plano vencer."
+            "value": "Adicionar outra conta"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'alerte « Prêt sur TorBox » a des boutons pour télécharger sur l'iPhone ou ouvrir le téléchargement. Et T-Box vous alerte trois jours avant l'expiration de votre forfait."
+            "value": "Ajouter un autre compte"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Mitteilung „Fertig bei TorBox“ hat Tasten, um aufs iPhone zu laden oder den Download zu öffnen. Und T-Box meldet sich drei Tage, bevor dein Tarif abläuft."
+            "value": "Weiteren Account hinzufügen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'avviso «Pronto su TorBox» ha pulsanti per scaricare su iPhone o aprire il download. E T-Box ti avvisa tre giorni prima che scada il tuo piano."
+            "value": "Aggiungi un altro account"
           }
         }
       }
     },
-    "Envía archivos a Pixeldrain con la API key de tu cuenta, e inicia de una vez todo lo que está en la cola de TorBox.": {
+    "Los widgets, Compartir, la extensión de Safari y los avisos trabajan con la cuenta que está en uso.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send files to Pixeldrain with the API key of your account, and start everything in the TorBox queue at once."
+            "value": "Widgets, the Share sheet, the Safari extension and alerts work with the account in use."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Envie arquivos para o Pixeldrain com a API key da sua conta e inicie de uma vez tudo o que está na fila do TorBox."
+            "value": "Os widgets, Compartilhar, a extensão do Safari e os avisos funcionam com a conta em uso."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Envoyez des fichiers vers Pixeldrain avec la clé API de votre compte, et démarrez d'un coup tout ce qui est dans la file d'attente de TorBox."
+            "value": "Les widgets, le partage, l'extension Safari et les alertes fonctionnent avec le compte en cours d'utilisation."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sende Dateien an Pixeldrain mit dem API-Schlüssel deines Accounts und starte alles in der TorBox-Warteschlange auf einmal."
+            "value": "Widgets, Teilen, die Safari-Erweiterung und Mitteilungen arbeiten mit dem verwendeten Account."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invia file a Pixeldrain con la chiave API del tuo account e avvia in una volta tutto ciò che è nella coda di TorBox."
+            "value": "I widget, Condividi, l'estensione di Safari e gli avvisi funzionano con l'account in uso."
+          }
+        }
+      }
+    },
+    "Cuentas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comptes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "¿Quitar esta cuenta? Se borra su API key del iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this account? Its API key is deleted from the iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover esta conta? A API key dela é apagada do iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer ce compte ? Sa clé API est supprimée de l'iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Account entfernen? Sein API-Schlüssel wird vom iPhone gelöscht."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovere questo account? La sua chiave API viene eliminata dall'iPhone."
+          }
+        }
+      }
+    },
+    "Cuenta sin correo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account without email"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conta sem e-mail"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte sans e-mail"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account ohne E-Mail"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account senza email"
+          }
+        }
+      }
+    },
+    "Enviar a Chromecast": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to Chromecast"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar para o Chromecast"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer vers Chromecast"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An Chromecast senden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia a Chromecast"
+          }
+        }
+      }
+    },
+    "Chromecast": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast"
+          }
+        }
+      }
+    },
+    "192.168.1.20": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.1.20"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.1.20"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.1.20"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.1.20"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "192.168.1.20"
+          }
+        }
+      }
+    },
+    "Dirección IP del equipo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device IP address"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endereço IP do aparelho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse IP de l'appareil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP-Adresse des Geräts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo IP del dispositivo"
+          }
+        }
+      }
+    },
+    "Conectar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connetti"
+          }
+        }
+      }
+    },
+    "Está en la app Google Home, en los ajustes del equipo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's in the Google Home app, in the device's settings."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está no app Google Home, nos ajustes do aparelho."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle se trouve dans l'app Google Home, dans les réglages de l'appareil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie steht in der Google Home App in den Einstellungen des Geräts."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È nell'app Google Home, nelle impostazioni del dispositivo."
+          }
+        }
+      }
+    },
+    "Buscando equipos…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for devices…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurando aparelhos…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche d'appareils…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geräte werden gesucht…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca dei dispositivi…"
+          }
+        }
+      }
+    },
+    "Equipos en tu red": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devices on your network"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aparelhos na sua rede"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareils sur votre réseau"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geräte in deinem Netzwerk"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dispositivi sulla tua rete"
+          }
+        }
+      }
+    },
+    "T-Box no tiene permiso para buscar equipos. Actívalo en Ajustes › T-Box › Red local.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box isn't allowed to look for devices. Turn it on in Settings › T-Box › Local Network."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O T-Box não tem permissão para procurar aparelhos. Ative em Ajustes › T-Box › Rede Local."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box n'a pas l'autorisation de rechercher des appareils. Activez-la dans Réglages › T-Box › Réseau local."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box darf nicht nach Geräten suchen. Aktiviere es unter Einstellungen › T-Box › Lokales Netzwerk."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box non ha il permesso di cercare dispositivi. Attivalo in Impostazioni › T-Box › Rete locale."
+          }
+        }
+      }
+    },
+    "El iPhone y el equipo tienen que estar en la misma red wifi. La primera vez, el iPhone pregunta si T-Box puede buscar equipos en tu red.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone and the device must be on the same Wi-Fi network. The first time, the iPhone asks whether T-Box may look for devices on your network."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone e o aparelho precisam estar na mesma rede Wi-Fi. Na primeira vez, o iPhone pergunta se o T-Box pode procurar aparelhos na sua rede."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone et l'appareil doivent être sur le même réseau Wi-Fi. La première fois, l'iPhone demande si T-Box peut rechercher des appareils sur votre réseau."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone und Gerät müssen im selben WLAN sein. Beim ersten Mal fragt das iPhone, ob T-Box in deinem Netzwerk nach Geräten suchen darf."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone e il dispositivo devono essere sulla stessa rete Wi-Fi. La prima volta, l'iPhone chiede se T-Box può cercare dispositivi sulla tua rete."
+          }
+        }
+      }
+    },
+    "Escribir la dirección IP…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the IP address…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digitar o endereço IP…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisir l'adresse IP…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP-Adresse eingeben…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci l'indirizzo IP…"
+          }
+        }
+      }
+    },
+    "El equipo baja el video directo desde TorBox. Reproduce bien MP4 y WebM; con MKV depende de cada equipo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The device gets the video straight from TorBox. MP4 and WebM play well; MKV depends on each device."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aparelho baixa o vídeo direto do TorBox. MP4 e WebM tocam bem; com MKV depende de cada aparelho."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appareil récupère la vidéo directement depuis TorBox. MP4 et WebM passent bien ; pour MKV, cela dépend de l'appareil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Gerät holt das Video direkt von TorBox. MP4 und WebM laufen gut; bei MKV kommt es auf das Gerät an."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il dispositivo prende il video direttamente da TorBox. MP4 e WebM vanno bene; con MKV dipende dal dispositivo."
+          }
+        }
+      }
+    },
+    "Conectando con %@…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to %@…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando a %@…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion à %@…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung mit %@…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione a %@…"
+          }
+        }
+      }
+    },
+    "Abriendo el video en %@…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening the video on %@…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrindo o vídeo em %@…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouverture de la vidéo sur %@…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video wird auf %@ geöffnet…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apertura del video su %@…"
+          }
+        }
+      }
+    },
+    "Elegir otro equipo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose another device"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher outro aparelho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un autre appareil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderes Gerät wählen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un altro dispositivo"
+          }
+        }
+      }
+    },
+    "No hay nada reproduciéndose": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is playing"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada está sendo reproduzido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune lecture en cours"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es läuft nichts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna riproduzione in corso"
+          }
+        }
+      }
+    },
+    "Abre un video de tu biblioteca y elige «Enviar a Chromecast».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a video in your library and choose “Send to Chromecast”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra um vídeo da sua biblioteca e escolha “Enviar para o Chromecast”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez une vidéo de votre bibliothèque et choisissez « Envoyer vers Chromecast »."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne ein Video in deiner Mediathek und wähle „An Chromecast senden“."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri un video della tua libreria e scegli «Invia a Chromecast»."
+          }
+        }
+      }
+    },
+    "Terminó en %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished on %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminou em %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé sur %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beendet auf %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminato su %@"
+          }
+        }
+      }
+    },
+    "Reproduciendo en %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playing on %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduzindo em %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture sur %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe auf %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In riproduzione su %@"
+          }
+        }
+      }
+    },
+    "Posición": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posição"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizione"
+          }
+        }
+      }
+    },
+    "Retroceder 30 segundos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back 30 seconds"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar 30 segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reculer de 30 secondes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Sekunden zurück"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro di 30 secondi"
+          }
+        }
+      }
+    },
+    "Adelantar 30 segundos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forward 30 seconds"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avançar 30 segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avancer de 30 secondes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Sekunden vor"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanti di 30 secondi"
+          }
+        }
+      }
+    },
+    "Volumen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lautstärke"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume"
+          }
+        }
+      }
+    },
+    "No se pudo conectar con el equipo. Revisa que esté encendido y en la misma red wifi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't connect to the device. Check that it's on and on the same Wi-Fi network."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível conectar ao aparelho. Verifique se ele está ligado e na mesma rede Wi-Fi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion à l'appareil impossible. Vérifiez qu'il est allumé et sur le même réseau Wi-Fi."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung zum Gerät nicht möglich. Prüfe, ob es eingeschaltet und im selben WLAN ist."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile connettersi al dispositivo. Controlla che sia acceso e sulla stessa rete Wi-Fi."
+          }
+        }
+      }
+    },
+    "El equipo no pudo abrir su reproductor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The device couldn't open its player."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aparelho não conseguiu abrir o reprodutor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appareil n'a pas pu ouvrir son lecteur."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Gerät konnte seinen Player nicht öffnen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il dispositivo non è riuscito ad aprire il suo player."
+          }
+        }
+      }
+    },
+    "Este equipo no pudo reproducir el archivo. Puede que no acepte su formato.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device couldn't play the file. It may not support its format."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este aparelho não conseguiu reproduzir o arquivo. Talvez não aceite o formato."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet appareil n'a pas pu lire le fichier. Il n'accepte peut-être pas son format."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät konnte die Datei nicht abspielen. Vielleicht unterstützt es das Format nicht."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo dispositivo non è riuscito a riprodurre il file. Forse non ne supporta il formato."
+          }
+        }
+      }
+    },
+    "Chromecast, varias cuentas y más": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, several accounts and more"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, várias contas e mais"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, plusieurs comptes et plus"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, mehrere Accounts und mehr"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, più account e altro"
+          }
+        }
+      }
+    },
+    "Envía tus videos a un Chromecast o a un televisor con Google Cast y contrólalos desde el iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send your videos to a Chromecast or a TV with Google Cast and control them from the iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie seus vídeos para um Chromecast ou uma TV com Google Cast e controle pelo iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez vos vidéos vers un Chromecast ou un téléviseur avec Google Cast et contrôlez-les depuis l'iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende deine Videos an einen Chromecast oder einen Fernseher mit Google Cast und steuere sie vom iPhone aus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia i tuoi video a un Chromecast o a una TV con Google Cast e controllali dall'iPhone."
+          }
+        }
+      }
+    },
+    "Usa varias cuentas de TorBox y cambia de una a otra en Cuenta › Cuentas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use several TorBox accounts and switch between them in Account › Accounts."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use várias contas do TorBox e troque entre elas em Conta › Contas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez plusieurs comptes TorBox et passez de l'un à l'autre dans Compte › Comptes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutze mehrere TorBox-Accounts und wechsle zwischen ihnen unter Account › Accounts."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa più account TorBox e passa dall'uno all'altro in Account › Account."
+          }
+        }
+      }
+    },
+    "Respalda tus ajustes y favoritos en un archivo (Cuenta › Respaldo de ajustes).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up your settings and favorites to a file (Account › Settings backup)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça backup dos seus ajustes e favoritos em um arquivo (Conta › Backup dos ajustes)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegardez vos réglages et favoris dans un fichier (Compte › Sauvegarde des réglages)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichere deine Einstellungen und Favoriten in einer Datei (Account › Einstellungen sichern)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva impostazioni e preferiti in un file (Account › Backup delle impostazioni)."
+          }
+        }
+      }
+    },
+    "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. T-Box también te avisa tres días antes de que venza tu plan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The “Ready on TorBox” alert has buttons to download to the iPhone or open the download. T-Box also alerts you three days before your plan expires."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aviso “Pronto no TorBox” traz botões para baixar no iPhone ou abrir o download. O T-Box também avisa três dias antes de o seu plano vencer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'alerte « Prêt sur TorBox » a des boutons pour télécharger sur l'iPhone ou ouvrir le téléchargement. T-Box vous alerte aussi trois jours avant l'expiration de votre forfait."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mitteilung „Fertig bei TorBox“ hat Tasten, um aufs iPhone zu laden oder den Download zu öffnen. T-Box meldet sich auch drei Tage, bevor dein Tarif abläuft."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'avviso «Pronto su TorBox» ha pulsanti per scaricare su iPhone o aprire il download. T-Box ti avvisa anche tre giorni prima che scada il tuo piano."
+          }
+        }
+      }
+    },
+    "Envía archivos a Pixeldrain e inicia de una vez todo lo que está en la cola de TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send files to Pixeldrain, and start everything in the TorBox queue at once."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie arquivos para o Pixeldrain e inicie de uma vez tudo o que está na fila do TorBox."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez des fichiers vers Pixeldrain et démarrez d'un coup tout ce qui est dans la file d'attente de TorBox."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende Dateien an Pixeldrain und starte alles in der TorBox-Warteschlange auf einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia file a Pixeldrain e avvia in una volta tutto ciò che è nella coda di TorBox."
           }
         }
       }

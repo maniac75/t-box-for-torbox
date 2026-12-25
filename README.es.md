@@ -69,6 +69,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Archivos
 - **Reproducir** MP4/MOV con Picture in Picture y AirPlay. **Abrir en Infuse, VLC o VidHub** para MKV y otros formatos.
+- **Chromecast**: envía un video o una canción a un Chromecast o a un televisor con Google Cast y contrólalo desde el iPhone (reproducir, pausar, adelantar, volumen). MP4 y WebM se reproducen bien; con MKV depende del equipo. Sin cuenta ni paquete de Google.
 - **Ver** PDF, imágenes, documentos y audio chicos sin guardarlos.
 - **Descargar al iPhone** en segundo plano, aunque cierres la app, a **Archivos › En mi iPhone › T-Box**.
 - **Descargas más rápidas**: los archivos grandes bajan en varias partes a la vez (se puede desactivar). **Pausar y reanudar**, y opción **solo con wifi**. ¿Prefieres usar datos móviles con cuidado? T-Box puede **preguntar antes de bajar algo que pese más de lo que elijas**.
@@ -122,6 +123,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 ### Cuenta y privacidad
 - **Uso de la cuenta**: cuánto suma hoy tu biblioteca, los totales que TorBox lleva de tu cuenta, los días que le quedan a tu plan, tu suscripción y tus pagos.
 - **Bloqueo con Face ID**, Touch ID o el código del iPhone. El contenido de T-Box tampoco se ve en el selector de apps.
+- **Varias cuentas de TorBox**: agrégalas en Cuenta › Cuentas y cambia con un toque. Cada API key queda en el llavero del iPhone.
 - **Respaldo de ajustes**: guarda tus ajustes, favoritos y dónde quedaste en cada video en un archivo, y recupéralos al reinstalar (Cuenta › Respaldo de ajustes). El archivo nunca lleva tus API keys.
 
 ### Actualizaciones

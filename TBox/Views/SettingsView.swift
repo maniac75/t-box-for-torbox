@@ -59,6 +59,15 @@ struct SettingsView: View {
                     if let exp = state.user?.premiumExpiresAt {
                         LabeledContent("Vence", value: formatted(exp))
                     }
+                    NavigationLink { AccountsView() } label: {
+                        HStack {
+                            Label("Cuentas", systemImage: "person.2")
+                            Spacer()
+                            if state.accounts.count > 1 {
+                                Text("\(state.accounts.count)").foregroundStyle(.secondary)
+                            }
+                        }
+                    }
                     NavigationLink { UsageView() } label: {
                         Label("Uso de la cuenta", systemImage: "chart.bar")
                     }

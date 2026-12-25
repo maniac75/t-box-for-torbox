@@ -82,6 +82,47 @@
           }
         }
       }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box busca Chromecast y televisores con Google Cast en tu red para enviarles un video."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box looks for Chromecast devices and TVs with Google Cast on your network to send them a video."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O T-Box procura Chromecast e TVs com Google Cast na sua rede para enviar um vídeo a eles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box recherche des Chromecast et des téléviseurs avec Google Cast sur votre réseau pour leur envoyer une vidéo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box sucht in deinem Netzwerk nach Chromecast-Geräten und Fernsehern mit Google Cast, um ihnen ein Video zu senden."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box cerca Chromecast e TV con Google Cast sulla tua rete per inviare loro un video."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -30,6 +30,7 @@ struct TorrentDetailView: View {
     /// Envío a otro servicio que espera confirmación, y la pantalla de envíos abierta después.
     @State private var pendingTransfer: PendingTransfer?
     @State private var showTransfers = false
+    @State private var castRequest: CastRequest?
     /// Envío a Pixeldrain que espera a que el usuario pegue su API key.
     @State private var needsPixeldrainKey: PendingTransfer?
     @State private var pixeldrainKeyText = ""
@@ -61,6 +62,10 @@ struct TorrentDetailView: View {
                     picked = Set(t.files.prefix(3).map(\.id))
                 case "tags": editingTags = true
                 case "report": reporting = true
+                case "cast":
+                    if let url = URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4") {
+                        castRequest = CastRequest(url: url, title: "Big Buck Bunny.mp4", fileName: "Big Buck Bunny.mp4")
+                    }
                 default: break
                 }
             }
@@ -331,6 +336,7 @@ struct TorrentDetailView: View {
         } message: {
             Text("Pixeldrain solo recibe archivos en una cuenta. Crea una API key en pixeldrain.com/user/api_keys y pégala aquí. Se guarda en el llavero del iPhone y se manda a TorBox solo al enviar un archivo.")
         }
+        .sheet(item: $castRequest) { request in CastView(request: request) }
         .sheet(item: $selectedFile) { f in
             FileActionsSheet(file: f, canTransfer: t.downloadPresent) { action in perform(action, t, f) }
         }
@@ -414,6 +420,8 @@ struct TorrentDetailView: View {
             run(t, f) { url in
                 playing = IdentifiedURL(url: url, key: "\(t.kind.rawValue)-\(t.id)-\(f.id)")
             }
+        case .cast:
+            run(t, f) { url in castRequest = CastRequest(url: url, title: f.displayName, fileName: f.name) }
         case .infuse:
             run(t, f) { url in openExternal("infuse://x-callback-url/play?url=", url) }
         case .vlc:
@@ -574,11 +582,12 @@ struct TorrentDetailView: View {
 
 /// Lo que se puede hacer con un archivo que está en TorBox.
 enum FileAction: String, Hashable {
-    case play, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain
+    case play, cast, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain
 
     var title: String {
         switch self {
         case .play: return L("Reproducir aquí")
+        case .cast: return L("Enviar a Chromecast")
         case .infuse: return L("Abrir en Infuse")
         case .vlc: return L("Abrir en VLC")
         case .vidhub: return L("Abrir en VidHub")
@@ -596,6 +605,7 @@ enum FileAction: String, Hashable {
     var icon: String {
         switch self {
         case .play: return "play.fill"
+        case .cast: return "tv"
         case .infuse, .vlc, .vidhub: return "arrow.up.forward.app"
         case .preview: return "eye"
         case .photos: return "photo.on.rectangle"
@@ -616,6 +626,7 @@ enum FileAction: String, Hashable {
             list.remove(at: i)
             list.insert(first, at: 0)
         }
+        if file.isVideo || file.isAudio || file.isNativelyPlayable { list.append(.cast) }
         return list
     }
 }

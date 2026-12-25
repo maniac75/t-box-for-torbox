@@ -4,6 +4,11 @@ struct LoginView: View {
     @EnvironmentObject private var state: AppState
     @Environment(\.openURL) private var openURL
 
+    /// true: la app ya tiene una cuenta y se está sumando otra (Cuenta › Cuentas).
+    var adding = false
+    /// Se llama al entrar con la cuenta nueva o al cancelar.
+    var onDone: (() -> Void)?
+
     @State private var device: DeviceStart?
     @State private var pollTask: Task<Void, Never>?
     @State private var statusText: String?
@@ -13,6 +18,7 @@ struct LoginView: View {
     var body: some View {
         NavigationStack {
             Form {
+                if !adding {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
                         BrandCube().frame(width: 64, height: 64)
@@ -24,6 +30,7 @@ struct LoginView: View {
                             .foregroundStyle(.secondary)
                     }
                     .padding(.vertical, 6)
+                }
                 }
 
                 Section("Iniciar sesión con TorBox") {
@@ -68,7 +75,12 @@ struct LoginView: View {
                         Button("Pegar") { manualKey = UIPasteboard.general.string ?? manualKey }
                         Spacer()
                         Button("Entrar") {
-                            Task { busy = true; _ = await state.login(with: manualKey); busy = false }
+                            Task {
+                                busy = true
+                                let ok = await state.login(with: manualKey)
+                                busy = false
+                                if ok { onDone?() }
+                            }
                         }
                         .disabled(manualKey.isEmpty || busy)
                         .bold()
@@ -81,6 +93,7 @@ struct LoginView: View {
                     Section { Text(err).foregroundStyle(.red) }
                 }
 
+                if !adding {
                 Section {
                     Link(destination: AppConfig.referralURL) {
                         Label("Crear cuenta en TorBox", systemImage: "person.badge.plus")
@@ -90,8 +103,22 @@ struct LoginView: View {
                 } footer: {
                     Text("Este enlace incluye el código de referido del autor de T-Box: al comprar un plan pagado, tú y él reciben días extra (según TorBox, 7 días por cada mes comprado). Crear una cuenta gratis no entrega bono.")
                 }
+                }
             }
             .overlay { if busy { ProgressView().controlSize(.large) } }
+            .navigationTitle(adding ? L("Agregar otra cuenta") : "")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if adding {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancelar") {
+                            pollTask?.cancel()
+                            state.errorMessage = nil
+                            onDone?()
+                        }
+                    }
+                }
+            }
         }
         .onDisappear { pollTask?.cancel() }
     }
@@ -120,7 +147,7 @@ struct LoginView: View {
                     continue
                 case .token(let key):
                     statusText = L("Autorizado. Entrando…")
-                    if await state.login(with: key) { return }
+                    if await state.login(with: key) { onDone?(); return }
                     statusText = L("TorBox entregó una credencial que no funcionó. Usa la API key manual.")
                     return
                 case .expired:

@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1.0"
+    MARKETING_VERSION: "2.0.0"
     CURRENT_PROJECT_VERSION: "1"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -131,6 +131,9 @@ targets:
       - path: TBox/LocalFiles.swift
       - path: TBox/SmallRules.swift
       - path: TBox/Backup.swift
+      - path: TBox/Accounts.swift
+      - path: TBox/CastProtocol.swift
+      - path: TBox/CastManager.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maniac75.tbox.tests

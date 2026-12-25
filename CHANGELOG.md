@@ -2,9 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [1.1.0] - Unreleased
+## [2.0.0] - 2026-12-25
 
 ### Added
+- Chromecast: send a video or song to a Chromecast or a TV with Google Cast and control it from the iPhone (file menu › Send to Chromecast). MP4 and WebM play well; MKV depends on the device.
+- Several TorBox accounts: add them and switch between them in Account › Accounts.
 - Back up your settings, favorites and video positions to a file and restore them later (Account › Settings backup). The file never has your API keys.
 - The "Ready on TorBox" notification has two buttons: Download to iPhone and Open.
 - A notification three days before your TorBox plan expires (Account › Alerts, on by default).

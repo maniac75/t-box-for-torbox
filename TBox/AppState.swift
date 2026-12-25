@@ -4,11 +4,20 @@ import SwiftUI
 @MainActor
 final class AppState: ObservableObject {
     nonisolated static let keyAccount = "torbox_api_key"
+    /// La lista de cuentas guardadas, también en el llavero.
+    nonisolated static let accountsAccount = "torbox_accounts"
 
     @Published private(set) var apiKey: String?
+    /// Todas las cuentas de TorBox guardadas en el iPhone; la que está en uso es la de `apiKey`.
+    @Published private(set) var accounts: [SavedAccount] = []
     @Published var torrents: [Torrent] = []
     @Published var webDownloads: [Torrent] = []
-    @Published var user: UserInfo? { didSet { PlanAlert.update(user: user) } }
+    @Published var user: UserInfo? {
+        didSet {
+            PlanAlert.update(user: user)
+            rememberAccount()
+        }
+    }
     @Published var isLoading = false
     /// Pasa a true cuando termina el primer refresco: hasta entonces se muestra la pantalla de carga animada.
     @Published var didLoadOnce = false
@@ -66,6 +75,7 @@ final class AppState: ObservableObject {
             torrents = Demo.torrents
             webDownloads = Demo.web
             user = Demo.user
+            accounts = [SavedAccount(key: "demo", email: Demo.user?.email, plan: Demo.user?.plan)]
             favorites = Demo.favorites
             didLoadOnce = true
             return
@@ -76,6 +86,13 @@ final class AppState: ObservableObject {
         api = TorBoxAPI(apiKey: stored)
         Diagnostics.shared.setSecret(stored)
         if let stored, !stored.isEmpty { shareKeyWithExtension(stored) }
+        // Quien viene de una versión de una sola cuenta parte con esa cuenta en la lista.
+        var saved = AccountList.decode(Keychain.load(account: Self.accountsAccount))
+        if let stored, !stored.isEmpty, !saved.contains(where: { $0.key == stored }) {
+            saved = AccountList.upsert(saved, key: stored, email: nil, plan: nil)
+            Keychain.save(AccountList.encode(saved), account: Self.accountsAccount)
+        }
+        accounts = saved
         // Las descargas al iPhone piden por aquí un enlace nuevo cuando el anterior venció.
         let client = api
         DownloadManager.linkProvider = { source in
@@ -110,10 +127,13 @@ final class AppState: ObservableObject {
         api.apiKey = trimmed
         Diagnostics.shared.setSecret(trimmed)
         do {
-            user = try await api.me()
+            let fresh = try await api.me()
+            // Al cambiar de cuenta, nada de la anterior debe quedar a la vista de la nueva.
+            if let old = apiKey, !old.isEmpty, old != trimmed { await clearAccountData() }
             Keychain.save(trimmed, account: Self.keyAccount)
             shareKeyWithExtension(trimmed)
             apiKey = trimmed
+            user = fresh
             errorMessage = nil
             await refresh()
             return true
@@ -126,17 +146,79 @@ final class AppState: ObservableObject {
         }
     }
 
+    /// Cierra la sesión de la cuenta en uso y la saca de la lista. Si hay otra cuenta guardada, la app
+    /// sigue con esa; si no, vuelve a la pantalla de inicio.
     func logout() {
+        guard !isDemo else { return }
+        let leaving = apiKey
+        if let leaving { saveAccounts(AccountList.removing(accounts, key: leaving)) }
+        refreshTask?.cancel()
+        refreshTask = nil
+        resetAccountState()
+        if let next = accounts.first {
+            Keychain.save(next.key, account: Self.keyAccount)
+            shareKeyWithExtension(next.key)
+            api.apiKey = next.key
+            apiKey = next.key
+            Diagnostics.shared.setSecret(next.key)
+            Task { await refresh() }
+            return
+        }
         stopPolling()
         Keychain.delete(account: Self.keyAccount)
         SharedKeychain.delete()
         PixeldrainKey.value = nil
         apiKey = nil
         api.apiKey = nil
+        Diagnostics.shared.setSecret(nil)
+    }
+
+    /// Cambia a otra cuenta guardada. Devuelve nil si resultó, o el motivo si no (la app sigue en la anterior).
+    func switchAccount(to account: SavedAccount) async -> String? {
+        guard account.key != apiKey, !isDemo else { return nil }
+        if await login(with: account.key) { return nil }
+        let reason = errorMessage
+        errorMessage = nil
+        return reason ?? L("No se pudo cambiar de cuenta.")
+    }
+
+    /// Saca una cuenta de la lista. Si es la que está en uso, equivale a cerrar su sesión.
+    func removeAccount(_ account: SavedAccount) {
+        guard !isDemo else { return }
+        if account.key == apiKey { logout() } else { saveAccounts(AccountList.removing(accounts, key: account.key)) }
+    }
+
+    private func saveAccounts(_ list: [SavedAccount]) {
+        accounts = list
+        if list.isEmpty {
+            Keychain.delete(account: Self.accountsAccount)
+        } else {
+            Keychain.save(AccountList.encode(list), account: Self.accountsAccount)
+        }
+    }
+
+    /// Anota en la lista la cuenta en uso, con su correo y su plan.
+    private func rememberAccount() {
+        guard !isDemo, let key = apiKey, !key.isEmpty, let user else { return }
+        let updated = AccountList.upsert(accounts, key: key, email: user.email, plan: user.plan)
+        if updated != accounts { saveAccounts(updated) }
+    }
+
+    /// Espera a que termine lo que se estaba cargando de la cuenta anterior y borra sus datos.
+    private func clearAccountData() async {
+        if let running = refreshTask {
+            running.cancel()
+            await running.value
+            refreshTask = nil
+        }
+        resetAccountState()
+    }
+
+    /// Lo que es de una cuenta y no debe verse en otra.
+    private func resetAccountState() {
         torrents = []
         webDownloads = []
         user = nil
-        // Nada de esta cuenta debe quedar a la vista de la siguiente.
         queuedTorrents = []
         queuedWeb = []
         referral = nil
@@ -147,9 +229,9 @@ final class AppState: ObservableObject {
         // Los favoritos se conservan: van por el id que TorBox le da a cada descarga, así que otra cuenta
         // no los ve, y al volver a entrar con la misma siguen ahí.
         UserDefaults.standard.removeObject(forKey: "ready.pending")
+        tracker = ReadyTracker()
         UserDefaults.standard.removeObject(forKey: AssistantView.sessionKey)
         AppSettings.ntfyTopic = nil
-        Diagnostics.shared.setSecret(nil)
     }
 
     // MARK: Datos

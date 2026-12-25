@@ -74,6 +74,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Files
 - **Play** MP4/MOV with Picture in Picture and AirPlay, picking up where you left off. **Open in Infuse, VLC or VidHub** for MKV and other formats. Your **preferred player** goes first.
+- **Chromecast**: send a video or song to a Chromecast or a TV with Google Cast and control it from the iPhone (play, pause, seek, volume). MP4 and WebM play well; MKV depends on the device. No Google account or SDK involved.
 - **Pick several files** of a torrent and download them in one go.
 - **Preview** small PDFs, images, documents and audio without saving them.
 - **Download to iPhone** in the background, even if you close the app, to **Files › On My iPhone › T-Box**.
@@ -127,6 +128,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 ### Account and privacy
 - **Account usage**: what your library adds up to today, TorBox's totals for your account, the days left on your plan, your subscription and your payments.
 - **Lock with Face ID**, Touch ID or the iPhone passcode. T-Box's content is hidden in the app switcher too.
+- **Several TorBox accounts**: add them in Account › Accounts and switch with one tap. Each API key stays in the iPhone keychain.
 - **Settings backup**: save your settings, favorites and video positions to a file and restore them after reinstalling (Account › Settings backup). The file never has your API keys.
 
 ### Updates

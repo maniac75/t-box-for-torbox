@@ -32,6 +32,7 @@ T-Box **does not** collect or store passwords, payment data, contacts, location,
 - **TorBox test servers (`tb-cdn.io`)**: only when you tap *Test servers* (Account › TorBox server and status), T-Box downloads TorBox's public test files from each server to measure speed, then throws them away. No API key or personal data is sent; each server sees your IP address. When you open Account, T-Box may also ask `api.torbox.app` (without your key) which server is closest, to suggest testing again if you're traveling. The result of the last test (speeds, which server was closest and which one you used) stays on your iPhone.
 - **TorBox status page (`status.torbox.app`)**: when you open Account or the TorBox server and status screen, when the library fails to load, and in the background only if you turn on *Alert me if TorBox goes down*, T-Box reads TorBox's public status page. It's a request with no API key or personal data; the page is hosted by Better Stack, which sees your IP address like any website does. The *Subscribe* link opens that page in your browser; T-Box doesn't sign you up or send your email.
 - **Infuse, VLC and other apps**: only if you choose *Open in…*, *Copy link* or *Share link*, T-Box hands that app a **temporary TorBox download link**. These links don't contain your API key.
+- **Chromecast** (only when you choose *Send to Chromecast*): T-Box looks for Cast devices on your local network and gives the one you pick a **temporary TorBox download link** and the playback controls, over your local network. The device downloads the video from TorBox itself. Nothing goes to Google from T-Box, and the link doesn't contain your API key.
 - **GitHub (update check)**: every hour, and when you open Account, T-Box asks GitHub's public API which is the latest T-Box version, to show an update notice. It's an anonymous request with no account, API key or personal data; GitHub sees your IP address like any website does.
 - **GitHub, Ko-fi**: the Feedback and Support links just open those websites in your browser. T-Box sends them nothing; the app and iOS version are only pre-filled in the bug-report form you see before submitting.
 
@@ -39,7 +40,7 @@ T-Box does not sell, rent or share your data with anyone else.
 
 ## Your control
 
-- **Sign out** (Account) deletes your API key from the Keychain, and the Pixeldrain one if you added it.
+- **Sign out** (Account) deletes that account's API key from the Keychain. If you saved more than one TorBox account (Account › Accounts), each key stays in the Keychain until you remove that account; the Pixeldrain key is deleted when the last account is removed.
 - Deleting the app removes all its local data, including downloaded files in its folder.
 - *Copy API key* puts the key on the clipboard for 2 minutes only, and only when you confirm.
 - T-Box reads the clipboard only when you tap *Paste* in the Add sheet. Nothing is sent until you confirm there.

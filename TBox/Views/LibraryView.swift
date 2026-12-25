@@ -42,6 +42,8 @@ struct LibraryView: View {
     /// Se recuerda entre aperturas, igual que el filtro "Mostrar".
     @AppStorage("library.type") private var typeFilter = ""
     @State private var startingQueue = false
+    @ObservedObject private var cast = CastManager.shared
+    @State private var showCast = false
     @State private var toDelete: Torrent?
     @State private var toReport: Torrent?
     @State private var selecting = false
@@ -244,6 +246,7 @@ struct LibraryView: View {
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Buscar por nombre, archivo o etiqueta")
             .refreshable { await state.refresh() }
             .toolbar { toolbar }
+            .sheet(isPresented: $showCast) { CastView() }
             .sheet(item: $toReport) { t in
                 ReportSheet(item: t) { flash(L("Reporte enviado a TorBox")) }
             }
@@ -440,7 +443,12 @@ struct LibraryView: View {
             }
         } else {
             ToolbarItem(placement: .topBarLeading) {
-                if state.isLoading { ProgressView() }
+                if cast.isActive {
+                    Button { showCast = true } label: { Image(systemName: "tv") }
+                        .accessibilityLabel(Text("Chromecast"))
+                } else if state.isLoading {
+                    ProgressView()
+                }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
