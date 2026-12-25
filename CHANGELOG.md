@@ -13,6 +13,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Send a file or a whole download to Pixeldrain, with the API key of your Pixeldrain account (kept in the iPhone keychain).
 - TorBox queue: "Start all" button, and how many download slots are in use.
 
+### Changed
+- New app icon: a glass cube with a glowing download arrow.
+
 ## [1.0.1] - 2026-12-24
 
 ### Fixed
