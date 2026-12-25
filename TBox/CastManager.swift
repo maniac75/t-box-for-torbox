@@ -29,6 +29,8 @@ final class CastManager: ObservableObject {
     @Published private(set) var phase: Phase = .idle
     @Published private(set) var deviceName = ""
     @Published private(set) var title = ""
+    /// El archivo es de un tipo (MKV y parecidos) cuyo audio muchos equipos no reproducen: la pantalla lo advierte.
+    @Published private(set) var mayLackAudio = false
     /// PLAYING, PAUSED, BUFFERING o IDLE, como lo informa el equipo.
     @Published private(set) var playerState = ""
     @Published private(set) var position: Double = 0
@@ -115,11 +117,17 @@ final class CastManager: ObservableObject {
 
     // MARK: Reproducir
 
+    /// Contenedores que suelen traer audio Dolby o DTS, que el reproductor estándar de Chromecast deja mudo en muchos equipos.
+    nonisolated static func audioAtRisk(_ fileName: String) -> Bool {
+        ["mkv", "avi", "ts", "m2ts", "wmv"].contains((fileName as NSString).pathExtension.lowercased())
+    }
+
     /// Abre el reproductor del equipo y le pasa el enlace del archivo.
     func cast(url: URL, title: String, fileName: String, to device: CastDevice, startAt: Double = 0) {
         self.device = device
         deviceName = device.name
         self.title = title
+        mayLackAudio = Self.audioAtRisk(fileName)
         pending = Load(url: url, title: title, types: CastWire.contentTypes(forFile: fileName), startAt: startAt)
         position = startAt
         duration = 0

@@ -387,4 +387,11 @@ final class DecodingTests: XCTestCase {
         XCTAssertNotEqual(AssistantErrorText.message(code: "AI_DISABLED", detail: "x", status: 403), "x")
         XCTAssertEqual(AssistantErrorText.message(code: "OTHER", detail: "Algo pasó", status: 500), "Algo pasó")
     }
+
+    func testCastAudioWarningByFileType() {
+        XCTAssertTrue(CastManager.audioAtRisk("Movie.2020.1080p.MKV"))
+        XCTAssertTrue(CastManager.audioAtRisk("clip.avi"))
+        XCTAssertFalse(CastManager.audioAtRisk("Movie.mp4"))
+        XCTAssertFalse(CastManager.audioAtRisk("song.mp3"))
+    }
 }

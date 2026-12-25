@@ -26350,6 +26350,40 @@
           }
         }
       }
+    },
+    "¿Sin sonido? Algunos equipos no reproducen el audio de este tipo de archivo. Prueba en otro equipo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sound? Some devices can't play the audio in this kind of file. Try another device."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem som? Alguns aparelhos não reproduzem o áudio deste tipo de arquivo. Tente em outro aparelho."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de son ? Certains appareils ne lisent pas l'audio de ce type de fichier. Essayez sur un autre appareil."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Ton? Manche Geräte spielen den Ton dieses Dateityps nicht ab. Versuch es auf einem anderen Gerät."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niente audio? Alcuni dispositivi non riproducono l'audio di questo tipo di file. Prova su un altro dispositivo."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

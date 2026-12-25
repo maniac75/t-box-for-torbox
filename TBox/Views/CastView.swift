@@ -158,6 +158,11 @@ struct CastView: View {
                                     : String(format: L("Reproduciendo en %@"), cast.deviceName),
                       systemImage: "tv")
                     .font(.footnote).foregroundStyle(.secondary)
+                if cast.mayLackAudio && !cast.finished {
+                    Text("¿Sin sonido? Algunos equipos no reproducen el audio de este tipo de archivo. Prueba en otro equipo.")
+                        .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        .padding(.top, 4)
+                }
             }
 
             VStack(spacing: 2) {
