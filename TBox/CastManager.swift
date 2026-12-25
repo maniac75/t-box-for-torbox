@@ -69,6 +69,8 @@ final class CastManager: ObservableObject {
     private var lastHeard = Date()
     private var heartbeat: Task<Void, Never>?
     private var ticker: Task<Void, Never>?
+    /// Destino del último salto pedido y hasta cuándo se espera que el equipo llegue a él.
+    private var pendingSeek: (target: Double, until: Date)?
 
     // MARK: Buscar equipos
 
@@ -140,6 +142,7 @@ final class CastManager: ObservableObject {
         guard let transportID, let mediaSessionID else { return }
         let target = max(0, duration > 0 ? min(seconds, duration - 1) : seconds)
         position = target
+        pendingSeek = (target, Date().addingTimeInterval(12))
         send(to: transportID, CastWire.Channel.media,
              ["type": "SEEK", "mediaSessionId": mediaSessionID, "currentTime": target, "requestId": nextID()])
     }
@@ -364,7 +367,16 @@ final class CastManager: ObservableObject {
             }
             return
         }
-        if let now = status.position { position = now }
+        if let now = status.position {
+            // Tras mover la barra, el equipo sigue informando la posición antigua mientras carga el punto nuevo:
+            // se conserva el destino hasta que el equipo llegue a él, o hasta 12 s.
+            if let wait = pendingSeek, Date() < wait.until, abs(now - wait.target) > 5 {
+                position = wait.target
+            } else {
+                pendingSeek = nil
+                position = now
+            }
+        }
         playerState = state
         finished = false
         joining = false
