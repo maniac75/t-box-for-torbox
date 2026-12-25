@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 
 ### Changed
 - New app icon: a glass cube with a glowing download arrow.
+- Account tab reorganized into four groups: your account, your TorBox, app settings and T-Box. Copy API key moved to Accounts, the referral code to Support T-Box and the update check to About.
 
 ## [1.0.1] - 2026-12-24
 

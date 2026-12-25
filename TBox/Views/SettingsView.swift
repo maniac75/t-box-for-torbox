@@ -9,9 +9,7 @@ struct SettingsView: View {
     @AppStorage("assistant.show") private var showAssistant = true
     @State private var lockOn = AppLock.enabled
     @State private var confirmLogout = false
-    @State private var confirmCopyKey = false
     @State private var notice: String?
-    @State private var checkingUpdate = false
     @State private var travel: TravelHint = .none
     @State private var openServer = false
     @State private var openTags = false
@@ -21,11 +19,6 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    NavigationLink { ServerView(status: status) } label: {
-                        TorBoxRow(model: status, server: serverCode)
-                    }
-                }
                 TravelHintCard(hint: $travel) { openServer = true }
                 if updates.updateAvailable, updates.latestVersion != nil {
                     let v = updates.latestLabel
@@ -53,46 +46,8 @@ struct SettingsView: View {
                     }
                 }
 
-                Section("Cuenta TorBox") {
-                    LabeledContent("Correo", value: state.user?.email ?? "—")
-                    LabeledContent("Plan", value: state.user?.planName ?? "—")
-                    if let exp = state.user?.premiumExpiresAt {
-                        LabeledContent("Vence", value: formatted(exp))
-                    }
-                    NavigationLink { AccountsView() } label: {
-                        HStack {
-                            Label("Cuentas", systemImage: "person.2")
-                            Spacer()
-                            if state.accounts.count > 1 {
-                                Text("\(state.accounts.count)").foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                    NavigationLink { UsageView() } label: {
-                        Label("Uso de la cuenta", systemImage: "chart.bar")
-                    }
-                    NavigationLink { TransfersView() } label: {
-                        Label("Envíos a otros servicios", systemImage: "paperplane")
-                    }
-                    Button("Abrir torbox.app") {
-                        if let url = URL(string: "https://torbox.app/dashboard") { openURL(url) }
-                    }
-                    Button("Copiar API key") { confirmCopyKey = true }
-                }
-
-                if let code = state.referral?.code, let link = state.referral?.shareURL {
-                    Section {
-                        LabeledContent("Tu código", value: code)
-                        if let n = state.referral?.count {
-                            LabeledContent("Cuentas referidas", value: "\(n)")
-                        }
-                        ShareLink(item: link) { Label("Compartir tu enlace de referido", systemImage: "square.and.arrow.up") }
-                        Button("Copiar código") { UIPasteboard.general.string = code; notice = L("Código copiado") }
-                    } header: {
-                        Text("Invita a tus amigos")
-                    } footer: {
-                        Text("Si alguien compra un plan con tu enlace, TorBox les da días extra a ambos.")
-                    }
+                Section {
+                    NavigationLink { AccountsView() } label: { accountCard }
                 }
 
                 if state.user?.isFree == true {
@@ -105,6 +60,23 @@ struct SettingsView: View {
                         Link(destination: AppConfig.referralURL) {
                             Label("Ver planes con código de referido", systemImage: "gift")
                         }
+                    }
+                }
+
+                Section("Tu TorBox") {
+                    NavigationLink { UsageView() } label: {
+                        Label("Uso de la cuenta", systemImage: "chart.bar")
+                    }
+                    NavigationLink { TransfersView() } label: {
+                        Label("Envíos a otros servicios", systemImage: "paperplane")
+                    }
+                    NavigationLink { ServerView(status: status) } label: {
+                        TorBoxRow(model: status, server: serverCode)
+                    }
+                    Button {
+                        if let url = URL(string: "https://torbox.app/dashboard") { openURL(url) }
+                    } label: {
+                        Label("Abrir torbox.app", systemImage: "safari")
                     }
                 }
 
@@ -127,13 +99,6 @@ struct SettingsView: View {
                     Toggle(isOn: $showAssistant) {
                         Label("Pestaña Asistente", systemImage: "sparkles")
                     }
-                } header: {
-                    Text("Ajustes")
-                } footer: {
-                    Text("El asistente es de TorBox: revisa tu cuenta y hace cambios por ti. Se apaga del todo en torbox.app › Settings.")
-                }
-
-                Section {
                     Toggle(isOn: Binding(get: { lockOn }, set: { wanted in
                         Task {
                             if AppLock.available {
@@ -146,44 +111,27 @@ struct SettingsView: View {
                     })) {
                         Label(String(format: L("Bloquear con %@"), AppLock.methodName), systemImage: "lock")
                     }
+                } header: {
+                    Text("Ajustes de la app")
                 } footer: {
-                    Text("Pide identificarte cada vez que abres T-Box o vuelves a ella, y tapa su contenido en el selector de apps. El widget, Atajos y Compartir siguen funcionando sin desbloquear.")
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("El asistente es de TorBox: revisa tu cuenta y hace cambios por ti. Se apaga del todo en torbox.app › Settings.")
+                        Text("Pide identificarte cada vez que abres T-Box o vuelves a ella, y tapa su contenido en el selector de apps. El widget, Atajos y Compartir siguen funcionando sin desbloquear.")
+                    }
                 }
 
                 Section {
-                    NavigationLink { SupportSettingsView() } label: {
-                        Label("Apoyar T-Box", systemImage: "heart")
-                    }
                     NavigationLink { HelpSettingsView() } label: {
                         Label("Ayuda y diagnóstico", systemImage: "lifepreserver")
                     }
-                }
-
-                Section {
-                    NavigationLink {
-                        AboutView()
-                    } label: {
+                    NavigationLink { SupportSettingsView() } label: {
+                        Label("Apoyar T-Box", systemImage: "heart")
+                    }
+                    NavigationLink { AboutView() } label: {
                         Label("Acerca de T-Box", systemImage: "info.circle")
                     }
-                    Button {
-                        Task { await checkForUpdate() }
-                    } label: {
-                        HStack {
-                            Label("Revisar si hay actualización", systemImage: "arrow.triangle.2.circlepath")
-                            Spacer()
-                            if checkingUpdate { ProgressView() }
-                        }
-                    }
-                    .disabled(checkingUpdate)
-                    ShareLink(item: AppConfig.shareURL, message: Text(AppConfig.shareMessage)) {
-                        Label("Compartir T-Box", systemImage: "square.and.arrow.up")
-                    }
-                    Link(destination: AppConfig.repoURL) {
-                        Label("Código fuente en GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
-                    }
-                    Link(destination: AppConfig.privacyURL) {
-                        Label("Política de privacidad", systemImage: "hand.raised")
-                    }
+                } header: {
+                    Text(verbatim: "T-Box")
                 }
 
                 Section {
@@ -207,15 +155,6 @@ struct SettingsView: View {
             #if DEBUG
             .task { if Demo.isOn, Demo.screen == "tag-list" { openTags = true } }
             #endif
-            .confirmationDialog("¿Copiar tu API key?", isPresented: $confirmCopyKey, titleVisibility: .visible) {
-                Button("Copiar") {
-                    UIPasteboard.general.setItems([[UTType.plainText.identifier: state.currentAPIKey ?? ""]],
-                                                  options: [.expirationDate: Date().addingTimeInterval(120)])
-                    notice = L("API key copiada. Se borra del portapapeles en 2 minutos.")
-                }
-            } message: {
-                Text("Quien tenga tu API key puede usar tu cuenta de TorBox. Pégala solo en apps de confianza.")
-            }
             .confirmationDialog("¿Cerrar sesión? Se borra la API key del iPhone.",
                                 isPresented: $confirmLogout, titleVisibility: .visible) {
                 Button("Cerrar sesión", role: .destructive) { state.logout() }
@@ -226,18 +165,30 @@ struct SettingsView: View {
         }
     }
 
-    private func checkForUpdate() async {
-        checkingUpdate = true
-        let ok = await updates.check(minInterval: 0)
-        checkingUpdate = false
-        if !ok {
-            Toaster.shared.show(L("No se pudo revisar"), detail: L("Revisa tu conexión e inténtalo de nuevo."))
-        } else if updates.updateAvailable, updates.latestVersion != nil {
-            let v = updates.latestLabel
-            Toaster.shared.show(String(format: L("T-Box %@ disponible"), v), detail: L("Está arriba, en Cuenta."))
-        } else {
-            Toaster.shared.show(L("Tienes la última versión"), detail: updates.currentLabel)
+    /// Tarjeta de la cuenta en uso: correo, plan y vencimiento. Lleva a Cuentas.
+    private var accountCard: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "person.crop.circle.fill")
+                .font(.system(size: 42))
+                .foregroundStyle(Brand.accent)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(state.user?.email ?? L("Cuenta TorBox")).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
+                Text(planLine).font(.subheadline).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            if state.accounts.count > 1 {
+                Text("\(state.accounts.count)").foregroundStyle(.secondary)
+                    .accessibilityLabel(Text(String(format: L("%d cuentas"), state.accounts.count)))
+            }
         }
+        .padding(.vertical, 6)
+    }
+
+    private var planLine: String {
+        let plan = state.user?.planName ?? "—"
+        guard let exp = state.user?.premiumExpiresAt else { return plan }
+        return plan + " · " + String(format: L("vence el %@"), formatted(exp))
     }
 
     private var appVersion: String {
@@ -568,6 +519,21 @@ struct SupportSettingsView: View {
                     Label("Darle una estrella en GitHub", systemImage: "star")
                 }
             }
+
+            if let code = state.referral?.code, let link = state.referral?.shareURL {
+                Section {
+                    LabeledContent("Tu código", value: code)
+                    if let n = state.referral?.count {
+                        LabeledContent("Cuentas referidas", value: "\(n)")
+                    }
+                    ShareLink(item: link) { Label("Compartir tu enlace de referido", systemImage: "square.and.arrow.up") }
+                    Button("Copiar código") { UIPasteboard.general.string = code; notice = L("Código copiado") }
+                } header: {
+                    Text("Invita a tus amigos")
+                } footer: {
+                    Text("Si alguien compra un plan con tu enlace, TorBox les da días extra a ambos.")
+                }
+            }
         }
         .navigationTitle("Apoyar T-Box")
         .navigationBarTitleDisplayMode(.inline)
@@ -580,6 +546,7 @@ struct SupportSettingsView: View {
         .alert(notice ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
             Button("OK", role: .cancel) {}
         }
+        .task { if state.referral == nil { await state.loadReferral() } }
     }
 
     private func addReferral() async {

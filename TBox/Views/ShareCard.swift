@@ -36,6 +36,8 @@ struct ShareCard: View {
 
 /// Acerca de T-Box: logo, versión, autor y formas de apoyar.
 struct AboutView: View {
+    @ObservedObject private var updates = UpdateChecker.shared
+    @State private var checkingUpdate = false
     @State private var breathe = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -44,6 +46,21 @@ struct AboutView: View {
         let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
         return "\(v) (\(b))"
     }
+
+    private func checkForUpdate() async {
+        checkingUpdate = true
+        let ok = await updates.check(minInterval: 0)
+        checkingUpdate = false
+        if !ok {
+            Toaster.shared.show(L("No se pudo revisar"), detail: L("Revisa tu conexión e inténtalo de nuevo."))
+        } else if updates.updateAvailable, updates.latestVersion != nil {
+            let v = updates.latestLabel
+            Toaster.shared.show(String(format: L("T-Box %@ disponible"), v), detail: L("Está arriba, en Cuenta."))
+        } else {
+            Toaster.shared.show(L("Tienes la última versión"), detail: updates.currentLabel)
+        }
+    }
+
 
     var body: some View {
         List {
@@ -64,6 +81,19 @@ struct AboutView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .listRowBackground(Color.clear)
+            }
+
+            Section {
+                Button {
+                    Task { await checkForUpdate() }
+                } label: {
+                    HStack {
+                        Label("Revisar si hay actualización", systemImage: "arrow.triangle.2.circlepath")
+                        Spacer()
+                        if checkingUpdate { ProgressView() }
+                    }
+                }
+                .disabled(checkingUpdate)
             }
 
             Section {
