@@ -126,7 +126,9 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **VoiceOver**: buttons and rows are labeled so the app can be used with the screen reader.
 
 ### Account and privacy
-- **Account usage**: what your library adds up to today, TorBox's totals for your account, the days left on your plan, your subscription and your payments.
+- **Account usage**: what your library adds up to today, a chart of what TorBox downloaded each day of the last 30 days, TorBox's totals for your account, the days left on your plan, your subscription and your payments.
+- **TorBox settings**: change seeding, .zip downloads, the file name in links and TorBox's own email, Discord and Telegram alerts without opening the website.
+- **Seeding end**: torrents that seed with an end date show when they stop; filter the ones ending within 24 h, get an optional alert two hours before, and save the .torrent file.
 - **Lock with Face ID**, Touch ID or the iPhone passcode. T-Box's content is hidden in the app switcher too.
 - **Several TorBox accounts**: add them in Account › Accounts and switch with one tap. Each API key stays in the iPhone keychain.
 - **Settings backup**: save your settings, favorites and video positions to a file and restore them after reinstalling (Account › Settings backup). The file never has your API keys.

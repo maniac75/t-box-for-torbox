@@ -11,6 +11,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - The "Ready on TorBox" notification has two buttons: Download to iPhone and Open.
 - Notifications before your TorBox plan expires: seven days before, the day before and on the day (Account › Alerts, on by default).
 - Send a file or a whole download to Pixeldrain, with the API key of your Pixeldrain account (kept in the iPhone keychain).
+- Account usage: a chart of what TorBox downloaded each day of the last 30 days, your ratio and AirLock use.
+- TorBox settings from the app (Account › TorBox settings): seeding, .zip downloads, file name in links, and TorBox's email, Discord and Telegram alerts.
+- Torrents that seed with an end date show when they stop, with a "Seeding ends within 24 h" filter and an optional alert two hours before.
+- Save the .torrent file of a torrent (download menu).
 - TorBox queue: "Start all" button, which stops when there are no free slots left, and how many download slots are in use.
 
 ### Changed

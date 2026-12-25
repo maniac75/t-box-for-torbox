@@ -14,6 +14,7 @@ enum Backup {
         ("notifications.enabled", .bool),
         ("plan.expiryAlert", .bool),
         ("status.outageAlerts", .bool),
+        ("seeding.alert", .bool),
         ("downloads.multipart", .bool),
         ("downloads.wifiOnly", .bool),
         ("downloads.autoTagged", .bool),

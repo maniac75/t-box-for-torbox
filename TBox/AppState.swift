@@ -330,6 +330,7 @@ final class AppState: ObservableObject {
                                 ready: ItemRef(kind: item.kind, id: item.id))
             }
             AutoDownload.run(torrents + webDownloads, complete: loaded)
+            SeedingAlert.update(torrents)
         }
         if user == nil { user = try? await api.me() }
     }

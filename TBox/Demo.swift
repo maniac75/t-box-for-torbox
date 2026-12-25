@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Se activa con argumentos de arranque:
 ///   -demo 1                      activa el modo
-///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account
+///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings
 /// Los filtros de la biblioteca también se pueden fijar así: -library.filter Favoritos, -library.type Video.
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
@@ -16,7 +16,7 @@ enum Demo {
     static var tab: Int {
         switch screen {
         case "downloads": return 1
-        case "account", "tag-list": return 2
+        case "account", "tag-list", "usage", "torbox-settings": return 2
         case "assistant": return 3
         default: return 0
         }
@@ -69,6 +69,20 @@ enum Demo {
             AssistantMessage(role: .user, text: "Tag Big Buck Bunny with iphone"),
             AssistantMessage(role: .assistant, text: "Done: *Big Buck Bunny* is now tagged **movies** and **iphone**.")
         ]
+    }
+
+    /// Treinta días de uso inventados, con días fuertes y días en cero.
+    static var stats: UserStats {
+        var s = UserStats()
+        let gb: [Double] = [7, 0, 1, 52, 0, 0, 42, 5, 0.5, 2.5, 12, 2, 0, 1.3, 0, 4.4, 0, 34, 30, 0, 3, 0, 0, 1, 12, 42, 2.6, 39, 105, 0.4]
+        let today = Calendar.current.startOfDay(for: Date())
+        s.days = gb.enumerated().map { i, value in
+            UserStats.Day(date: today.addingTimeInterval(Double(i - gb.count + 1) * 86_400), bytes: Int64(value * 1_000_000_000))
+        }
+        s.ratio = 0.41
+        s.airlockUsed = 29_300_000_000
+        s.airlockLimit = 536_870_912_000
+        return s
     }
 
     // MARK: Pagos y envíos

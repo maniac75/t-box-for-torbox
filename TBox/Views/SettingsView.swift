@@ -13,6 +13,10 @@ struct SettingsView: View {
     @State private var travel: TravelHint = .none
     @State private var openServer = false
     @State private var openTags = false
+    #if DEBUG
+    @State private var demoUsage = false
+    @State private var demoTorBoxSettings = false
+    #endif
     @StateObject private var status = ServiceStatusModel()
     @State private var serverCode: String? = ServerPrefs.accountCDN
 
@@ -72,6 +76,9 @@ struct SettingsView: View {
                     }
                     NavigationLink { ServerView(status: status) } label: {
                         TorBoxRow(model: status, server: serverCode)
+                    }
+                    NavigationLink { TorBoxSettingsView() } label: {
+                        Label("Ajustes de TorBox", systemImage: "slider.horizontal.3")
                     }
                     Button {
                         if let url = URL(string: "https://torbox.app/dashboard") { openURL(url) }
@@ -153,7 +160,17 @@ struct SettingsView: View {
             .navigationDestination(isPresented: $openServer) { ServerView(status: status) }
             .navigationDestination(isPresented: $openTags) { TagsView() }
             #if DEBUG
+            .navigationDestination(isPresented: $demoUsage) { UsageView() }
+            .navigationDestination(isPresented: $demoTorBoxSettings) { TorBoxSettingsView() }
+            #endif
+            #if DEBUG
             .task { if Demo.isOn, Demo.screen == "tag-list" { openTags = true } }
+            #if DEBUG
+            .task {
+                if Demo.isOn, Demo.screen == "usage" { demoUsage = true }
+                if Demo.isOn, Demo.screen == "torbox-settings" { demoTorBoxSettings = true }
+            }
+            #endif
             #endif
             .confirmationDialog("¿Cerrar sesión? Se borra la API key del iPhone.",
                                 isPresented: $confirmLogout, titleVisibility: .visible) {
@@ -390,6 +407,7 @@ struct NotificationSettingsView: View {
     @State private var notificationsOn = Notifier.enabled
     @State private var outageAlerts = AppSettings.outageAlerts
     @State private var planAlert = AppSettings.planAlert
+    @State private var seedingAlert = AppSettings.seedingAlert
     @State private var ntfyTopic = AppSettings.ntfyTopic
     @State private var confirmNtfy = false
     /// Webhook ajeno que la cuenta ya tiene en TorBox (solo el dominio), para avisar que se va a reemplazar.
@@ -440,6 +458,18 @@ struct NotificationSettingsView: View {
                     .disabled(!notificationsOn)
             } footer: {
                 Text("Tres avisos antes de que venza tu plan de TorBox: siete días antes, el día anterior y el día que vence. Quedan programados en el iPhone, así que llegan aunque no abras la app.")
+            }
+
+            Section {
+                Toggle("Avisarme antes de que un torrent deje de sembrar", isOn: $seedingAlert)
+                    .onChange(of: seedingAlert) { _, v in
+                        AppSettings.seedingAlert = v
+                        SeedingAlert.update(state.torrents)
+                        if v { Task { await Notifier.requestPermission() } }
+                    }
+                    .disabled(!notificationsOn)
+            } footer: {
+                Text("Un aviso dos horas antes de que TorBox deje de sembrar un torrent, para los que tienen fecha de término. Sirve si cuidas tu proporción en trackers privados.")
             }
 
             Section {

@@ -121,6 +121,9 @@ struct TorrentDetailView: View {
                     if let eta = Fmt.eta(t.eta) { LabeledContent("Tiempo restante", value: eta) }
                     if let s = t.seeds, let p = t.peers { LabeledContent("Seeds / peers", value: "\(s) / \(p)") }
                 }
+                if let end = t.seedingEnd() {
+                    LabeledContent("Deja de sembrar", value: end.formatted(date: .abbreviated, time: .shortened))
+                }
             }
 
             if t.isReady {
@@ -274,6 +277,11 @@ struct TorrentDetailView: View {
                     if let hash = t.hash {
                         Button { UIPasteboard.general.string = hash; flash(L("Hash copiado")) } label: {
                             Label("Copiar hash", systemImage: "number")
+                        }
+                    }
+                    if t.kind == .torrent {
+                        Button { Task { await saveTorrentFile(t) } } label: {
+                            Label("Guardar archivo .torrent…", systemImage: "doc.badge.arrow.up")
                         }
                     }
                     if t.isReady && t.downloadPresent && !t.files.isEmpty {
@@ -566,6 +574,23 @@ struct TorrentDetailView: View {
         guard let target = URL(string: link) else { return }
         openURL(target) { accepted in
             if !accepted { flash(L("Esa app no está instalada")) }
+        }
+    }
+
+    /// Pide a TorBox el .torrent y abre la hoja de compartir para guardarlo en Archivos o mandarlo a otra app.
+    private func saveTorrentFile(_ t: Torrent) async {
+        working = true
+        defer { working = false }
+        do {
+            let magnet = t.hash.flatMap { MagnetLink.build(hash: $0, name: t.name) }
+            let data = try await state.api.torrentFile(id: t.id, magnet: magnet)
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent("torrent-files", isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let url = folder.appendingPathComponent(TorrentFileCheck.fileName(for: t.name))
+            try data.write(to: url, options: .atomic)
+            shareURL = IdentifiedURL(url: url)
+        } catch {
+            flash(L("TorBox no entregó el archivo .torrent de esta descarga."))
         }
     }
 

@@ -9,6 +9,7 @@ struct LibraryView: View {
 
     enum Filter: String, CaseIterable, Identifiable {
         case all = "Todos", active = "En curso", ready = "Listos", favorites = "Favoritos", expired = "Vencidos"
+        case seedingEnds = "Siembra termina en 24 h"
         var id: String { rawValue }
         var icon: String {
             switch self {
@@ -17,6 +18,7 @@ struct LibraryView: View {
             case .ready: return "checkmark.circle"
             case .favorites: return "star"
             case .expired: return "clock.badge.xmark"
+            case .seedingEnds: return "hourglass"
             }
         }
     }
@@ -69,6 +71,7 @@ struct LibraryView: View {
     }
 
     private var hasExpired: Bool { (state.torrents + state.webDownloads).contains(where: \.isExpired) }
+    private var hasSeedingEnd: Bool { state.torrents.contains { $0.seedingEndsSoon() } }
 
     private func passesFilter(_ t: Torrent) -> Bool {
         if !tagFilter.isEmpty && !t.tags.contains(tagFilter) { return false }
@@ -79,6 +82,7 @@ struct LibraryView: View {
         case .ready: return t.isReady
         case .favorites: return state.isFavorite(t)
         case .expired: return t.isExpired
+        case .seedingEnds: return t.seedingEndsSoon()
         }
     }
 
@@ -453,8 +457,9 @@ struct LibraryView: View {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
                     Picker("Mostrar", selection: $filter) {
-                        // «Vencidos» solo aparece cuando hay alguno.
-                        ForEach(Filter.allCases.filter { $0 != .expired || filter == .expired || hasExpired }) { f in
+                        // «Vencidos» y «Siembra termina en 24 h» solo aparecen cuando hay alguno.
+                        ForEach(Filter.allCases.filter { ($0 != .expired || filter == .expired || hasExpired)
+                            && ($0 != .seedingEnds || filter == .seedingEnds || hasSeedingEnd) }) { f in
                             Label(LocalizedStringKey(f.rawValue), systemImage: f.icon).tag(f)
                         }
                     }

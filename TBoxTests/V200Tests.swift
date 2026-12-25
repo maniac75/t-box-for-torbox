@@ -150,3 +150,74 @@ final class CastWireTests: XCTestCase {
         XCTAssertNil(CastDevice.manual("http://x/y"))
     }
 }
+
+final class AccountExtrasTests: XCTestCase {
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
+    private func iso(_ offset: TimeInterval) -> String { ISO8601DateFormatter().string(from: now.addingTimeInterval(offset)) }
+
+    private func torrent(active: Bool = true, finished: Bool = true, longTerm: Bool = false, expires: String?) throws -> Torrent {
+        let exp = expires.map { "\"\($0)\"" } ?? "null"
+        let json = """
+        {"id":7,"name":"Sample","size":10,"progress":1,"download_state":"uploading","download_finished":\(finished),
+         "download_present":true,"active":\(active),"long_term_seeding":\(longTerm),"expires_at":\(exp)}
+        """
+        return try JSONDecoder().decode(Torrent.self, from: Data(json.utf8))
+    }
+
+    func testSeedingEndNeedsAnActiveFinishedTorrentWithAFutureDate() throws {
+        XCTAssertEqual(try torrent(expires: iso(3600)).seedingEnd(now: now), now.addingTimeInterval(3600))
+        XCTAssertNil(try torrent(expires: nil).seedingEnd(now: now))
+        XCTAssertNil(try torrent(expires: iso(-60)).seedingEnd(now: now))
+        XCTAssertNil(try torrent(active: false, expires: iso(3600)).seedingEnd(now: now))
+        XCTAssertNil(try torrent(finished: false, expires: iso(3600)).seedingEnd(now: now))
+        XCTAssertNil(try torrent(longTerm: true, expires: iso(3600)).seedingEnd(now: now))
+    }
+
+    func testSeedingEndsSoonMeansWithinADay() throws {
+        XCTAssertTrue(try torrent(expires: iso(23 * 3600)).seedingEndsSoon(now: now))
+        XCTAssertFalse(try torrent(expires: iso(25 * 3600)).seedingEndsSoon(now: now))
+    }
+
+    func testSeedingAlertFiresTwoHoursBeforeWithinAWeek() throws {
+        let soon = try torrent(expires: iso(5 * 3600))
+        let late = try torrent(expires: iso(3600))          // ya pasó el momento del aviso
+        let far = try torrent(expires: iso(9 * 86_400))
+        let plan = SeedingAlertRule.plan([soon, late, far], now: now)
+        XCTAssertEqual(plan.count, 1)
+        XCTAssertEqual(plan.first?.fire, now.addingTimeInterval(3 * 3600))
+    }
+
+    func testUserStatsReadsTotalsAndDays() throws {
+        let json = """
+        {"general":{"total_downloaded":100,"total_uploaded":40,"ratio":0.4,"airlocked_downloads":5,"airlock_storage_limit":50},
+         "bandwidth":[{"date":"2026-01-02T00:00:00Z","bytes_downloaded":30},{"date":"2026-01-01T00:00:00Z","bytes_downloaded":0},
+                      {"date":"bad","bytes_downloaded":9}]}
+        """
+        let stats = UserStats(try JSONDecoder().decode(JSONValue.self, from: Data(json.utf8)))
+        XCTAssertEqual(stats.days.map(\.bytes), [0, 30])
+        XCTAssertEqual(stats.periodTotal, 30)
+        XCTAssertEqual(stats.busiest?.bytes, 30)
+        XCTAssertEqual(stats.ratio, 0.4)
+        XCTAssertEqual(stats.airlockLimit, 50)
+        XCTAssertNil(UserStats(try JSONDecoder().decode(JSONValue.self, from: Data("{}".utf8))).busiest)
+    }
+
+    func testTorBoxSettingsReadsValuesAndDefaults() throws {
+        let json = #"{"seed_torrents":3,"allow_zipped":false,"append_filename_to_links":true,"email_notifications":true}"#
+        let s = TorBoxSettings(try JSONDecoder().decode(JSONValue.self, from: Data(json.utf8)))
+        XCTAssertEqual(s.seedTorrents, 3)
+        XCTAssertFalse(s.allowZipped)
+        XCTAssertTrue(s.appendFilename)
+        XCTAssertTrue(s.emailNotifications)
+        XCTAssertFalse(s.telegramNotifications)
+        XCTAssertEqual(TorBoxSettings(try JSONDecoder().decode(JSONValue.self, from: Data(#"{"seed_torrents":9}"#.utf8))).seedTorrents, 1)
+    }
+
+    func testTorrentFileCheck() {
+        XCTAssertTrue(TorrentFileCheck.looksLikeTorrent(Data("d8:announce10:http://a.b4:infod4:name1:xee".utf8)))
+        XCTAssertFalse(TorrentFileCheck.looksLikeTorrent(Data(#"{"success":false,"error":"X","detail":"nope"}"#.utf8)))
+        XCTAssertEqual(TorrentFileCheck.fileName(for: "A/B: C?"), "A B  C.torrent")
+        XCTAssertEqual(TorrentFileCheck.fileName(for: "x.torrent"), "x.torrent")
+        XCTAssertEqual(TorrentFileCheck.fileName(for: "  "), "torrent.torrent")
+    }
+}

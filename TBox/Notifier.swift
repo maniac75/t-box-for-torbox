@@ -123,6 +123,30 @@ enum ReadyAction {
     }
 }
 
+/// Aviso de que un torrent está por dejar de sembrar. Queda programado en el iPhone con la fecha que informa TorBox.
+enum SeedingAlert {
+    static let prefix = "seed-end-"
+
+    static func update(_ torrents: [Torrent]) {
+        let center = UNUserNotificationCenter.current()
+        let wanted = Notifier.enabled && AppSettings.seedingAlert ? SeedingAlertRule.plan(torrents) : []
+        center.getPendingNotificationRequests { pending in
+            let keep = Set(wanted.map { prefix + String($0.id) })
+            let stale = pending.map(\.identifier).filter { $0.hasPrefix(prefix) && !keep.contains($0) }
+            if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
+            for item in wanted {
+                let content = UNMutableNotificationContent()
+                content.title = L("Un torrent deja de sembrar pronto")
+                content.body = String(format: L("%@ deja de sembrar a las %@."), item.name,
+                                      item.end.formatted(date: .omitted, time: .shortened))
+                content.sound = .default
+                let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(item.fire.timeIntervalSinceNow, 1), repeats: false)
+                center.add(UNNotificationRequest(identifier: prefix + String(item.id), content: content, trigger: trigger))
+            }
+        }
+    }
+}
+
 /// Aviso de que el plan de TorBox está por vencer. Queda programado en el iPhone, así que llega aunque
 /// no se abra la app.
 enum PlanAlert {
@@ -211,6 +235,12 @@ enum AppSettings {
     static var unzipAfterDownload: Bool {
         get { d.bool(forKey: "downloads.unzip") }
         set { d.set(newValue, forKey: "downloads.unzip") }
+    }
+
+    /// Avisar dos horas antes de que TorBox deje de sembrar un torrent (desactivado por omisión).
+    static var seedingAlert: Bool {
+        get { d.bool(forKey: "seeding.alert") }
+        set { d.set(newValue, forKey: "seeding.alert") }
     }
 
     /// Notificar cuando la página de estado de TorBox marca una caída que afecta a la app (desactivado por omisión).

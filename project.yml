@@ -134,6 +134,7 @@ targets:
       - path: TBox/Accounts.swift
       - path: TBox/CastProtocol.swift
       - path: TBox/CastManager.swift
+      - path: TBox/AccountExtras.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.maniac75.tbox.tests

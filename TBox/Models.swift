@@ -250,12 +250,17 @@ struct Torrent: Decodable, Identifiable, Hashable {
     var airlocked: Bool
     /// Etiquetas de TorBox: se guardan en la cuenta, no en el iPhone.
     var tags: [String]
+    /// Fecha que TorBox informa en `expires_at` (en un torrent que siembra, cuándo deja de sembrar).
+    let expiresAt: String?
+    /// La cuenta siembra este torrent sin plazo.
+    let longTermSeeding: Bool
 
     var ref: ItemRef { ItemRef(kind: kind, id: id) }
 
     enum CodingKeys: String, CodingKey {
         case id, hash, name, size, progress, eta, seeds, peers, active, files, error, airlocked, tags
         case download_speed, upload_speed, download_state, download_finished, download_present, created_at, original_url
+        case expires_at, long_term_seeding
     }
 
     init(from decoder: Decoder) throws {
@@ -279,6 +284,8 @@ struct Torrent: Decodable, Identifiable, Hashable {
         errorText = c.flexString(.error)
         originalURL = c.flexString(.original_url)
         airlocked = c.flexBool(.airlocked) ?? false
+        expiresAt = c.flexString(.expires_at)
+        longTermSeeding = c.flexBool(.long_term_seeding) ?? false
         files = (try? c.decodeIfPresent([TorrentFile].self, forKey: .files)) ?? []
         tags = ((try? c.decodeIfPresent([String].self, forKey: .tags)) ?? [])
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }

@@ -1,4 +1,5 @@
 import SwiftUI
+import Charts
 
 /// Cuenta › Uso de la cuenta: lo que hay hoy en la biblioteca y los totales que lleva TorBox.
 struct UsageView: View {
@@ -8,6 +9,7 @@ struct UsageView: View {
     private var webBytes: Int64 { state.webDownloads.reduce(0) { $0 + $1.size } }
     @State private var subscriptions: [Subscription] = []
     @State private var payments: [Payment] = []
+    @State private var stats: UserStats?
 
     var body: some View {
         Form {
@@ -39,6 +41,42 @@ struct UsageView: View {
                     Text("Desde que creaste la cuenta")
                 } footer: {
                     Text("Totales que lleva TorBox. «Descargado» y «Subido» es lo que TorBox bajó y compartió por ti, no lo que bajaste al iPhone.")
+                }
+            }
+
+            if let stats, !stats.days.isEmpty {
+                Section {
+                    Chart(stats.days) { day in
+                        BarMark(x: .value("Día", day.date, unit: .day),
+                                y: .value("GB", Double(day.bytes) / 1_000_000_000))
+                            .foregroundStyle(Brand.accent)
+                    }
+                    .chartYAxis {
+                        AxisMarks(position: .leading) { value in
+                            AxisGridLine()
+                            AxisValueLabel {
+                                if let gb = value.as(Double.self) { Text(verbatim: "\(Int(gb)) GB") }
+                            }
+                        }
+                    }
+                    .frame(height: 160)
+                    .padding(.vertical, 4)
+                    .accessibilityLabel(Text("Lo que TorBox bajó cada día de los últimos 30 días"))
+                    LabeledContent("Total del período", value: Fmt.bytes(stats.periodTotal))
+                    if let top = stats.busiest {
+                        LabeledContent("Día con más descargas",
+                                       value: top.date.formatted(.dateTime.day().month(.abbreviated)) + " · " + Fmt.bytes(top.bytes))
+                    }
+                    if let ratio = stats.ratio {
+                        LabeledContent("Proporción subido / bajado", value: ratio.formatted(.number.precision(.fractionLength(2))))
+                    }
+                    if let used = stats.airlockUsed, let limit = stats.airlockLimit, limit > 0 {
+                        LabeledContent("AirLock", value: String(format: L("%@ de %@"), Fmt.bytes(used), Fmt.bytes(limit)))
+                    }
+                } header: {
+                    Text("Últimos 30 días")
+                } footer: {
+                    Text("Lo que TorBox bajó para ti cada día. TorBox guarda este detalle solo por 30 días.")
                 }
             }
 
@@ -93,6 +131,12 @@ struct UsageView: View {
             #endif
             subscriptions = (try? await state.api.subscriptions()) ?? []
             payments = (try? await state.api.payments()) ?? []
+        }
+        .task {
+            #if DEBUG
+            if Demo.isOn { stats = Demo.stats; return }
+            #endif
+            stats = try? await state.api.userStats()
         }
         .refreshable {
             await state.reloadUser()
