@@ -79,14 +79,14 @@
       p: /^\/[a-z0-9]{8,}/i },
     { d: ['drive.google.com'], p: /^\/(file\/d\/|drive\/folders\/|open\?|uc\?)/ },
     { d: ['dropbox.com'], p: /^\/(s|sh|scl)\// },
-    { d: ['youtube.com', 'm.youtube.com'], p: /^\/(watch\?|shorts\/|live\/)/ },
-    { d: ['youtu.be'], p: /^\/[\w-]{6,}/ },
-    { d: ['vimeo.com'], p: /^\/\d+/ },
-    { d: ['instagram.com'], p: /^\/(p|reel|reels|tv)\// },
-    { d: ['tiktok.com'], p: /^\/@[^/]+\/video\// },
-    { d: ['x.com', 'twitter.com'], p: /^\/[^/]+\/status\// },
-    { d: ['reddit.com'], p: /^\/r\/[^/]+\/comments\// },
-    { d: ['soundcloud.com'], p: /^\/[^/]+\/[^/]+/ },
+    { d: ['youtube.com', 'm.youtube.com'], p: /^\/(watch\?|shorts\/|live\/)/, own: true },
+    { d: ['youtu.be'], p: /^\/[\w-]{6,}/, own: true },
+    { d: ['vimeo.com'], p: /^\/\d+/, own: true },
+    { d: ['instagram.com'], p: /^\/(p|reel|reels|tv)\//, own: true },
+    { d: ['tiktok.com'], p: /^\/@[^/]+\/video\//, own: true },
+    { d: ['x.com', 'twitter.com'], p: /^\/[^/]+\/status\//, own: true },
+    { d: ['reddit.com'], p: /^\/r\/[^/]+\/comments\//, own: true },
+    { d: ['soundcloud.com'], p: /^\/[^/]+\/[^/]+/, own: true },
     { d: ['github.com'], p: /^\/[^/]+\/[^/]+\/(releases\/download|archive|raw)\// },
     { d: ['raw.githubusercontent.com'], p: /^\/[^/]+\/[^/]+\/./ },
     // Modelos y datasets de IA (TorBox v9.4, 08-dic-2026). Solo páginas de un modelo o dataset, no listados ni menús.
@@ -136,6 +136,10 @@
     try { u = new URL(href, location.href); } catch (e) { return null; }
     if (!/^https?:$/.test(u.protocol)) return null;
     if (/\.torrent$/i.test(u.pathname)) return { kind: 'torrent', url: u.href };
+    // Redes sociales y sitios de video (own): sus publicaciones incrustadas o enlazadas en otra página no son
+    // algo que esa página ofrezca bajar. Solo cuentan cuando se está en el sitio mismo (botón grande).
+    const rule = ruleFor(u.hostname);
+    if (rule && rule.own) return null;
     if (u.hostname !== location.hostname && isFileURL(u)) return { kind: 'hoster', url: u.href };
     return null;
   }
@@ -165,7 +169,7 @@
     a.remove();
   }
 
-  const ICON = '<svg viewBox="0 0 160 160" aria-hidden="true"><polygon points="80,18 138,50 80,82 22,50" fill="#7aeba2"/><polygon points="22,50 80,82 80,146 22,114" fill="#2aa866"/><polygon points="138,50 80,82 80,146 138,114" fill="#14663a"/><rect x="74" y="60" width="12" height="28" fill="#fff"/><polygon points="62,86 98,86 80,108" fill="#fff"/></svg>';
+  const ICON = '<svg viewBox="0 0 160 160" aria-hidden="true"><polygon points="80,18 138,50 138,114 80,146 22,114 22,50" fill="#05170e" stroke="#7aeba2" stroke-width="7" stroke-linejoin="round"/><path d="M80 82L22 50M80 82l58-32M80 82v64" stroke="#7aeba2" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M72 50h16v30h14L80 108 58 80h14z" fill="#d1ffe3" stroke="#d1ffe3" stroke-width="3" stroke-linejoin="round"/></svg>';
 
   // MARK: Nivel 2: ícono junto a cada enlace compatible
 

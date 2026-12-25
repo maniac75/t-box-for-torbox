@@ -15,6 +15,7 @@ const script = readFileSync(path.join(here, '../TBoxSafari/Resources/content.js'
 const HOSTERS = [
   { name: 'GitHub', domains: ['github.com'], active: true },
   { name: 'YouTube', domains: ['youtube.com', 'youtu.be'], active: true },
+  { name: 'Instagram', domains: ['instagram.com'], active: true },
   { name: 'Google Drive', domains: ['drive.google.com'], active: true },
   { name: 'Rapidgator', domains: ['rapidgator.net'], active: true },
   { name: 'FileHost', domains: ['filehost.example'], active: true },
@@ -73,6 +74,12 @@ check('maniac75.com: botón flotante con 2 archivos', r.fab, true);
 
 r = await page('https://maniac75.com/', `<a href="https://github.com/maniac75/t-box-for-torbox">code</a><a href="https://github.com/maniac75">me</a>`);
 check('sitio con enlaces a GitHub sin archivos: nada', { badged: r.badged, fab: r.fab, big: r.big }, { badged: [], fab: false, big: false });
+
+// Publicaciones de redes incrustadas en un sitio cualquiera: no son descargas de ese sitio.
+r = await page('https://blog.example/', `<a href="https://www.instagram.com/p/AAAAAAAAAAA/">1</a><a href="https://www.instagram.com/p/BBBBBBBBBBB/">2</a><a href="https://www.instagram.com/reel/CCCCCCCCCCC/">3</a><a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">4</a>`);
+check('sitio con publicaciones de Instagram y YouTube: nada', { badged: r.badged, fab: r.fab }, { badged: [], fab: false });
+r = await page('https://www.instagram.com/p/AAAAAAAAAAA/', '');
+check('publicación en Instagram mismo: botón grande', { fab: r.fab, big: r.big }, { fab: true, big: true });
 
 // 2. Páginas de un sitio compatible que no son archivos: ya no se ofrece «esta página».
 r = await page('https://github.com/maniac75/t-box-for-torbox', '<p>repo</p>');

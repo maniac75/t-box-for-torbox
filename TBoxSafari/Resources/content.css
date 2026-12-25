@@ -19,3 +19,7 @@
 .tbox-sheet .tbox-send{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:#1b8248;color:#fff;font:600 16px -apple-system,system-ui,sans-serif}
 .tbox-sheet .tbox-cancel{width:100%;min-height:44px;border:0;background:none;color:#1b8248;font:inherit}
 @media (prefers-color-scheme:dark){.tbox-menu,.tbox-sheet{background:#1c1c1e;color:#f2f2f2}.tbox-sheet label{border-color:#333}.tbox-sheet p,.tbox-sheet label small{color:#aaa}}
+/* El sitio no debe teñir los textos de la hoja (había sitios que los dejaban azul oscuro sobre fondo oscuro). */
+.tbox-sheet h2,.tbox-sheet label,.tbox-sheet label span{color:#111 !important;-webkit-text-fill-color:currentColor !important}
+.tbox-sheet p,.tbox-sheet label small{color:#666 !important;-webkit-text-fill-color:currentColor !important}
+@media (prefers-color-scheme:dark){.tbox-sheet h2,.tbox-sheet label,.tbox-sheet label span{color:#f2f2f2 !important}.tbox-sheet p,.tbox-sheet label small{color:#aaa !important}}
