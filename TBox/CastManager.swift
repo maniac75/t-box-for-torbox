@@ -144,7 +144,8 @@ final class CastManager: ObservableObject {
         position = target
         pendingSeek = (target, Date().addingTimeInterval(12))
         send(to: transportID, CastWire.Channel.media,
-             ["type": "SEEK", "mediaSessionId": mediaSessionID, "currentTime": target, "requestId": nextID()])
+             ["type": "SEEK", "mediaSessionId": mediaSessionID, "currentTime": target,
+              "resumeState": "PLAYBACK_START", "requestId": nextID()])
     }
 
     func setVolume(_ level: Double) {

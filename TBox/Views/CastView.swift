@@ -16,6 +16,7 @@ struct CastView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var started = false
     @State private var scrub: Double?
+    @State private var dragging = false
     @State private var askIP = false
     @State private var ipText = ""
 
@@ -141,7 +142,7 @@ struct CastView: View {
 
     private var playing: some View {
         let length = max(cast.duration, 1)
-        let now = scrub ?? min(cast.position, length)
+        let now = (dragging ? scrub : nil) ?? min(cast.position, length)
         let isPlaying = cast.playerState == "PLAYING" || cast.playerState == "BUFFERING"
         return VStack(spacing: 18) {
             VStack(spacing: 4) {
@@ -153,10 +154,14 @@ struct CastView: View {
             }
 
             VStack(spacing: 2) {
-                Slider(value: Binding(get: { now }, set: { scrub = $0 }), in: 0...length) { editing in
+                // El valor puede llegar antes o después del aviso de que se soltó la barra: se cubren los dos órdenes.
+                Slider(value: Binding(get: { now }, set: { value in
+                    if dragging { scrub = value } else { cast.seek(to: value) }
+                }), in: 0...length) { editing in
+                    dragging = editing
                     if !editing, let target = scrub {
-                        cast.seek(to: target)
                         scrub = nil
+                        cast.seek(to: target)
                     }
                 }
                 .disabled(cast.duration <= 0 || cast.finished)
