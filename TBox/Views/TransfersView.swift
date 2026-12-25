@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Envíos de TorBox a otros servicios (Gofile, 1fichier): avance y enlace final de cada uno.
+/// Envíos de TorBox a otros servicios (Gofile, 1fichier, Pixeldrain): avance y enlace final de cada uno.
 struct TransfersView: View {
     @EnvironmentObject private var state: AppState
     @State private var jobs: [TransferJob] = []
@@ -8,6 +8,9 @@ struct TransfersView: View {
     @State private var errorText: String?
     @State private var share: IdentifiedURL?
     @State private var notice: String?
+    @State private var hasPixeldrainKey = PixeldrainKey.value != nil
+    @State private var askKey = false
+    @State private var keyText = ""
 
     var body: some View {
         List {
@@ -27,7 +30,7 @@ struct TransfersView: View {
             }
             if loaded && jobs.isEmpty && errorText == nil {
                 ContentUnavailableView("Sin envíos", systemImage: "paperplane",
-                                       description: Text("Abre un archivo de tu biblioteca y elige «Enviar a Gofile» o «Enviar a 1fichier». TorBox lo sube por ti y aquí aparece el enlace."))
+                                       description: Text("Abre un archivo de tu biblioteca y elige «Enviar a Gofile», «Enviar a 1fichier» o «Enviar a Pixeldrain». TorBox lo sube por ti y aquí aparece el enlace."))
             }
             if !jobs.isEmpty {
                 if jobs.contains(where: \.isFailed) {
@@ -44,7 +47,32 @@ struct TransfersView: View {
                     Text("TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. El enlace lo puede abrir cualquiera que lo tenga.")
                 }
             }
+            Section {
+                if hasPixeldrainKey {
+                    LabeledContent("API key", value: L("Guardada"))
+                    Button("Quitar la API key", role: .destructive) {
+                        PixeldrainKey.value = nil
+                        hasPixeldrainKey = false
+                    }
+                } else {
+                    Button("Agregar API key de Pixeldrain") { askKey = true }
+                }
+            } header: {
+                Text(verbatim: "Pixeldrain")
+            } footer: {
+                Text("Gofile y 1fichier no piden cuenta. Pixeldrain sí: crea una API key en pixeldrain.com/user/api_keys. Se guarda en el llavero del iPhone.")
+            }
         }
+        .alert("API key de Pixeldrain", isPresented: $askKey) {
+            SecureField("API key", text: $keyText)
+            Button("Guardar") {
+                PixeldrainKey.value = keyText
+                keyText = ""
+                hasPixeldrainKey = PixeldrainKey.value != nil
+            }
+            Button("Cancelar", role: .cancel) { keyText = "" }
+        }
+        .onAppear { hasPixeldrainKey = PixeldrainKey.value != nil }
         .overlay(alignment: .bottom) {
             if let notice {
                 Text(notice).font(.footnote.weight(.semibold))

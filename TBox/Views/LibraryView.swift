@@ -41,6 +41,7 @@ struct LibraryView: View {
     /// Tipo de contenido por el que se filtra: el valor de `ContentType` ("" = todos).
     /// Se recuerda entre aperturas, igual que el filtro "Mostrar".
     @AppStorage("library.type") private var typeFilter = ""
+    @State private var startingQueue = false
     @State private var toDelete: Torrent?
     @State private var toReport: Torrent?
     @State private var selecting = false
@@ -378,10 +379,29 @@ struct LibraryView: View {
                     .tint(Brand.accent)
                 }
             }
+            if queue.count > 1 {
+                Button {
+                    Task {
+                        startingQueue = true
+                        let n = await state.startAllQueued()
+                        startingQueue = false
+                        Toaster.shared.show(n > 0 ? String(format: L("Iniciadas: %d"), n)
+                                                  : L("No hay cupos libres. Siguen en la cola."))
+                    }
+                } label: {
+                    Label("Iniciar todas", systemImage: "play.fill")
+                }
+                .disabled(startingQueue)
+            }
         } header: {
             Text(String(format: L("En cola (%d)"), queue.count))
         } footer: {
-            Text("Desliza a la derecha para intentar iniciarla ahora, o a la izquierda para borrarla.")
+            VStack(alignment: .leading, spacing: 4) {
+                if let limit = state.user?.slotLimit {
+                    Text(String(format: L("Cupos de descarga en uso: %d de %d."), min(state.activeInTorBox.count, limit), limit))
+                }
+                Text("Desliza a la derecha para intentar iniciarla ahora, o a la izquierda para borrarla.")
+            }
         }
     }
 

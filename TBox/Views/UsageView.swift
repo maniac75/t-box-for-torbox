@@ -15,6 +15,10 @@ struct UsageView: View {
                 LabeledContent("Torrents", value: line(count: state.torrents.count, bytes: torrentBytes))
                 LabeledContent("Descargas web", value: line(count: state.webDownloads.count, bytes: webBytes))
                 LabeledContent("Total", value: Fmt.bytes(torrentBytes + webBytes))
+                if let limit = state.user?.slotLimit {
+                    LabeledContent("Cupos de descarga en uso",
+                                   value: String(format: L("%d de %d"), min(state.activeInTorBox.count, limit), limit))
+                }
             } header: {
                 Text("En tu biblioteca ahora")
             } footer: {

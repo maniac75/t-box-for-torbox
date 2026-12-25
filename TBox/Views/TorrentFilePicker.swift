@@ -15,11 +15,12 @@ final class TorrentFilePicker: NSObject, UIDocumentPickerDelegate {
 
     /// Abre el selector. Devuelve false si no hay una pantalla sobre la cual presentarlo.
     @MainActor @discardableResult
-    static func present(onPick: @escaping ([URL]) -> Void) -> Bool {
+    static func present(types: [UTType] = [torrentType, .data], multiple: Bool = true,
+                        onPick: @escaping ([URL]) -> Void) -> Bool {
         guard let top = topController() else { return false }
         let handler = TorrentFilePicker(onPick: onPick)
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [torrentType, .data], asCopy: true)
-        picker.allowsMultipleSelection = true
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
+        picker.allowsMultipleSelection = multiple
         picker.delegate = handler
         current = handler
         top.present(picker, animated: true)

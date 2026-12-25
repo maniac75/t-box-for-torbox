@@ -62,6 +62,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Barra de actividad** flotante con lo que está bajando en TorBox y al iPhone. Desde ahí puedes eliminar lo detenido o cancelar descargas.
 - Buscar por nombre, nombre de archivo, etiqueta o hash. Eliminar y buscar más peers.
 - **Copia o comparte el magnet** de cualquier torrent de tu biblioteca.
+- **Cola de TorBox**: lo que espera un cupo libre, con cuántos cupos de descarga están en uso y un botón **Iniciar todas**.
 - **Reportar un problema** con una descarga (no funciona, faltan archivos, va lenta, malware, contenido ilegal) al equipo de seguridad de TorBox.
 - **Etiquetas de TorBox**: verlas, editarlas y filtrar por ellas. Se guardan en tu cuenta de TorBox, así que te siguen a todos lados. En Cuenta › Etiquetas ves cuántos elementos tiene cada una y cuánto pesan, y puedes renombrar o borrar una etiqueta en todos sus elementos a la vez.
 - **AirLock** (planes pagados): evita que TorBox borre ítems en su limpieza de 30 días sin uso, con un 🔒 en los protegidos.
@@ -80,7 +81,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Guardar fotos y videos directo en Fotos**, por ejemplo de Instagram o X.
 - **Descargar todo como .zip** y **descomprimir** automáticamente o a pedido.
 - Copiar o compartir el enlace temporal (no expone tu API key).
-- **Enviar un archivo a Gofile o 1fichier**: TorBox lo sube por ti y te da un enlace que dura más que el suyo. No necesitas cuenta ahí. Los envíos se siguen en Cuenta › Envíos a otros servicios.
+- **Enviar un archivo a Gofile, 1fichier o Pixeldrain**: TorBox lo sube por ti y te da un enlace que dura más que el suyo. Gofile y 1fichier no piden cuenta; Pixeldrain pide la API key de la tuya (se guarda en el llavero del iPhone). Los envíos se siguen en Cuenta › Envíos a otros servicios.
 - **Descargas vencidas**: lo que TorBox borró por falta de uso aparece como «Vencido» en vez de «Listo», con un filtro para verlas juntas. Se puede agregar de nuevo desde su enlace original o eliminar.
 
 ### Compartir
@@ -98,7 +99,8 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 ### Avisos
 - Aviso dentro de la app cuando algo termina.
 - **Avisos de TorBox** de tu cuenta, dentro de la app.
-- **Notificaciones** cuando termina una descarga al iPhone o algo queda listo en TorBox. Botón **Probar notificación** en Cuenta › Avisos.
+- **Notificaciones** cuando termina una descarga al iPhone o algo queda listo en TorBox. La de «Listo en TorBox» trae los botones **Descargar al iPhone** y **Abrir**. Botón **Probar notificación** en Cuenta › Avisos.
+- **Aviso de plan**: una notificación tres días antes de que venza tu plan de TorBox (se puede desactivar).
 - Opcional: **avisos instantáneos con [ntfy](https://ntfy.sh)** (experimental), configurados con un toque.
 
 ### Servidor y estado de TorBox
@@ -120,6 +122,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 ### Cuenta y privacidad
 - **Uso de la cuenta**: cuánto suma hoy tu biblioteca, los totales que TorBox lleva de tu cuenta, los días que le quedan a tu plan, tu suscripción y tus pagos.
 - **Bloqueo con Face ID**, Touch ID o el código del iPhone. El contenido de T-Box tampoco se ve en el selector de apps.
+- **Respaldo de ajustes**: guarda tus ajustes, favoritos y dónde quedaste en cada video en un archivo, y recupéralos al reinstalar (Cuenta › Respaldo de ajustes). El archivo nunca lleva tus API keys.
 
 ### Actualizaciones
 - **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización**. También avisa si hay una compilación más nueva de la misma versión.

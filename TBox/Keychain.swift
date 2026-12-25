@@ -37,6 +37,22 @@ enum Keychain {
     }
 }
 
+/// La API key de Pixeldrain del usuario, para que TorBox suba archivos a su cuenta. Vive solo en el llavero.
+enum PixeldrainKey {
+    private static let account = "pixeldrain_api_key"
+
+    static var value: String? {
+        get {
+            let key = Keychain.load(account: account)?.trimmingCharacters(in: .whitespacesAndNewlines)
+            return key?.isEmpty == false ? key : nil
+        }
+        set {
+            let clean = newValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if clean.isEmpty { Keychain.delete(account: account) } else { Keychain.save(clean, account: account) }
+        }
+    }
+}
+
 /// Llavero compartido entre T-Box y su extensión de Compartir.
 /// No usa App Groups ni inventa un grupo: guarda la key en el grupo de llavero que iOS le asignó a la app
 /// al firmarla. Con certificados de sideload suele ser el comodín literal "TEAMID.*", el mismo para la app

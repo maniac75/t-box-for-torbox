@@ -64,3 +64,22 @@ enum WelcomeRule {
         return seen.hasPrefix(major + ".")
     }
 }
+
+/// Cuándo avisar que el plan está por vencer: tres días antes, una sola vez por fecha de vencimiento.
+enum PlanAlertRule {
+    static let daysBefore = 3
+
+    enum Plan: Equatable { case clear, keep, schedule(Date) }
+
+    /// Marca de un vencimiento, para no avisar dos veces del mismo.
+    static func tag(_ expiry: Date) -> Int { Int(expiry.timeIntervalSince1970) }
+
+    /// `handled` es la marca del último vencimiento para el que ya se programó un aviso.
+    static func plan(expiry: Date?, isFree: Bool, handled: Int?, now: Date = Date()) -> Plan {
+        guard let expiry, !isFree, expiry > now else { return .clear }
+        let wanted = expiry.addingTimeInterval(-Double(daysBefore) * 86_400)
+        if wanted > now { return .schedule(wanted) }
+        // Ya faltan menos de tres días: se avisa una vez, apenas se sabe.
+        return handled == tag(expiry) ? .keep : .schedule(now.addingTimeInterval(60))
+    }
+}

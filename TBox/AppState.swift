@@ -8,7 +8,7 @@ final class AppState: ObservableObject {
     @Published private(set) var apiKey: String?
     @Published var torrents: [Torrent] = []
     @Published var webDownloads: [Torrent] = []
-    @Published var user: UserInfo?
+    @Published var user: UserInfo? { didSet { PlanAlert.update(user: user) } }
     @Published var isLoading = false
     /// Pasa a true cuando termina el primer refresco: hasta entonces se muestra la pantalla de carga animada.
     @Published var didLoadOnce = false
@@ -130,6 +130,7 @@ final class AppState: ObservableObject {
         stopPolling()
         Keychain.delete(account: Self.keyAccount)
         SharedKeychain.delete()
+        PixeldrainKey.value = nil
         apiKey = nil
         api.apiKey = nil
         torrents = []
@@ -243,7 +244,8 @@ final class AppState: ObservableObject {
         }
         if !loaded.isEmpty {
             for item in tracker.process(torrents + webDownloads, kinds: loaded) {
-                Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)")
+                Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)",
+                                ready: ItemRef(kind: item.kind, id: item.id))
             }
             AutoDownload.run(torrents + webDownloads, complete: loaded)
         }
@@ -297,7 +299,8 @@ final class AppState: ObservableObject {
             if item.kind == .web, let i = webDownloads.firstIndex(where: { $0.id == item.id }) { webDownloads[i] = item }
         }
         for item in tracker.process(torrents + webDownloads, kinds: Set(fresh.map(\.kind))) {
-            Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)")
+            Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)",
+                                ready: ItemRef(kind: item.kind, id: item.id))
         }
         AutoDownload.run(fresh)
         return true
@@ -377,6 +380,31 @@ final class AppState: ObservableObject {
             if kind == .torrent { queuedTorrents.removeAll { $0.id == q.id } } else { queuedWeb.removeAll { $0.id == q.id } }
             await refresh()
         } catch { errorMessage = error.localizedDescription }
+    }
+
+    /// Intenta iniciar todo lo que está en la cola de TorBox, de a uno (TorBox no acepta «todos» al iniciar).
+    /// Devuelve cuántos partieron; los que no caben siguen en la cola.
+    func startAllQueued() async -> Int {
+        var started = 0
+        for (kind, list) in [(ItemKind.torrent, queuedTorrents), (.web, queuedWeb)] {
+            for q in list {
+                do {
+                    try await api.controlQueued(id: q.id, operation: "start")
+                    started += 1
+                    if kind == .torrent { queuedTorrents.removeAll { $0.id == q.id } } else { queuedWeb.removeAll { $0.id == q.id } }
+                } catch {
+                    Diagnostics.log("QUEUE start \(q.id) failed: \(error.localizedDescription)")
+                }
+            }
+        }
+        await refresh()
+        return started
+    }
+
+    /// Vuelve a leer del iPhone lo que la app tiene en memoria, después de restaurar un respaldo.
+    func reloadLocalSettings() {
+        favorites = Set(UserDefaults.standard.stringArray(forKey: "favorites") ?? [])
+        PlanAlert.update(user: user)
     }
 
     func loadReferral() async {

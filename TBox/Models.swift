@@ -484,10 +484,12 @@ struct UserInfo: Decodable {
     let torrentsDownloaded: Int?
     let webDownloadsDownloaded: Int?
     let usenetDownloadsDownloaded: Int?
+    /// Cupos de descarga comprados aparte del plan.
+    let additionalSlots: Int
 
     enum CodingKeys: String, CodingKey {
         case email, plan, premium_expires_at, created_at, total_bytes_downloaded, total_bytes_uploaded
-        case torrents_downloaded, web_downloads_downloaded, usenet_downloads_downloaded
+        case torrents_downloaded, web_downloads_downloaded, usenet_downloads_downloaded, additional_concurrent_slots
     }
 
     init(from decoder: Decoder) throws {
@@ -501,7 +503,11 @@ struct UserInfo: Decodable {
         torrentsDownloaded = c.flexInt(.torrents_downloaded)
         webDownloadsDownloaded = c.flexInt(.web_downloads_downloaded)
         usenetDownloadsDownloaded = c.flexInt(.usenet_downloads_downloaded)
+        additionalSlots = c.flexInt(.additional_concurrent_slots) ?? 0
     }
+
+    /// Cuántas descargas puede tener en curso la cuenta a la vez; nil si no se conoce el plan.
+    var slotLimit: Int? { SlotRule.limit(plan: plan, extra: additionalSlots) }
 
     /// Números de plan según el cliente YATBA (0 Free, 1 Essential, 2 Pro, 3 Standard).
     /// Solo "2 = Pro" figura en la documentación oficial de TorBox.
@@ -518,6 +524,23 @@ struct UserInfo: Decodable {
 
     var isPro: Bool { plan == 2 }
     var isFree: Bool { plan == 0 }
+}
+
+/// Cupos de descarga simultánea de TorBox.
+enum SlotRule {
+    /// Tope de la cuenta: el del plan (Free 1, Essential 3, Standard 5, Pro 10) más los cupos comprados.
+    /// TorBox no pasa de 10. Devuelve nil si no se conoce el plan.
+    static func limit(plan: Int?, extra: Int) -> Int? {
+        let base: Int
+        switch plan {
+        case 0: base = 1
+        case 1: base = 3
+        case 3: base = 5
+        case 2: base = 10
+        default: return nil
+        }
+        return min(max(base + max(extra, 0), 1), 10)
+    }
 }
 
 // MARK: - Login por código de dispositivo (verificado contra la API el 15-nov-2026)

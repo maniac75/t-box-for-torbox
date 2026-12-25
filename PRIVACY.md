@@ -23,7 +23,9 @@ T-Box **does not** collect or store passwords, payment data, contacts, location,
 - **TorBox** receives every API request, as with any TorBox client. See [TorBox's privacy policy](https://torbox.app/privacy). When you paste a magnet in the Add sheet, T-Box asks TorBox whether it already has that torrent stored, so TorBox sees its identifier (hash) even if you end up not adding it. The same happens when you paste a web link (T-Box sends a fingerprint of the link, not the link) and when you tap a magnet to see its files.
 - **App lock** (optional, off by default): Face ID, Touch ID or the passcode are checked by iOS. T-Box only learns whether it worked; it never sees or stores your face, fingerprint or passcode.
 - **Automatic cleanup** (optional, off by default): when you turn it on, T-Box asks TorBox to delete the items you've downloaded in full to the iPhone.
-- **Sending a file to Gofile or 1fichier** (only when you confirm it): T-Box asks TorBox to upload that file to the service you chose. TorBox does the upload; T-Box sends nothing to Gofile or 1fichier. Anyone who has the resulting link can download the file.
+- **Sending a file to Gofile, 1fichier or Pixeldrain** (only when you confirm it): T-Box asks TorBox to upload that file to the service you chose. TorBox does the upload; T-Box sends nothing to those services. Anyone who has the resulting link can download the file.
+- **Pixeldrain API key** (only if you add one): kept on your iPhone in the iOS Keychain and sent only to TorBox (`api.torbox.app`) with each Pixeldrain transfer, so TorBox can upload to your Pixeldrain account. Remove it in Account › Transfers to other services.
+- **Settings backup** (only when you create one): a file with your settings, favorites and video positions. It has no API keys. T-Box sends it nowhere; you choose where to save it.
 - **Reporting a download** (only when you confirm it): T-Box sends TorBox the download's ID, the reason you chose and your comment, if you wrote one.
 - **TorBox assistant** (Assistant tab, only when you use it): your messages go to `api.torbox.app`, and TorBox answers them with an AI model. According to TorBox, the AI provider keeps no data and doesn't train on it, and your name is replaced before the AI sees it. TorBox keeps each conversation for 30 days after its last message; you can delete them in the app. T-Box only stores, on your iPhone, the id of the open conversation (removed when you sign out). The assistant can make changes to your TorBox account when you ask it to.
 - **ntfy.sh** (optional, off by default): if you turn on *Instant alerts with ntfy*, T-Box configures your TorBox account's webhook to a random ntfy topic. TorBox then sends notifications (including item names) to `ntfy.sh`. You can turn it off at any time in Account.
@@ -37,7 +39,7 @@ T-Box does not sell, rent or share your data with anyone else.
 
 ## Your control
 
-- **Sign out** (Account) deletes your API key from the Keychain.
+- **Sign out** (Account) deletes your API key from the Keychain, and the Pixeldrain one if you added it.
 - Deleting the app removes all its local data, including downloaded files in its folder.
 - *Copy API key* puts the key on the clipboard for 2 minutes only, and only when you confirm.
 - T-Box reads the clipboard only when you tap *Paste* in the Add sheet. Nothing is sent until you confirm there.

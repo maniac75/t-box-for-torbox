@@ -22679,40 +22679,6 @@
         }
       }
     },
-    "Abre un archivo de tu biblioteca y elige «Enviar a Gofile» o «Enviar a 1fichier». TorBox lo sube por ti y aquí aparece el enlace.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open a file in your library and choose “Send to Gofile” or “Send to 1fichier”. TorBox uploads it for you and the link shows up here."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abra um arquivo da sua biblioteca e escolha “Enviar para Gofile” ou “Enviar para 1fichier”. O TorBox envia por você e o link aparece aqui."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrez un fichier de votre bibliothèque et choisissez « Envoyer vers Gofile » ou « Envoyer vers 1fichier ». TorBox l'envoie pour vous et le lien apparaît ici."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öffne eine Datei in deiner Mediathek und wähle „An Gofile senden“ oder „An 1fichier senden“. TorBox lädt sie für dich hoch und der Link erscheint hier."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri un file della tua libreria e scegli «Invia a Gofile» o «Invia a 1fichier». TorBox lo carica per te e il link compare qui."
-          }
-        }
-      }
-    },
     "TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. El enlace lo puede abrir cualquiera que lo tenga.": {
       "localizations": {
         "en": {
@@ -23257,142 +23223,6 @@
         }
       }
     },
-    "TorBox sube el archivo a ese servicio y te da un enlace para compartir. No necesitas cuenta ahí.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox uploads the file to that service and gives you a link to share. You don't need an account there."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O TorBox envia o arquivo para esse serviço e te dá um link para compartilhar. Você não precisa de conta lá."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox envoie le fichier vers ce service et vous donne un lien à partager. Vous n'avez pas besoin de compte là-bas."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox lädt die Datei zu diesem Dienst hoch und gibt dir einen Link zum Teilen. Du brauchst dort kein Konto."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox carica il file su quel servizio e ti dà un link da condividere. Non ti serve un account lì."
-          }
-        }
-      }
-    },
-    "T-Box llega a la versión 1.0": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box reaches version 1.0"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O T-Box chega à versão 1.0"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box passe à la version 1.0"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box erreicht Version 1.0"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box arriva alla versione 1.0"
-          }
-        }
-      }
-    },
-    "Mira qué trae un magnet antes de agregarlo: sus archivos y cuánto pesa. Los enlaces web también avisan si quedan listos al instante.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See what's in a magnet before you add it: its files and how big it is. Web links now say if they'll be ready instantly too."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Veja o que tem em um magnet antes de adicionar: os arquivos e o tamanho. Os links da web também avisam se ficam prontos na hora."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voyez ce que contient un magnet avant de l'ajouter : ses fichiers et sa taille. Les liens web indiquent aussi s'ils seront prêts tout de suite."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sieh dir an, was in einem Magnet steckt, bevor du ihn hinzufügst: Dateien und Größe. Auch Weblinks zeigen jetzt, ob sie sofort bereit sind."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guarda cosa contiene un magnet prima di aggiungerlo: i file e quanto pesa. Anche i link web dicono se saranno pronti subito."
-          }
-        }
-      }
-    },
-    "Copia o comparte el magnet de lo que ya tienes, o pide a TorBox que suba un archivo a Gofile o 1fichier para compartirlo con un enlace.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy or share the magnet of what you already have, or ask TorBox to upload a file to Gofile or 1fichier and share it with a link."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copie ou compartilhe o magnet do que você já tem, ou peça ao TorBox para enviar um arquivo ao Gofile ou 1fichier e compartilhe com um link."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiez ou partagez le magnet de ce que vous avez déjà, ou demandez à TorBox d'envoyer un fichier vers Gofile ou 1fichier pour le partager avec un lien."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiere oder teile den Magnet von dem, was du schon hast, oder lass TorBox eine Datei zu Gofile oder 1fichier hochladen und teile sie per Link."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia o condividi il magnet di ciò che hai già, oppure chiedi a TorBox di caricare un file su Gofile o 1fichier per condividerlo con un link."
-          }
-        }
-      }
-    },
     "Buscando los archivos… Puede tardar hasta medio minuto.": {
       "localizations": {
         "en": {
@@ -23461,40 +23291,6 @@
         }
       }
     },
-    "TorBox ya no tiene este archivo guardado, así que no puede enviarlo a Gofile ni a 1fichier. Agrega la descarga de nuevo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox no longer has this file stored, so it can't send it to Gofile or 1fichier. Add the download again."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O TorBox não tem mais este arquivo guardado, então não pode enviá-lo ao Gofile nem ao 1fichier. Adicione o download de novo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox n'a plus ce fichier en stock et ne peut donc pas l'envoyer vers Gofile ou 1fichier. Ajoutez à nouveau le téléchargement."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox hat diese Datei nicht mehr gespeichert und kann sie daher nicht an Gofile oder 1fichier senden. Füge den Download erneut hinzu."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox non ha più questo file salvato, quindi non può inviarlo a Gofile né a 1fichier. Aggiungi di nuovo il download."
-          }
-        }
-      }
-    },
     "Enviar a otro servicio": {
       "localizations": {
         "en": {
@@ -23525,40 +23321,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invia a un altro servizio"
-          }
-        }
-      }
-    },
-    "Mantén presionado el ícono de T-Box para agregar algo, abrir tus descargas del iPhone o el asistente.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Press and hold the T-Box icon to add something, or to open your iPhone downloads or the assistant."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantenha pressionado o ícone do T-Box para adicionar algo, abrir seus downloads do iPhone ou o assistente."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maintenez l'icône de T-Box pour ajouter quelque chose, ouvrir vos téléchargements sur l'iPhone ou l'assistant."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Halte das T-Box-Symbol gedrückt, um etwas hinzuzufügen oder deine iPhone-Downloads oder den Assistenten zu öffnen."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tieni premuta l'icona di T-Box per aggiungere qualcosa, aprire i tuoi download sull'iPhone o l'assistente."
           }
         }
       }
@@ -23933,6 +23695,1298 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non ho trovato un magnet, un link né un file .torrent per TorBox in ciò che hai condiviso."
+          }
+        }
+      }
+    },
+    "Descargar al iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download to iPhone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar no iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger sur l'iPhone"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf das iPhone laden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica su iPhone"
+          }
+        }
+      }
+    },
+    "No se pudo descargar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't download"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível baixar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement impossible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download nicht möglich"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile scaricare"
+          }
+        }
+      }
+    },
+    "Tu plan de TorBox vence pronto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your TorBox plan expires soon"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu plano do TorBox vence em breve"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre forfait TorBox expire bientôt"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein TorBox-Tarif läuft bald ab"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo piano TorBox scade presto"
+          }
+        }
+      }
+    },
+    "Vence el %@. Si se renueva solo, no tienes que hacer nada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It expires on %@. If it renews by itself, you don't need to do anything."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence em %@. Se ele se renova sozinho, você não precisa fazer nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il expire le %@. S'il se renouvelle tout seul, vous n'avez rien à faire."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er läuft am %@ ab. Wenn er sich von selbst verlängert, musst du nichts tun."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scade il %@. Se si rinnova da solo, non devi fare nulla."
+          }
+        }
+      }
+    },
+    "API key de Pixeldrain": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain API key"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key do Pixeldrain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé API Pixeldrain"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain-API-Schlüssel"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave API di Pixeldrain"
+          }
+        }
+      }
+    },
+    "Pixeldrain solo recibe archivos en una cuenta. Crea una API key en pixeldrain.com/user/api_keys y pégala aquí. Se guarda en el llavero del iPhone y se manda a TorBox solo al enviar un archivo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain only takes files into an account. Create an API key at pixeldrain.com/user/api_keys and paste it here. It's kept in the iPhone keychain and sent to TorBox only when you send a file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pixeldrain só recebe arquivos em uma conta. Crie uma API key em pixeldrain.com/user/api_keys e cole aqui. Ela fica nas chaves do iPhone e só é enviada ao TorBox quando você envia um arquivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain ne reçoit des fichiers que dans un compte. Créez une clé API sur pixeldrain.com/user/api_keys et collez-la ici. Elle est gardée dans le trousseau de l'iPhone et envoyée à TorBox seulement quand vous envoyez un fichier."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain nimmt Dateien nur in einem Account an. Erstelle einen API-Schlüssel unter pixeldrain.com/user/api_keys und füge ihn hier ein. Er bleibt im Schlüsselbund des iPhone und geht nur an TorBox, wenn du eine Datei sendest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain riceve file solo in un account. Crea una chiave API su pixeldrain.com/user/api_keys e incollala qui. Resta nel portachiavi dell'iPhone e viene inviata a TorBox solo quando invii un file."
+          }
+        }
+      }
+    },
+    "TorBox sube el archivo a ese servicio y te da un enlace para compartir. Gofile y 1fichier no piden cuenta; Pixeldrain pide la API key de la tuya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox uploads the file to that service and gives you a link to share. Gofile and 1fichier need no account; Pixeldrain needs the API key of yours."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox envia o arquivo para esse serviço e dá um link para compartilhar. Gofile e 1fichier não pedem conta; o Pixeldrain pede a API key da sua."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox envoie le fichier vers ce service et vous donne un lien à partager. Gofile et 1fichier ne demandent pas de compte ; Pixeldrain demande la clé API du vôtre."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lädt die Datei zu diesem Dienst hoch und gibt dir einen Link zum Teilen. Gofile und 1fichier brauchen keinen Account; Pixeldrain braucht den API-Schlüssel von deinem."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox carica il file su quel servizio e ti dà un link da condividere. Gofile e 1fichier non chiedono un account; Pixeldrain chiede la chiave API del tuo."
+          }
+        }
+      }
+    },
+    "TorBox ya no tiene este archivo guardado, así que no puede enviarlo a otro servicio. Agrega la descarga de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox no longer has this file stored, so it can't send it to another service. Add the download again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox não tem mais este arquivo guardado, então não pode enviá-lo para outro serviço. Adicione o download de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox n'a plus ce fichier en stock, il ne peut donc pas l'envoyer vers un autre service. Ajoutez le téléchargement à nouveau."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox hat diese Datei nicht mehr gespeichert und kann sie deshalb nicht an einen anderen Dienst senden. Füge den Download erneut hinzu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox non ha più questo file salvato, quindi non può inviarlo a un altro servizio. Aggiungi di nuovo il download."
+          }
+        }
+      }
+    },
+    "Guardada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeichert"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvata"
+          }
+        }
+      }
+    },
+    "Quitar la API key": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the API key"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover a API key"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer la clé API"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel entfernen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi la chiave API"
+          }
+        }
+      }
+    },
+    "Agregar API key de Pixeldrain": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Pixeldrain API key"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar API key do Pixeldrain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter la clé API Pixeldrain"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain-API-Schlüssel hinzufügen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi la chiave API di Pixeldrain"
+          }
+        }
+      }
+    },
+    "Gofile y 1fichier no piden cuenta. Pixeldrain sí: crea una API key en pixeldrain.com/user/api_keys. Se guarda en el llavero del iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile and 1fichier need no account. Pixeldrain does: create an API key at pixeldrain.com/user/api_keys. It's kept in the iPhone keychain."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile e 1fichier não pedem conta. O Pixeldrain pede: crie uma API key em pixeldrain.com/user/api_keys. Ela fica nas chaves do iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile et 1fichier ne demandent pas de compte. Pixeldrain si : créez une clé API sur pixeldrain.com/user/api_keys. Elle est gardée dans le trousseau de l'iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile und 1fichier brauchen keinen Account. Pixeldrain schon: Erstelle einen API-Schlüssel unter pixeldrain.com/user/api_keys. Er bleibt im Schlüsselbund des iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile e 1fichier non chiedono un account. Pixeldrain sì: crea una chiave API su pixeldrain.com/user/api_keys. Resta nel portachiavi dell'iPhone."
+          }
+        }
+      }
+    },
+    "Abre un archivo de tu biblioteca y elige «Enviar a Gofile», «Enviar a 1fichier» o «Enviar a Pixeldrain». TorBox lo sube por ti y aquí aparece el enlace.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a file in your library and choose “Send to Gofile”, “Send to 1fichier” or “Send to Pixeldrain”. TorBox uploads it for you and the link shows up here."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra um arquivo da sua biblioteca e escolha “Enviar para Gofile”, “Enviar para 1fichier” ou “Enviar para Pixeldrain”. O TorBox envia para você e o link aparece aqui."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez un fichier de votre bibliothèque et choisissez « Envoyer vers Gofile », « Envoyer vers 1fichier » ou « Envoyer vers Pixeldrain ». TorBox l'envoie pour vous et le lien apparaît ici."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne eine Datei in deiner Mediathek und wähle „An Gofile senden“, „An 1fichier senden“ oder „An Pixeldrain senden“. TorBox lädt sie für dich hoch und der Link erscheint hier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri un file della tua libreria e scegli «Invia a Gofile», «Invia a 1fichier» o «Invia a Pixeldrain». TorBox lo carica per te e il link appare qui."
+          }
+        }
+      }
+    },
+    "Iniciadas: %d": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started: %d"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciadas: %d"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrés : %d"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestartet: %d"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avviati: %d"
+          }
+        }
+      }
+    },
+    "No hay cupos libres. Siguen en la cola.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No free slots. They stay in the queue."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há vagas livres. Continuam na fila."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun emplacement libre. Ils restent dans la file d'attente."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine freien Plätze. Sie bleiben in der Warteschlange."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuno slot libero. Restano in coda."
+          }
+        }
+      }
+    },
+    "Iniciar todas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start all"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar todas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout démarrer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle starten"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia tutti"
+          }
+        }
+      }
+    },
+    "Cupos de descarga en uso: %d de %d.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download slots in use: %d of %d."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vagas de download em uso: %d de %d."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emplacements de téléchargement utilisés : %d sur %d."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belegte Download-Plätze: %d von %d."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slot di download in uso: %d su %d."
+          }
+        }
+      }
+    },
+    "Cupos de descarga en uso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download slots in use"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vagas de download em uso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emplacements de téléchargement utilisés"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belegte Download-Plätze"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slot di download in uso"
+          }
+        }
+      }
+    },
+    "%d de %d": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d of %d"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d de %d"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d sur %d"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d von %d"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d su %d"
+          }
+        }
+      }
+    },
+    "Avisarme antes de que venza mi plan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alert me before my plan expires"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisar antes de o meu plano vencer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "M'alerter avant l'expiration de mon forfait"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melden, bevor mein Tarif abläuft"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvisami prima che scada il mio piano"
+          }
+        }
+      }
+    },
+    "Un aviso tres días antes de que venza tu plan de TorBox. Queda programado en el iPhone, así que llega aunque no abras la app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One alert three days before your TorBox plan expires. It's scheduled on the iPhone, so it arrives even if you don't open the app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um aviso três dias antes de o seu plano do TorBox vencer. Fica agendado no iPhone, então chega mesmo que você não abra o app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une alerte trois jours avant l'expiration de votre forfait TorBox. Elle est programmée sur l'iPhone, elle arrive donc même si vous n'ouvrez pas l'app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Mitteilung drei Tage, bevor dein TorBox-Tarif abläuft. Sie ist auf dem iPhone geplant und kommt auch, wenn du die App nicht öffnest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un avviso tre giorni prima che scada il tuo piano TorBox. È programmato sull'iPhone, quindi arriva anche se non apri l'app."
+          }
+        }
+      }
+    },
+    "Respaldo de ajustes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings backup"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup dos ajustes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde des réglages"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen sichern"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup delle impostazioni"
+          }
+        }
+      }
+    },
+    "Crear respaldo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create backup"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar backup"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer une sauvegarde"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup erstellen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea backup"
+          }
+        }
+      }
+    },
+    "Guarda un archivo con tus ajustes, tus favoritos y dónde quedaste en cada video. Elige dónde dejarlo: Archivos, iCloud Drive u otra app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves a file with your settings, your favorites and where you left off in each video. Choose where to put it: Files, iCloud Drive or another app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva um arquivo com seus ajustes, seus favoritos e onde você parou em cada vídeo. Escolha onde deixá-lo: Arquivos, iCloud Drive ou outro app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre un fichier avec vos réglages, vos favoris et l'endroit où vous vous êtes arrêté dans chaque vidéo. Choisissez où le mettre : Fichiers, iCloud Drive ou une autre app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichert eine Datei mit deinen Einstellungen, deinen Favoriten und der Stelle, an der du in jedem Video aufgehört hast. Wähle, wohin damit: Dateien, iCloud Drive oder eine andere App."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva un file con le tue impostazioni, i tuoi preferiti e il punto in cui eri arrivato in ogni video. Scegli dove metterlo: File, iCloud Drive o un'altra app."
+          }
+        }
+      }
+    },
+    "Restaurar un respaldo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore a backup"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar um backup"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer une sauvegarde"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup wiederherstellen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina un backup"
+          }
+        }
+      }
+    },
+    "Los ajustes del respaldo reemplazan a los de ahora. Los favoritos se suman a los que ya tienes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The settings in the backup replace the current ones. Favorites are added to the ones you already have."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os ajustes do backup substituem os atuais. Os favoritos se somam aos que você já tem."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les réglages de la sauvegarde remplacent ceux d'aujourd'hui. Les favoris s'ajoutent à ceux que vous avez déjà."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Einstellungen aus dem Backup ersetzen die aktuellen. Favoriten kommen zu denen hinzu, die du schon hast."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le impostazioni del backup sostituiscono quelle attuali. I preferiti si aggiungono a quelli che hai già."
+          }
+        }
+      }
+    },
+    "El respaldo no lleva tu API key de TorBox ni la de Pixeldrain, ni el bloqueo de la app, ni los avisos con ntfy, ni los archivos bajados al iPhone. Sirve para no configurar todo de nuevo cuando reinstalas T-Box.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup doesn't include your TorBox API key or the Pixeldrain one, the app lock, the ntfy alerts or the files downloaded to the iPhone. It saves you from setting everything up again when you reinstall T-Box."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O backup não leva sua API key do TorBox nem a do Pixeldrain, nem o bloqueio do app, nem os avisos com ntfy, nem os arquivos baixados no iPhone. Serve para não configurar tudo de novo quando você reinstala o T-Box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sauvegarde ne contient ni votre clé API TorBox ni celle de Pixeldrain, ni le verrouillage de l'app, ni les alertes ntfy, ni les fichiers téléchargés sur l'iPhone. Elle vous évite de tout reconfigurer quand vous réinstallez T-Box."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Backup enthält weder deinen TorBox-API-Schlüssel noch den von Pixeldrain, weder die App-Sperre noch die ntfy-Mitteilungen noch die aufs iPhone geladenen Dateien. So musst du nach einer Neuinstallation von T-Box nicht alles neu einstellen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il backup non contiene la tua chiave API di TorBox né quella di Pixeldrain, né il blocco dell'app, né gli avvisi con ntfy, né i file scaricati sull'iPhone. Serve a non riconfigurare tutto quando reinstalli T-Box."
+          }
+        }
+      }
+    },
+    "¿Restaurar este respaldo?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore this backup?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar este backup?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer cette sauvegarde ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Backup wiederherstellen?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristinare questo backup?"
+          }
+        }
+      }
+    },
+    "Restaurar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina"
+          }
+        }
+      }
+    },
+    "Trae %d ajustes y %d favoritos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has %d settings and %d favorites."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traz %d ajustes e %d favoritos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle contient %d réglages et %d favoris."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es enthält %d Einstellungen und %d Favoriten."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contiene %d impostazioni e %d preferiti."
+          }
+        }
+      }
+    },
+    "Respaldo del %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup from %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup de %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde du %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup vom %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup del %@."
+          }
+        }
+      }
+    },
+    "Este respaldo es de una versión más nueva de T-Box. Actualiza la app y prueba de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup is from a newer version of T-Box. Update the app and try again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este backup é de uma versão mais nova do T-Box. Atualize o app e tente de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette sauvegarde vient d'une version plus récente de T-Box. Mettez l'app à jour et réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Backup stammt aus einer neueren Version von T-Box. Aktualisiere die App und versuche es erneut."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo backup è di una versione più recente di T-Box. Aggiorna l'app e riprova."
+          }
+        }
+      }
+    },
+    "Ese archivo no es un respaldo de T-Box.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file is not a T-Box backup."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esse arquivo não é um backup do T-Box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier n'est pas une sauvegarde T-Box."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei ist kein T-Box-Backup."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel file non è un backup di T-Box."
+          }
+        }
+      }
+    },
+    "Respaldo restaurado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup restored."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup restaurado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde restaurée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup wiederhergestellt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup ripristinato."
+          }
+        }
+      }
+    },
+    "Respaldo, avisos con botones y más": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup, alerts with buttons and more"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup, avisos com botões e mais"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde, alertes avec boutons et plus"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup, Mitteilungen mit Tasten und mehr"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup, avvisi con pulsanti e altro"
+          }
+        }
+      }
+    },
+    "Respalda tus ajustes y favoritos en un archivo y recupéralos cuando reinstales T-Box (Cuenta › Respaldo de ajustes).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up your settings and favorites to a file and get them back when you reinstall T-Box (Account › Settings backup)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça backup dos seus ajustes e favoritos em um arquivo e recupere-os quando reinstalar o T-Box (Conta › Backup dos ajustes)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegardez vos réglages et favoris dans un fichier et retrouvez-les quand vous réinstallez T-Box (Compte › Sauvegarde des réglages)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichere deine Einstellungen und Favoriten in einer Datei und hol sie zurück, wenn du T-Box neu installierst (Account › Einstellungen sichern)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva impostazioni e preferiti in un file e recuperali quando reinstalli T-Box (Account › Backup delle impostazioni)."
+          }
+        }
+      }
+    },
+    "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. Y T-Box te avisa tres días antes de que venza tu plan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The “Ready on TorBox” alert has buttons to download to the iPhone or open the download. And T-Box alerts you three days before your plan expires."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aviso “Pronto no TorBox” traz botões para baixar no iPhone ou abrir o download. E o T-Box avisa três dias antes de o seu plano vencer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'alerte « Prêt sur TorBox » a des boutons pour télécharger sur l'iPhone ou ouvrir le téléchargement. Et T-Box vous alerte trois jours avant l'expiration de votre forfait."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mitteilung „Fertig bei TorBox“ hat Tasten, um aufs iPhone zu laden oder den Download zu öffnen. Und T-Box meldet sich drei Tage, bevor dein Tarif abläuft."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'avviso «Pronto su TorBox» ha pulsanti per scaricare su iPhone o aprire il download. E T-Box ti avvisa tre giorni prima che scada il tuo piano."
+          }
+        }
+      }
+    },
+    "Envía archivos a Pixeldrain con la API key de tu cuenta, e inicia de una vez todo lo que está en la cola de TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send files to Pixeldrain with the API key of your account, and start everything in the TorBox queue at once."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie arquivos para o Pixeldrain com a API key da sua conta e inicie de uma vez tudo o que está na fila do TorBox."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez des fichiers vers Pixeldrain avec la clé API de votre compte, et démarrez d'un coup tout ce qui est dans la file d'attente de TorBox."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende Dateien an Pixeldrain mit dem API-Schlüssel deines Accounts und starte alles in der TorBox-Warteschlange auf einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia file a Pixeldrain con la chiave API del tuo account e avvia in una volta tutto ciò che è nella coda di TorBox."
           }
         }
       }

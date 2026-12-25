@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [1.1.0] - Unreleased
+
+### Added
+- Back up your settings, favorites and video positions to a file and restore them later (Account › Settings backup). The file never has your API keys.
+- The "Ready on TorBox" notification has two buttons: Download to iPhone and Open.
+- A notification three days before your TorBox plan expires (Account › Alerts, on by default).
+- Send a file or a whole download to Pixeldrain, with the API key of your Pixeldrain account (kept in the iPhone keychain).
+- TorBox queue: "Start all" button, and how many download slots are in use.
+
 ## [1.0.1] - 2026-12-24
 
 ### Fixed

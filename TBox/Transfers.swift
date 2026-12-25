@@ -1,11 +1,20 @@
 import Foundation
 
-/// Servicios a los que TorBox puede subir un archivo sin que tengas cuenta en ellos.
+/// Servicios a los que TorBox puede subir un archivo. Gofile y 1fichier no piden cuenta; Pixeldrain pide
+/// la API key de la cuenta del usuario.
 enum TransferService: String, CaseIterable, Identifiable {
-    case gofile, onefichier = "1fichier"
+    case gofile, onefichier = "1fichier", pixeldrain
 
     var id: String { rawValue }
-    var title: String { self == .gofile ? "Gofile" : "1fichier" }
+    var title: String {
+        switch self {
+        case .gofile: return "Gofile"
+        case .onefichier: return "1fichier"
+        case .pixeldrain: return "Pixeldrain"
+        }
+    }
+    /// El servicio no acepta envíos sin la API key de una cuenta propia.
+    var needsKey: Bool { self == .pixeldrain }
     var path: String { "integration/" + rawValue }
     /// 1fichier no recibe archivos de más de 2 GB.
     var maxBytes: Int64? { self == .onefichier ? 2_147_483_647 : nil }
@@ -68,17 +77,20 @@ struct TransferJob: Decodable, Identifiable, Equatable {
 enum TransferRules {
     /// El cuerpo que espera TorBox para subir un archivo de una descarga.
     /// Sin `fileID` se sube la descarga completa como un .zip.
-    static func body(kind: ItemKind, id: Int, fileID: Int?) -> [String: Any] {
+    /// `pixeldrainKey` solo va en los envíos a Pixeldrain.
+    static func body(kind: ItemKind, id: Int, fileID: Int?, pixeldrainKey: String? = nil) -> [String: Any] {
         var body: [String: Any] = ["id": id, "zip": fileID == nil, "type": kind == .torrent ? "torrent" : "webdownload"]
         if let fileID { body["file_id"] = fileID }
+        if let pixeldrainKey, !pixeldrainKey.isEmpty { body["pixeldrain_token"] = pixeldrainKey }
         return body
     }
 }
 
 extension TorBoxAPI {
     /// Pide a TorBox que suba un archivo a otro servicio. Devuelve el número del envío.
-    func startTransfer(_ service: TransferService, kind: ItemKind, id: Int, fileID: Int?) async throws -> Int? {
-        let body = try JSONSerialization.data(withJSONObject: TransferRules.body(kind: kind, id: id, fileID: fileID))
+    func startTransfer(_ service: TransferService, kind: ItemKind, id: Int, fileID: Int?, key: String? = nil) async throws -> Int? {
+        let body = try JSONSerialization.data(withJSONObject: TransferRules.body(
+            kind: kind, id: id, fileID: fileID, pixeldrainKey: service.needsKey ? key : nil))
         let data = try await sendJSON(service.path, method: "POST", body: body)
         return try decodeEnvelope(JSONValue.self, from: data)?["job_id"]?.intValue
     }

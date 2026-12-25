@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
         _ = DownloadManager.shared
         UNUserNotificationCenter.current().delegate = self
+        Notifier.registerCategories()
         BackgroundCheck.register()
         Task { @MainActor in LiveDownloads.shared.start() }
         SpotlightCleanup.run()
@@ -34,6 +35,26 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.banner, .sound])
+    }
+
+    /// Tocar un aviso de «Listo en TorBox» o uno de sus botones.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        guard let ref = ReadyAction.ref(from: response.notification.request.content.userInfo) else {
+            completionHandler()
+            return
+        }
+        if response.actionIdentifier == Notifier.downloadAction {
+            Task {
+                await ReadyAction.download(ref)
+                completionHandler()
+            }
+        } else {
+            Task { @MainActor in
+                ReadyAction.open(ref)
+                completionHandler()
+            }
+        }
     }
 }
 
@@ -119,9 +140,14 @@ struct RootView: View {
         .onAppear {
             AppLock.shared.appActive()
             applyQuickAction()
+            applyReadyAction()
         }
         .onReceive(NotificationCenter.default.publisher(for: QuickActions.didTrigger)) { _ in applyQuickAction() }
-        .onChange(of: state.isLoggedIn) { _, _ in applyQuickAction() }
+        .onReceive(NotificationCenter.default.publisher(for: ReadyAction.didOpen)) { _ in applyReadyAction() }
+        .onChange(of: state.isLoggedIn) { _, _ in
+            applyQuickAction()
+            applyReadyAction()
+        }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .active: AppLock.shared.appActive()
@@ -150,6 +176,14 @@ struct RootView: View {
         case QuickActions.assistant: tab = showAssistant ? 3 : 0
         default: break
         }
+    }
+
+    /// Abre en la biblioteca la descarga del aviso que el usuario tocó.
+    private func applyReadyAction() {
+        guard state.isLoggedIn, let ref = ReadyAction.pending else { return }
+        ReadyAction.pending = nil
+        tab = 0
+        state.pendingOpen = ref
     }
 
     /// Las pestañas de la app (el asistente se puede ocultar en Cuenta), con sus hojas.

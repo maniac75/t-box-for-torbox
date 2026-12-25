@@ -49,24 +49,113 @@ enum Notifier {
     }
 
     /// Aviso único: dentro de la app si está activa, notificación del sistema si no.
-    static func announce(_ title: String, detail: String?, id: String = UUID().uuidString) {
+    static func announce(_ title: String, detail: String?, id: String = UUID().uuidString, ready: ItemRef? = nil) {
         Task { @MainActor in
             if UIApplication.shared.applicationState == .active {
                 Toaster.shared.show(title, detail: detail)
             } else {
-                post(title, detail: detail, id: id)
+                post(title, detail: detail, id: id, ready: ready)
             }
         }
     }
 
-    static func post(_ title: String, detail: String?, id: String) {
+    /// Categoría de los avisos de «Listo en TorBox», con sus dos botones.
+    static let readyCategory = "ready"
+    static let downloadAction = "ready.download"
+    static let openAction = "ready.open"
+
+    /// Declara los botones de los avisos. Se llama al abrir la app.
+    static func registerCategories() {
+        let download = UNNotificationAction(identifier: downloadAction, title: L("Descargar al iPhone"), options: [])
+        let open = UNNotificationAction(identifier: openAction, title: L("Abrir"), options: [.foreground])
+        let ready = UNNotificationCategory(identifier: readyCategory, actions: [download, open], intentIdentifiers: [])
+        UNUserNotificationCenter.current().setNotificationCategories([ready])
+    }
+
+    /// `ready` es la descarga que quedó lista: el aviso lleva los botones «Descargar al iPhone» y «Abrir».
+    static func post(_ title: String, detail: String?, id: String, ready: ItemRef? = nil) {
         guard enabled else { return }
         let content = UNMutableNotificationContent()
         content.title = title
         if let detail { content.body = detail }
         content.sound = .default
+        if let ready {
+            content.categoryIdentifier = readyCategory
+            content.userInfo = ["kind": ready.kind.rawValue, "id": ready.id]
+        }
         let request = UNNotificationRequest(identifier: id, content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request)
+    }
+}
+
+/// Lo que hacen los botones del aviso de «Listo en TorBox».
+enum ReadyAction {
+    static let didOpen = Notification.Name("tbox.ready.open")
+    /// La descarga que el usuario pidió abrir desde un aviso; la app la muestra apenas puede.
+    @MainActor static var pending: ItemRef?
+
+    /// La descarga a la que se refiere un aviso, si es uno de «Listo en TorBox».
+    static func ref(from userInfo: [AnyHashable: Any]) -> ItemRef? {
+        guard let raw = userInfo["kind"] as? String, let kind = ItemKind(rawValue: raw),
+              let id = userInfo["id"] as? Int else { return nil }
+        return ItemRef(kind: kind, id: id)
+    }
+
+    @MainActor
+    static func open(_ ref: ItemRef) {
+        pending = ref
+        NotificationCenter.default.post(name: didOpen, object: nil)
+    }
+
+    /// Baja la descarga completa al iPhone sin abrir la app.
+    static func download(_ ref: ItemRef) async {
+        guard let key = Keychain.load(account: AppState.keyAccount), !key.isEmpty else { return }
+        do {
+            let item = try await TorBoxAPI(apiKey: key).item(ref.kind, id: ref.id)
+            await MainActor.run { DownloadManager.shared.startWhole(item) }
+            Diagnostics.log("READY action: download \(ref.kind.rawValue)-\(ref.id) to the iPhone")
+            // La descarga todavía tiene que conseguir su enlace y crear sus tareas antes de que iOS duerma la app.
+            try? await Task.sleep(nanoseconds: 8_000_000_000)
+        } catch {
+            Diagnostics.log("READY action failed: \(error.localizedDescription)")
+            Notifier.post(L("No se pudo descargar"), detail: error.localizedDescription, id: "ready-fail-\(ref.kind.rawValue)-\(ref.id)")
+        }
+    }
+}
+
+/// Aviso de que el plan de TorBox está por vencer. Queda programado en el iPhone, así que llega aunque
+/// no se abra la app.
+enum PlanAlert {
+    static let id = "plan-expiry"
+    private static let handledKey = "plan.alertHandled"
+
+    static func update(user: UserInfo?) {
+        let center = UNUserNotificationCenter.current()
+        let store = UserDefaults.standard
+        let expiry = user?.premiumExpiresAt.flatMap(AccountDates.date)
+        guard Notifier.enabled, AppSettings.planAlert, let user else {
+            center.removePendingNotificationRequests(withIdentifiers: [id])
+            return
+        }
+        let handled = store.object(forKey: handledKey) as? Int
+        switch PlanAlertRule.plan(expiry: expiry, isFree: user.isFree, handled: handled) {
+        case .clear:
+            center.removePendingNotificationRequests(withIdentifiers: [id])
+            store.removeObject(forKey: handledKey)
+        case .keep:
+            break
+        case .schedule(let date):
+            guard let expiry else { return }
+            let content = UNMutableNotificationContent()
+            content.title = L("Tu plan de TorBox vence pronto")
+            content.body = String(format: L("Vence el %@. Si se renueva solo, no tienes que hacer nada."),
+                                  expiry.formatted(date: .abbreviated, time: .omitted))
+            content.sound = .default
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(date.timeIntervalSinceNow, 1), repeats: false)
+            // Mismo identificador: si el plan se renovó, el aviso anterior se reemplaza por el de la fecha nueva.
+            center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+            store.set(PlanAlertRule.tag(expiry), forKey: handledKey)
+        }
     }
 }
 
@@ -113,6 +202,12 @@ enum AppSettings {
     static var outageAlerts: Bool {
         get { d.bool(forKey: "status.outageAlerts") }
         set { d.set(newValue, forKey: "status.outageAlerts") }
+    }
+
+    /// Avisar tres días antes de que venza el plan de TorBox (activado por omisión).
+    static var planAlert: Bool {
+        get { d.object(forKey: "plan.expiryAlert") as? Bool ?? true }
+        set { d.set(newValue, forKey: "plan.expiryAlert") }
     }
 
     static var ntfyTopic: String? {

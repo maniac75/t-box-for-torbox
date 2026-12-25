@@ -111,7 +111,8 @@ enum BackgroundCheck {
         if Notifier.enabled {
             var tracker = ReadyTracker()
             for item in tracker.process(items, kinds: kinds) {
-                Notifier.post(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)")
+                Notifier.post(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)",
+                                ready: ItemRef(kind: item.kind, id: item.id))
             }
         }
         let list = items, complete = kinds

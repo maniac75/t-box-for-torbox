@@ -112,6 +112,9 @@ struct SettingsView: View {
                     NavigationLink { NotificationSettingsView() } label: {
                         Label("Avisos", systemImage: "bell")
                     }
+                    NavigationLink { BackupView() } label: {
+                        Label("Respaldo de ajustes", systemImage: "externaldrive")
+                    }
                     Toggle(isOn: $showAssistant) {
                         Label("Pestaña Asistente", systemImage: "sparkles")
                     }
@@ -368,6 +371,7 @@ struct NotificationSettingsView: View {
     @EnvironmentObject private var state: AppState
     @State private var notificationsOn = Notifier.enabled
     @State private var outageAlerts = AppSettings.outageAlerts
+    @State private var planAlert = AppSettings.planAlert
     @State private var ntfyTopic = AppSettings.ntfyTopic
     @State private var confirmNtfy = false
     /// Webhook ajeno que la cuenta ya tiene en TorBox (solo el dominio), para avisar que se va a reemplazar.
@@ -389,6 +393,7 @@ struct NotificationSettingsView: View {
                 Toggle("Notificaciones", isOn: $notificationsOn)
                     .onChange(of: notificationsOn) { _, v in
                         Notifier.enabled = v
+                        PlanAlert.update(user: state.user)
                         if v { Task { await Notifier.requestPermission() } }
                     }
                 Button("Probar notificación") {
@@ -405,6 +410,18 @@ struct NotificationSettingsView: View {
                 Text("Avisos")
             } footer: {
                 Text("Avisa cuando termina una descarga al iPhone y cuando algo queda listo en TorBox. Con la app cerrada, iOS decide cada cuánto revisar TorBox (de minutos a horas).")
+            }
+
+            Section {
+                Toggle("Avisarme antes de que venza mi plan", isOn: $planAlert)
+                    .onChange(of: planAlert) { _, v in
+                        AppSettings.planAlert = v
+                        PlanAlert.update(user: state.user)
+                        if v { Task { await Notifier.requestPermission() } }
+                    }
+                    .disabled(!notificationsOn)
+            } footer: {
+                Text("Un aviso tres días antes de que venza tu plan de TorBox. Queda programado en el iPhone, así que llega aunque no abras la app.")
             }
 
             Section {

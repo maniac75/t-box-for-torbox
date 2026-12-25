@@ -30,6 +30,9 @@ struct TorrentDetailView: View {
     /// Envío a otro servicio que espera confirmación, y la pantalla de envíos abierta después.
     @State private var pendingTransfer: PendingTransfer?
     @State private var showTransfers = false
+    /// Envío a Pixeldrain que espera a que el usuario pegue su API key.
+    @State private var needsPixeldrainKey: PendingTransfer?
+    @State private var pixeldrainKeyText = ""
     /// Modo "elegir archivos": se marcan varios y se bajan juntos.
     @State private var picking = false
     @State private var picked = Set<Int>()
@@ -273,12 +276,15 @@ struct TorrentDetailView: View {
                         let only = t.files.count == 1 ? t.files.first : nil
                         Menu {
                             Button(String(format: L("Enviar a %@"), "Gofile")) {
-                                pendingTransfer = PendingTransfer(service: .gofile, file: only, name: only?.displayName ?? t.name)
+                                askTransfer(PendingTransfer(service: .gofile, file: only, name: only?.displayName ?? t.name))
                             }
                             if TransferService.onefichier.accepts(size: t.size) {
                                 Button(String(format: L("Enviar a %@"), "1fichier")) {
-                                    pendingTransfer = PendingTransfer(service: .onefichier, file: only, name: only?.displayName ?? t.name)
+                                    askTransfer(PendingTransfer(service: .onefichier, file: only, name: only?.displayName ?? t.name))
                                 }
+                            }
+                            Button(String(format: L("Enviar a %@"), "Pixeldrain")) {
+                                askTransfer(PendingTransfer(service: .pixeldrain, file: only, name: only?.displayName ?? t.name))
                             }
                         } label: {
                             Label("Enviar a otro servicio", systemImage: "paperplane")
@@ -311,6 +317,19 @@ struct TorrentDetailView: View {
         } message: { p in
             Text(String(format: L("TorBox subirá «%@» a %@ y te dará un enlace. Cualquiera que tenga ese enlace podrá bajar el archivo."),
                         p.name, p.service.title))
+        }
+        .alert("API key de Pixeldrain", isPresented: Binding(get: { needsPixeldrainKey != nil },
+                                                               set: { if !$0 { needsPixeldrainKey = nil } })) {
+            SecureField("API key", text: $pixeldrainKeyText)
+            Button("Guardar") {
+                PixeldrainKey.value = pixeldrainKeyText
+                pixeldrainKeyText = ""
+                if PixeldrainKey.value != nil, let p = needsPixeldrainKey { pendingTransfer = p }
+                needsPixeldrainKey = nil
+            }
+            Button("Cancelar", role: .cancel) { pixeldrainKeyText = "" }
+        } message: {
+            Text("Pixeldrain solo recibe archivos en una cuenta. Crea una API key en pixeldrain.com/user/api_keys y pégala aquí. Se guarda en el llavero del iPhone y se manda a TorBox solo al enviar un archivo.")
         }
         .sheet(item: $selectedFile) { f in
             FileActionsSheet(file: f, canTransfer: t.downloadPresent) { action in perform(action, t, f) }
@@ -419,9 +438,20 @@ struct TorrentDetailView: View {
         case .shareLink:
             run(t, f) { url in shareURL = IdentifiedURL(url: url) }
         case .gofile:
-            pendingTransfer = PendingTransfer(service: .gofile, file: f, name: f.displayName)
+            askTransfer(PendingTransfer(service: .gofile, file: f, name: f.displayName))
         case .onefichier:
-            pendingTransfer = PendingTransfer(service: .onefichier, file: f, name: f.displayName)
+            askTransfer(PendingTransfer(service: .onefichier, file: f, name: f.displayName))
+        case .pixeldrain:
+            askTransfer(PendingTransfer(service: .pixeldrain, file: f, name: f.displayName))
+        }
+    }
+
+    /// Pide confirmar un envío. Si el servicio necesita una API key que aún no está guardada, primero la pide.
+    private func askTransfer(_ p: PendingTransfer) {
+        if p.service.needsKey && PixeldrainKey.value == nil {
+            needsPixeldrainKey = p
+        } else {
+            pendingTransfer = p
         }
     }
 
@@ -452,7 +482,8 @@ struct TorrentDetailView: View {
 
     private func startTransfer(_ p: PendingTransfer, _ t: Torrent) async {
         do {
-            _ = try await state.api.startTransfer(p.service, kind: t.kind, id: t.id, fileID: p.file?.id)
+            _ = try await state.api.startTransfer(p.service, kind: t.kind, id: t.id, fileID: p.file?.id,
+                                                  key: p.service.needsKey ? PixeldrainKey.value : nil)
             showTransfers = true
         } catch {
             flash(error.localizedDescription)
@@ -543,7 +574,7 @@ struct TorrentDetailView: View {
 
 /// Lo que se puede hacer con un archivo que está en TorBox.
 enum FileAction: String, Hashable {
-    case play, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink, gofile, onefichier
+    case play, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain
 
     var title: String {
         switch self {
@@ -558,6 +589,7 @@ enum FileAction: String, Hashable {
         case .shareLink: return L("Compartir enlace…")
         case .gofile: return String(format: L("Enviar a %@"), "Gofile")
         case .onefichier: return String(format: L("Enviar a %@"), "1fichier")
+        case .pixeldrain: return String(format: L("Enviar a %@"), "Pixeldrain")
         }
     }
 
@@ -570,7 +602,7 @@ enum FileAction: String, Hashable {
         case .files: return "arrow.down.circle"
         case .copyLink: return "link"
         case .shareLink: return "square.and.arrow.up"
-        case .gofile, .onefichier: return "paperplane"
+        case .gofile, .onefichier, .pixeldrain: return "paperplane"
         }
     }
 
@@ -630,14 +662,15 @@ struct FileActionsSheet: View {
                     if canTransfer {
                         row(.gofile)
                         if TransferService.onefichier.accepts(size: file.size) { row(.onefichier) }
+                        row(.pixeldrain)
                     }
                 } header: {
                     Text("Enlace que no vence tan pronto")
                 } footer: {
                     if canTransfer {
-                        Text("TorBox sube el archivo a ese servicio y te da un enlace para compartir. No necesitas cuenta ahí.")
+                        Text("TorBox sube el archivo a ese servicio y te da un enlace para compartir. Gofile y 1fichier no piden cuenta; Pixeldrain pide la API key de la tuya.")
                     } else {
-                        Text("TorBox ya no tiene este archivo guardado, así que no puede enviarlo a Gofile ni a 1fichier. Agrega la descarga de nuevo.")
+                        Text("TorBox ya no tiene este archivo guardado, así que no puede enviarlo a otro servicio. Agrega la descarga de nuevo.")
                     }
                 }
             }

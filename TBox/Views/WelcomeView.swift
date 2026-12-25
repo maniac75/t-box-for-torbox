@@ -3,7 +3,7 @@ import SwiftUI
 /// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
 struct WelcomeView: View {
     /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "1.0.0"
+    static let edition = "1.1.0"
 
     /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
     /// y no de la versión exacta que esté instalada.
@@ -168,14 +168,14 @@ struct WelcomeView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
                             .foregroundStyle(Brand.mint)
-                        Text("T-Box llega a la versión 1.0").font(.system(size: 32, weight: .bold))
+                        Text("Respaldo, avisos con botones y más").font(.system(size: 32, weight: .bold))
                             .fixedSize(horizontal: false, vertical: true)
-                        newRow(icon: "list.bullet.rectangle",
-                               text: "Mira qué trae un magnet antes de agregarlo: sus archivos y cuánto pesa. Los enlaces web también avisan si quedan listos al instante.")
-                        newRow(icon: "link",
-                               text: "Copia o comparte el magnet de lo que ya tienes, o pide a TorBox que suba un archivo a Gofile o 1fichier para compartirlo con un enlace.")
-                        newRow(icon: "hand.tap",
-                               text: "Mantén presionado el ícono de T-Box para agregar algo, abrir tus descargas del iPhone o el asistente.")
+                        newRow(icon: "externaldrive",
+                               text: "Respalda tus ajustes y favoritos en un archivo y recupéralos cuando reinstales T-Box (Cuenta › Respaldo de ajustes).")
+                        newRow(icon: "bell.badge",
+                               text: "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. Y T-Box te avisa tres días antes de que venza tu plan.")
+                        newRow(icon: "paperplane",
+                               text: "Envía archivos a Pixeldrain con la API key de tu cuenta, e inicia de una vez todo lo que está en la cola de TorBox.")
                     }
                     .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)

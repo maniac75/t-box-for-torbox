@@ -68,6 +68,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - Floating **activity bar** with what's downloading in TorBox and to the iPhone. Delete stalled items or cancel downloads from there.
 - Search by name, file name, tag or hash. Delete and reannounce.
 - **Copy or share the magnet** of any torrent in your library.
+- **TorBox queue**: what's waiting for a free slot, with how many download slots are in use and a **Start all** button.
 - **Report a problem** with a download (doesn't work, missing files, slow, malware, illegal content) to TorBox's Safety team.
 - **AirLock** (paid plans): keep items out of TorBox's 30-day inactivity cleanup, with a 🔒 on protected items.
 
@@ -85,7 +86,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Save photos and videos straight to Photos**, e.g. from Instagram or X.
 - **Download everything as .zip** and **unzip** automatically or on demand.
 - Copy or share the temporary link (it doesn't expose your API key).
-- **Send a file to Gofile or 1fichier**: TorBox uploads it for you and gives you a link that lasts longer than its own. No account needed there. Follow the uploads in Account › Transfers to other services.
+- **Send a file to Gofile, 1fichier or Pixeldrain**: TorBox uploads it for you and gives you a link that lasts longer than its own. Gofile and 1fichier need no account; Pixeldrain needs the API key of yours (kept in the iPhone keychain). Follow the uploads in Account › Transfers to other services.
 - **Expired downloads**: what TorBox removed for lack of use shows as "Expired" instead of "Ready", with a filter to see them together. Add it again from its original link or delete it.
 
 ### Share
@@ -103,7 +104,8 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 ### Notifications
 - In-app alert when something finishes.
 - **TorBox notifications** from your account, inside the app.
-- **Notifications** when a download to iPhone finishes or something is ready in TorBox. **Test notification** button in Account › Alerts.
+- **Notifications** when a download to iPhone finishes or something is ready in TorBox. The "Ready on TorBox" one has **Download to iPhone** and **Open** buttons. **Test notification** button in Account › Alerts.
+- **Plan alert**: a notification three days before your TorBox plan expires (can be turned off).
 - Optional: **instant alerts with [ntfy](https://ntfy.sh)** (experimental), set up with one tap.
 
 ### TorBox server and status
@@ -125,6 +127,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 ### Account and privacy
 - **Account usage**: what your library adds up to today, TorBox's totals for your account, the days left on your plan, your subscription and your payments.
 - **Lock with Face ID**, Touch ID or the iPhone passcode. T-Box's content is hidden in the app switcher too.
+- **Settings backup**: save your settings, favorites and video positions to a file and restore them after reinstalling (Account › Settings backup). The file never has your API keys.
 
 ### Updates
 - **Update notice** in Account, checked every hour, with a **Check for updates** button. It also catches a newer build of the same version.
