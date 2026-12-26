@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased]
+## [2.2.0] - 2026-12-26
 
 ### Added
 - Send a file to your Google Drive or OneDrive. You sign in with Safari, so T-Box never sees your password.
