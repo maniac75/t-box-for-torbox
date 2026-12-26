@@ -1191,6 +1191,40 @@
         }
       }
     },
+    "Abrir en Outplayer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Outplayer"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir no Outplayer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans Outplayer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Outplayer öffnen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri in Outplayer"
+          }
+        }
+      }
+    },
     "Abrir en VidHub": {
       "localizations": {
         "en": {
@@ -29819,36 +29853,36 @@
         }
       }
     },
-    "Prueba abrirlo en Infuse, VLC o VidHub.": {
+    "Prueba abrirlo en Infuse, VLC, VidHub u Outplayer.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try opening it in Infuse, VLC or VidHub."
+            "value": "Try opening it in Infuse, VLC, VidHub or Outplayer."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tente abrir no Infuse, VLC ou VidHub."
+            "value": "Tente abrir no Infuse, VLC, VidHub ou Outplayer."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Essayez de l'ouvrir dans Infuse, VLC ou VidHub."
+            "value": "Essayez de l'ouvrir dans Infuse, VLC, VidHub ou Outplayer."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versuche, es in Infuse, VLC oder VidHub zu öffnen."
+            "value": "Versuche, es in Infuse, VLC, VidHub oder Outplayer zu öffnen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prova ad aprirlo in Infuse, VLC o VidHub."
+            "value": "Prova ad aprirlo in Infuse, VLC, VidHub o Outplayer."
           }
         }
       }

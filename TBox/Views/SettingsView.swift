@@ -404,9 +404,7 @@ struct LibrarySettingsView: View {
             Section {
                 Picker("Reproductor preferido", selection: $preferred) {
                     Text(verbatim: "T-Box").tag("builtin")
-                    Text(verbatim: "Infuse").tag("infuse")
-                    Text(verbatim: "VLC").tag("vlc")
-                    Text(verbatim: "VidHub").tag("vidhub")
+                    ForEach(ExternalPlayer.allCases, id: \.rawValue) { Text(verbatim: $0.name).tag($0.rawValue) }
                 }
             } footer: {
                 Text("Aparece primero al tocar un video. T-Box reproduce MP4, MKV y la mayoría de los formatos, y recuerda dónde quedaste.")

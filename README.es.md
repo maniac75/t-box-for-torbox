@@ -71,7 +71,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **AirLock** (planes pagados): evita que TorBox borre ítems en su limpieza de 30 días sin uso, con un 🔒 en los protegidos.
 
 ### Archivos
-- **Reproducir dentro de la app**, también MKV: MP4/MOV con el reproductor de iOS, y MKV, AVI, WebM y la mayoría de los formatos con un reproductor propio donde eliges audio y subtítulos (nuevo en 2.0). Con Picture in Picture y AirPlay. **Abrir en Infuse, VLC o VidHub** sigue disponible.
+- **Reproducir dentro de la app**, también MKV: MP4/MOV con el reproductor de iOS, y MKV, AVI, WebM y la mayoría de los formatos con un reproductor propio donde eliges audio y subtítulos (nuevo en 2.0). Con Picture in Picture y AirPlay. **Abrir en Infuse, VLC, VidHub u Outplayer** sigue disponible.
 - **Chromecast**: envía un video o una canción a un Chromecast o a un televisor con Google Cast y contrólalo desde el iPhone (reproducir, pausar, adelantar, volumen). MP4 y WebM se reproducen bien; con MKV depende del equipo. Sin cuenta ni paquete de Google.
 - **Ver** PDF, imágenes, documentos y audio chicos sin guardarlos.
 - **Descargar al iPhone** en segundo plano, aunque cierres la app, a **Archivos › En mi iPhone › T-Box**.
@@ -221,10 +221,10 @@ Todos los detalles en la **[Política de privacidad](PRIVACY.es.md)**.
 ## Preguntas frecuentes
 
 **¿Por qué usar esto en vez de la web de TorBox?**
-La web funciona en el iPhone, pero es incómoda. T-Box te deja mandar magnets y enlaces directo desde Safari (con la extensión o con Compartir), descargar en segundo plano a Archivos con pausa y reanudar, seguir el progreso en la Dynamic Island y abrir los archivos en Infuse, VLC o VidHub con un toque.
+La web funciona en el iPhone, pero es incómoda. T-Box te deja mandar magnets y enlaces directo desde Safari (con la extensión o con Compartir), descargar en segundo plano a Archivos con pausa y reanudar, seguir el progreso en la Dynamic Island y abrir los archivos en Infuse, VLC, VidHub u Outplayer con un toque.
 
 **¿Se reproduce un MKV dentro de la app?**
-Sí, desde la 2.0: toca **Reproducir aquí**. T-Box trae un reproductor propio para MKV y los demás formatos que iOS no abre, con elección de audio y subtítulos. Si un archivo da problemas, **Abrir en Infuse**, **Abrir en VLC** y **Abrir en VidHub** siguen en el mismo menú.
+Sí, desde la 2.0: toca **Reproducir aquí**. T-Box trae un reproductor propio para MKV y los demás formatos que iOS no abre, con elección de audio y subtítulos. Si un archivo da problemas, **Abrir en Infuse**, **Abrir en VLC**, **Abrir en VidHub** y **Abrir en Outplayer** siguen en el mismo menú.
 
 **¿Dónde quedan mis descargas?**
 En la app Archivos › En mi iPhone › T-Box. Para llevar un archivo a iCloud u otra carpeta, deslízalo en "En el iPhone" › Guardar en… › Guardar en Archivos.

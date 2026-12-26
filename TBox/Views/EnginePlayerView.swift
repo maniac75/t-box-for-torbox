@@ -238,7 +238,7 @@ struct EnginePlayerView: View {
         VStack(spacing: 10) {
             Image(systemName: "exclamationmark.triangle").font(.title).foregroundStyle(.orange)
             Text(verbatim: text).multilineTextAlignment(.center).foregroundStyle(.white)
-            Text("Prueba abrirlo en Infuse, VLC o VidHub.").font(.footnote).foregroundStyle(.white.opacity(0.7))
+            Text("Prueba abrirlo en Infuse, VLC, VidHub u Outplayer.").font(.footnote).foregroundStyle(.white.opacity(0.7))
         }
         .padding(24)
     }

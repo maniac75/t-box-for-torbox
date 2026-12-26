@@ -449,11 +449,13 @@ struct TorrentDetailView: View {
         case .stream:
             streamRequest = StreamRequest(kind: t.kind, itemID: t.id, file: f)
         case .infuse:
-            run(t, f) { url in openExternal("infuse://x-callback-url/play?url=", url) }
+            run(t, f) { url in openExternal(.infuse, url, f) }
         case .vlc:
-            run(t, f) { url in openExternal("vlc-x-callback://x-callback-url/stream?url=", url) }
+            run(t, f) { url in openExternal(.vlc, url, f) }
         case .vidhub:
-            run(t, f) { url in openExternal("open-vidhub://x-callback-url/play?url=", url, filename: f.displayName) }
+            run(t, f) { url in openExternal(.vidhub, url, f) }
+        case .outplayer:
+            run(t, f) { url in openExternal(.outplayer, url, f) }
         case .photos:
             run(t, f) { url in
                 downloads.start(url: url, filename: f.displayName, saveToPhotos: true, source: source)
@@ -591,16 +593,8 @@ struct TorrentDetailView: View {
         } catch { flash(error.localizedDescription) }
     }
 
-    private func openExternal(_ prefix: String, _ url: URL, filename: String? = nil) {
-        var allowed = CharacterSet.alphanumerics
-        allowed.insert(charactersIn: "-._~")
-        guard let encoded = url.absoluteString.addingPercentEncoding(withAllowedCharacters: allowed) else { return }
-        var link = prefix + encoded
-        if let filename {
-            guard let encodedName = filename.addingPercentEncoding(withAllowedCharacters: allowed) else { return }
-            link += "&filename=" + encodedName
-        }
-        guard let target = URL(string: link) else { return }
+    private func openExternal(_ player: ExternalPlayer, _ url: URL, _ file: TorrentFile) {
+        guard let target = player.link(to: url, filename: file.displayName) else { return }
         openURL(target) { accepted in
             if !accepted { flash(L("Esa app no está instalada")) }
         }
@@ -636,7 +630,7 @@ struct TorrentDetailView: View {
 
 /// Lo que se puede hacer con un archivo que está en TorBox.
 enum FileAction: String, Hashable {
-    case play, stream, cast, infuse, vlc, vidhub, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain
+    case play, stream, cast, infuse, vlc, vidhub, outplayer, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain
 
     var title: String {
         switch self {
@@ -646,6 +640,7 @@ enum FileAction: String, Hashable {
         case .infuse: return L("Abrir en Infuse")
         case .vlc: return L("Abrir en VLC")
         case .vidhub: return L("Abrir en VidHub")
+        case .outplayer: return L("Abrir en Outplayer")
         case .preview: return L("Ver")
         case .photos: return L("Guardar en Fotos")
         case .files: return L("Descargar a Archivos")
@@ -662,7 +657,7 @@ enum FileAction: String, Hashable {
         case .play: return "play.fill"
         case .stream: return "wand.and.stars"
         case .cast: return "tv"
-        case .infuse, .vlc, .vidhub: return "arrow.up.forward.app"
+        case .infuse, .vlc, .vidhub, .outplayer: return "arrow.up.forward.app"
         case .preview: return "eye"
         case .photos: return "photo.on.rectangle"
         case .files: return "arrow.down.circle"
@@ -677,8 +672,9 @@ enum FileAction: String, Hashable {
         var list: [FileAction] = []
         // Lo que el reproductor de Apple no abre (MKV, AVI, FLAC…) se ve aquí con el motor propio.
         if file.isNativelyPlayable || file.isVideo || file.isAudio { list.append(.play) }
-        if file.isVideo || file.isNativelyPlayable { list += [.infuse, .vlc, .vidhub] }
-        let byName: [String: FileAction] = ["builtin": .play, "infuse": .infuse, "vlc": .vlc, "vidhub": .vidhub]
+        if file.isVideo || file.isNativelyPlayable { list += [.infuse, .vlc, .vidhub, .outplayer] }
+        let byName: [String: FileAction] = ["builtin": .play, "infuse": .infuse, "vlc": .vlc, "vidhub": .vidhub,
+                                            "outplayer": .outplayer]
         if let first = byName[preferred], let i = list.firstIndex(of: first) {
             list.remove(at: i)
             list.insert(first, at: 0)

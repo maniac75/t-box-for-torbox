@@ -179,3 +179,39 @@ enum LibraryCache {
         return decode(data, owner: owner)
     }
 }
+
+/// Apps de video a las que se les puede mandar un archivo. El `rawValue` es lo que se guarda como reproductor preferido.
+enum ExternalPlayer: String, CaseIterable {
+    case infuse, vlc, vidhub, outplayer
+
+    var name: String {
+        switch self {
+        case .infuse: return "Infuse"
+        case .vlc: return "VLC"
+        case .vidhub: return "VidHub"
+        case .outplayer: return "Outplayer"
+        }
+    }
+
+    private var prefix: String {
+        switch self {
+        case .infuse: return "infuse://x-callback-url/play?url="
+        case .vlc: return "vlc-x-callback://x-callback-url/stream?url="
+        case .vidhub: return "open-vidhub://x-callback-url/play?url="
+        case .outplayer: return "outplayer://x-callback-url/play?url="
+        }
+    }
+
+    /// La dirección que abre `url` en la app. VidHub además recibe el nombre del archivo.
+    func link(to url: URL, filename: String) -> URL? {
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        guard let encoded = url.absoluteString.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
+        var link = prefix + encoded
+        if self == .vidhub {
+            guard let encodedName = filename.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
+            link += "&filename=" + encodedName
+        }
+        return URL(string: link)
+    }
+}

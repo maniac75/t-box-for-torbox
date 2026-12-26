@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [Unreleased]
+
+### Added
+- Open in Outplayer, alongside Infuse, VLC and VidHub.
+
 ## [2.1.0] - 2026-12-26
 
 ### Added
