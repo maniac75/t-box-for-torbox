@@ -101,6 +101,7 @@ final class AppState: ObservableObject {
         DownloadManager.finishedHandler = { [weak self] source in
             Task { @MainActor in await self?.cleanAfterDownload(source) }
         }
+        if let stored, !stored.isEmpty { showSavedLibrary(for: stored) }
     }
 
     /// Copia la key al llavero compartido para que la extensión de Compartir pueda enviar directo.
@@ -226,6 +227,8 @@ final class AppState: ObservableObject {
         didLoadOnce = false
         transientFailures = 0
         singleFetchWorks = true
+        libraryConfirmed = false
+        LibraryCache.clear()
         // Los favoritos se conservan: van por el id que TorBox le da a cada descarga, así que otra cuenta
         // no los ve, y al volver a entrar con la misma siguen ahí.
         UserDefaults.standard.removeObject(forKey: "ready.pending")
@@ -289,6 +292,8 @@ final class AppState: ObservableObject {
     private func performRefresh() async {
         isLoading = true
         defer { isLoading = false; didLoadOnce = true }
+        // Si mientras tanto se cambia de cuenta, lo que llegue ya no es de la cuenta en uso: no se guarda.
+        let account = apiKey
         var errors: [String] = []
         var transientOnly = true
         var loaded: Set<ItemKind> = []
@@ -324,6 +329,10 @@ final class AppState: ObservableObject {
         } else {
             checkServiceStatus()
         }
+        if loaded.count == 2, apiKey == account {
+            libraryConfirmed = true
+            saveLibrary()
+        }
         if !loaded.isEmpty {
             for item in tracker.process(torrents + webDownloads, kinds: loaded) {
                 Notifier.announce(L("Listo en TorBox"), detail: item.name, id: "ready-\(item.kind.rawValue)-\(item.id)",
@@ -337,6 +346,29 @@ final class AppState: ObservableObject {
 
     private static func sorted(_ list: [Torrent]) -> [Torrent] {
         list.sorted { ($0.createdDate ?? .distantPast) > ($1.createdDate ?? .distantPast) }
+    }
+
+    // MARK: Biblioteca guardada
+
+    /// true cuando TorBox ya entregó la biblioteca completa de esta cuenta: desde ahí lo que hay en memoria
+    /// es lo vigente, y se puede guardar.
+    private var libraryConfirmed = false
+
+    /// Al abrir, muestra la última biblioteca guardada mientras llega la respuesta de TorBox.
+    private func showSavedLibrary(for key: String) {
+        Task { [weak self] in
+            guard let saved = await LibraryCache.load(owner: LibraryCache.owner(for: key)) else { return }
+            guard let self, self.apiKey == key, !self.libraryConfirmed,
+                  self.torrents.isEmpty, self.webDownloads.isEmpty else { return }
+            self.torrents = saved.torrents
+            self.webDownloads = saved.web
+        }
+    }
+
+    private func saveLibrary() {
+        guard libraryConfirmed, !isDemo, let key = apiKey, !key.isEmpty else { return }
+        LibraryCache.save(LibrarySnapshot(owner: LibraryCache.owner(for: key), savedAt: Date(),
+                                          torrents: torrents, web: webDownloads))
     }
 
     /// Mientras haya algo descargándose en TorBox, lo sigue cada 5 s.
@@ -404,6 +436,7 @@ final class AppState: ObservableObject {
             try await api.control(t.kind, id: t.id, operation: "delete")
             if t.kind == .torrent { torrents.removeAll { $0.id == t.id } }
             else { webDownloads.removeAll { $0.id == t.id } }
+            saveLibrary()
             Diagnostics.log("AUTOCLEAN deleted \(t.kind.rawValue)-\(t.id) from TorBox after downloading it")
             Toaster.shared.show(L("Borrado de TorBox"), detail: t.name)
         } catch {
@@ -422,6 +455,7 @@ final class AppState: ObservableObject {
             try await api.control(t.kind, id: t.id, operation: "delete")
             if t.kind == .torrent { torrents.removeAll { $0.id == t.id } }
             else { webDownloads.removeAll { $0.id == t.id } }
+            saveLibrary()
         } catch { errorMessage = error.localizedDescription }
     }
 
@@ -438,6 +472,7 @@ final class AppState: ObservableObject {
                 Diagnostics.log("BULK delete \(t.kind.rawValue)-\(t.id) failed: \(error.localizedDescription)")
             }
         }
+        saveLibrary()
         return failed
     }
 
@@ -541,6 +576,35 @@ final class AppState: ObservableObject {
         guard t.kind == .torrent else { return }
         do { try await api.control(.torrent, id: t.id, operation: "reannounce"); await refresh() }
         catch { errorMessage = error.localizedDescription }
+    }
+
+    /// Reanuda un torrent detenido, deja de sembrar uno que ya terminó o le busca más peers.
+    /// Devuelve el error para mostrarlo, o nil si resultó.
+    func run(_ operation: TorrentOperation, on t: Torrent) async -> String? {
+        guard operation.applies(to: t), !isDemo else { return nil }
+        do {
+            try await api.control(.torrent, id: t.id, operation: operation.rawValue)
+            await refresh()
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
+    }
+
+    /// Lo mismo para varios, de a uno (TorBox solo acepta uno o todos). Devuelve cuántos fallaron.
+    func runMany(_ operation: TorrentOperation, on list: [Torrent]) async -> Int {
+        guard !isDemo else { return 0 }
+        var failed = 0
+        for t in list where operation.applies(to: t) {
+            do {
+                try await api.control(.torrent, id: t.id, operation: operation.rawValue)
+            } catch {
+                failed += 1
+                Diagnostics.log("BULK \(operation.rawValue) torrent-\(t.id) failed: \(error.localizedDescription)")
+            }
+        }
+        await refresh()
+        return failed
     }
 
     // MARK: Entradas externas

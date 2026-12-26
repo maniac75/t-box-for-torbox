@@ -387,12 +387,14 @@ struct DownloadSettingsView: View {
 struct LibrarySettingsView: View {
     @EnvironmentObject private var state: AppState
     @AppStorage("library.cleanTitles") private var cleanTitles = true
+    @AppStorage("library.hideNames") private var hideNames = false
     @AppStorage("player.preferred") private var preferred = "builtin"
 
     var body: some View {
         Form {
             Section {
                 Toggle("Títulos limpios en la biblioteca", isOn: $cleanTitles)
+                Toggle("Ocultar nombres", isOn: $hideNames)
                 LabeledContent("Torrents", value: "\(state.torrents.count)")
                 LabeledContent("Descargas web", value: "\(state.webDownloads.count)")
             } footer: {

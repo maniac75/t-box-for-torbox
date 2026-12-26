@@ -66,6 +66,7 @@ struct ActivitySheet: View {
     @EnvironmentObject private var state: AppState
     @EnvironmentObject private var downloads: DownloadManager
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("library.hideNames") private var hideNames = false
     @State private var toDelete: Torrent?
     @State private var confirmDeleteStalled = false
     @State private var confirmCancelAll = false
@@ -83,6 +84,7 @@ struct ActivitySheet: View {
                         ForEach(torbox) { t in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(t.name).font(.subheadline).lineLimit(2)
+                                    .modifier(HiddenName(hidden: hideNames))
                                 ProgressView(value: min(max(t.progress, 0), 1))
                                 HStack {
                                     Text(Fmt.state(t.downloadState) + " · \(Int(t.progress * 100))%")
@@ -182,7 +184,7 @@ struct ActivitySheet: View {
                                 isPresented: Binding(get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }),
                                 titleVisibility: .visible, presenting: toDelete) { t in
                 Button("Eliminar", role: .destructive) { Task { await state.delete(t) } }
-            } message: { t in Text(t.name) }
+            } message: { t in if !hideNames { Text(t.name) } }
             .confirmationDialog(String(format: L("¿Eliminar de TorBox %d descargas detenidas?"), stalled.count),
                                 isPresented: $confirmDeleteStalled, titleVisibility: .visible) {
                 Button("Eliminar", role: .destructive) {

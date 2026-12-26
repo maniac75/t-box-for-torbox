@@ -174,7 +174,7 @@ enum Demo {
          {"id": 3, "name": "Sintel (2010)/poster.jpg", "short_name": "poster.jpg", "size": 512000, "mimetype": "image/jpeg"}
        ]},
       {"id": 9102, "hash": "dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c", "name": "Big Buck Bunny", "size": 276400000,
-       "progress": 1, "download_state": "cached", "download_finished": true, "download_present": true,
+       "progress": 1, "download_state": "uploading", "download_finished": true, "download_present": true, "active": true,
        "created_at": "2026-11-30T21:05:00Z", "tags": ["movies"],
        "files": [
          {"id": 0, "name": "Big Buck Bunny/Big Buck Bunny.mp4", "short_name": "Big Buck Bunny.mp4", "size": 276134947, "mimetype": "video/mp4"},

@@ -43,6 +43,8 @@ struct LibraryView: View {
     /// Tipo de contenido por el que se filtra: el valor de `ContentType` ("" = todos).
     /// Se recuerda entre aperturas, igual que el filtro "Mostrar".
     @AppStorage("library.type") private var typeFilter = ""
+    /// Difumina los nombres de la lista, para mostrar la pantalla o sacar capturas.
+    @AppStorage("library.hideNames") private var hideNames = false
     @State private var startingQueue = false
     @ObservedObject private var cast = CastManager.shared
     @State private var showCast = false
@@ -262,7 +264,7 @@ struct LibraryView: View {
                                 presenting: toDelete) { t in
                 Button("Eliminar", role: .destructive) { Task { await state.delete(t) } }
             } message: { t in
-                Text(t.name)
+                if !hideNames { Text(t.name) }
             }
             .confirmationDialog(String(format: L("¿Eliminar %d de TorBox?"), selection.count),
                                 isPresented: $confirmBulkDelete,
@@ -358,6 +360,12 @@ struct LibraryView: View {
                     selection = [t.ref]
                     withAnimation { selecting = true }
                 } label: { Label("Seleccionar", systemImage: "checkmark.circle") }
+                if TorrentOperation.resume.applies(to: t) {
+                    Button { run(.resume, [t]) } label: { Label("Reanudar", systemImage: "play.fill") }
+                }
+                if TorrentOperation.stopSeeding.applies(to: t) {
+                    Button { run(.stopSeeding, [t]) } label: { Label("Dejar de sembrar", systemImage: "stop.circle") }
+                }
                 Divider()
                 Button { toReport = t } label: {
                     Label("Reportar un problema", systemImage: "exclamationmark.bubble")
@@ -374,6 +382,7 @@ struct LibraryView: View {
                     HStack(spacing: 6) {
                         if scope == .all { KindIcon(kind: q.kind) }
                         Text(q.item.name).font(.subheadline.weight(.semibold)).lineLimit(2)
+                            .modifier(HiddenName(hidden: hideNames))
                     }
                     Text("En cola de TorBox: empieza cuando haya un cupo libre.")
                         .font(.caption).foregroundStyle(.secondary)
@@ -492,6 +501,9 @@ struct LibraryView: View {
                         .pickerStyle(.menu)
                     }
                     Divider()
+                    Toggle(isOn: $hideNames) {
+                        Label("Ocultar nombres", systemImage: "eye.slash")
+                    }
                     Button { withAnimation { selecting = true } } label: {
                         Label("Seleccionar", systemImage: "checkmark.circle")
                     }
@@ -541,6 +553,7 @@ struct LibraryView: View {
             bulkButton(L("Eliminar"), icon: "trash", enabled: !items.isEmpty, destructive: true) {
                 confirmBulkDelete = true
             }
+            moreMenu(items)
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 6)
@@ -563,6 +576,62 @@ struct LibraryView: View {
         .buttonStyle(.borderless)
         .disabled(!enabled)
         .opacity(enabled ? 1 : 0.35)
+    }
+
+    /// Lo que no cabe en la barra: invertir la selección y las acciones que TorBox tiene solo para torrents.
+    /// Cada acción aparece solo si le sirve a algo de lo marcado, con cuántos.
+    private func moreMenu(_ items: [Torrent]) -> some View {
+        let stalled = items.filter { TorrentOperation.reannounce.applies(to: $0) }
+        let stopped = items.filter { TorrentOperation.resume.applies(to: $0) }
+        let seeding = items.filter { TorrentOperation.stopSeeding.applies(to: $0) }
+        return Menu {
+            Button {
+                selection = SelectionRule.inverted(selection, in: visible.map(\.ref))
+            } label: { Label("Invertir selección", systemImage: "arrow.left.arrow.right") }
+            Section {
+                if !stalled.isEmpty {
+                    Button { run(.reannounce, stalled) } label: {
+                        Label(String(format: L("Buscar más peers (%d)"), stalled.count),
+                              systemImage: "arrow.triangle.2.circlepath")
+                    }
+                }
+                if !stopped.isEmpty {
+                    Button { run(.resume, stopped) } label: {
+                        Label(String(format: L("Reanudar (%d)"), stopped.count), systemImage: "play.fill")
+                    }
+                }
+                if !seeding.isEmpty {
+                    Button { run(.stopSeeding, seeding) } label: {
+                        Label(String(format: L("Dejar de sembrar (%d)"), seeding.count), systemImage: "stop.circle")
+                    }
+                }
+            }
+        } label: {
+            VStack(spacing: 4) {
+                Image(systemName: "ellipsis.circle").font(.title3)
+                Text("Más").font(.caption2).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .menuOrder(.fixed)
+    }
+
+    /// Le pide a TorBox la acción para cada torrent y dice cómo resultó.
+    private func run(_ operation: TorrentOperation, _ items: [Torrent]) {
+        Task {
+            working = true
+            let failed = await state.runMany(operation, on: items)
+            working = false
+            if failed > 0 {
+                flash(String(format: L("%d no se pudieron cambiar"), failed))
+                return
+            }
+            switch operation {
+            case .reannounce: flash(L("Buscando más peers"))
+            case .resume: flash(String(format: L("Reanudados: %d"), items.count))
+            case .stopSeeding: flash(String(format: L("Dejaron de sembrar: %d"), items.count))
+            }
+        }
     }
 
     /// Un archivo se baja tal cual; si tiene varios, como .zip.

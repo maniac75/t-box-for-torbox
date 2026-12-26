@@ -255,6 +255,14 @@ struct TorrentDetailView: View {
                             Label("Buscar más peers", systemImage: "arrow.triangle.2.circlepath")
                         }
                     }
+                    if TorrentOperation.resume.applies(to: t) {
+                        Button { control(.resume, t) } label: { Label("Reanudar", systemImage: "play.fill") }
+                    }
+                    if TorrentOperation.stopSeeding.applies(to: t) {
+                        Button { control(.stopSeeding, t) } label: {
+                            Label("Dejar de sembrar", systemImage: "stop.circle")
+                        }
+                    }
                     if t.isReady {
                         Button { newName = t.name; renaming = true } label: {
                             Label("Renombrar", systemImage: "pencil")
@@ -555,6 +563,17 @@ struct TorrentDetailView: View {
                 then(url)
             } catch {
                 flash(error.localizedDescription)
+            }
+        }
+    }
+
+    /// Reanuda el torrent o deja de sembrarlo, y avisa cómo resultó.
+    private func control(_ operation: TorrentOperation, _ t: Torrent) {
+        Task {
+            if let error = await state.run(operation, on: t) {
+                Toaster.shared.show(L("Error"), detail: error)
+            } else {
+                flash(operation == .resume ? L("Reanudado") : L("Dejó de sembrar"))
             }
         }
     }

@@ -236,7 +236,8 @@ final class TorBoxAPI: @unchecked Sendable {
         return r
     }
 
-    /// Operaciones documentadas: torrents → reannounce, delete, resume; web downloads → delete.
+    /// Operaciones documentadas: torrents → reannounce, resume, stop_seeding, delete; web downloads → delete.
+    /// (TorBox no tiene «pause» para torrents.)
     func control(_ kind: ItemKind, id: Int, operation: String) async throws {
         let body = try JSONSerialization.data(withJSONObject: ["operation": operation, kind.controlIDKey: id])
         let req = try makeRequest(kind.controlPath, method: "POST", body: body, contentType: "application/json")

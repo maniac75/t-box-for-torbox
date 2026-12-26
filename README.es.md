@@ -56,11 +56,14 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Biblioteca
 - **Una sola biblioteca** para torrents y descargas web, con estado, progreso, velocidad y tiempo restante. Se refresca sola mientras hay algo en curso.
+- **Abre al instante**: muestra la última biblioteca guardada en el iPhone mientras TorBox responde. La copia no sale del teléfono y se borra al cerrar sesión o cambiar de cuenta.
 - **Filtros, orden y favoritos**, además de **títulos limpios** ("The Office S03E04" en vez del nombre completo del archivo; se pueden desactivar).
 - **Filtro por tipo de contenido** (video, música, imágenes, libros), por estado o por etiqueta.
-- **Selección múltiple** para marcar como favoritos, proteger con AirLock, descargar o eliminar varios a la vez.
+- **Selección múltiple** para marcar como favoritos, proteger con AirLock, descargar o eliminar varios a la vez. Invierte la selección, y busca más peers, reanuda o deja de sembrar varios torrents.
+- **Ocultar nombres**: difumina los nombres de la biblioteca para mostrar la pantalla o sacar una captura (menú de filtros).
 - **Barra de actividad** flotante con lo que está bajando en TorBox y al iPhone. Desde ahí puedes eliminar lo detenido o cancelar descargas.
 - Buscar por nombre, nombre de archivo, etiqueta o hash. Eliminar y buscar más peers.
+- **Dejar de sembrar** un torrent que ya terminó o **reanudar** uno detenido (TorBox no tiene pausa para una descarga en curso).
 - **Copia o comparte el magnet** de cualquier torrent de tu biblioteca.
 - **Cola de TorBox**: lo que espera un cupo libre, con cuántos cupos de descarga están en uso y un botón **Iniciar todas**.
 - **Reportar un problema** con una descarga (no funciona, faltan archivos, va lenta, malware, contenido ilegal) al equipo de seguridad de TorBox.

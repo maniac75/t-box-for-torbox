@@ -23,6 +23,7 @@ enum Backup {
         ("downloads.unzip", .bool),
         ("downloads.cellularAskOver", .int),
         ("library.cleanTitles", .bool),
+        ("library.hideNames", .bool),
         ("library.scope", .string),
         ("library.filter", .string),
         ("library.sort", .string),

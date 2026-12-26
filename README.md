@@ -61,12 +61,15 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Library
 - **One library** for torrents and web downloads, with status, progress, speed and time left. Refreshes itself while something is in progress.
+- **Opens right away**: shows the last library saved on the iPhone while TorBox answers. The copy never leaves the device and is deleted when you sign out or switch accounts.
 - **Filter by content type** (video, music, images, books), by status or by tag.
 - **Filter, sort and favorites**, plus **clean titles** ("The Office S03E04" instead of the full release name; can be turned off).
 - **TorBox tags**: see them, edit them and filter by them. They live in your TorBox account, so they follow you everywhere. Account › Tags shows how many items and how much space each tag has, and renames or deletes a tag on all its items at once.
-- **Select several items** to favorite, AirLock, download or delete them at once.
+- **Select several items** to favorite, AirLock, download or delete them at once. Invert the selection, and find more peers, resume or stop seeding several torrents.
+- **Hide names**: blur the names in the library to show your screen or take a screenshot (filter menu).
 - Floating **activity bar** with what's downloading in TorBox and to the iPhone. Delete stalled items or cancel downloads from there.
 - Search by name, file name, tag or hash. Delete and reannounce.
+- **Stop seeding** a finished torrent or **resume** a stopped one (TorBox has no pause for a download in progress).
 - **Copy or share the magnet** of any torrent in your library.
 - **TorBox queue**: what's waiting for a free slot, with how many download slots are in use and a **Start all** button.
 - **Report a problem** with a download (doesn't work, missing files, slow, malware, illegal content) to TorBox's Safety team.

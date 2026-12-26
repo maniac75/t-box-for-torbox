@@ -1,0 +1,157 @@
+import CryptoKit
+import Foundation
+
+// MARK: - Acciones sobre un torrent
+
+/// Lo que TorBox deja hacer con un torrent desde `controltorrent`, aparte de borrarlo.
+/// TorBox no tiene «pausar»: las operaciones documentadas son reannounce, resume, stop_seeding y delete.
+enum TorrentOperation: String, CaseIterable {
+    case reannounce
+    case resume
+    case stopSeeding = "stop_seeding"
+
+    /// Si tiene sentido ofrecerla para este elemento.
+    func applies(to t: Torrent) -> Bool {
+        guard t.kind == .torrent, !t.isExpired else { return false }
+        switch self {
+        case .reannounce: return !t.isReady
+        case .resume: return t.canResume
+        case .stopSeeding: return t.isSeeding
+        }
+    }
+}
+
+extension Torrent {
+    /// Terminó de bajar y TorBox lo sigue subiendo a otros.
+    var isSeeding: Bool { kind == .torrent && downloadFinished && active && !isExpired }
+
+    /// Quedó a medias y detenido: TorBox lo puede reanudar.
+    var canResume: Bool {
+        guard kind == .torrent, !downloadFinished, !isExpired else { return false }
+        let s = downloadState.lowercased()
+        return !active || s.contains("paused") || s.contains("stopped")
+    }
+}
+
+// MARK: - Selección múltiple
+
+enum SelectionRule {
+    /// Lo que no estaba marcado queda marcado, y al revés. Solo cuenta lo que está a la vista.
+    static func inverted(_ selection: Set<ItemRef>, in visible: [ItemRef]) -> Set<ItemRef> {
+        Set(visible).subtracting(selection)
+    }
+}
+
+// MARK: - Biblioteca guardada en el iPhone
+
+extension TorrentFile: Encodable {
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(name, forKey: .name)
+        try c.encodeIfPresent(shortName, forKey: .short_name)
+        try c.encode(size, forKey: .size)
+        try c.encodeIfPresent(mimetype, forKey: .mimetype)
+    }
+}
+
+/// Se guarda con los mismos nombres que usa TorBox, así se lee con el `init(from:)` de siempre.
+extension Torrent: Encodable {
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encodeIfPresent(hash, forKey: .hash)
+        try c.encode(name, forKey: .name)
+        try c.encode(size, forKey: .size)
+        try c.encode(progress, forKey: .progress)
+        try c.encode(downloadSpeed, forKey: .download_speed)
+        try c.encode(uploadSpeed, forKey: .upload_speed)
+        try c.encodeIfPresent(eta, forKey: .eta)
+        try c.encodeIfPresent(seeds, forKey: .seeds)
+        try c.encodeIfPresent(peers, forKey: .peers)
+        try c.encode(downloadState, forKey: .download_state)
+        try c.encode(downloadFinished, forKey: .download_finished)
+        try c.encode(downloadPresent, forKey: .download_present)
+        try c.encode(active, forKey: .active)
+        try c.encodeIfPresent(createdAt, forKey: .created_at)
+        try c.encodeIfPresent(errorText, forKey: .error)
+        try c.encodeIfPresent(originalURL, forKey: .original_url)
+        try c.encode(files, forKey: .files)
+        try c.encode(airlocked, forKey: .airlocked)
+        try c.encode(tags, forKey: .tags)
+        try c.encodeIfPresent(expiresAt, forKey: .expires_at)
+        try c.encode(longTermSeeding, forKey: .long_term_seeding)
+    }
+}
+
+/// La última biblioteca que se alcanzó a bajar de TorBox, para mostrarla al abrir la app.
+struct LibrarySnapshot: Codable {
+    static let currentVersion = 1
+
+    var version = LibrarySnapshot.currentVersion
+    /// Huella de la cuenta dueña de la copia. Nunca la llave.
+    let owner: String
+    let savedAt: Date
+    var torrents: [Torrent]
+    var web: [Torrent]
+}
+
+/// Guarda la biblioteca en la carpeta de cachés del iPhone: no entra en los respaldos, iOS la puede borrar
+/// si falta espacio y la app la borra al cerrar sesión o cambiar de cuenta.
+enum LibraryCache {
+    /// Dice de quién es la copia sin guardar la llave.
+    static func owner(for apiKey: String) -> String {
+        SHA256.hash(data: Data(("tbox-library:" + apiKey).utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func encode(_ snapshot: LibrarySnapshot) -> Data? {
+        try? JSONEncoder().encode(snapshot)
+    }
+
+    /// nil si no se puede leer, si es de otra versión del formato o si es de otra cuenta.
+    static func decode(_ data: Data, owner: String) -> LibrarySnapshot? {
+        guard var s = try? JSONDecoder().decode(LibrarySnapshot.self, from: data),
+              s.version == LibrarySnapshot.currentVersion, s.owner == owner else { return nil }
+        for i in s.torrents.indices { s.torrents[i].kind = .torrent }
+        for i in s.web.indices { s.web[i].kind = .web }
+        return s
+    }
+
+    static let defaultURL: URL = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        .appendingPathComponent("Library", isDirectory: true)
+        .appendingPathComponent("library.json")
+
+    /// Una sola fila: lo que se pide primero se hace primero (guardar y después borrar deja borrado).
+    private static let queue = DispatchQueue(label: "tbox.library-cache", qos: .utility)
+
+    static func save(_ snapshot: LibrarySnapshot, to url: URL = defaultURL) {
+        queue.async { write(snapshot, to: url) }
+    }
+
+    static func clear(at url: URL = defaultURL) {
+        queue.async { try? FileManager.default.removeItem(at: url) }
+    }
+
+    static func load(owner: String, from url: URL = defaultURL) async -> LibrarySnapshot? {
+        await withCheckedContinuation { continuation in
+            queue.async { continuation.resume(returning: read(owner: owner, from: url)) }
+        }
+    }
+
+    static func write(_ snapshot: LibrarySnapshot, to url: URL) {
+        guard let data = encode(snapshot) else { return }
+        do {
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
+            // Se puede escribir con el iPhone bloqueado (revisión en segundo plano), pero no antes del primer desbloqueo.
+            try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        } catch {
+            Diagnostics.log("LIBRARY cache not saved: \(error.localizedDescription)")
+        }
+    }
+
+    static func read(owner: String, from url: URL) -> LibrarySnapshot? {
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        return decode(data, owner: owner)
+    }
+}

@@ -5,6 +5,7 @@ struct TorrentRow: View {
     var favorite = false
     var showKind = false
     @AppStorage("library.cleanTitles") private var cleanTitles = true
+    @AppStorage("library.hideNames") private var hideNames = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -18,6 +19,7 @@ struct TorrentRow: View {
                     Text(cleanTitles ? CleanTitle.cached(torrent.name) : torrent.name)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(2)
+                        .modifier(HiddenName(hidden: hideNames))
                 }
                 if let err = torrent.failureText, !torrent.isReady {
                     Text(err).font(.caption).foregroundStyle(.red).lineLimit(2)
@@ -62,6 +64,19 @@ struct TorrentRow: View {
 
     @ViewBuilder private var etaText: some View {
         if let eta = Fmt.eta(torrent.eta) { Text("· " + eta) }
+    }
+}
+
+/// Difumina un nombre cuando el usuario pidió ocultarlos; VoiceOver tampoco lo lee.
+struct HiddenName: ViewModifier {
+    let hidden: Bool
+
+    func body(content: Content) -> some View {
+        if hidden {
+            content.blur(radius: 7).accessibilityLabel(L("Nombre oculto"))
+        } else {
+            content
+        }
     }
 }
 
