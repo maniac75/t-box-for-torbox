@@ -142,7 +142,7 @@ struct StateBadge: View {
         let failed = torrent.failureText != nil && !ready && !expired
         let stalled = torrent.downloadState.lowercased().hasPrefix("stalled")
         let color: Color = ready ? Brand.accent : (expired ? .orange : (failed ? .red : (stalled ? .orange : .blue)))
-        Text(ready ? L("Listo") : (expired ? L("Vencido") : (failed ? L("Error") : Fmt.state(torrent.downloadState))))
+        Text(ready ? L("Listo") : (expired ? L("Vencido") : (failed ? L("Error") : torrent.stateText)))
             .font(.caption2.weight(.bold))
             .lineLimit(1)
             .fixedSize()

@@ -278,7 +278,9 @@ struct Torrent: Decodable, Identifiable, Hashable {
         peers = c.flexInt(.peers)
         downloadState = c.flexString(.download_state) ?? "desconocido"
         downloadFinished = c.flexBool(.download_finished) ?? false
-        downloadPresent = c.flexBool(.download_present) ?? false
+        // Si TorBox no manda el dato, vale lo que diga «terminado» (salvo que ya esté vencido).
+        downloadPresent = c.flexBool(.download_present)
+            ?? (downloadFinished && !Torrent.isGone(state: downloadState))
         active = c.flexBool(.active) ?? false
         createdAt = c.flexString(.created_at)
         errorText = c.flexString(.error)
@@ -291,10 +293,22 @@ struct Torrent: Decodable, Identifiable, Hashable {
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
     }
 
-    /// TorBox borró el archivo por falta de uso, pero dejó la ficha en la lista.
-    var isExpired: Bool { !downloadPresent && downloadState.lowercased() == "expired" }
+    /// TorBox ya no tiene el archivo (lo borró por falta de uso o lo perdió), pero dejó la ficha en la lista.
+    var isExpired: Bool { !downloadPresent && Torrent.isGone(state: downloadState) }
 
-    var isReady: Bool { (downloadPresent || downloadFinished) && !isExpired }
+    private static func isGone(state: String) -> Bool {
+        ["expired", "reported missing"].contains(state.lowercased())
+    }
+
+    /// Los archivos ya están en TorBox. No basta con que haya terminado de bajar: ver `isPreparing`.
+    var isReady: Bool { downloadPresent }
+
+    /// Ya bajó, pero TorBox todavía está guardando los archivos (dura unos segundos).
+    /// Mientras tanto cuenta como en curso, así la app lo sigue consultando hasta que aparecen.
+    var isPreparing: Bool { downloadFinished && !downloadPresent && !isExpired && failureText == nil }
+
+    /// El estado en palabras, para lo que está en curso.
+    var stateText: String { isPreparing ? L("Preparando") : Fmt.state(downloadState) }
 
     /// Bajando o en cola: ni listo, ni vencido, ni con error.
     var isInProgress: Bool { !isReady && !isExpired && failureText == nil }

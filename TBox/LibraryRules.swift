@@ -14,7 +14,7 @@ enum TorrentOperation: String, CaseIterable {
     func applies(to t: Torrent) -> Bool {
         guard t.kind == .torrent, !t.isExpired else { return false }
         switch self {
-        case .reannounce: return !t.isReady
+        case .reannounce: return !t.isReady && !t.downloadFinished
         case .resume: return t.canResume
         case .stopSeeding: return t.isSeeding
         }
@@ -23,7 +23,7 @@ enum TorrentOperation: String, CaseIterable {
 
 extension Torrent {
     /// Terminó de bajar y TorBox lo sigue subiendo a otros.
-    var isSeeding: Bool { kind == .torrent && downloadFinished && active && !isExpired }
+    var isSeeding: Bool { kind == .torrent && isReady && downloadFinished && active }
 
     /// Quedó a medias y detenido: TorBox lo puede reanudar.
     var canResume: Bool {

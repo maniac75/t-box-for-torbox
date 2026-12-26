@@ -250,7 +250,7 @@ struct TorrentDetailView: View {
                             Label("Descargar todo (.zip)", systemImage: "doc.zipper")
                         }
                     }
-                    if !t.isReady && !t.isExpired && t.kind == .torrent {
+                    if TorrentOperation.reannounce.applies(to: t) {
                         Button { Task { await state.reannounce(t) } } label: {
                             Label("Buscar más peers", systemImage: "arrow.triangle.2.circlepath")
                         }

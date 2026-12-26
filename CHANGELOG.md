@@ -10,6 +10,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Hide names: blurs the names in the library to show your screen or take a screenshot (filter menu, or Account › Library and playback).
 - The library opens right away with the last list saved on the iPhone while TorBox answers. The copy stays on the device and is deleted when you sign out or switch accounts.
 
+### Fixed
+- A finished download says Preparing, not Ready, until its files are in TorBox. The Ready notification waits too.
+- Downloads TorBox reports as missing show as expired, so you can add them again.
+
 ### Removed
 - Usenet (Pro): the Pause and Resume buttons. TorBox can only delete a Usenet download.
 

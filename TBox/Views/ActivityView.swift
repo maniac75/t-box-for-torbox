@@ -87,7 +87,7 @@ struct ActivitySheet: View {
                                     .modifier(HiddenName(hidden: hideNames))
                                 ProgressView(value: min(max(t.progress, 0), 1))
                                 HStack {
-                                    Text(Fmt.state(t.downloadState) + " · \(Int(t.progress * 100))%")
+                                    Text(t.stateText + " · \(Int(t.progress * 100))%")
                                     if t.downloadSpeed > 0 { Text("↓ " + Fmt.speed(t.downloadSpeed)) }
                                     if let eta = Fmt.eta(t.eta) { Text("· " + eta) }
                                 }

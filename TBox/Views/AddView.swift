@@ -488,7 +488,7 @@ private struct EntryRow: View {
                 } else if t.isReady {
                     Text("Listo en TorBox").font(.caption).foregroundStyle(Brand.accent)
                 } else {
-                    Text(Fmt.state(t.downloadState) + " · \(Int(t.progress * 100))%"
+                    Text(t.stateText + " · \(Int(t.progress * 100))%"
                          + (t.downloadSpeed > 0 ? " · ↓ " + Fmt.speed(t.downloadSpeed) : ""))
                         .font(.caption).foregroundStyle(.secondary)
                 }

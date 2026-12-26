@@ -151,3 +151,62 @@ final class LibraryCacheTests: XCTestCase {
         XCTAssertNil(cleared)
     }
 }
+
+/// TorBox termina de bajar y se demora unos segundos en guardar los archivos: eso todavía no es «Listo».
+final class PreparingTests: XCTestCase {
+    private func item(_ state: String, finished: Bool = true, present: Bool?, active: Bool = true) throws -> Torrent {
+        let p = present.map { #""download_present": \#($0),"# } ?? ""
+        return try JSONDecoder().decode(Torrent.self, from: Data(#"""
+        {"id": 1, "name": "x", "hash": "aa", "progress": 1, "download_state": "\#(state)", \#(p)
+         "download_finished": \#(finished), "active": \#(active)}
+        """#.utf8))
+    }
+
+    func testFinishedButNotStoredYetIsPreparing() throws {
+        for state in ["uploading", "uploading (no peers)", "completed"] {
+            let t = try item(state, present: false)
+            XCTAssertFalse(t.isReady, state)
+            XCTAssertTrue(t.isPreparing, state)
+            // Sigue en curso: así la app no deja de consultarlo hasta que aparezcan los archivos.
+            XCTAssertTrue(t.isInProgress, state)
+            for op in TorrentOperation.allCases { XCTAssertFalse(op.applies(to: t), "\(state) \(op.rawValue)") }
+        }
+    }
+
+    func testStoredIsReady() throws {
+        let t = try item("uploading (no peers)", present: true)
+        XCTAssertTrue(t.isReady)
+        XCTAssertFalse(t.isPreparing)
+        XCTAssertTrue(TorrentOperation.stopSeeding.applies(to: t))
+    }
+
+    func testDownloadingIsNotPreparing() throws {
+        XCTAssertFalse(try item("downloading", finished: false, present: false).isPreparing)
+    }
+
+    func testMissingFieldFallsBackToFinished() throws {
+        XCTAssertTrue(try item("completed", present: nil).isReady)
+        XCTAssertTrue(try item("expired", present: nil).isExpired)
+    }
+
+    /// Así llegan los que TorBox perdió: terminados, sin archivo e inactivos. No se están preparando.
+    func testReportedMissingCountsAsExpired() throws {
+        for state in ["expired", "reported missing"] {
+            let t = try item(state, present: false, active: false)
+            XCTAssertTrue(t.isExpired, state)
+            XCTAssertFalse(t.isReady, state)
+            XCTAssertFalse(t.isPreparing, state)
+            XCTAssertFalse(t.isInProgress, state)
+        }
+    }
+
+    func testReadyNoticeWaitsForTheFiles() throws {
+        let suite = "tbox.tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var tracker = ReadyTracker(defaults: defaults, key: "k")
+        _ = tracker.process([try item("downloading", finished: false, present: false)], kinds: [.torrent])
+        XCTAssertTrue(tracker.process([try item("uploading", present: false)], kinds: [.torrent]).isEmpty)
+        XCTAssertEqual(tracker.process([try item("uploading", present: true)], kinds: [.torrent]).count, 1)
+    }
+}
