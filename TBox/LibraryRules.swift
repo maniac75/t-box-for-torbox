@@ -57,6 +57,67 @@ struct FinishFollowUp {
     }
 }
 
+// MARK: - Descarga automática
+
+/// Lo que recuerda la descarga automática por etiqueta: qué ya quedó resuelto y qué se está intentando.
+/// Algo se da por bajado cuando la descarga termina (o cuando la persona la cancela), no cuando empieza:
+/// así, si falla, se vuelve a intentar sola.
+struct AutoDownloadLog: Equatable {
+    struct Try: Codable, Equatable {
+        /// Veces que partió sola.
+        var count: Int
+        var last: Date
+        /// Se pidió completo como .zip; si no, es el único archivo del elemento.
+        var zip: Bool
+    }
+
+    enum Action { case start, retry }
+
+    /// Espera antes de cada reintento, contada desde la última vez que partió. Después de estos no insiste más.
+    static let waits: [TimeInterval] = [5 * 60, 30 * 60, 2 * 3600]
+
+    var done: Set<String> = []
+    var tries: [String: Try] = [:]
+
+    /// Qué hacer con un elemento que está listo y etiquetado. `busy` es lo que está bajando, en pausa o en espera;
+    /// nil si todavía no se sabe (la app recién abre): ahí solo parte lo nuevo.
+    func action(for key: String, busy: Set<String>?, now: Date) -> Action? {
+        guard !done.contains(key) else { return nil }
+        guard let t = tries[key] else { return .start }
+        guard let busy, !busy.contains(key), t.count <= Self.waits.count else { return nil }
+        return now.timeIntervalSince(t.last) >= Self.waits[max(t.count, 1) - 1] ? .retry : nil
+    }
+
+    mutating func started(_ key: String, zip: Bool, now: Date) {
+        tries[key] = Try(count: (tries[key]?.count ?? 0) + 1, last: now, zip: zip)
+    }
+
+    /// Terminó, o la persona la canceló: no se vuelve a bajar sola. Solo cuenta si partió sola y es la misma
+    /// descarga (bajar a mano un archivo suelto no da por bajado el elemento completo).
+    mutating func settle(_ key: String, zip: Bool) {
+        guard tries[key]?.zip == zip else { return }
+        tries[key] = nil
+        done.insert(key)
+    }
+
+    mutating func forget(where gone: (String) -> Bool) {
+        done = done.filter { !gone($0) }
+        tries = tries.filter { !gone($0.key) }
+    }
+
+    private static let doneKey = "auto.done", triesKey = "auto.tries"
+
+    static func load(from store: UserDefaults) -> AutoDownloadLog {
+        let tries = store.data(forKey: triesKey).flatMap { try? JSONDecoder().decode([String: Try].self, from: $0) }
+        return AutoDownloadLog(done: Set(store.stringArray(forKey: doneKey) ?? []), tries: tries ?? [:])
+    }
+
+    func save(to store: UserDefaults) {
+        store.set(Array(done), forKey: Self.doneKey)
+        store.set(try? JSONEncoder().encode(tries), forKey: Self.triesKey)
+    }
+}
+
 // MARK: - Selección múltiple
 
 enum SelectionRule {

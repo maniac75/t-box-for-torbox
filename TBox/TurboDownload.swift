@@ -256,6 +256,7 @@ extension DownloadManager {
         guard var job = turboJobs[jobID] else { return }
         Diagnostics.log("DOWNLOAD multipart stopped: \(message)")
         job.paused = true
+        job.stopped = message
         job.refreshing = false
         job.flying = [:]
         job.cooling = []
@@ -317,6 +318,7 @@ extension DownloadManager {
     func setTurboPaused(_ jobID: String, _ paused: Bool) {
         guard var job = turboJobs[jobID] else { return }
         job.paused = paused
+        job.stopped = nil
         turboJobs[jobID] = job
         TurboStore.save(turboJobs)
         turboSession(job).getAllTasks { tasks in
@@ -394,7 +396,7 @@ extension DownloadManager {
             }
             turboJobs[id] = job
             var item = Item(id: row, name: job.name, progress: 0, received: 0, expected: job.total,
-                            status: job.paused == true ? .paused : .running, toPhotos: job.toPhotos,
+                            status: job.stopped.map { .failed($0) } ?? (job.paused == true ? .paused : .running), toPhotos: job.toPhotos,
                             task: nil, url: job.original, source: job.source)
             Self.applyProgress(&item, received: job.receivedTotal, expected: job.total)
             items.insert(item, at: 0)

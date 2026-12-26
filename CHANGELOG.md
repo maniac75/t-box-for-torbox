@@ -8,6 +8,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Open in Outplayer, alongside Infuse, VLC and VidHub.
 - The video menu only shows the players you have installed, and you can turn off the ones you don't use in Account › Library and playback.
 
+### Fixed
+- Auto-download by tag tries again by itself (up to 3 times) when a download fails. Before, it gave up after the first try.
+
 ## [2.1.0] - 2026-12-26
 
 ### Added

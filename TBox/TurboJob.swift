@@ -8,6 +8,9 @@ struct DownloadSource: Codable, Hashable {
     /// nil cuando se baja todo como .zip.
     let fileID: Int?
     let zip: Bool
+
+    /// La clave del elemento en la descarga automática.
+    var autoKey: String { Torrent.autoKey(ItemRef(kind: kind, id: itemID)) }
 }
 
 /// Reglas de la limpieza automática.
@@ -39,6 +42,8 @@ struct TurboJob: Codable {
     let foreground: Bool
     /// En pausa por el usuario (opcional para leer trabajos guardados por versiones anteriores).
     var paused: Bool? = nil
+    /// Por qué se detuvo sola, si fue por un error (opcional: no existía antes de 2.2.0).
+    var stopped: String? = nil
     /// De dónde viene, para pedir un enlace nuevo si hay que reintentar (opcional: no existía antes de 0.6.0).
     var source: DownloadSource? = nil
     /// Cuándo se obtuvo el enlace: TorBox lo abre por 3 horas (opcional: no existía antes de 0.6.1).
@@ -53,7 +58,7 @@ struct TurboJob: Codable {
     var refreshing = false
 
     enum CodingKeys: String, CodingKey {
-        case jobID, itemID, original, url, name, toPhotos, total, starts, ends, done, retries, foreground, paused, source, linkedAt
+        case jobID, itemID, original, url, name, toPhotos, total, starts, ends, done, retries, foreground, paused, stopped, source, linkedAt
     }
 
     var partCount: Int { starts.count }

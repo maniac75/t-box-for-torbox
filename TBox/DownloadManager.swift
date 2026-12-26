@@ -95,6 +95,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     private func announceFinished(_ id: Int) {
         DispatchQueue.main.async {
             guard let source = self.items.first(where: { $0.id == id })?.source else { return }
+            AutoDownload.settle(source)
             Self.finishedHandler?(source)
         }
     }
@@ -197,6 +198,8 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     private var waiting: [Int: Waiting] = [:]
     /// Descargas de fondo que estaban en curso al cerrarse la app y de las que iOS aún no avisa (hilo principal).
     private var orphans: [Int: DownloadStore.Pending] = [:]
+    /// true cuando ya se sabe qué descargas siguieron o quedaron cortadas desde la última vez.
+    private var isRestored = false
     private var historyCounter = 0
     private var saver: AnyCancellable?
     private var lastSignature = ""
@@ -272,6 +275,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 self.watchAppState()
                 self.restore(running: restored, saved: saved, history: history)
                 self.restoreTurbo(live: liveParts)
+                self.isRestored = true
                 self.startSaving()
             }
         }
@@ -295,6 +299,11 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 list.append(Item(id: nextHistoryID(), name: p.name, progress: 0, received: 0, expected: 0,
                                  status: .failed(L("Se interrumpió al cerrar la app. Toca para reintentar.")),
                                  toPhotos: p.toPhotos, task: nil, url: p.url, source: p.source))
+            } else if let i = items.firstIndex(where: { $0.id == id }) {
+                // iOS avisó antes de llegar aquí: la fila todavía no sabía de dónde venía la descarga.
+                items[i].source = items[i].source ?? p.source
+                items[i].url = items[i].url ?? p.url
+                if items[i].status == .done || items[i].status == .savedToPhotos { AutoDownload.settle(p.source) }
             } else {
                 // De fondo: pudo terminar con la app cerrada; iOS avisa en un momento.
                 orphans[id] = p
@@ -377,6 +386,18 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         if Thread.isMainThread { work() } else { DispatchQueue.main.async(execute: work) }
     }
 
+    /// Elementos de TorBox con una descarga en curso, en pausa, en espera o de la que iOS aún no avisa.
+    /// nil mientras no se sabe qué siguió bajando desde la última vez. Hilo principal.
+    var busyKeys: Set<String>? {
+        guard isRestored else { return nil }
+        return Set(items.filter(\.isActive).compactMap { $0.source?.autoKey } + orphans.values.compactMap { $0.source?.autoKey })
+    }
+
+    /// La fila fallida de un elemento, si se puede reintentar.
+    func failedItem(_ key: String, zip: Bool) -> Item? {
+        items.first { $0.source?.autoKey == key && $0.source?.zip == zip && canRetry($0) }
+    }
+
     private var runningCount: Int { items.filter { $0.status == .running }.count }
 
     /// Pide una descarga de la que todavía no hay enlace: se pide a TorBox recién cuando le toca su turno.
@@ -446,6 +467,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                     break
                 case .declined:
                     await MainActor.run {
+                        AutoDownload.settle(source)
                         self.items.removeAll { $0.id == placeholder }
                         self.pump()
                     }
@@ -593,6 +615,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     func resumeAll() { items.filter { $0.status == .paused }.forEach(resume) }
 
     func cancel(_ item: Item) {
+        AutoDownload.settle(item.source)   // quien la quita no quiere que vuelva sola
         item.task?.cancel()
         waiting[item.id] = nil
         if let job = turboJobs.values.first(where: { $0.itemID == item.id }) { dropTurbo(job.jobID) }
@@ -611,6 +634,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             self.turboJobs.removeAll()
             TurboStore.save(self.turboJobs)
             self.waiting.removeAll()
+            self.items.filter(\.isActive).forEach { AutoDownload.settle($0.source) }
             self.items.removeAll { $0.isActive }
         }
     }
@@ -620,6 +644,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         let gone = Set(items.filter { !$0.isActive }.map(\.id))
         let stopped = turboJobs.values.filter { gone.contains($0.itemID) }.map(\.jobID)
         for id in stopped { dropTurbo(id) }
+        items.filter { !$0.isActive }.forEach { AutoDownload.settle($0.source) }
         items.removeAll { !$0.isActive }
     }
 

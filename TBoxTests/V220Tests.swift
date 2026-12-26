@@ -79,3 +79,105 @@ final class ExternalPlayerTests: XCTestCase {
         XCTAssertEqual(other.string(forKey: "player.hidden"), "vlc,vidhub")
     }
 }
+
+/// Descarga automática: algo queda como bajado solo cuando terminó de bajar, no al empezar.
+final class AutoDownloadLogTests: XCTestCase {
+    private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+    private let key = "torrent-1"
+
+    private func startedLog(zip: Bool = true) -> AutoDownloadLog {
+        var log = AutoDownloadLog()
+        log.started(key, zip: zip, now: t0)
+        return log
+    }
+
+    func testSomethingNewStartsRightAway() {
+        XCTAssertEqual(AutoDownloadLog().action(for: key, busy: [], now: t0), .start)
+        XCTAssertEqual(AutoDownloadLog().action(for: key, busy: nil, now: t0), .start)
+    }
+
+    func testStartingDoesNotCountAsDownloaded() {
+        XCTAssertFalse(startedLog().done.contains(key))
+    }
+
+    func testFailedDownloadIsRetriedAfterAWait() {
+        let log = startedLog()
+        XCTAssertNil(log.action(for: key, busy: [], now: t0.addingTimeInterval(60)))
+        XCTAssertEqual(log.action(for: key, busy: [], now: t0.addingTimeInterval(5 * 60)), .retry)
+    }
+
+    /// Una descarga larga que sigue bajando, en pausa o en espera no se pide dos veces.
+    func testNothingIsRetriedWhileItIsStillDownloading() {
+        XCTAssertNil(startedLog().action(for: key, busy: [key], now: t0.addingTimeInterval(86_400)))
+    }
+
+    /// Al abrir la app todavía no se sabe qué siguió bajando iOS por su cuenta: se espera a saberlo.
+    func testNothingIsRetriedUntilTheListIsRestored() {
+        XCTAssertNil(startedLog().action(for: key, busy: nil, now: t0.addingTimeInterval(86_400)))
+    }
+
+    func testWaitsGrowAndItGivesUpAfterThreeRetries() {
+        var log = startedLog(), now = t0
+        for wait in AutoDownloadLog.waits {
+            XCTAssertNil(log.action(for: key, busy: [], now: now.addingTimeInterval(wait - 1)))
+            now = now.addingTimeInterval(wait)
+            XCTAssertEqual(log.action(for: key, busy: [], now: now), .retry)
+            log.started(key, zip: true, now: now)
+        }
+        XCTAssertNil(log.action(for: key, busy: [], now: now.addingTimeInterval(30 * 86_400)))
+        XCTAssertFalse(log.done.contains(key))
+    }
+
+    func testFinishedOrCancelledIsNotDownloadedAgain() {
+        var log = startedLog()
+        log.settle(key, zip: true)
+        XCTAssertTrue(log.done.contains(key))
+        XCTAssertNil(log.tries[key])
+        XCTAssertNil(log.action(for: key, busy: [], now: t0.addingTimeInterval(86_400)))
+    }
+
+    /// Bajar a mano un solo archivo no da por bajado el elemento completo que se pidió como .zip.
+    func testOneFileByHandDoesNotCountAsTheWholeItem() {
+        var log = startedLog(zip: true)
+        log.settle(key, zip: false)
+        XCTAssertFalse(log.done.contains(key))
+    }
+
+    /// Lo que nunca partió solo no se anota al bajarlo a mano.
+    func testManualDownloadsAreNotRecorded() {
+        var log = AutoDownloadLog()
+        log.settle(key, zip: true)
+        XCTAssertEqual(log, AutoDownloadLog())
+    }
+
+    func testForgetsWhatIsNoLongerInTheAccount() {
+        var log = startedLog()
+        log.started("web-2", zip: false, now: t0)
+        log.settle("web-2", zip: false)
+        log.forget { $0 == key || $0 == "web-2" }
+        XCTAssertEqual(log, AutoDownloadLog())
+    }
+
+    func testLogSurvivesReopeningAndKeepsWhatOlderVersionsSaved() {
+        let name = "tbox-auto-" + UUID().uuidString
+        let store = UserDefaults(suiteName: name)!
+        defer { store.removePersistentDomain(forName: name) }
+        store.set(["torrent-9"], forKey: "auto.done")
+        var log = AutoDownloadLog.load(from: store)
+        XCTAssertEqual(log.done, ["torrent-9"])
+        log.started(key, zip: true, now: t0)
+        log.save(to: store)
+        XCTAssertEqual(AutoDownloadLog.load(from: store), log)
+    }
+
+    /// Una descarga en partes que se detuvo por un error recuerda el motivo al reabrir la app;
+    /// las guardadas por versiones anteriores se siguen leyendo.
+    func testStoppedMultipartJobRemembersWhy() throws {
+        let link = URL(string: "https://example.com/a.zip")!
+        var job = TurboJob.make(original: link, url: link, name: "a.zip", toPhotos: false, total: 64 << 20, itemID: 1, foreground: false)
+        let old = try JSONDecoder().decode(TurboJob.self, from: JSONEncoder().encode(job))
+        XCTAssertNil(old.stopped)
+        job.stopped = "HTTP 500"
+        XCTAssertEqual(try JSONDecoder().decode(TurboJob.self, from: JSONEncoder().encode(job)).stopped, "HTTP 500")
+    }
+}

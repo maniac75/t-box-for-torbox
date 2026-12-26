@@ -76,7 +76,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Ver** PDF, imágenes, documentos y audio chicos sin guardarlos.
 - **Descargar al iPhone** en segundo plano, aunque cierres la app, a **Archivos › En mi iPhone › T-Box**.
 - **Descargas más rápidas**: los archivos grandes bajan en varias partes a la vez (se puede desactivar). **Pausar y reanudar**, y opción **solo con wifi**. ¿Prefieres usar datos móviles con cuidado? T-Box puede **preguntar antes de bajar algo que pese más de lo que elijas**.
-- **Descarga automática**: ponle la etiqueta «iphone» (o la que elijas) a algo en TorBox y se baja al iPhone cuando esté listo (desactivada por omisión).
+- **Descarga automática**: ponle la etiqueta «iphone» (o la que elijas) a algo en TorBox y se baja al iPhone cuando esté listo. Si falla, T-Box vuelve a intentarlo solo (desactivada por omisión).
 - **Descargas firmes**: T-Box revisa antes el espacio libre, baja 3 a la vez, y una descarga que se corta conserva lo que ya tenía y pide un enlace nuevo a TorBox si el anterior venció.
 - **Elegir varios archivos** de un torrent y bajarlos de una vez. Tu **reproductor preferido** aparece primero, y el reproductor de T-Box recuerda dónde quedaste.
 - **En el iPhone**: mantén presionado un archivo para ver todas sus acciones, recorre carpetas y mira el espacio usado y libre. **Crea carpetas, renombra y mueve** archivos entre ellas.
