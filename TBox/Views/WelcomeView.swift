@@ -1,27 +1,17 @@
 import SwiftUI
 
-/// Bienvenida animada. Se muestra la primera vez y tras una actualización grande (cambia `WelcomeView.edition`).
+/// Bienvenida animada para quien abre T-Box por primera vez, o la ventana de novedades para quien actualiza.
 struct WelcomeView: View {
-    /// Subirlo hace que la bienvenida vuelva a aparecer una vez tras actualizar.
-    static let edition = "2.0.0"
+    /// Al cambiar, la ventana de novedades aparece una vez.
+    static let edition = WelcomeRule.edition
 
-    /// La edición sin el último número ("0.7"): así se titulan las novedades, porque la lista es de la edición
-    /// y no de la versión exacta que esté instalada.
-    private static var editionName: String { majorEdition }
-    /// "0.10" para la edición "0.10.0": identifica la versión grande.
+    /// "2.2" para la 2.2.0 y la 2.2.1: identifica la versión grande.
     static var majorEdition: String {
         edition.split(separator: ".").prefix(2).joined(separator: ".")
     }
 
-    /// true: quien ya vio una bienvenida anterior ve solo la tarjeta de novedades.
+    /// true: quien ya vio una bienvenida anterior ve solo las novedades de esta versión.
     var whatsNew = false
-    /// true: ya vio las novedades de esta versión grande; ve solo el aviso corto (el servidor de Discord).
-    var noticeOnly = false
-
-    /// Quien ya vio una edición de la misma versión grande ("0.10.0" con la "0.10.1") no repite sus novedades.
-    static func isNoticeOnly(seen: String) -> Bool {
-        WelcomeRule.isNoticeOnly(seen: seen, edition: edition)
-    }
     let onDone: () -> Void
 
     @State private var step = 0
@@ -51,9 +41,7 @@ struct WelcomeView: View {
         ZStack {
             Brand.background
             MovingGrid()
-            if whatsNew && noticeOnly {
-                noticeStep
-            } else if whatsNew {
+            if whatsNew {
                 whatsNewStep
             } else {
                 switch step {
@@ -166,20 +154,18 @@ struct WelcomeView: View {
             GeometryReader { geo in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
-                        Text("Nuevo en \(Self.editionName)").font(.footnote.weight(.semibold)).textCase(.uppercase)
+                        Text("Nuevo en \(WelcomeRule.name(Self.edition))").font(.footnote.weight(.semibold)).textCase(.uppercase)
                             .foregroundStyle(Brand.mint)
-                        Text("Chromecast, varias cuentas y más").font(.system(size: 32, weight: .bold))
+                        Text("Google Drive, OneDrive y más").font(.system(size: 32, weight: .bold))
                             .fixedSize(horizontal: false, vertical: true)
-                        newRow(icon: "tv",
-                               text: "Envía tus videos a un Chromecast o a un televisor con Google Cast y contrólalos desde el iPhone.")
-                        newRow(icon: "person.2",
-                               text: "Usa varias cuentas de TorBox y cambia de una a otra en Cuenta › Cuentas.")
-                        newRow(icon: "externaldrive",
-                               text: "Respalda tus ajustes y favoritos en un archivo (Cuenta › Respaldo de ajustes).")
-                        newRow(icon: "bell.badge",
-                               text: "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. T-Box también te avisa antes de que venza tu plan.")
-                        newRow(icon: "paperplane",
-                               text: "Envía archivos a Pixeldrain e inicia de una vez todo lo que está en la cola de TorBox.")
+                        newRow(icon: "externaldrive.badge.icloud",
+                               text: "Envía archivos a tu Google Drive u OneDrive y elige en qué carpeta quedan (Cuenta › Envíos a otros servicios).")
+                        newRow(icon: "key",
+                               text: "Agrega tu API key de Gofile o 1fichier para que los archivos que envías queden en tu cuenta.")
+                        newRow(icon: "play.rectangle",
+                               text: "Abre videos en Outplayer. El menú muestra solo los reproductores que tienes instalados.")
+                        newRow(icon: "arrow.clockwise",
+                               text: "Si falla una descarga automática por etiqueta, T-Box la intenta de nuevo.")
                     }
                     .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
@@ -206,54 +192,6 @@ struct WelcomeView: View {
         .padding(.horizontal, 28)
         .padding(.vertical, 20)
         // En iPad el texto no se estira de borde a borde.
-        .frame(maxWidth: 620)
-    }
-
-    /// Aviso corto tras una actualización menor: T-Box ya tiene servidor de Discord.
-    private var noticeStep: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            BrandCube().frame(width: 34, height: 34).frame(minHeight: 44)
-            GeometryReader { geo in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
-                        Image(systemName: "bubble.left.and.text.bubble.right.fill")
-                            .font(.system(size: 42, weight: .medium))
-                            .foregroundStyle(Brand.mint)
-                            .frame(width: 96, height: 96)
-                            .background(LinearGradient(colors: [Brand.deep, Color(red: 0.05, green: 0.23, blue: 0.14)],
-                                                       startPoint: .topLeading, endPoint: .bottomTrailing),
-                                        in: RoundedRectangle(cornerRadius: 28))
-                            .overlay(RoundedRectangle(cornerRadius: 28).stroke(Brand.mint.opacity(0.35)))
-                            .shadow(color: Brand.mint.opacity(0.25), radius: 20)
-                            .accessibilityHidden(true)
-                        Text("Comunidad").font(.footnote.weight(.semibold)).textCase(.uppercase)
-                            .foregroundStyle(Brand.mint)
-                        Text("T-Box ya tiene servidor de Discord").font(.system(size: 32, weight: .bold))
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text("Ayuda, ideas y novedades de cada versión, en español o en inglés.")
-                            .font(.title3).foregroundStyle(Brand.soft)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(.vertical, 4)
-                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
-                }
-                .scrollBounceBehavior(.basedOnSize)
-                .scrollIndicators(.hidden)
-            }
-            primaryButton("Unirme al Discord") {
-                openURL(AppConfig.discordURL)
-                onDone()
-            }
-            .padding(.top, 8)
-            Button("Ahora no") { onDone() }
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Brand.soft)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .padding(.top, 6)
-            versionFooter.padding(.top, 2)
-        }
-        .padding(.horizontal, 28)
-        .padding(.vertical, 20)
         .frame(maxWidth: 620)
     }
 

@@ -86,8 +86,6 @@ struct RootView: View {
     @AppStorage("assistant.show") private var showAssistant = true
     /// Se fija al abrir: si ya vio una bienvenida anterior, solo ve las novedades.
     @State private var welcomeIsUpdate = !(UserDefaults.standard.string(forKey: "welcome.seen") ?? "").isEmpty
-    /// Se fija al abrir: si ya vio las novedades de esta versión grande, solo ve el aviso corto.
-    @State private var welcomeNoticeOnly = WelcomeView.isNoticeOnly(seen: UserDefaults.standard.string(forKey: "welcome.seen") ?? "")
     /// Descargas completadas al abrir la app: las tarjetas solo aparecen después de terminar una descarga
     /// en esta sesión, nunca al abrir (ni encima de la bienvenida).
     @State private var completedAtLaunch = UserDefaults.standard.integer(forKey: "support.completed")
@@ -134,7 +132,7 @@ struct RootView: View {
         .overlay(alignment: .top) { ToastView().animation(.spring, value: Toaster.shared.current) }
         .fullScreenCover(isPresented: Binding(get: { welcomeSeen != WelcomeView.edition },
                                               set: { if !$0 { welcomeSeen = WelcomeView.edition } })) {
-            WelcomeView(whatsNew: welcomeIsUpdate, noticeOnly: welcomeNoticeOnly) { welcomeSeen = WelcomeView.edition }
+            WelcomeView(whatsNew: welcomeIsUpdate) { welcomeSeen = WelcomeView.edition }
         }
         .tint(Brand.accent)
         .onAppear {

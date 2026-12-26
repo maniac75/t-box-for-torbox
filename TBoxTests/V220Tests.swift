@@ -309,3 +309,23 @@ final class CloudFolderTests: XCTestCase {
         XCTAssertEqual(try read(#"{"google_drive_folder_id":null}"#).googleDriveFolder, "")
     }
 }
+
+// MARK: - Ventana de novedades
+
+final class WhatsNewTests: XCTestCase {
+    /// Cada versión que se publica trae su ventana de novedades. Si esto falla al subir la versión en project.yml,
+    /// hay que escribir las novedades nuevas en `WelcomeView` y cambiar `WelcomeRule.edition`.
+    func testEveryVersionHasItsOwnNews() throws {
+        let project = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("project.yml")
+        let text = try String(contentsOf: project, encoding: .utf8)
+        let line = try XCTUnwrap(text.split(separator: "\n").first { $0.contains("MARKETING_VERSION:") })
+        XCTAssertEqual(line.split(separator: "\"")[1], Substring(WelcomeRule.edition))
+    }
+
+    func testNameLeavesOutTheLastZero() {
+        XCTAssertEqual(WelcomeRule.name("2.2.0"), "2.2")
+        XCTAssertEqual(WelcomeRule.name("2.2.1"), "2.2.1")
+        XCTAssertEqual(WelcomeRule.name("2.10.0"), "2.10")
+        XCTAssertEqual(WelcomeRule.name("3.0.0"), "3.0")
+    }
+}

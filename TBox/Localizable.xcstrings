@@ -21591,40 +21591,6 @@
         }
       }
     },
-    "Comunidad": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Community"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comunidade"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Communauté"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Community"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Community"
-          }
-        }
-      }
-    },
     "Unirme al Discord": {
       "localizations": {
         "en": {
@@ -21655,40 +21621,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unisciti a Discord"
-          }
-        }
-      }
-    },
-    "T-Box ya tiene servidor de Discord": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box now has a Discord server"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O T-Box agora tem um servidor no Discord"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box a maintenant un serveur Discord"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box hat jetzt einen Discord-Server"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T-Box ora ha un server Discord"
           }
         }
       }
@@ -25841,176 +25773,6 @@
         }
       }
     },
-    "Chromecast, varias cuentas y más": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chromecast, several accounts and more"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chromecast, várias contas e mais"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chromecast, plusieurs comptes et plus"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chromecast, mehrere Accounts und mehr"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chromecast, più account e altro"
-          }
-        }
-      }
-    },
-    "Envía tus videos a un Chromecast o a un televisor con Google Cast y contrólalos desde el iPhone.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send your videos to a Chromecast or a TV with Google Cast and control them from the iPhone."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envie seus vídeos para um Chromecast ou uma TV com Google Cast e controle pelo iPhone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyez vos vidéos vers un Chromecast ou un téléviseur avec Google Cast et contrôlez-les depuis l'iPhone."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sende deine Videos an einen Chromecast oder einen Fernseher mit Google Cast und steuere sie vom iPhone aus."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invia i tuoi video a un Chromecast o a una TV con Google Cast e controllali dall'iPhone."
-          }
-        }
-      }
-    },
-    "Usa varias cuentas de TorBox y cambia de una a otra en Cuenta › Cuentas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use several TorBox accounts and switch between them in Account › Accounts."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use várias contas do TorBox e troque entre elas em Conta › Contas."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utilisez plusieurs comptes TorBox et passez de l'un à l'autre dans Compte › Comptes."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nutze mehrere TorBox-Accounts und wechsle zwischen ihnen unter Account › Accounts."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa più account TorBox e passa dall'uno all'altro in Account › Account."
-          }
-        }
-      }
-    },
-    "Respalda tus ajustes y favoritos en un archivo (Cuenta › Respaldo de ajustes).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back up your settings and favorites to a file (Account › Settings backup)."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faça backup dos seus ajustes e favoritos em um arquivo (Conta › Backup dos ajustes)."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sauvegardez vos réglages et favoris dans un fichier (Compte › Sauvegarde des réglages)."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sichere deine Einstellungen und Favoriten in einer Datei (Account › Einstellungen sichern)."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salva impostazioni e preferiti in un file (Account › Backup delle impostazioni)."
-          }
-        }
-      }
-    },
-    "Envía archivos a Pixeldrain e inicia de una vez todo lo que está en la cola de TorBox.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send files to Pixeldrain, and start everything in the TorBox queue at once."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envie arquivos para o Pixeldrain e inicie de uma vez tudo o que está na fila do TorBox."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyez des fichiers vers Pixeldrain et démarrez d'un coup tout ce qui est dans la file d'attente de TorBox."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sende Dateien an Pixeldrain und starte alles in der TorBox-Warteschlange auf einmal."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invia file a Pixeldrain e avvia in una volta tutto ciò che è nella coda di TorBox."
-          }
-        }
-      }
-    },
     "Tu TorBox": {
       "localizations": {
         "en": {
@@ -26313,40 +26075,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tre avvisi prima che scada il tuo piano TorBox: sette giorni prima, il giorno prima e il giorno stesso. Sono programmati sull'iPhone, quindi arrivano anche se non apri l'app."
-          }
-        }
-      }
-    },
-    "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. T-Box también te avisa antes de que venza tu plan.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The “Ready on TorBox” alert has buttons to download to the iPhone or open the download. T-Box also alerts you before your plan expires."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O aviso “Pronto no TorBox” traz botões para baixar no iPhone ou abrir o download. O T-Box também avisa antes de o seu plano vencer."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'alerte « Prêt sur TorBox » a des boutons pour télécharger sur l'iPhone ou ouvrir le téléchargement. T-Box vous alerte aussi avant l'expiration de votre forfait."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Mitteilung „Fertig bei TorBox“ hat Tasten, um aufs iPhone zu laden oder den Download zu öffnen. T-Box meldet sich auch, bevor dein Tarif abläuft."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'avviso «Pronto su TorBox» ha pulsanti per scaricare su iPhone o aprire il download. T-Box ti avvisa anche prima che scada il tuo piano."
           }
         }
       }
@@ -31889,6 +31617,176 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gofile e 1fichier funzionano senza account. Qui colleghi i tuoi e scegli la cartella di Google Drive e OneDrive."
+          }
+        }
+      }
+    },
+    "Google Drive, OneDrive y más": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive and more"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive e mais"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive et plus encore"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive und mehr"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive e altro"
+          }
+        }
+      }
+    },
+    "Envía archivos a tu Google Drive u OneDrive y elige en qué carpeta quedan (Cuenta › Envíos a otros servicios).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send files to your Google Drive or OneDrive and choose the folder they go to (Account › Transfers to other services)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie arquivos para o seu Google Drive ou OneDrive e escolha em qual pasta ficam (Conta › Envios para outros serviços)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez des fichiers vers votre Google Drive ou OneDrive et choisissez leur dossier (Compte › Envois vers d'autres services)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende Dateien an dein Google Drive oder OneDrive und wähle, in welchem Ordner sie landen (Account › Übertragungen an andere Dienste)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia file al tuo Google Drive o OneDrive e scegli in quale cartella finiscono (Account › Invii ad altri servizi)."
+          }
+        }
+      }
+    },
+    "Agrega tu API key de Gofile o 1fichier para que los archivos que envías queden en tu cuenta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your Gofile or 1fichier API key so the files you send stay in your account."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione sua chave de API do Gofile ou do 1fichier para que os arquivos enviados fiquem na sua conta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez votre clé API Gofile ou 1fichier pour que les fichiers envoyés restent dans votre compte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge deinen API-Schlüssel von Gofile oder 1fichier hinzu, damit gesendete Dateien in deinem Account bleiben."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi la tua chiave API di Gofile o 1fichier perché i file che invii restino nel tuo account."
+          }
+        }
+      }
+    },
+    "Abre videos en Outplayer. El menú muestra solo los reproductores que tienes instalados.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open videos in Outplayer. The menu only shows the players you have installed."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra vídeos no Outplayer. O menu mostra só os reprodutores que você tem instalados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez vos vidéos dans Outplayer. Le menu n'affiche que les lecteurs installés."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Videos in Outplayer. Das Menü zeigt nur die Player, die du installiert hast."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri i video in Outplayer. Il menu mostra solo i lettori che hai installato."
+          }
+        }
+      }
+    },
+    "Si falla una descarga automática por etiqueta, T-Box la intenta de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If an automatic download by tag fails, T-Box tries again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se um download automático por etiqueta falhar, o T-Box tenta de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un téléchargement automatique par étiquette échoue, T-Box réessaie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn ein automatischer Download per Tag fehlschlägt, versucht T-Box es erneut."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se un download automatico per etichetta non riesce, T-Box riprova."
           }
         }
       }

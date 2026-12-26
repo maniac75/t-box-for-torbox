@@ -10,6 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Add your Gofile or 1fichier API key so the files you send stay in your account. It's optional.
 - Open in Outplayer, alongside Infuse, VLC and VidHub.
 - The video menu only shows the players you have installed, and you can turn off the ones you don't use in Account › Library and playback.
+- A What's new window after each update, not only the big ones.
 
 ### Fixed
 - Auto-download by tag tries again by itself (up to 3 times) when a download fails. Before, it gave up after the first try.
