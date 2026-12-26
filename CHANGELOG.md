@@ -13,6 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 ### Fixed
 - A finished download says Preparing, not Ready, until its files are in TorBox. The Ready notification waits too.
 - Downloads TorBox reports as missing show as expired, so you can add them again.
+- A torrent that just finished no longer keeps a Stops seeding date when it isn't seeding.
 
 ### Removed
 - Usenet (Pro): the Pause and Resume buttons. TorBox can only delete a Usenet download.

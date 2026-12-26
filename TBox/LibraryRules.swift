@@ -33,6 +33,30 @@ extension Torrent {
     }
 }
 
+// MARK: - Recién terminados
+
+/// Al terminar un torrent, TorBox lo informa unos segundos como activo y con fecha de fin de siembra aunque no
+/// lo vaya a sembrar. Para no quedarse con ese dato, un torrent recién terminado se sigue consultando un rato más.
+struct FinishFollowUp {
+    /// Vueltas de consulta (de 5 s) que se agregan después de que queda listo.
+    static let rounds = 4
+
+    private var inProgress: Set<Int> = []
+    private var left: [Int: Int] = [:]
+
+    /// Se llama una vez por vuelta. Devuelve los torrents ya listos que todavía conviene consultar.
+    mutating func next(_ torrents: [Torrent]) -> [Torrent] {
+        let ready = torrents.filter(\.isReady)
+        let readyIDs = Set(ready.map(\.id))
+        for id in inProgress.intersection(readyIDs) { left[id] = Self.rounds }
+        inProgress = Set(torrents.filter(\.isInProgress).map(\.id))
+        left = left.filter { $0.value > 0 && readyIDs.contains($0.key) }
+        let due = ready.filter { left[$0.id] != nil }
+        for t in due { left[t.id, default: 0] -= 1 }
+        return due
+    }
+}
+
 // MARK: - Selección múltiple
 
 enum SelectionRule {

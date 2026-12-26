@@ -371,7 +371,9 @@ final class AppState: ObservableObject {
                                           torrents: torrents, web: webDownloads))
     }
 
-    /// Mientras haya algo descargándose en TorBox, lo sigue cada 5 s.
+    private var followUp = FinishFollowUp()
+
+    /// Mientras haya algo descargándose en TorBox, lo sigue cada 5 s, y unas vueltas más cuando termina.
     /// Con pocas en curso consulta solo esas; la lista completa (cola, cosas nuevas) va cada 30 s.
     /// Idempotente: si ya está corriendo, no lo reinicia (reiniciarlo cancelaba refrescos a medio camino).
     func startPolling() {
@@ -382,7 +384,7 @@ final class AppState: ObservableObject {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 5_000_000_000)
                 guard let self else { return }
-                let active = self.activeInTorBox
+                let active = self.activeInTorBox + self.followUp.next(self.torrents)
                 if active.isEmpty { round = 0; continue }
                 round += 1
                 if active.count <= 4, round % 6 != 0, self.singleFetchWorks {

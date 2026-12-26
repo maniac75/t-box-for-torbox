@@ -210,3 +210,37 @@ final class PreparingTests: XCTestCase {
         XCTAssertEqual(tracker.process([try item("uploading", present: true)], kinds: [.torrent]).count, 1)
     }
 }
+
+final class FinishFollowUpTests: XCTestCase {
+    private func torrent(_ id: Int, ready: Bool, active: Bool = true) throws -> Torrent {
+        try JSONDecoder().decode(Torrent.self, from: Data(#"""
+        {"id": \#(id), "name": "x", "progress": 1, "download_state": "\#(ready ? "uploading" : "downloading")",
+         "download_finished": \#(ready), "download_present": \#(ready), "active": \#(active)}
+        """#.utf8))
+    }
+
+    func testAJustFinishedTorrentIsCheckedAFewMoreRounds() throws {
+        var f = FinishFollowUp()
+        XCTAssertTrue(f.next([try torrent(1, ready: false)]).isEmpty)
+        for round in 1...FinishFollowUp.rounds {
+            // Aunque a mitad de camino ya diga que no siembra, se completan las vueltas.
+            XCTAssertEqual(f.next([try torrent(1, ready: true, active: round < 2)]).map(\.id), [1], "\(round)")
+        }
+        XCTAssertTrue(f.next([try torrent(1, ready: true)]).isEmpty)
+        XCTAssertTrue(f.next([try torrent(1, ready: true)]).isEmpty)
+    }
+
+    func testWhatWasAlreadyReadyIsNotFollowed() throws {
+        var f = FinishFollowUp()
+        XCTAssertTrue(f.next([try torrent(1, ready: true)]).isEmpty)
+        XCTAssertTrue(f.next([try torrent(1, ready: true)]).isEmpty)
+    }
+
+    func testADeletedTorrentIsForgotten() throws {
+        var f = FinishFollowUp()
+        _ = f.next([try torrent(1, ready: false)])
+        XCTAssertEqual(f.next([try torrent(1, ready: true)]).count, 1)
+        XCTAssertTrue(f.next([]).isEmpty)
+        XCTAssertTrue(f.next([try torrent(1, ready: true)]).isEmpty)
+    }
+}
