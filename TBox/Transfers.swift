@@ -72,6 +72,43 @@ enum TransferService: String, CaseIterable, Identifiable {
     }
 }
 
+/// Lo que se sabe de una API key guardada.
+enum KeyState: String {
+    case accepted, rejected, unknown
+
+    /// Solo un 401 dice que la llave está mala: un límite, un permiso que falta o un servicio caído no lo prueban.
+    init(status: Int) {
+        switch status {
+        case 200..<300: self = .accepted
+        case 401: self = .rejected
+        default: self = .unknown
+        }
+    }
+}
+
+extension TransferService {
+    /// La pregunta más simple que cada servicio contesta solo con una API key buena. Nil en los que se entra con la cuenta.
+    func keyCheck(_ key: String) -> URLRequest? {
+        func request(_ address: String, _ authorization: String) -> URLRequest? {
+            guard let url = URL(string: address) else { return nil }
+            var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+            request.setValue(authorization, forHTTPHeaderField: "Authorization")
+            return request
+        }
+        switch self {
+        case .gofile: return request("https://api.gofile.io/accounts/getid", "Bearer " + key)
+        case .onefichier:
+            var ask = request("https://api.1fichier.com/v1/user/info.cgi", "Bearer " + key)
+            ask?.httpMethod = "POST"
+            ask?.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            ask?.httpBody = Data("{}".utf8)
+            return ask
+        case .pixeldrain: return request("https://pixeldrain.com/api/user", "Basic " + Data((":" + key).utf8).base64EncodedString())
+        case .googledrive, .onedrive: return nil
+        }
+    }
+}
+
 /// El permiso que Google o Microsoft le dan a TorBox para subir a la nube de la persona.
 /// TorBox no lo guarda: lo deja en la dirección de su página final y hay que mandarlo en cada envío.
 /// Dura cerca de una hora y no se puede renovar desde la app, así que al vencer se entra de nuevo.

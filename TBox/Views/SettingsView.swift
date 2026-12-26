@@ -24,6 +24,7 @@ struct SettingsView: View {
     @State private var demoUsage = false
     @State private var demoTorBoxSettings = false
     @State private var demoTransfers = false
+    @State private var demoServices = false
     @State private var demoUsenet = false
     @State private var demoRSS = false
     @State private var demoRSSEdit = false
@@ -113,6 +114,9 @@ struct SettingsView: View {
                     NavigationLink { LibrarySettingsView() } label: {
                         Label("Biblioteca y reproducción", systemImage: "play.rectangle")
                     }
+                    NavigationLink { ServicesView() } label: {
+                        Label("Servicios conectados", systemImage: "link")
+                    }
                     NavigationLink { TagsView() } label: {
                         Label("Etiquetas", systemImage: "tag")
                     }
@@ -182,6 +186,7 @@ struct SettingsView: View {
             .navigationDestination(isPresented: $demoUsage) { UsageView() }
             .navigationDestination(isPresented: $demoTorBoxSettings) { TorBoxSettingsView() }
             .navigationDestination(isPresented: $demoTransfers) { TransfersView() }
+            .navigationDestination(isPresented: $demoServices) { ServicesView() }
             .navigationDestination(isPresented: $demoUsenet) { UsenetView() }
             .navigationDestination(isPresented: $demoRSS) { RSSView() }
             .sheet(isPresented: $demoRSSEdit) { RSSEditView(feed: Demo.rssFeeds[0], creating: true) {} }
@@ -193,6 +198,7 @@ struct SettingsView: View {
                 if Demo.isOn, Demo.screen == "usage" { demoUsage = true }
                 if Demo.isOn, Demo.screen == "torbox-settings" { demoTorBoxSettings = true }
                 if Demo.isOn, Demo.screen == "transfers" { demoTransfers = true }
+                if Demo.isOn, Demo.screen == "services" { demoServices = true }
                 if Demo.isOn, Demo.screen == "usenet" { demoUsenet = true }
                 if Demo.isOn, Demo.screen == "rss" { demoRSS = true }
                 if Demo.isOn, Demo.screen == "rss-edit" { demoRSSEdit = true }

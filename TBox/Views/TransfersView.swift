@@ -8,8 +8,6 @@ struct TransfersView: View {
     @State private var errorText: String?
     @State private var share: IdentifiedURL?
     @State private var notice: String?
-    /// Lo que se ve al lado de cada servicio: si ya está conectado o tiene su API key.
-    @State private var status: [TransferService: String] = [:]
 
     var body: some View {
         List {
@@ -46,19 +44,7 @@ struct TransfersView: View {
                     Text("TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. Los enlaces de Gofile, 1fichier y Pixeldrain los puede abrir cualquiera que los tenga.")
                 }
             }
-            Section {
-                ForEach(TransferService.allCases) { service in
-                    NavigationLink { TransferServiceView(service: service) } label: {
-                        LabeledContent { Text(status[service] ?? "") } label: { Text(verbatim: service.title) }
-                    }
-                }
-            } header: {
-                Text("Tus cuentas")
-            } footer: {
-                Text("Gofile y 1fichier funcionan sin cuenta. Aquí conectas las tuyas y eliges la carpeta de Google Drive y OneDrive.")
-            }
         }
-        .onAppear { status = Dictionary(uniqueKeysWithValues: TransferService.allCases.map { ($0, Self.accountText($0)) }) }
         .overlay(alignment: .bottom) {
             if let notice {
                 Text(notice).font(.footnote.weight(.semibold))
@@ -123,12 +109,6 @@ struct TransfersView: View {
             return item.name
         }
         return L("Archivo")
-    }
-
-    private static func accountText(_ service: TransferService) -> String {
-        if service.signInProvider != nil { return CloudAccess.pass(for: service) == nil ? L("Sin conectar") : L("Conectado") }
-        if ServiceKey.value(for: service) != nil { return L("Con tu cuenta") }
-        return service.needsKey ? L("Falta la API key") : L("Sin cuenta")
     }
 
     static func statusText(_ job: TransferJob) -> String {

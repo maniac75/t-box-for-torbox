@@ -35,6 +35,7 @@ struct TorrentDetailView: View {
     /// Envío a Pixeldrain que espera a que el usuario pegue su API key.
     @State private var needsPixeldrainKey: PendingTransfer?
     @State private var pixeldrainKeyText = ""
+    @State private var keyRejected = false
     /// Envío a Google Drive u OneDrive que espera a que la persona entre en su cuenta.
     @State private var signingIn: PendingTransfer?
     /// El mismo envío, con el permiso ya listo: se confirma cuando se cierra la hoja de entrada.
@@ -359,14 +360,20 @@ struct TorrentDetailView: View {
                                                                set: { if !$0 { needsPixeldrainKey = nil } })) {
             SecureField("API key", text: $pixeldrainKeyText)
             Button("Guardar") {
-                ServiceKey.save(pixeldrainKeyText, for: .pixeldrain)
+                let key = pixeldrainKeyText
                 pixeldrainKeyText = ""
-                if ServiceKey.value(for: .pixeldrain) != nil, let p = needsPixeldrainKey { pendingTransfer = p }
+                if let p = needsPixeldrainKey, !key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Task { await addKey(key, then: p) }
+                }
                 needsPixeldrainKey = nil
             }
-            Button("Cancelar", role: .cancel) { pixeldrainKeyText = "" }
+            Button("Cancelar", role: .cancel) { pixeldrainKeyText = ""; keyRejected = false }
         } message: {
-            Text("Pixeldrain solo recibe archivos en una cuenta. Crea una API key en pixeldrain.com/user/api_keys y pégala aquí. Se guarda en el llavero del iPhone y se manda a TorBox solo al enviar un archivo.")
+            if keyRejected {
+                Text(Self.rejected(.pixeldrain))
+            } else {
+                Text("Pixeldrain solo recibe archivos en una cuenta. Crea una API key en pixeldrain.com/user/api_keys y pégala aquí. T-Box la comprueba, la guarda en el llavero del iPhone y la manda a TorBox solo al enviar un archivo.")
+            }
         }
         .sheet(item: $castRequest) { request in CastView(request: request) }
         .sheet(item: $streamRequest) { request in
@@ -510,6 +517,18 @@ struct TorrentDetailView: View {
         } else {
             pendingTransfer = p
         }
+    }
+
+    /// Comprueba la API key nueva y sigue con el envío, salvo que el servicio la rechace.
+    private func addKey(_ key: String, then p: PendingTransfer) async {
+        flash(L("Comprobando…"))
+        keyRejected = await ServiceKey.saveChecked(key, for: p.service) == .rejected
+        // Rechazada: se vuelve a pedir, explicando por qué.
+        if keyRejected { needsPixeldrainKey = p } else { pendingTransfer = p }
+    }
+
+    private static func rejected(_ service: TransferService) -> String {
+        String(format: L("%@ no acepta esa API key, así que no se guardó. Revisa que la copiaste completa."), service.title)
     }
 
     /// Pide el envío a TorBox y abre la pantalla donde se ve su avance.

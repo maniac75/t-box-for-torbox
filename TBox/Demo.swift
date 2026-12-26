@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Se activa con argumentos de arranque:
 ///   -demo 1                      activa el modo
-///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings, transfers, usenet, rss, rss-edit
+///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings, transfers, services, usenet, rss, rss-edit
 /// Los filtros de la biblioteca también se pueden fijar así: -library.filter Favoritos, -library.type Video.
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
@@ -19,6 +19,9 @@ enum Demo {
         return s.hasPrefix("/") ? URL(fileURLWithPath: s) : URL(string: s)
     }
 
+    /// -demo.key accepted|rejected|unknown: lo que contesta el servicio al comprobar una API key. Sin esto, se le pregunta de verdad.
+    static var keyAnswer: KeyState? { UserDefaults.standard.string(forKey: "demo.key").flatMap(KeyState.init) }
+
     /// Reproductores «instalados»: todos, o los de -demo.players infuse,vlc (none: ninguno; real: los del equipo).
     static var players: Set<ExternalPlayer>? {
         guard let s = UserDefaults.standard.string(forKey: "demo.players") else { return Set(ExternalPlayer.allCases) }
@@ -30,7 +33,7 @@ enum Demo {
     static var tab: Int {
         switch screen {
         case "downloads": return 1
-        case "account", "tag-list", "usage", "torbox-settings", "transfers", "usenet", "rss", "rss-edit": return 2
+        case "account", "tag-list", "usage", "torbox-settings", "transfers", "services", "usenet", "rss", "rss-edit": return 2
         case "assistant": return 3
         default: return 0
         }

@@ -23733,40 +23733,6 @@
         }
       }
     },
-    "Pixeldrain solo recibe archivos en una cuenta. Crea una API key en pixeldrain.com/user/api_keys y pégala aquí. Se guarda en el llavero del iPhone y se manda a TorBox solo al enviar un archivo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pixeldrain only takes files into an account. Create an API key at pixeldrain.com/user/api_keys and paste it here. It's kept in the iPhone keychain and sent to TorBox only when you send a file."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Pixeldrain só recebe arquivos em uma conta. Crie uma API key em pixeldrain.com/user/api_keys e cole aqui. Ela fica nas chaves do iPhone e só é enviada ao TorBox quando você envia um arquivo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pixeldrain ne reçoit des fichiers que dans un compte. Créez une clé API sur pixeldrain.com/user/api_keys et collez-la ici. Elle est gardée dans le trousseau de l'iPhone et envoyée à TorBox seulement quand vous envoyez un fichier."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pixeldrain nimmt Dateien nur in einem Account an. Erstelle einen API-Schlüssel unter pixeldrain.com/user/api_keys und füge ihn hier ein. Er bleibt im Schlüsselbund des iPhone und geht nur an TorBox, wenn du eine Datei sendest."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pixeldrain riceve file solo in un account. Crea una chiave API su pixeldrain.com/user/api_keys e incollala qui. Resta nel portachiavi dell'iPhone e viene inviata a TorBox solo quando invii un file."
-          }
-        }
-      }
-    },
     "TorBox sube el archivo a ese servicio y te da un enlace para compartir. Gofile y 1fichier no piden cuenta; Pixeldrain pide la API key de la tuya.": {
       "localizations": {
         "en": {
@@ -23831,40 +23797,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "TorBox non ha più questo file salvato, quindi non può inviarlo a un altro servizio. Aggiungi di nuovo il download."
-          }
-        }
-      }
-    },
-    "Guardada": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salva"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistrée"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gespeichert"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvata"
           }
         }
       }
@@ -30941,40 +30873,6 @@
         }
       }
     },
-    "Tus cuentas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your accounts"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suas contas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vos comptes"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Accounts"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I tuoi account"
-          }
-        }
-      }
-    },
     "Es opcional: sin ella, Gofile recibe los archivos igual, pero no quedan en tu cuenta. En la página de tu perfil aparece como «Account Token».": {
       "localizations": {
         "en": {
@@ -31073,40 +30971,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pixeldrain accetta file solo in un account, quindi senza la chiave API non si può inviare."
-          }
-        }
-      }
-    },
-    "Se guarda en el llavero del iPhone y se manda a TorBox solo al enviar un archivo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It's kept in the iPhone keychain and sent to TorBox only when you send a file."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ela fica nas chaves do iPhone e só é enviada ao TorBox quando você envia um arquivo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elle est conservée dans le trousseau de l'iPhone et transmise à TorBox seulement quand vous envoyez un fichier."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Er bleibt im Schlüsselbund des iPhones und geht nur dann an TorBox, wenn du eine Datei sendest."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resta nel portachiavi dell'iPhone e viene mandata a TorBox solo quando invii un file."
           }
         }
       }
@@ -31243,40 +31107,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non connesso"
-          }
-        }
-      }
-    },
-    "Con tu cuenta": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With your account"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Com sua conta"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avec votre compte"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mit deinem Account"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con il tuo account"
           }
         }
       }
@@ -31553,108 +31383,6 @@
         }
       }
     },
-    "Google Drive, OneDrive y más": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Drive, OneDrive and more"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Drive, OneDrive e mais"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Drive, OneDrive et plus encore"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Drive, OneDrive und mehr"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Google Drive, OneDrive e altro"
-          }
-        }
-      }
-    },
-    "Envía archivos a tu Google Drive u OneDrive y elige en qué carpeta quedan (Cuenta › Envíos a otros servicios).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send files to your Google Drive or OneDrive and choose the folder they go to (Account › Transfers to other services)."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envie arquivos para o seu Google Drive ou OneDrive e escolha em qual pasta ficam (Conta › Envios para outros serviços)."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyez des fichiers vers votre Google Drive ou OneDrive et choisissez leur dossier (Compte › Envois vers d'autres services)."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sende Dateien an dein Google Drive oder OneDrive und wähle, in welchem Ordner sie landen (Account › Übertragungen an andere Dienste)."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invia file al tuo Google Drive o OneDrive e scegli in quale cartella finiscono (Account › Invii ad altri servizi)."
-          }
-        }
-      }
-    },
-    "Agrega tu API key de Gofile o 1fichier para que los archivos que envías queden en tu cuenta.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add your Gofile or 1fichier API key so the files you send stay in your account."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicione sua chave de API do Gofile ou do 1fichier para que os arquivos enviados fiquem na sua conta."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoutez votre clé API Gofile ou 1fichier pour que les fichiers envoyés restent dans votre compte."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Füge deinen API-Schlüssel von Gofile oder 1fichier hinzu, damit gesendete Dateien in deinem Account bleiben."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiungi la tua chiave API di Gofile o 1fichier perché i file che invii restino nel tuo account."
-          }
-        }
-      }
-    },
     "Abre videos en Outplayer. El menú muestra solo los reproductores que tienes instalados.": {
       "localizations": {
         "en": {
@@ -31685,40 +31413,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apri i video in Outplayer. Il menu mostra solo i lettori che hai installato."
-          }
-        }
-      }
-    },
-    "Si falla una descarga automática por etiqueta, T-Box la intenta de nuevo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If an automatic download by tag fails, T-Box tries again."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se um download automático por etiqueta falhar, o T-Box tenta de novo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si un téléchargement automatique par étiquette échoue, T-Box réessaie."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn ein automatischer Download per Tag fehlschlägt, versucht T-Box es erneut."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se un download automatico per etichetta non riesce, T-Box riprova."
           }
         }
       }
@@ -31787,6 +31481,448 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per usarne uno attenuato, installa quell'app. Quelli che disattivi non compaiono nel menu dei video."
+          }
+        }
+      }
+    },
+    "Servicios conectados": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected services"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serviços conectados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services connectés"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbundene Dienste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servizi collegati"
+          }
+        }
+      }
+    },
+    "API key no válida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid API key"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chave de API inválida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé API non valide"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel ungültig"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave API non valida"
+          }
+        }
+      }
+    },
+    "Sin comprobar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não verificada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non vérifiée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht geprüft"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non verificata"
+          }
+        }
+      }
+    },
+    "Comprobando…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geprüft …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica in corso…"
+          }
+        }
+      }
+    },
+    "Comprobar de nuevo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar de novo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier à nouveau"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut prüfen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica di nuovo"
+          }
+        }
+      }
+    },
+    "%@ no acepta esa API key, así que no se guardó. Revisa que la copiaste completa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ rejected that API key, so it wasn't saved. Check that you copied all of it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O %@ não aceitou essa chave de API, então ela não foi salva. Confira se você a copiou inteira."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ refuse cette clé API, elle n'a donc pas été enregistrée. Vérifiez que vous l'avez copiée en entier."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat diesen API-Schlüssel abgelehnt, er wurde nicht gespeichert. Prüfe, ob du ihn vollständig kopiert hast."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ non accetta questa chiave API, quindi non è stata salvata. Controlla di averla copiata per intero."
+          }
+        }
+      }
+    },
+    "La API key quedó guardada, pero %@ no contestó si es válida.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The API key was saved, but %@ didn't confirm it's valid."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A chave de API foi salva, mas o %@ não confirmou se é válida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La clé API est enregistrée, mais %@ n'a pas confirmé qu'elle est valide."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der API-Schlüssel ist gespeichert, aber %@ hat nicht bestätigt, dass er gültig ist."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave API è stata salvata, ma %@ non ha confermato che sia valida."
+          }
+        }
+      }
+    },
+    "Se guarda en el llavero del iPhone. T-Box la comprueba con %@ y la manda a TorBox solo al enviar un archivo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's kept in the iPhone keychain. T-Box checks it with %@ and sends it to TorBox only when you send a file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ela fica nas chaves do iPhone. O T-Box a verifica com o %@ e só a envia ao TorBox quando você envia um arquivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle est conservée dans le trousseau de l'iPhone. T-Box la vérifie auprès de %@ et ne la transmet à TorBox que lorsque vous envoyez un fichier."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er bleibt im Schlüsselbund des iPhones. T-Box prüft ihn bei %@ und gibt ihn nur dann an TorBox weiter, wenn du eine Datei sendest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resta nel portachiavi dell'iPhone. T-Box la verifica con %@ e la manda a TorBox solo quando invii un file."
+          }
+        }
+      }
+    },
+    "Pixeldrain solo recibe archivos en una cuenta. Crea una API key en pixeldrain.com/user/api_keys y pégala aquí. T-Box la comprueba, la guarda en el llavero del iPhone y la manda a TorBox solo al enviar un archivo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain only takes files into an account. Create an API key at pixeldrain.com/user/api_keys and paste it here. T-Box checks it, keeps it in the iPhone keychain and sends it to TorBox only when you send a file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pixeldrain só recebe arquivos em uma conta. Crie uma API key em pixeldrain.com/user/api_keys e cole aqui. O T-Box a verifica, guarda nas chaves do iPhone e só a envia ao TorBox quando você envia um arquivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain ne reçoit des fichiers que dans un compte. Créez une clé API sur pixeldrain.com/user/api_keys et collez-la ici. T-Box la vérifie, la garde dans le trousseau de l'iPhone et ne l'envoie à TorBox que lorsque vous envoyez un fichier."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain nimmt Dateien nur in einem Account an. Erstelle einen API-Schlüssel unter pixeldrain.com/user/api_keys und füge ihn hier ein. T-Box prüft ihn, bewahrt ihn im Schlüsselbund des iPhones auf und gibt ihn nur an TorBox weiter, wenn du eine Datei sendest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain riceve file solo in un account. Crea una chiave API su pixeldrain.com/user/api_keys e incollala qui. T-Box la verifica, la conserva nel portachiavi dell'iPhone e la manda a TorBox solo quando invii un file."
+          }
+        }
+      }
+    },
+    "Tus servicios, en un solo lugar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your services, in one place"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus serviços em um só lugar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos services au même endroit"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Dienste an einem Ort"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi servizi in un unico posto"
+          }
+        }
+      }
+    },
+    "Conecta Google Drive, OneDrive, Gofile, 1fichier y Pixeldrain en Cuenta › Servicios conectados, y elige la carpeta donde quedan tus archivos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Google Drive, OneDrive, Gofile, 1fichier and Pixeldrain in Account › Connected services, and choose the folder your files go to."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte Google Drive, OneDrive, Gofile, 1fichier e Pixeldrain em Conta › Serviços conectados e escolha a pasta dos seus arquivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez Google Drive, OneDrive, Gofile, 1fichier et Pixeldrain dans Compte › Services connectés, et choisissez le dossier de vos fichiers."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde Google Drive, OneDrive, Gofile, 1fichier und Pixeldrain unter Account › Verbundene Dienste und wähle den Ordner für deine Dateien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega Google Drive, OneDrive, Gofile, 1fichier e Pixeldrain in Account › Servizi collegati e scegli la cartella dei tuoi file."
+          }
+        }
+      }
+    },
+    "Al agregar una API key, T-Box comprueba que el servicio la acepte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you add an API key, T-Box checks that the service accepts it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao adicionar uma chave de API, o T-Box verifica se o serviço a aceita."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand vous ajoutez une clé API, T-Box vérifie que le service l'accepte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du einen API-Schlüssel hinzufügst, prüft T-Box, ob der Dienst ihn akzeptiert."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando aggiungi una chiave API, T-Box verifica che il servizio la accetti."
+          }
+        }
+      }
+    },
+    "No válida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inválida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non valide"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungültig"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non valida"
           }
         }
       }

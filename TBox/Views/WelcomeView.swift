@@ -156,16 +156,14 @@ struct WelcomeView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         Text("Nuevo en \(WelcomeRule.name(Self.edition))").font(.footnote.weight(.semibold)).textCase(.uppercase)
                             .foregroundStyle(Brand.mint)
-                        Text("Google Drive, OneDrive y más").font(.system(size: 32, weight: .bold))
+                        Text("Tus servicios, en un solo lugar").font(.system(size: 32, weight: .bold))
                             .fixedSize(horizontal: false, vertical: true)
-                        newRow(icon: "externaldrive.badge.icloud",
-                               text: "Envía archivos a tu Google Drive u OneDrive y elige en qué carpeta quedan (Cuenta › Envíos a otros servicios).")
+                        newRow(icon: "link",
+                               text: "Conecta Google Drive, OneDrive, Gofile, 1fichier y Pixeldrain en Cuenta › Servicios conectados, y elige la carpeta donde quedan tus archivos.")
                         newRow(icon: "key",
-                               text: "Agrega tu API key de Gofile o 1fichier para que los archivos que envías queden en tu cuenta.")
+                               text: "Al agregar una API key, T-Box comprueba que el servicio la acepte.")
                         newRow(icon: "play.rectangle",
                                text: "Abre videos en Outplayer. El menú muestra solo los reproductores que tienes instalados.")
-                        newRow(icon: "arrow.clockwise",
-                               text: "Si falla una descarga automática por etiqueta, T-Box la intenta de nuevo.")
                     }
                     .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)

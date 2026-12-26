@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [2.2.1] - 2026-12-26
+
+### Changed
+- Your Gofile, 1fichier, Pixeldrain, Google Drive and OneDrive accounts have their own page: Account › Connected services. Transfers to other services now shows only the transfers.
+- A service with a working API key says Connected.
+
+### Fixed
+- T-Box checks a Gofile, 1fichier or Pixeldrain API key when you add it, and doesn't save it if the service rejects it.
+
 ## [2.2.0] - 2026-12-26
 
 ### Added
