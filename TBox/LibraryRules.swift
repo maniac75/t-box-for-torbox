@@ -202,6 +202,29 @@ enum ExternalPlayer: String, CaseIterable {
         }
     }
 
+    /// Para preguntarle a iOS si la app está instalada. Su esquema va declarado en Info.plist.
+    var probe: URL? { URL(string: prefix) }
+
+    /// Los que salen en el menú: instalados y sin apagar en los ajustes. `hidden` guarda los apagados, separados por comas.
+    static func visible(installed: Set<ExternalPlayer>, hidden: String) -> [ExternalPlayer] {
+        allCases.filter { installed.contains($0) && !$0.isHidden(in: hidden) }
+    }
+
+    /// El preferido que vale ahora. Si está apagado o ya no está instalado, el de T-Box, sin borrar lo elegido.
+    static func effectivePreferred(_ saved: String, visible: [ExternalPlayer]) -> String {
+        visible.contains { $0.rawValue == saved } ? saved : "builtin"
+    }
+
+    func isHidden(in hidden: String) -> Bool {
+        hidden.split(separator: ",").contains { $0 == rawValue }
+    }
+
+    func setHidden(_ off: Bool, in hidden: String) -> String {
+        var names = hidden.split(separator: ",").map(String.init).filter { $0 != rawValue }
+        if off { names.append(rawValue) }
+        return names.joined(separator: ",")
+    }
+
     /// La dirección que abre `url` en la app. VidHub además recibe el nombre del archivo.
     func link(to url: URL, filename: String) -> URL? {
         var allowed = CharacterSet.alphanumerics

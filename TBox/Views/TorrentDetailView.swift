@@ -667,15 +667,13 @@ enum FileAction: String, Hashable {
         }
     }
 
-    /// Reproductores que sirven para este archivo, con el preferido primero.
-    static func players(for file: TorrentFile, preferred: String, pro: Bool = false) -> [FileAction] {
+    /// Reproductores que sirven para este archivo, con el preferido primero. `external`: las otras apps a la vista.
+    static func players(for file: TorrentFile, preferred: String, external: [ExternalPlayer], pro: Bool = false) -> [FileAction] {
         var list: [FileAction] = []
         // Lo que el reproductor de Apple no abre (MKV, AVI, FLAC…) se ve aquí con el motor propio.
         if file.isNativelyPlayable || file.isVideo || file.isAudio { list.append(.play) }
-        if file.isVideo || file.isNativelyPlayable { list += [.infuse, .vlc, .vidhub, .outplayer] }
-        let byName: [String: FileAction] = ["builtin": .play, "infuse": .infuse, "vlc": .vlc, "vidhub": .vidhub,
-                                            "outplayer": .outplayer]
-        if let first = byName[preferred], let i = list.firstIndex(of: first) {
+        if file.isVideo || file.isNativelyPlayable { list += external.compactMap { FileAction(rawValue: $0.rawValue) } }
+        if let first = preferred == "builtin" ? .play : FileAction(rawValue: preferred), let i = list.firstIndex(of: first) {
             list.remove(at: i)
             list.insert(first, at: 0)
         }
@@ -683,6 +681,16 @@ enum FileAction: String, Hashable {
         // TorBox convierte el video: sirve para lo que el reproductor del iPhone o el Chromecast no abren.
         if pro, file.isVideo { list.append(.stream) }
         return list
+    }
+}
+
+extension ExternalPlayer {
+    /// Las apps de video que están en este iPhone, según iOS.
+    @MainActor static var installed: Set<ExternalPlayer> {
+        #if DEBUG
+        if Demo.isOn, let players = Demo.players { return players }
+        #endif
+        return Set(allCases.filter { player in player.probe.map { UIApplication.shared.canOpenURL($0) } ?? false })
     }
 }
 
@@ -696,9 +704,12 @@ struct FileActionsSheet: View {
     let onPick: (FileAction) -> Void
     @Environment(\.dismiss) private var dismiss
     @AppStorage("player.preferred") private var preferred = "builtin"
+    @AppStorage("player.hidden") private var hiddenPlayers = ""
 
     var body: some View {
-        let players = FileAction.players(for: file, preferred: preferred, pro: canStream)
+        let players = FileAction.players(for: file, preferred: preferred,
+                                         external: ExternalPlayer.visible(installed: ExternalPlayer.installed, hidden: hiddenPlayers),
+                                         pro: canStream)
         NavigationStack {
             List {
                 Section {

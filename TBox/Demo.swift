@@ -17,6 +17,13 @@ enum Demo {
         return s.hasPrefix("/") ? URL(fileURLWithPath: s) : URL(string: s)
     }
 
+    /// Reproductores «instalados»: todos, o los de -demo.players infuse,vlc (none: ninguno; real: los del equipo).
+    static var players: Set<ExternalPlayer>? {
+        guard let s = UserDefaults.standard.string(forKey: "demo.players") else { return Set(ExternalPlayer.allCases) }
+        if s == "real" { return nil }
+        return Set(s.split(separator: ",").compactMap { ExternalPlayer(rawValue: String($0)) })
+    }
+
     /// Pestaña inicial: 0 biblioteca, 1 en el iPhone, 2 cuenta, 3 asistente.
     static var tab: Int {
         switch screen {

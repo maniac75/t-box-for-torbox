@@ -389,8 +389,12 @@ struct LibrarySettingsView: View {
     @AppStorage("library.cleanTitles") private var cleanTitles = true
     @AppStorage("library.hideNames") private var hideNames = false
     @AppStorage("player.preferred") private var preferred = "builtin"
+    @AppStorage("player.hidden") private var hiddenPlayers = ""
+    @State private var installed = Set<ExternalPlayer>()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        let visible = ExternalPlayer.visible(installed: installed, hidden: hiddenPlayers)
         Form {
             Section {
                 Toggle("Títulos limpios en la biblioteca", isOn: $cleanTitles)
@@ -402,12 +406,30 @@ struct LibrarySettingsView: View {
             }
 
             Section {
-                Picker("Reproductor preferido", selection: $preferred) {
+                Picker("Reproductor preferido", selection: Binding(
+                    get: { ExternalPlayer.effectivePreferred(preferred, visible: visible) }, set: { preferred = $0 })) {
                     Text(verbatim: "T-Box").tag("builtin")
-                    ForEach(ExternalPlayer.allCases, id: \.rawValue) { Text(verbatim: $0.name).tag($0.rawValue) }
+                    ForEach(visible, id: \.rawValue) { Text(verbatim: $0.name).tag($0.rawValue) }
                 }
             } footer: {
                 Text("Aparece primero al tocar un video. T-Box reproduce MP4, MKV y la mayoría de los formatos, y recuerda dónde quedaste.")
+            }
+
+            Section {
+                ForEach(ExternalPlayer.allCases.filter(installed.contains), id: \.rawValue) { player in
+                    Toggle(isOn: Binding(get: { !player.isHidden(in: hiddenPlayers) },
+                                         set: { hiddenPlayers = player.setHidden(!$0, in: hiddenPlayers) })) {
+                        Text(verbatim: player.name)
+                    }
+                }
+            } header: {
+                Text("Otros reproductores")
+            } footer: {
+                if installed.isEmpty {
+                    Text("T-Box también abre videos en Infuse, VLC, VidHub y Outplayer. Instala uno y aparecerá aquí y en el menú de cada video.")
+                } else {
+                    Text("Aquí salen los que tienes instalados entre Infuse, VLC, VidHub y Outplayer. Los que apagues no aparecen en el menú de los videos.")
+                }
             }
 
             Section {
@@ -419,6 +441,9 @@ struct LibrarySettingsView: View {
             .font(.footnote)
             .foregroundStyle(.secondary)
         }
+        .onAppear { installed = ExternalPlayer.installed }
+        // Al volver de instalar o borrar una app.
+        .onChange(of: scenePhase) { _, phase in if phase == .active { installed = ExternalPlayer.installed } }
         .navigationTitle("Biblioteca y reproducción")
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -29,6 +29,7 @@ enum Backup {
         ("library.sort", .string),
         ("library.type", .string),
         ("player.preferred", .string),
+        ("player.hidden", .string),
         ("assistant.show", .bool),
         ("hosters.showAdult", .bool),
         ("favorites", .strings),

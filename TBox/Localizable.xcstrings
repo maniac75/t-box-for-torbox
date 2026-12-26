@@ -12989,6 +12989,108 @@
         }
       }
     },
+    "Otros reproductores": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other players"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outros players"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres lecteurs"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Player"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altri player"
+          }
+        }
+      }
+    },
+    "T-Box también abre videos en Infuse, VLC, VidHub y Outplayer. Instala uno y aparecerá aquí y en el menú de cada video.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box also opens videos in Infuse, VLC, VidHub and Outplayer. Install one and it will show up here and in the menu of each video."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O T-Box também abre vídeos no Infuse, VLC, VidHub e Outplayer. Instale um e ele aparecerá aqui e no menu de cada vídeo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box ouvre aussi les vidéos dans Infuse, VLC, VidHub et Outplayer. Installez-en un et il apparaîtra ici et dans le menu de chaque vidéo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box öffnet Videos auch in Infuse, VLC, VidHub und Outplayer. Installiere einen davon, dann erscheint er hier und im Menü jedes Videos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box apre i video anche in Infuse, VLC, VidHub e Outplayer. Installane uno e comparirà qui e nel menu di ogni video."
+          }
+        }
+      }
+    },
+    "Aquí salen los que tienes instalados entre Infuse, VLC, VidHub y Outplayer. Los que apagues no aparecen en el menú de los videos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the ones you have installed among Infuse, VLC, VidHub and Outplayer. The ones you turn off don't appear in the video menu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra os que você tem instalados entre Infuse, VLC, VidHub e Outplayer. Os que você desativar não aparecem no menu dos vídeos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche ceux que vous avez installés parmi Infuse, VLC, VidHub et Outplayer. Ceux que vous désactivez n'apparaissent pas dans le menu des vidéos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt die installierten Player unter Infuse, VLC, VidHub und Outplayer. Ausgeschaltete erscheinen nicht im Menü der Videos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra quelli che hai installato tra Infuse, VLC, VidHub e Outplayer. Quelli che disattivi non compaiono nel menu dei video."
+          }
+        }
+      }
+    },
     "Reproductor preferido": {
       "localizations": {
         "en": {

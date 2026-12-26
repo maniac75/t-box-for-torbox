@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 
 ### Added
 - Open in Outplayer, alongside Infuse, VLC and VidHub.
+- The video menu only shows the players you have installed, and you can turn off the ones you don't use in Account › Library and playback.
 
 ## [2.1.0] - 2026-12-26
 

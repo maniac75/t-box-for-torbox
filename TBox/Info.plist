@@ -127,6 +127,10 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>feather</string>
+		<string>infuse</string>
+		<string>vlc-x-callback</string>
+		<string>open-vidhub</string>
+		<string>outplayer</string>
 	</array>
 </dict>
 </plist>

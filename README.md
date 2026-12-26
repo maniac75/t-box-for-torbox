@@ -76,7 +76,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **AirLock** (paid plans): keep items out of TorBox's 30-day inactivity cleanup, with a 🔒 on protected items.
 
 ### Files
-- **Play inside the app**, MKV included: MP4/MOV with the iOS player, and MKV, AVI, WebM and most other formats with a built-in player where you choose audio and subtitles (new in 2.0). Picture in Picture, AirPlay, and it picks up where you left off. **Open in Infuse, VLC, VidHub or Outplayer** is still there, and your **preferred player** goes first.
+- **Play inside the app**, MKV included: MP4/MOV with the iOS player, and MKV, AVI, WebM and most other formats with a built-in player where you choose audio and subtitles (new in 2.0). Picture in Picture, AirPlay, and it picks up where you left off. **Open in Infuse, VLC, VidHub or Outplayer** is still there: the menu only shows the ones you have installed, you can turn off the ones you don't use, and your **preferred player** goes first.
 - **Chromecast**: send a video or song to a Chromecast or a TV with Google Cast and control it from the iPhone (play, pause, seek, volume). MP4 and WebM play well; MKV depends on the device. No Google account or SDK involved.
 - **Pick several files** of a torrent and download them in one go.
 - **Preview** small PDFs, images, documents and audio without saving them.
@@ -167,7 +167,7 @@ No account yet? **[Create one with the author's referral code](https://torbox.ap
      ```
 3. Open T-Box and tap **Get access code**: approve it on torbox.app and the app receives your API key by itself. You can also paste the key manually.
 
-**LiveContainer is not recommended.** Install T-Box with one of the methods above. Inside LiveContainer, iOS doesn't load app extensions, so you lose the widgets, the Dynamic Island, the Safari extension and the Share sheet, and big downloads may freeze. If you use it anyway, turn off Account › Downloads › Fast download in several parts.
+**LiveContainer is not recommended.** Install T-Box with one of the methods above. Inside LiveContainer, iOS doesn't load app extensions, so you lose the widgets, the Dynamic Island, the Safari extension and the Share sheet, T-Box can't tell which video players you have installed, so it doesn't offer them, and big downloads may freeze. If you use it anyway, turn off Account › Downloads › Fast download in several parts.
 
 New versions appear in [Releases](https://github.com/maniac75/t-box-for-torbox/releases) with their changes. Each one includes `T-Box-X.Y.Z.ipa` (version in the name) and `T-Box.ipa` (same file, fixed name, for the direct download button). Versions marked **Pre-release** are test builds.
 
