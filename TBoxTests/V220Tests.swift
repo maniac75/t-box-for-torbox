@@ -247,3 +247,41 @@ final class CloudDriveTests: XCTestCase {
         XCTAssertEqual(TransferService.named("other"), "Other")
     }
 }
+
+// MARK: - Carpetas de Google Drive y OneDrive
+
+final class CloudFolderTests: XCTestCase {
+    private let id = "1AbCdEfGhIjKlMnOpQrStUvWxYz-_012345"
+
+    func testGoogleTakesTheLinkOrTheID() {
+        for text in [id, "  \(id)\n", "https://drive.google.com/drive/folders/\(id)", "https://drive.google.com/drive/u/0/folders/\(id)?usp=sharing",
+                     "https://drive.google.com/drive/mobile/folders/\(id)/", "https://drive.google.com/open?id=\(id)&x=1"] {
+            XCTAssertEqual(CloudFolder.googleID(from: text), id, text)
+        }
+        XCTAssertEqual(CloudFolder.googleID(from: "  "), "")
+    }
+
+    func testGoogleRejectsWhatIsNotAFolder() {
+        for text in ["Movies", "/Movies", "https://drive.google.com/drive/my-drive", "https://drive.google.com/file/d/\(id)/view",
+                     "https://example.com/drive/folders/\(id)", "my movies folder name"] {
+            XCTAssertNil(CloudFolder.googleID(from: text), text)
+        }
+    }
+
+    func testOneDrivePathGetsTheSlashesTorBoxAsksFor() {
+        XCTAssertEqual(CloudFolder.oneDrivePath(from: "Movies"), "/Movies")
+        XCTAssertEqual(CloudFolder.oneDrivePath(from: " /Movies/HD/ "), "/Movies/HD")
+        XCTAssertEqual(CloudFolder.oneDrivePath(from: "My Movies"), "/My Movies")
+        XCTAssertEqual(CloudFolder.oneDrivePath(from: "/"), "")
+        XCTAssertEqual(CloudFolder.oneDrivePath(from: ""), "")
+        XCTAssertNil(CloudFolder.oneDrivePath(from: "https://onedrive.live.com/?id=1"))
+    }
+
+    func testReadsTheFoldersOfTheAccount() throws {
+        func read(_ json: String) throws -> TorBoxSettings { TorBoxSettings(try JSONDecoder().decode(JSONValue.self, from: Data(json.utf8))) }
+        let s = try read(#"{"google_drive_folder_id":"abc","onedrive_save_path":"/Movies"}"#)
+        XCTAssertEqual(s.googleDriveFolder, "abc")
+        XCTAssertEqual(s.oneDrivePath, "/Movies")
+        XCTAssertEqual(try read(#"{"google_drive_folder_id":null}"#).googleDriveFolder, "")
+    }
+}

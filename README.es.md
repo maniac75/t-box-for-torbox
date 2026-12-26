@@ -126,7 +126,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Cuenta y privacidad
 - **Uso de la cuenta**: cuánto suma hoy tu biblioteca, un gráfico de lo que TorBox bajó cada día de los últimos 30 días, los totales que TorBox lleva de tu cuenta, los días que le quedan a tu plan, tu suscripción y tus pagos.
-- **Ajustes de TorBox**: cambia la siembra, las descargas en .zip, el nombre del archivo en los enlaces y los avisos del propio TorBox por correo, Discord y Telegram sin abrir la web.
+- **Ajustes de TorBox**: cambia la siembra, las descargas en .zip, el nombre del archivo en los enlaces y los avisos del propio TorBox por correo, Discord y Telegram, y elige las carpetas de Google Drive y OneDrive donde sube, sin abrir la web.
 - **Fin de la siembra**: los torrents que siembran con fecha de término muestran cuándo dejan de hacerlo; filtra los que terminan en 24 h, recibe un aviso opcional dos horas antes y guarda el archivo .torrent.
 - **Bloqueo con Face ID**, Touch ID o el código del iPhone. El contenido de T-Box tampoco se ve en el selector de apps.
 - **Varias cuentas de TorBox**: agrégalas en Cuenta › Cuentas y cambia con un toque. Cada API key queda en el llavero del iPhone.

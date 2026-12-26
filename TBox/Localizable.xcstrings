@@ -31144,6 +31144,278 @@
           }
         }
       }
+    },
+    "Entra en tu cuenta y marca todas las casillas. Cuando la página diga «Connected to %@», toca Compartir y T-Box sigue solo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to your account and tick every box. When the page says “Connected to %@”, tap Share and T-Box does the rest."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre na sua conta e marque todas as caixas. Quando a página mostrar “Connected to %@”, toque em Compartilhar e o T-Box continua sozinho."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous à votre compte et cochez toutes les cases. Quand la page affiche « Connected to %@ », touchez Partager et T-Box fait le reste."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich bei deinem Account an und setze alle Häkchen. Wenn auf der Seite „Connected to %@“ steht, tippe auf Teilen, den Rest macht T-Box."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi al tuo account e spunta tutte le caselle. Quando la pagina dice “Connected to %@”, tocca Condividi e T-Box fa il resto."
+          }
+        }
+      }
+    },
+    "Carpetas de tu nube": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your cloud folders"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pastas da sua nuvem"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers de votre cloud"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Cloud-Ordner"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartelle del tuo cloud"
+          }
+        }
+      }
+    },
+    "Carpeta principal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main folder"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasta principal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier principal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hauptordner"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella principale"
+          }
+        }
+      }
+    },
+    "Dónde deja TorBox los archivos que envías a Google Drive y OneDrive.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where TorBox puts the files you send to Google Drive and OneDrive."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onde o TorBox coloca os arquivos que você envia para o Google Drive e o OneDrive."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où TorBox met les fichiers que vous envoyez dans Google Drive et OneDrive."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo TorBox die Dateien ablegt, die du an Google Drive und OneDrive sendest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dove TorBox mette i file che invii a Google Drive e OneDrive."
+          }
+        }
+      }
+    },
+    "Enlace de la carpeta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder link"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link da pasta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lien du dossier"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordnerlink"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link della cartella"
+          }
+        }
+      }
+    },
+    "Abre la carpeta en Google Drive, copia su enlace y pégalo aquí. Déjalo vacío para usar la carpeta principal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the folder in Google Drive, copy its link and paste it here. Leave it empty to use the main folder."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra a pasta no Google Drive, copie o link e cole aqui. Deixe vazio para usar a pasta principal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez le dossier dans Google Drive, copiez son lien et collez-le ici. Laissez vide pour utiliser le dossier principal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne den Ordner in Google Drive, kopiere seinen Link und füge ihn hier ein. Lass das Feld leer, um den Hauptordner zu nutzen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la cartella in Google Drive, copia il link e incollalo qui. Lascia vuoto per usare la cartella principale."
+          }
+        }
+      }
+    },
+    "Escribe el nombre de la carpeta igual que en OneDrive. Si está dentro de otra, sepáralas con una barra. Déjalo vacío para usar la carpeta principal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type the folder name exactly as in OneDrive. If it's inside another one, separate them with a slash. Leave it empty to use the main folder."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite o nome da pasta igual ao do OneDrive. Se estiver dentro de outra, separe com uma barra. Deixe vazio para usar a pasta principal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez le nom du dossier exactement comme dans OneDrive. S'il est dans un autre, séparez-les par une barre oblique. Laissez vide pour utiliser le dossier principal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib den Ordnernamen genau wie in OneDrive ein. Liegt er in einem anderen Ordner, trenne beide mit einem Schrägstrich. Lass das Feld leer, um den Hauptordner zu nutzen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrivi il nome della cartella esattamente come in OneDrive. Se è dentro un'altra, separale con una barra. Lascia vuoto per usare la cartella principale."
+          }
+        }
+      }
+    },
+    "Eso no parece una carpeta. No se cambió nada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That doesn't look like a folder. Nothing was changed."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso não parece uma pasta. Nada foi alterado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cela ne ressemble pas à un dossier. Rien n'a été modifié."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das sieht nicht nach einem Ordner aus. Es wurde nichts geändert."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sembra una cartella. Non è stato cambiato nulla."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

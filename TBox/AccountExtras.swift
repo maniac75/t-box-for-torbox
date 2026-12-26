@@ -82,6 +82,9 @@ struct TorBoxSettings: Equatable {
     var emailNotifications = false
     var discordNotifications = false
     var telegramNotifications = false
+    /// Dónde deja TorBox lo que sube a la nube de la persona. Vacío es la carpeta principal.
+    var googleDriveFolder = ""
+    var oneDrivePath = ""
 
     init() {}
 
@@ -97,6 +100,38 @@ struct TorBoxSettings: Equatable {
         emailNotifications = bool("email_notifications", false)
         discordNotifications = bool("discord_notifications", false)
         telegramNotifications = bool("telegram_notifications", false)
+        googleDriveFolder = settings?["google_drive_folder_id"]?.stringValue ?? ""
+        oneDrivePath = settings?["onedrive_save_path"]?.stringValue ?? ""
+    }
+}
+
+/// Lo que la persona escribe como carpeta, en la forma que espera TorBox.
+/// Vacío es la carpeta principal; nil, que no sirve.
+enum CloudFolder {
+    /// Google Drive usa el código de la carpeta. Se puede pegar el enlace completo.
+    static func googleID(from text: String) -> String? {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if clean.isEmpty { return "" }
+        var id = clean
+        if clean.contains("/") {
+            guard let link = URLComponents(string: clean), link.host == "drive.google.com" else { return nil }
+            let parts = link.path.split(separator: "/").map(String.init)
+            if let i = parts.firstIndex(of: "folders"), i + 1 < parts.count {
+                id = parts[i + 1]
+            } else if let value = link.queryItems?.first(where: { $0.name == "id" })?.value {
+                id = value
+            } else {
+                return nil
+            }
+        }
+        return id.range(of: "^[A-Za-z0-9_-]{15,}$", options: .regularExpression) == nil ? nil : id
+    }
+
+    /// OneDrive usa la ruta, con barra al principio y sin barra al final.
+    static func oneDrivePath(from text: String) -> String? {
+        if text.contains("://") { return nil }
+        let parts = text.split(separator: "/").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        return parts.isEmpty ? "" : "/" + parts.joined(separator: "/")
     }
 }
 

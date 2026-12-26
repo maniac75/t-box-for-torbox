@@ -68,7 +68,11 @@ struct CloudSignInView: View {
 
     private var hint: String {
         switch step {
-        case .signIn: return String(format: L("Entra en tu cuenta. Cuando la página diga «Connected to %@», toca Compartir y T-Box sigue solo."), pageName)
+        case .signIn:
+            // Sin todas las casillas, Google no deja que TorBox suba y el envío falla.
+            return String(format: service == .googledrive
+                ? L("Entra en tu cuenta y marca todas las casillas. Cuando la página diga «Connected to %@», toca Compartir y T-Box sigue solo.")
+                : L("Entra en tu cuenta. Cuando la página diga «Connected to %@», toca Compartir y T-Box sigue solo."), pageName)
         case .tooSoon: return String(format: L("Todavía falta. Termina de entrar y toca Compartir cuando la página diga «Connected to %@»."), pageName)
         case .arrived: return L("Listo. Toca Compartir en la barra de Safari para terminar, no los botones de la página.")
         }
