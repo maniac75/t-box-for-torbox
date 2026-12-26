@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "2.2.0",
+          "buildVersion": "107",
+          "date": "2026-12-26",
+          "localizedDescription": "• Send a file to your Google Drive or OneDrive\n• Choose the Google Drive and OneDrive folders TorBox uploads to, in Account › Transfers to other services\n• Add your Gofile or 1fichier API key so the files you send stay in your account\n• Open in Outplayer, alongside Infuse, VLC and VidHub\n• The video menu only shows the players you have installed, and you can turn off the ones you don't use in Account › Library and playback\n• A What's new window after each update, not only the big ones\n• Auto-download by tag tries again by itself",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.2.0/T-Box-2.2.0.ipa",
+          "size": 18146479,
+          "minOSVersion": "17.4"
+        },
+        {
           "version": "2.1.0",
           "buildVersion": "104",
           "date": "2026-12-26",
@@ -265,11 +274,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "2.1.0",
+      "version": "2.2.0",
       "versionDate": "2026-12-26",
-      "versionDescription": "• Stop seeding a finished torrent or resume a stopped one, from its menu or by holding it in the library\n• Multiple selection\n• Hide names\n• The library opens right away with the last list saved on the iPhone while TorBox answers\n• A finished download says Preparing, not Ready, until its files are in TorBox\n• Downloads TorBox reports as missing show as expired, so you can add them again\n• A torrent that just finished no longer keeps a Stops seeding date when it isn't seeding\n• Usenet",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.1.0/T-Box-2.1.0.ipa",
-      "size": 18036291
+      "versionDescription": "• Send a file to your Google Drive or OneDrive\n• Choose the Google Drive and OneDrive folders TorBox uploads to, in Account › Transfers to other services\n• Add your Gofile or 1fichier API key so the files you send stay in your account\n• Open in Outplayer, alongside Infuse, VLC and VidHub\n• The video menu only shows the players you have installed, and you can turn off the ones you don't use in Account › Library and playback\n• A What's new window after each update, not only the big ones\n• Auto-download by tag tries again by itself",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.2.0/T-Box-2.2.0.ipa",
+      "size": 18146479
     }
   ],
   "news": []
