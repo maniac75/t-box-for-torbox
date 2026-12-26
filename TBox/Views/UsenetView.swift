@@ -1,7 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Usenet de TorBox (plan Pro): lista, agregar un .nzb, pausar, borrar y bajar los archivos.
+/// Usenet de TorBox (plan Pro): lista, agregar un .nzb, borrar y bajar los archivos.
 /// Va aparte de la biblioteca para no tocar lo que ya funciona con torrents y descargas web.
 struct UsenetView: View {
     @EnvironmentObject private var state: AppState
@@ -27,17 +27,8 @@ struct UsenetView: View {
             ForEach(items) { item in
                 NavigationLink { UsenetDetailView(item: item) { await load() } } label: { row(item) }
                     .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) { Task { await control(item, "delete") } } label: {
+                        Button(role: .destructive) { Task { await delete(item) } } label: {
                             Label("Eliminar", systemImage: "trash")
-                        }
-                    }
-                    .swipeActions(edge: .leading) {
-                        if item.isInProgress {
-                            let paused = item.downloadState.lowercased().contains("pause")
-                            Button { Task { await control(item, paused ? "resume" : "pause") } } label: {
-                                Label(paused ? "Reanudar" : "Pausar", systemImage: paused ? "play.fill" : "pause.fill")
-                            }
-                            .tint(Brand.accent)
                         }
                     }
             }
@@ -89,9 +80,9 @@ struct UsenetView: View {
         loaded = true
     }
 
-    private func control(_ item: Torrent, _ operation: String) async {
+    private func delete(_ item: Torrent) async {
         do {
-            try await state.api.controlUsenet(id: item.id, operation: operation)
+            try await state.api.deleteUsenet(id: item.id)
             await load()
         } catch {
             toast = error.localizedDescription
@@ -153,7 +144,7 @@ struct UsenetDetailView: View {
             Button("Eliminar", role: .destructive) {
                 Task {
                     do {
-                        try await state.api.controlUsenet(id: item.id, operation: "delete")
+                        try await state.api.deleteUsenet(id: item.id)
                         await reload()
                         dismiss()
                     } catch { message = error.localizedDescription }

@@ -250,9 +250,9 @@ extension TorBoxAPI {
         return env.detail
     }
 
-    /// operation: delete, pause o resume.
-    func controlUsenet(id: Int, operation: String) async throws {
-        let body = try JSONSerialization.data(withJSONObject: ["usenet_id": id, "operation": operation])
+    /// Eliminar es lo único que TorBox permite hacer con una descarga de Usenet: no hay pausa.
+    func deleteUsenet(id: Int) async throws {
+        let body = try JSONSerialization.data(withJSONObject: ["usenet_id": id, "operation": "delete"])
         _ = try decodeEnvelope(JSONValue.self, from: await sendJSON("usenet/controlusenetdownload", method: "POST", body: body))
     }
 

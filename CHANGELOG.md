@@ -2,13 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [Unreleased] - 2.1.0
+## [2.1.0] - 2026-12-26
 
 ### Added
 - Stop seeding a finished torrent or resume a stopped one, from its menu or by holding it in the library.
 - Multiple selection: a More button to invert the selection, and to find more peers, resume or stop seeding several torrents at once.
 - Hide names: blurs the names in the library to show your screen or take a screenshot (filter menu, or Account › Library and playback).
 - The library opens right away with the last list saved on the iPhone while TorBox answers. The copy stays on the device and is deleted when you sign out or switch accounts.
+
+### Removed
+- Usenet (Pro): the Pause and Resume buttons. TorBox can only delete a Usenet download.
 
 ## [2.0.0] - 2026-12-25
 
