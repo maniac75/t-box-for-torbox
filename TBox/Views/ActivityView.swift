@@ -88,8 +88,8 @@ struct ActivitySheet: View {
                                 ProgressView(value: min(max(t.progress, 0), 1))
                                 HStack {
                                     Text(t.stateText + " · \(Int(t.progress * 100))%")
-                                    if t.downloadSpeed > 0 { Text("↓ " + Fmt.speed(t.downloadSpeed)) }
-                                    if let eta = Fmt.eta(t.eta) { Text("· " + eta) }
+                                    if t.shownSpeed > 0 { Text("↓ " + Fmt.speed(t.shownSpeed)) }
+                                    if let eta = Fmt.eta(t.timeLeft) { Text("· " + eta) }
                                 }
                                 .font(.caption).foregroundStyle(.secondary)
                             }

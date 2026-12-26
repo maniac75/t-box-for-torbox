@@ -307,6 +307,11 @@ struct Torrent: Decodable, Identifiable, Hashable {
     /// Mientras tanto cuenta como en curso, así la app lo sigue consultando hasta que aparecen.
     var isPreparing: Bool { downloadFinished && !downloadPresent && !isExpired && failureText == nil }
 
+    /// Velocidad y tiempo que se muestran mientras baja. Al prepararse ya no valen: TorBox deja la última velocidad
+    /// y manda como tiempo restante los días que podría sembrar.
+    var shownSpeed: Int64 { isPreparing ? 0 : downloadSpeed }
+    var timeLeft: Int? { isPreparing ? nil : eta }
+
     /// El estado en palabras, para lo que está en curso.
     var stateText: String { isPreparing ? L("Preparando") : Fmt.state(downloadState) }
 

@@ -59,11 +59,11 @@ struct TorrentRow: View {
     }
 
     @ViewBuilder private var speedText: some View {
-        if torrent.downloadSpeed > 0 { Text("↓ " + Fmt.speed(torrent.downloadSpeed)) }
+        if torrent.shownSpeed > 0 { Text("↓ " + Fmt.speed(torrent.shownSpeed)) }
     }
 
     @ViewBuilder private var etaText: some View {
-        if let eta = Fmt.eta(torrent.eta) { Text("· " + eta) }
+        if let eta = Fmt.eta(torrent.timeLeft) { Text("· " + eta) }
     }
 }
 

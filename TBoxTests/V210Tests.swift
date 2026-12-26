@@ -173,6 +173,20 @@ final class PreparingTests: XCTestCase {
         }
     }
 
+    /// Con los números que TorBox mandó de verdad: 14 días como tiempo restante y la última velocidad.
+    func testPreparingHidesSpeedAndTimeLeft() throws {
+        func t(finished: Bool) throws -> Torrent {
+            try JSONDecoder().decode(Torrent.self, from: Data(#"""
+            {"id": 1, "name": "x", "progress": 1, "download_state": "x", "eta": 1209593, "download_speed": 17600000,
+             "download_finished": \#(finished), "download_present": false, "active": true}
+            """#.utf8))
+        }
+        XCTAssertNil(try t(finished: true).timeLeft)
+        XCTAssertEqual(try t(finished: true).shownSpeed, 0)
+        XCTAssertEqual(try t(finished: false).timeLeft, 1_209_593)
+        XCTAssertEqual(try t(finished: false).shownSpeed, 17_600_000)
+    }
+
     func testStoredIsReady() throws {
         let t = try item("uploading (no peers)", present: true)
         XCTAssertTrue(t.isReady)

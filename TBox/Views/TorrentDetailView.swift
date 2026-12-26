@@ -116,9 +116,11 @@ struct TorrentDetailView: View {
                 HStack { StateBadge(torrent: t); Spacer(); Text(Fmt.bytes(t.size)).foregroundStyle(.secondary) }
                 if t.isInProgress {
                     ProgressView(value: min(max(t.progress, 0), 1))
-                    LabeledContent("Velocidad", value: "↓ \(Fmt.speed(t.downloadSpeed))  ↑ \(Fmt.speed(t.uploadSpeed))")
-                    if let eta = Fmt.eta(t.eta) { LabeledContent("Tiempo restante", value: eta) }
-                    if let s = t.seeds, let p = t.peers { LabeledContent("Seeds / peers", value: "\(s) / \(p)") }
+                    if !t.isPreparing {
+                        LabeledContent("Velocidad", value: "↓ \(Fmt.speed(t.shownSpeed))  ↑ \(Fmt.speed(t.uploadSpeed))")
+                        if let eta = Fmt.eta(t.timeLeft) { LabeledContent("Tiempo restante", value: eta) }
+                        if let s = t.seeds, let p = t.peers { LabeledContent("Seeds / peers", value: "\(s) / \(p)") }
+                    }
                 }
                 if let end = t.seedingEnd() {
                     LabeledContent("Deja de sembrar", value: end.formatted(date: .abbreviated, time: .shortened))
