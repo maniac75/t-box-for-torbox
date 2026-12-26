@@ -10,6 +10,8 @@ import Foundation
 /// Los filtros de la biblioteca también se pueden fijar así: -library.filter Favoritos, -library.type Video.
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
+    /// Para probar la entrada a Google Drive u OneDrive sin una cuenta: -demo.signin <dirección de la página final>.
+    static var signInPage: URL? { UserDefaults.standard.string(forKey: "demo.signin").flatMap(URL.init(string:)) }
     static var screen: String { UserDefaults.standard.string(forKey: "demo.screen") ?? "library" }
     /// Para probar el reproductor propio: -demo.screen mkv -demo.mkv <dirección o ruta de un video>.
     static var mkvURL: URL? {

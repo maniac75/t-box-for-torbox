@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Envíos de TorBox a otros servicios (Gofile, 1fichier, Pixeldrain): avance y enlace final de cada uno.
+/// Envíos de TorBox a otros servicios (Gofile, 1fichier, Pixeldrain, Google Drive, OneDrive): avance y enlace final de cada uno.
 struct TransfersView: View {
     @EnvironmentObject private var state: AppState
     @State private var jobs: [TransferJob] = []
@@ -9,6 +9,7 @@ struct TransfersView: View {
     @State private var share: IdentifiedURL?
     @State private var notice: String?
     @State private var hasPixeldrainKey = PixeldrainKey.value != nil
+    @State private var clouds: [(service: TransferService, pass: CloudPass)] = []
     @State private var askKey = false
     @State private var keyText = ""
 
@@ -30,7 +31,7 @@ struct TransfersView: View {
             }
             if loaded && jobs.isEmpty && errorText == nil {
                 ContentUnavailableView("Sin envíos", systemImage: "paperplane",
-                                       description: Text("Abre un archivo de tu biblioteca y elige «Enviar a Gofile», «Enviar a 1fichier» o «Enviar a Pixeldrain». TorBox lo sube por ti y aquí aparece el enlace."))
+                                       description: Text("Abre un archivo de tu biblioteca y elige a qué servicio enviarlo. TorBox lo sube por ti y aquí aparece el enlace."))
             }
             if !jobs.isEmpty {
                 if jobs.contains(where: \.isFailed) {
@@ -44,7 +45,23 @@ struct TransfersView: View {
                     Text("Desliza un envío hacia la izquierda para cancelarlo o quitarlo de la lista. Si uno se queda en «Preparando» varios minutos, quítalo y envíalo de nuevo.")
                 }
                 Section {} footer: {
-                    Text("TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. El enlace lo puede abrir cualquiera que lo tenga.")
+                    Text("TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. Los enlaces de Gofile, 1fichier y Pixeldrain los puede abrir cualquiera que los tenga.")
+                }
+            }
+            if !clouds.isEmpty {
+                Section {
+                    ForEach(clouds, id: \.service) { cloud in
+                        LabeledContent(cloud.service.title,
+                                       value: String(format: L("Conectado hasta las %@"), cloud.pass.expires.formatted(date: .omitted, time: .shortened)))
+                    }
+                    Button("Desconectar", role: .destructive) {
+                        CloudAccess.disconnect()
+                        clouds = []
+                    }
+                } header: {
+                    Text("Tu nube")
+                } footer: {
+                    Text("El permiso dura cerca de una hora y queda solo en el llavero del iPhone. Google deja a TorBox ver solo los archivos que sube; Microsoft le da acceso a todo tu OneDrive.")
                 }
             }
             Section {
@@ -72,7 +89,10 @@ struct TransfersView: View {
             }
             Button("Cancelar", role: .cancel) { keyText = "" }
         }
-        .onAppear { hasPixeldrainKey = PixeldrainKey.value != nil }
+        .onAppear {
+            hasPixeldrainKey = PixeldrainKey.value != nil
+            clouds = [TransferService.googledrive, .onedrive].compactMap { s in CloudAccess.pass(for: s).map { (s, $0) } }
+        }
         .overlay(alignment: .bottom) {
             if let notice {
                 Text(notice).font(.footnote.weight(.semibold))

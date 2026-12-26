@@ -1,6 +1,6 @@
 # T-Box Privacy Policy
 
-*Last updated: 2026-12-24 · [Versión en español](PRIVACY.es.md)*
+*Last updated: 2026-12-26 · [Versión en español](PRIVACY.es.md)*
 
 T-Box is an unofficial, open-source TorBox client for iPhone. It has **no servers, no accounts of its own, no analytics, no ads and no tracking**. This policy explains exactly what data the app handles, where it goes and who can see it.
 
@@ -25,6 +25,7 @@ T-Box **does not** collect or store passwords, payment data, contacts, location,
 - **Automatic cleanup** (optional, off by default): when you turn it on, T-Box asks TorBox to delete the items you've downloaded in full to the iPhone.
 - **Sending a file to Gofile, 1fichier or Pixeldrain** (only when you confirm it): T-Box asks TorBox to upload that file to the service you chose. TorBox does the upload; T-Box sends nothing to those services. Anyone who has the resulting link can download the file.
 - **Pixeldrain API key** (only if you add one): kept on your iPhone in the iOS Keychain and sent only to TorBox (`api.torbox.app`) with each Pixeldrain transfer, so TorBox can upload to your Pixeldrain account. Remove it in Account › Transfers to other services.
+- **Google Drive and OneDrive** (only if you connect them): you sign in with Google or Microsoft in Apple's Safari view, which T-Box can't read. When you tap Share on TorBox's last page, T-Box receives the temporary permission (about an hour), keeps it in the iOS Keychain and sends it only to TorBox (`api.torbox.app`) with each transfer. **Disconnect** (Account › Transfers to other services) or removing your last TorBox account deletes it and clears that Safari view's sessions.
 - **Settings backup** (only when you create one): a file with your settings, favorites and video positions. It has no API keys. T-Box sends it nowhere; you choose where to save it.
 - **Reporting a download** (only when you confirm it): T-Box sends TorBox the download's ID, the reason you chose and your comment, if you wrote one.
 - **TorBox assistant** (Assistant tab, only when you use it): your messages go to `api.torbox.app`, and TorBox answers them with an AI model. According to TorBox, the AI provider keeps no data and doesn't train on it, and your name is replaced before the AI sees it. TorBox keeps each conversation for 30 days after its last message; you can delete them in the app. T-Box only stores, on your iPhone, the id of the open conversation (removed when you sign out). The assistant can make changes to your TorBox account when you ask it to.
@@ -40,7 +41,7 @@ T-Box does not sell, rent or share your data with anyone else.
 
 ## Your control
 
-- **Sign out** (Account) deletes that account's API key from the Keychain. If you saved more than one TorBox account (Account › Accounts), each key stays in the Keychain until you remove that account; the Pixeldrain key is deleted when the last account is removed.
+- **Sign out** (Account) deletes that account's API key from the Keychain. If you saved more than one TorBox account (Account › Accounts), each key stays in the Keychain until you remove that account; the Pixeldrain key and the Google Drive and OneDrive permissions are deleted when the last account is removed.
 - Deleting the app removes all its local data, including downloaded files in its folder.
 - *Copy API key* puts the key on the clipboard for 2 minutes only, and only when you confirm.
 - T-Box reads the clipboard only when you tap *Paste* in the Add sheet. Nothing is sent until you confirm there.

@@ -169,6 +169,7 @@ final class AppState: ObservableObject {
         Keychain.delete(account: Self.keyAccount)
         SharedKeychain.delete()
         PixeldrainKey.value = nil
+        CloudAccess.disconnect()
         apiKey = nil
         api.apiKey = nil
         Diagnostics.shared.setSecret(nil)

@@ -35,6 +35,10 @@ struct TorrentDetailView: View {
     /// Envío a Pixeldrain que espera a que el usuario pegue su API key.
     @State private var needsPixeldrainKey: PendingTransfer?
     @State private var pixeldrainKeyText = ""
+    /// Envío a Google Drive u OneDrive que espera a que la persona entre en su cuenta.
+    @State private var signingIn: PendingTransfer?
+    /// El mismo envío, con el permiso ya listo: se confirma cuando se cierra la hoja de entrada.
+    @State private var signedIn: PendingTransfer?
     /// Modo "elegir archivos": se marcan varios y se bajan juntos.
     @State private var picking = false
     @State private var picked = Set<Int>()
@@ -308,6 +312,12 @@ struct TorrentDetailView: View {
                             Button(String(format: L("Enviar a %@"), "Pixeldrain")) {
                                 askTransfer(PendingTransfer(service: .pixeldrain, file: only, name: only?.displayName ?? t.name))
                             }
+                            Divider()
+                            ForEach([TransferService.googledrive, .onedrive]) { service in
+                                Button(String(format: L("Enviar a %@"), service.title)) {
+                                    askTransfer(PendingTransfer(service: service, file: only, name: only?.displayName ?? t.name))
+                                }
+                            }
                         } label: {
                             Label("Enviar a otro servicio", systemImage: "paperplane")
                         }
@@ -337,8 +347,13 @@ struct TorrentDetailView: View {
                             titleVisibility: .visible, presenting: pendingTransfer) { p in
             Button(String(format: L("Enviar a %@"), p.service.title)) { Task { await startTransfer(p, t) } }
         } message: { p in
-            Text(String(format: L("TorBox subirá «%@» a %@ y te dará un enlace. Cualquiera que tenga ese enlace podrá bajar el archivo."),
-                        p.name, p.service.title))
+            Text(String(format: p.service.confirmation, p.name, p.service.title))
+        }
+        .fullScreenCover(item: $signingIn, onDismiss: {
+            pendingTransfer = signedIn
+            signedIn = nil
+        }) { p in
+            CloudSignInView(service: p.service) { signedIn = p }
         }
         .alert("API key de Pixeldrain", isPresented: Binding(get: { needsPixeldrainKey != nil },
                                                                set: { if !$0 { needsPixeldrainKey = nil } })) {
@@ -479,13 +494,19 @@ struct TorrentDetailView: View {
             askTransfer(PendingTransfer(service: .onefichier, file: f, name: f.displayName))
         case .pixeldrain:
             askTransfer(PendingTransfer(service: .pixeldrain, file: f, name: f.displayName))
+        case .googledrive:
+            askTransfer(PendingTransfer(service: .googledrive, file: f, name: f.displayName))
+        case .onedrive:
+            askTransfer(PendingTransfer(service: .onedrive, file: f, name: f.displayName))
         }
     }
 
-    /// Pide confirmar un envío. Si el servicio necesita una API key que aún no está guardada, primero la pide.
+    /// Pide confirmar un envío. Si falta la API key o el permiso de la cuenta, primero lo pide.
     private func askTransfer(_ p: PendingTransfer) {
         if p.service.needsKey && PixeldrainKey.value == nil {
             needsPixeldrainKey = p
+        } else if p.service.signInProvider != nil && CloudAccess.pass(for: p.service) == nil {
+            signingIn = p
         } else {
             pendingTransfer = p
         }
@@ -517,9 +538,12 @@ struct TorrentDetailView: View {
     }
 
     private func startTransfer(_ p: PendingTransfer, _ t: Torrent) async {
+        let pass = CloudAccess.pass(for: p.service)
+        // Venció mientras la confirmación estaba abierta.
+        if p.service.signInProvider != nil && pass == nil { signingIn = p; return }
         do {
             _ = try await state.api.startTransfer(p.service, kind: t.kind, id: t.id, fileID: p.file?.id,
-                                                  key: p.service.needsKey ? PixeldrainKey.value : nil)
+                                                  key: p.service.needsKey ? PixeldrainKey.value : pass?.token)
             showTransfers = true
         } catch {
             flash(error.localizedDescription)
@@ -630,7 +654,7 @@ struct TorrentDetailView: View {
 
 /// Lo que se puede hacer con un archivo que está en TorBox.
 enum FileAction: String, Hashable {
-    case play, stream, cast, infuse, vlc, vidhub, outplayer, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain
+    case play, stream, cast, infuse, vlc, vidhub, outplayer, preview, photos, files, copyLink, shareLink, gofile, onefichier, pixeldrain, googledrive, onedrive
 
     var title: String {
         switch self {
@@ -649,6 +673,8 @@ enum FileAction: String, Hashable {
         case .gofile: return String(format: L("Enviar a %@"), "Gofile")
         case .onefichier: return String(format: L("Enviar a %@"), "1fichier")
         case .pixeldrain: return String(format: L("Enviar a %@"), "Pixeldrain")
+        case .googledrive: return String(format: L("Enviar a %@"), "Google Drive")
+        case .onedrive: return String(format: L("Enviar a %@"), "OneDrive")
         }
     }
 
@@ -664,6 +690,7 @@ enum FileAction: String, Hashable {
         case .copyLink: return "link"
         case .shareLink: return "square.and.arrow.up"
         case .gofile, .onefichier, .pixeldrain: return "paperplane"
+        case .googledrive, .onedrive: return "cloud"
         }
     }
 
@@ -750,6 +777,16 @@ struct FileActionsSheet: View {
                         Text("TorBox sube el archivo a ese servicio y te da un enlace para compartir. Gofile y 1fichier no piden cuenta; Pixeldrain pide la API key de la tuya.")
                     } else {
                         Text("TorBox ya no tiene este archivo guardado, así que no puede enviarlo a otro servicio. Agrega la descarga de nuevo.")
+                    }
+                }
+                if canTransfer {
+                    Section {
+                        row(.googledrive)
+                        row(.onedrive)
+                    } header: {
+                        Text("Subir a tu nube")
+                    } footer: {
+                        Text("TorBox lo sube directo a tu cuenta, sin gastar tus datos. Entras con Google o Microsoft en Safari: T-Box no ve tu contraseña.")
                     }
                 }
             }
@@ -884,6 +921,18 @@ struct FileRow: View {
                 Text(Fmt.bytes(file.size) + (file.fileExtension.isEmpty ? "" : " · " + file.fileExtension.uppercased()))
                     .font(.caption).foregroundStyle(.secondary)
             }
+        }
+    }
+}
+
+private extension TransferService {
+    /// Lo que se avisa antes de enviar (con el archivo y el servicio).
+    var confirmation: String {
+        switch self {
+        case .gofile, .onefichier, .pixeldrain:
+            return L("TorBox subirá «%@» a %@ y te dará un enlace. Cualquiera que tenga ese enlace podrá bajar el archivo.")
+        case .googledrive: return L("TorBox subirá «%@» a tu %@.")
+        case .onedrive: return L("TorBox subirá «%@» a tu %@. Si ya hay un archivo con ese nombre, lo reemplaza.")
         }
     }
 }

@@ -22713,40 +22713,6 @@
         }
       }
     },
-    "TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. El enlace lo puede abrir cualquiera que lo tenga.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox keeps finished transfers for about 7 days and failed ones for an hour. Anyone with the link can open it."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O TorBox guarda os envios concluídos por cerca de 7 dias e os que falharam por uma hora. Qualquer pessoa com o link pode abri-lo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox conserve les envois terminés environ 7 jours et les envois échoués une heure. Toute personne ayant le lien peut l'ouvrir."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox behält fertige Übertragungen etwa 7 Tage und fehlgeschlagene eine Stunde. Jeder mit dem Link kann ihn öffnen."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TorBox conserva gli invii completati per circa 7 giorni e quelli falliti per un'ora. Chiunque abbia il link può aprirlo."
-          }
-        }
-      }
-    },
     "Envíos a otros servicios": {
       "localizations": {
         "en": {
@@ -24137,40 +24103,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gofile e 1fichier non chiedono un account. Pixeldrain sì: crea una chiave API su pixeldrain.com/user/api_keys. Resta nel portachiavi dell'iPhone."
-          }
-        }
-      }
-    },
-    "Abre un archivo de tu biblioteca y elige «Enviar a Gofile», «Enviar a 1fichier» o «Enviar a Pixeldrain». TorBox lo sube por ti y aquí aparece el enlace.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open a file in your library and choose “Send to Gofile”, “Send to 1fichier” or “Send to Pixeldrain”. TorBox uploads it for you and the link shows up here."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abra um arquivo da sua biblioteca e escolha “Enviar para Gofile”, “Enviar para 1fichier” ou “Enviar para Pixeldrain”. O TorBox envia para você e o link aparece aqui."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrez un fichier de votre bibliothèque et choisissez « Envoyer vers Gofile », « Envoyer vers 1fichier » ou « Envoyer vers Pixeldrain ». TorBox l'envoie pour vous et le lien apparaît ici."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öffne eine Datei in deiner Mediathek und wähle „An Gofile senden“, „An 1fichier senden“ oder „An Pixeldrain senden“. TorBox lädt sie für dich hoch und der Link erscheint hier."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri un file della tua libreria e scegli «Invia a Gofile», «Invia a 1fichier» o «Invia a Pixeldrain». TorBox lo carica per te e il link appare qui."
           }
         }
       }
@@ -30767,6 +30699,448 @@
           "stringUnit": {
             "state": "translated",
             "value": "Altro"
+          }
+        }
+      }
+    },
+    "Subir a tu nube": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload to your cloud"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar para a sua nuvem"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer dans votre cloud"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In deine Cloud hochladen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica sul tuo cloud"
+          }
+        }
+      }
+    },
+    "TorBox lo sube directo a tu cuenta, sin gastar tus datos. Entras con Google o Microsoft en Safari: T-Box no ve tu contraseña.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox uploads it straight to your account, without using your data. You sign in with Google or Microsoft in Safari: T-Box doesn't see your password."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox envia direto para a sua conta, sem gastar seus dados. Você entra com o Google ou a Microsoft no Safari: o T-Box não vê sua senha."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox l'envoie directement dans votre compte, sans utiliser vos données. Vous vous connectez avec Google ou Microsoft dans Safari : T-Box ne voit pas votre mot de passe."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lädt sie direkt in deinen Account hoch, ohne dein Datenvolumen zu nutzen. Du meldest dich in Safari bei Google oder Microsoft an: T-Box sieht dein Passwort nicht."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lo carica direttamente nel tuo account, senza usare i tuoi dati. Accedi con Google o Microsoft in Safari: T-Box non vede la tua password."
+          }
+        }
+      }
+    },
+    "TorBox subirá «%@» a tu %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox will upload “%@” to your %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox vai enviar “%@” para o seu %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox enverra « %@ » dans votre %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lädt „%@“ in dein %@ hoch."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox caricherà “%@” sul tuo %@."
+          }
+        }
+      }
+    },
+    "TorBox subirá «%@» a tu %@. Si ya hay un archivo con ese nombre, lo reemplaza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox will upload “%@” to your %@. If there's already a file with that name, it gets replaced."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox vai enviar “%@” para o seu %@. Se já houver um arquivo com esse nome, ele será substituído."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox enverra « %@ » dans votre %@. S'il y a déjà un fichier de ce nom, il sera remplacé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox lädt „%@“ in dein %@ hoch. Eine vorhandene Datei mit diesem Namen wird ersetzt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox caricherà “%@” sul tuo %@. Se c'è già un file con quel nome, verrà sostituito."
+          }
+        }
+      }
+    },
+    "Entra en tu cuenta. Cuando la página diga «Connected to %@», toca Compartir y T-Box sigue solo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to your account. When the page says “Connected to %@”, tap Share and T-Box does the rest."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre na sua conta. Quando a página mostrar “Connected to %@”, toque em Compartilhar e o T-Box continua sozinho."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous à votre compte. Quand la page affiche « Connected to %@ », touchez Partager et T-Box fait le reste."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich bei deinem Account an. Wenn auf der Seite „Connected to %@“ steht, tippe auf Teilen, den Rest macht T-Box."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi al tuo account. Quando la pagina dice “Connected to %@”, tocca Condividi e T-Box fa il resto."
+          }
+        }
+      }
+    },
+    "Todavía falta. Termina de entrar y toca Compartir cuando la página diga «Connected to %@».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not yet. Finish signing in and tap Share when the page says “Connected to %@”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não. Termine de entrar e toque em Compartilhar quando a página mostrar “Connected to %@”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore. Terminez la connexion et touchez Partager quand la page affiche « Connected to %@ »."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht. Schließe die Anmeldung ab und tippe auf Teilen, wenn auf der Seite „Connected to %@“ steht."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ancora. Completa l'accesso e tocca Condividi quando la pagina dice “Connected to %@”."
+          }
+        }
+      }
+    },
+    "Tu nube": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your cloud"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua nuvem"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre cloud"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Cloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo cloud"
+          }
+        }
+      }
+    },
+    "Desconectar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnecter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trennen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnetti"
+          }
+        }
+      }
+    },
+    "Conectado hasta las %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected until %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado até %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté jusqu'à %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbunden bis %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connesso fino alle %@"
+          }
+        }
+      }
+    },
+    "El permiso dura cerca de una hora y queda solo en el llavero del iPhone. Google deja a TorBox ver solo los archivos que sube; Microsoft le da acceso a todo tu OneDrive.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The permission lasts about an hour and is only kept in the iPhone keychain. Google lets TorBox see only the files it uploads; Microsoft gives it access to your whole OneDrive."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A permissão dura cerca de uma hora e fica só nas chaves do iPhone. O Google deixa o TorBox ver só os arquivos que ele envia; a Microsoft dá acesso a todo o seu OneDrive."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'autorisation dure environ une heure et reste seulement dans le trousseau de l'iPhone. Google ne laisse TorBox voir que les fichiers qu'il envoie ; Microsoft lui donne accès à tout votre OneDrive."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Berechtigung gilt etwa eine Stunde und bleibt nur im Schlüsselbund des iPhone. Google zeigt TorBox nur die Dateien, die es hochlädt; Microsoft gibt ihm Zugriff auf dein ganzes OneDrive."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'autorizzazione dura circa un'ora e resta solo nel portachiavi dell'iPhone. Google lascia vedere a TorBox solo i file che carica; Microsoft gli dà accesso a tutto il tuo OneDrive."
+          }
+        }
+      }
+    },
+    "Abre un archivo de tu biblioteca y elige a qué servicio enviarlo. TorBox lo sube por ti y aquí aparece el enlace.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a file from your library and choose where to send it. TorBox uploads it for you and the link shows up here."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra um arquivo da sua biblioteca e escolha para qual serviço enviar. O TorBox envia por você e o link aparece aqui."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez un fichier de votre bibliothèque et choisissez où l'envoyer. TorBox l'envoie pour vous et le lien apparaît ici."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne eine Datei aus deiner Bibliothek und wähle, wohin sie gehen soll. TorBox lädt sie für dich hoch und der Link erscheint hier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri un file della tua libreria e scegli dove inviarlo. TorBox lo carica per te e il link appare qui."
+          }
+        }
+      }
+    },
+    "TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. Los enlaces de Gofile, 1fichier y Pixeldrain los puede abrir cualquiera que los tenga.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox keeps finished transfers for about 7 days and failed ones for an hour. Anyone with a Gofile, 1fichier or Pixeldrain link can open it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox guarda os envios concluídos por uns 7 dias e os que falharam por uma hora. Qualquer pessoa com um link do Gofile, 1fichier ou Pixeldrain pode abri-lo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox garde les envois terminés environ 7 jours et ceux qui ont échoué une heure. Toute personne ayant un lien Gofile, 1fichier ou Pixeldrain peut l'ouvrir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox behält fertige Übertragungen etwa 7 Tage und fehlgeschlagene eine Stunde. Links von Gofile, 1fichier und Pixeldrain kann jeder öffnen, der sie hat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox conserva gli invii completati circa 7 giorni e quelli non riusciti un'ora. Chiunque abbia un link di Gofile, 1fichier o Pixeldrain può aprirlo."
+          }
+        }
+      }
+    },
+    "Listo. Toca Compartir en la barra de Safari para terminar, no los botones de la página.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done. Tap Share in the Safari bar to finish, not the buttons on the page."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto. Toque em Compartilhar na barra do Safari para terminar, não nos botões da página."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est bon. Touchez Partager dans la barre de Safari pour terminer, pas les boutons de la page."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig. Tippe zum Abschließen auf Teilen in der Safari-Leiste, nicht auf die Tasten der Seite."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fatto. Per finire tocca Condividi nella barra di Safari, non i pulsanti della pagina."
           }
         }
       }

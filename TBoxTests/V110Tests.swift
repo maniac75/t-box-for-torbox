@@ -68,11 +68,11 @@ final class SlotRuleTests: XCTestCase {
 
 final class PixeldrainTests: XCTestCase {
     func testKeyGoesOnlyWhenGiven() {
-        let with = TransferRules.body(kind: .torrent, id: 7, fileID: 2, pixeldrainKey: "abc")
+        let with = TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .pixeldrain, key: "abc")
         XCTAssertEqual(with["pixeldrain_token"] as? String, "abc")
         XCTAssertEqual(with["file_id"] as? Int, 2)
-        XCTAssertNil(TransferRules.body(kind: .torrent, id: 7, fileID: 2)["pixeldrain_token"])
-        XCTAssertNil(TransferRules.body(kind: .web, id: 7, fileID: nil, pixeldrainKey: "")["pixeldrain_token"])
+        XCTAssertNil(TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .pixeldrain)["pixeldrain_token"])
+        XCTAssertNil(TransferRules.body(kind: .web, id: 7, fileID: nil, service: .pixeldrain, key: "")["pixeldrain_token"])
     }
 
     func testOnlyPixeldrainNeedsAKey() {

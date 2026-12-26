@@ -181,3 +181,69 @@ final class AutoDownloadLogTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(TurboJob.self, from: JSONEncoder().encode(job)).stopped, "HTTP 500")
     }
 }
+
+// MARK: - Google Drive y OneDrive
+
+final class CloudDriveTests: XCTestCase {
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
+    private func pass(_ s: String, _ service: TransferService = .googledrive) -> CloudPass? {
+        CloudPass(finalPage: URL(string: s)!, for: service, now: now)
+    }
+
+    func testReadsThePassFromTheFinalPage() {
+        let p = pass("https://torbox.app/oauth/google/success?token=ya29.a%2Bb%2F%3D&expires_in=3599&refresh_token=1%2F%2Fx")
+        XCTAssertEqual(p, CloudPass(token: "ya29.a+b/=", expires: now.addingTimeInterval(3599)))
+        XCTAssertNotNil(pass("https://www.torbox.app/oauth/onedrive/success?token=EwB&expires_in=3600", .onedrive))
+    }
+
+    func testIgnoresAnyOtherPage() {
+        XCTAssertNil(pass("https://accounts.google.com/v3/signin/identifier?token=x"))
+        XCTAssertNil(pass("https://torbox.app.evil.com/oauth/google/success?token=x"))
+        XCTAssertNil(pass("http://torbox.app/oauth/google/success?token=x"))
+        XCTAssertNil(pass("https://torbox.app/oauth/google/error?detail=x&token=x"))
+        XCTAssertNil(pass("https://torbox.app/oauth/google/success"))
+        XCTAssertNil(pass("https://torbox.app/oauth/google/success?token=None"))
+    }
+
+    func testThePassOfOneServiceDoesNotServeTheOther() {
+        XCTAssertNil(pass("https://torbox.app/oauth/google/success?token=x", .onedrive))
+        XCTAssertNil(pass("https://torbox.app/oauth/google/success?token=x", .gofile))
+    }
+
+    func testExpiryFallsBackWhenTheServiceDoesNotSayIt() {
+        let base = "https://torbox.app/oauth/google/success?token=x"
+        XCTAssertEqual(pass(base + "&expires_in=None&expires_at=1800003000")?.expires, now.addingTimeInterval(3000))
+        XCTAssertEqual(pass(base + "&expires_in=None&expires_at=None")?.expires, now.addingTimeInterval(CloudPass.usualLife))
+    }
+
+    func testAPassAboutToExpireIsNotUsed() {
+        let p = CloudPass(token: "x", expires: now.addingTimeInterval(600))
+        XCTAssertTrue(p.isValid(at: now))
+        XCTAssertFalse(p.isValid(at: now.addingTimeInterval(540)))
+        XCTAssertFalse(p.isValid(at: now.addingTimeInterval(700)))
+    }
+
+    func testEachServiceGetsOnlyItsOwnKey() {
+        let g = TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .googledrive, key: "g")
+        XCTAssertEqual(g["google_token"] as? String, "g")
+        XCTAssertNil(g["onedrive_token"]); XCTAssertNil(g["pixeldrain_token"])
+        let o = TransferRules.body(kind: .torrent, id: 7, fileID: nil, service: .onedrive, key: "o")
+        XCTAssertEqual(o["onedrive_token"] as? String, "o")
+        XCTAssertEqual(o["zip"] as? Bool, true)
+        XCTAssertEqual(TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .gofile, key: "z").count, 4)
+    }
+
+    func testWhereToSignIn() {
+        XCTAssertEqual(TransferService.googledrive.signInURL?.absoluteString, "https://api.torbox.app/v1/api/integration/oauth/google")
+        XCTAssertEqual(TransferService.onedrive.signInURL?.absoluteString, "https://api.torbox.app/v1/api/integration/oauth/onedrive")
+        XCTAssertNil(TransferService.pixeldrain.signInURL)
+        XCTAssertEqual(TransferService.googledrive.path, "integration/googledrive")
+        XCTAssertEqual(TransferService.onedrive.path, "integration/onedrive")
+    }
+
+    func testNamesInTheListOfTransfers() {
+        for raw in ["googledrive", "google_drive", "google", "GoogleDrive"] { XCTAssertEqual(TransferService.named(raw), "Google Drive") }
+        XCTAssertEqual(TransferService.named("onedrive"), "OneDrive")
+        XCTAssertEqual(TransferService.named("other"), "Other")
+    }
+}

@@ -1,9 +1,9 @@
 import Foundation
 
 /// Servicios a los que TorBox puede subir un archivo. Gofile y 1fichier no piden cuenta; Pixeldrain pide
-/// la API key de la cuenta del usuario.
+/// la API key de la cuenta del usuario; Google Drive y OneDrive, entrar en la cuenta (ver `CloudPass`).
 enum TransferService: String, CaseIterable, Identifiable {
-    case gofile, onefichier = "1fichier", pixeldrain
+    case gofile, onefichier = "1fichier", pixeldrain, googledrive, onedrive
 
     var id: String { rawValue }
     var title: String {
@@ -11,10 +11,33 @@ enum TransferService: String, CaseIterable, Identifiable {
         case .gofile: return "Gofile"
         case .onefichier: return "1fichier"
         case .pixeldrain: return "Pixeldrain"
+        case .googledrive: return "Google Drive"
+        case .onedrive: return "OneDrive"
         }
     }
     /// El servicio no acepta envíos sin la API key de una cuenta propia.
     var needsKey: Bool { self == .pixeldrain }
+    /// El campo del envío donde TorBox espera la llave o el permiso de la cuenta.
+    var keyField: String? {
+        switch self {
+        case .gofile, .onefichier: return nil
+        case .pixeldrain: return "pixeldrain_token"
+        case .googledrive: return "google_token"
+        case .onedrive: return "onedrive_token"
+        }
+    }
+    /// Cómo llama TorBox a la cuenta en la que hay que entrar. Nil si no hay que entrar en ninguna.
+    var signInProvider: String? {
+        switch self {
+        case .googledrive: return "google"
+        case .onedrive: return "onedrive"
+        case .gofile, .onefichier, .pixeldrain: return nil
+        }
+    }
+    /// La página de TorBox que lleva a la entrada de Google o Microsoft.
+    var signInURL: URL? {
+        signInProvider.flatMap { URL(string: "https://api.torbox.app/v1/api/integration/oauth/" + $0) }
+    }
     var path: String { "integration/" + rawValue }
     /// 1fichier no recibe archivos de más de 2 GB.
     var maxBytes: Int64? { self == .onefichier ? 2_147_483_647 : nil }
@@ -23,8 +46,52 @@ enum TransferService: String, CaseIterable, Identifiable {
 
     static func named(_ raw: String?) -> String {
         guard let raw, !raw.isEmpty else { return "—" }
-        return TransferService(rawValue: raw.lowercased())?.title ?? raw.prefix(1).uppercased() + raw.dropFirst()
+        // Google Drive puede venir como «googledrive», «google_drive» o «google».
+        let name = raw.lowercased().replacingOccurrences(of: "_", with: "")
+        if name == "google" { return TransferService.googledrive.title }
+        return TransferService(rawValue: name)?.title ?? raw.prefix(1).uppercased() + raw.dropFirst()
     }
+}
+
+/// El permiso que Google o Microsoft le dan a TorBox para subir a la nube de la persona.
+/// TorBox no lo guarda: lo deja en la dirección de su página final y hay que mandarlo en cada envío.
+/// Dura cerca de una hora y no se puede renovar desde la app, así que al vencer se entra de nuevo.
+struct CloudPass: Codable, Equatable {
+    let token: String
+    let expires: Date
+
+    /// Lo que se supone que dura si el servicio no lo dice.
+    static let usualLife: TimeInterval = 55 * 60
+    /// Con menos de este tiempo ya no se usa: TorBox puede tardar un poco en empezar a subir.
+    static let margin: TimeInterval = 120
+
+    init(token: String, expires: Date) {
+        self.token = token
+        self.expires = expires
+    }
+
+    /// Lee el permiso de la página final de TorBox. Nil si `url` es cualquier otra página o es de otro servicio.
+    init?(finalPage url: URL, for service: TransferService, now: Date = Date()) {
+        guard let provider = service.signInProvider,
+              url.scheme == "https", ["torbox.app", "www.torbox.app"].contains(url.host ?? ""),
+              url.path == "/oauth/\(provider)/success",
+              let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return nil }
+        // TorBox escribe «None» en lo que el servicio no mandó.
+        func value(_ name: String) -> String? {
+            items.first { $0.name == name }?.value.flatMap { $0.isEmpty || $0 == "None" ? nil : $0 }
+        }
+        guard let token = value("token") else { return nil }
+        self.token = token
+        if let seconds = value("expires_in").flatMap(Double.init), seconds > 0 {
+            expires = now.addingTimeInterval(seconds)
+        } else if let at = value("expires_at").flatMap(Double.init), at > 0 {
+            expires = Date(timeIntervalSince1970: at)
+        } else {
+            expires = now.addingTimeInterval(Self.usualLife)
+        }
+    }
+
+    func isValid(at now: Date = Date()) -> Bool { expires.timeIntervalSince(now) > Self.margin }
 }
 
 /// Un envío de TorBox a otro servicio (integration/jobs).
@@ -77,11 +144,11 @@ struct TransferJob: Decodable, Identifiable, Equatable {
 enum TransferRules {
     /// El cuerpo que espera TorBox para subir un archivo de una descarga.
     /// Sin `fileID` se sube la descarga completa como un .zip.
-    /// `pixeldrainKey` solo va en los envíos a Pixeldrain.
-    static func body(kind: ItemKind, id: Int, fileID: Int?, pixeldrainKey: String? = nil) -> [String: Any] {
+    /// `key` (API key o permiso) va en el campo propio de cada servicio, y solo si ese servicio la pide.
+    static func body(kind: ItemKind, id: Int, fileID: Int?, service: TransferService = .gofile, key: String? = nil) -> [String: Any] {
         var body: [String: Any] = ["id": id, "zip": fileID == nil, "type": kind == .torrent ? "torrent" : "webdownload"]
         if let fileID { body["file_id"] = fileID }
-        if let pixeldrainKey, !pixeldrainKey.isEmpty { body["pixeldrain_token"] = pixeldrainKey }
+        if let field = service.keyField, let key, !key.isEmpty { body[field] = key }
         return body
     }
 }
@@ -90,7 +157,7 @@ extension TorBoxAPI {
     /// Pide a TorBox que suba un archivo a otro servicio. Devuelve el número del envío.
     func startTransfer(_ service: TransferService, kind: ItemKind, id: Int, fileID: Int?, key: String? = nil) async throws -> Int? {
         let body = try JSONSerialization.data(withJSONObject: TransferRules.body(
-            kind: kind, id: id, fileID: fileID, pixeldrainKey: service.needsKey ? key : nil))
+            kind: kind, id: id, fileID: fileID, service: service, key: key))
         let data = try await sendJSON(service.path, method: "POST", body: body)
         return try decodeEnvelope(JSONValue.self, from: data)?["job_id"]?.intValue
     }

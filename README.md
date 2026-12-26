@@ -91,6 +91,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Download everything as .zip** and **unzip** automatically or on demand.
 - Copy or share the temporary link (it doesn't expose your API key).
 - **Send a file to Gofile, 1fichier or Pixeldrain**: TorBox uploads it for you and gives you a link that lasts longer than its own. Gofile and 1fichier need no account; Pixeldrain needs the API key of yours (kept in the iPhone keychain). Follow the uploads in Account › Transfers to other services.
+- **Send a file to your Google Drive or OneDrive**: TorBox uploads it straight to your account, without using your data. You sign in with Google or Microsoft in Safari, so T-Box never sees your password, and tap Share on the last page to finish. The permission lasts about an hour, stays in the iPhone keychain and you can disconnect in Account › Transfers to other services. Google only lets TorBox see the files it uploads; Microsoft gives it access to your whole OneDrive.
 - **Expired downloads**: what TorBox removed for lack of use shows as "Expired" instead of "Ready", with a filter to see them together. Add it again from its original link or delete it.
 
 ### Share
