@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "2.2.1",
+          "buildVersion": "110",
+          "date": "2026-12-26",
+          "localizedDescription": "• Your Gofile, 1fichier, Pixeldrain, Google Drive and OneDrive accounts have their own page\n• A service with a working API key says Connected\n• The What's new window shows every version you skipped, not only the last one\n• Transfers to other services\n• T-Box checks a Gofile, 1fichier or Pixeldrain API key when you add it, and doesn't save it if the service rejects it",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.2.1/T-Box-2.2.1.ipa",
+          "size": 18198366,
+          "minOSVersion": "17.4"
+        },
+        {
           "version": "2.2.0",
           "buildVersion": "107",
           "date": "2026-12-26",
@@ -274,11 +283,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "2.2.0",
+      "version": "2.2.1",
       "versionDate": "2026-12-26",
-      "versionDescription": "• Send a file to your Google Drive or OneDrive\n• Choose the Google Drive and OneDrive folders TorBox uploads to, in Account › Transfers to other services\n• Add your Gofile or 1fichier API key so the files you send stay in your account\n• Open in Outplayer, alongside Infuse, VLC and VidHub\n• The video menu only shows the players you have installed, and you can turn off the ones you don't use in Account › Library and playback\n• A What's new window after each update, not only the big ones\n• Auto-download by tag tries again by itself",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.2.0/T-Box-2.2.0.ipa",
-      "size": 18146479
+      "versionDescription": "• Your Gofile, 1fichier, Pixeldrain, Google Drive and OneDrive accounts have their own page\n• A service with a working API key says Connected\n• The What's new window shows every version you skipped, not only the last one\n• Transfers to other services\n• T-Box checks a Gofile, 1fichier or Pixeldrain API key when you add it, and doesn't save it if the service rejects it",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.2.1/T-Box-2.2.1.ipa",
+      "size": 18198366
     }
   ],
   "news": []
