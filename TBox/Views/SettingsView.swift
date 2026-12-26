@@ -419,20 +419,20 @@ struct LibrarySettingsView: View {
             }
 
             Section {
-                ForEach(ExternalPlayer.allCases.filter(installed.contains), id: \.rawValue) { player in
-                    Toggle(isOn: Binding(get: { !player.isHidden(in: hiddenPlayers) },
+                ForEach(ExternalPlayer.allCases, id: \.rawValue) { player in
+                    let isInstalled = installed.contains(player)
+                    Toggle(isOn: Binding(get: { visible.contains(player) },
                                          set: { hiddenPlayers = player.setHidden(!$0, in: hiddenPlayers) })) {
                         Text(verbatim: player.name)
+                        if !isInstalled { Text("No instalado") }
                     }
+                    .disabled(!isInstalled)
+                    .opacity(isInstalled ? 1 : 0.45)
                 }
             } header: {
                 Text("Otros reproductores")
             } footer: {
-                if installed.isEmpty {
-                    Text("T-Box también abre videos en Infuse, VLC, VidHub y Outplayer. Instala uno y aparecerá aquí y en el menú de cada video.")
-                } else {
-                    Text("Aquí salen los que tienes instalados entre Infuse, VLC, VidHub y Outplayer. Los que apagues no aparecen en el menú de los videos.")
-                }
+                Text("Para usar uno atenuado, instala esa app. Los que apagues no aparecen en el menú de los videos.")
             }
 
             Section {
