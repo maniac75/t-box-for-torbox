@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "2.1.0",
+          "buildVersion": "104",
+          "date": "2026-12-26",
+          "localizedDescription": "• Stop seeding a finished torrent or resume a stopped one, from its menu or by holding it in the library\n• Multiple selection\n• Hide names\n• The library opens right away with the last list saved on the iPhone while TorBox answers\n• A finished download says Preparing, not Ready, until its files are in TorBox\n• Downloads TorBox reports as missing show as expired, so you can add them again\n• A torrent that just finished no longer keeps a Stops seeding date when it isn't seeding\n• Usenet",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.1.0/T-Box-2.1.0.ipa",
+          "size": 18036291,
+          "minOSVersion": "17.4"
+        },
+        {
           "version": "2.0.0",
           "buildVersion": "100",
           "date": "2026-12-25",
@@ -256,11 +265,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "2.0.0",
-      "versionDate": "2026-12-25",
-      "versionDescription": "• Built-in player for MKV, AVI, WebM and most formats iOS doesn't open\n• Chromecast\n• Several TorBox accounts\n• Back up your settings, favorites and video positions to a file and restore them later\n• The \"Ready on TorBox\" notification has two buttons\n• Notifications before your TorBox plan expires\n• Send a file or a whole download to Pixeldrain, with the API key of your Pixeldrain account\n• Pro plan, built from TorBox's documentation and waiting for testers with Pro",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.0.0/T-Box-2.0.0.ipa",
-      "size": 17991663
+      "version": "2.1.0",
+      "versionDate": "2026-12-26",
+      "versionDescription": "• Stop seeding a finished torrent or resume a stopped one, from its menu or by holding it in the library\n• Multiple selection\n• Hide names\n• The library opens right away with the last list saved on the iPhone while TorBox answers\n• A finished download says Preparing, not Ready, until its files are in TorBox\n• Downloads TorBox reports as missing show as expired, so you can add them again\n• A torrent that just finished no longer keeps a Stops seeding date when it isn't seeding\n• Usenet",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.1.0/T-Box-2.1.0.ipa",
+      "size": 18036291
     }
   ],
   "news": []
