@@ -23427,40 +23427,6 @@
         }
       }
     },
-    "Desliza un envío hacia la izquierda para cancelarlo o quitarlo de la lista. Si uno se queda en «Preparando» varios minutos, quítalo y envíalo de nuevo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swipe a transfer to the left to cancel it or remove it from the list. If one stays on “Preparing” for several minutes, remove it and send it again."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deslize um envio para a esquerda para cancelá-lo ou removê-lo da lista. Se um ficar em “Preparando” por vários minutos, remova-o e envie de novo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Balayez un envoi vers la gauche pour l'annuler ou le retirer de la liste. Si l'un reste sur « Préparation » plusieurs minutes, retirez-le et renvoyez-le."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wische eine Übertragung nach links, um sie abzubrechen oder aus der Liste zu entfernen. Bleibt eine mehrere Minuten bei „Vorbereiten“, entferne sie und sende sie erneut."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scorri un invio verso sinistra per annullarlo o toglierlo dall'elenco. Se uno resta su «Preparazione» per diversi minuti, toglilo e invialo di nuovo."
-          }
-        }
-      }
-    },
     "No se pudo abrir el archivo": {
       "localizations": {
         "en": {
@@ -32569,6 +32535,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tieni premuta l'icona di T-Box per aggiungere più in fretta."
+          }
+        }
+      }
+    },
+    "Desliza un envío hacia la izquierda para cancelarlo o quitarlo de la lista. Si uno se queda en «Preparando» o en «Subiendo 0 %» varios minutos, quítalo y envíalo de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe a transfer to the left to cancel it or remove it from the list. If one stays on “Preparing” or “Uploading 0%” for several minutes, remove it and send it again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslize um envio para a esquerda para cancelá-lo ou removê-lo da lista. Se um ficar em “Preparando” ou “Enviando 0%” por vários minutos, remova-o e envie de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balayez un envoi vers la gauche pour l'annuler ou le retirer de la liste. Si l'un reste sur « Préparation » ou « Envoi 0 % » plusieurs minutes, retirez-le et renvoyez-le."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wische eine Übertragung nach links, um sie abzubrechen oder aus der Liste zu entfernen. Bleibt eine mehrere Minuten bei „Wird vorbereitet“ oder „Lädt hoch 0 %“, entferne sie und sende sie erneut."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scorri un invio verso sinistra per annullarlo o toglierlo dall'elenco. Se uno resta su «Preparazione» o «Caricamento 0%» per diversi minuti, toglilo e invialo di nuovo."
           }
         }
       }

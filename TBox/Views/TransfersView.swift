@@ -38,7 +38,7 @@ struct TransfersView: View {
                     }
                 }
                 Section {} footer: {
-                    Text("Desliza un envío hacia la izquierda para cancelarlo o quitarlo de la lista. Si uno se queda en «Preparando» varios minutos, quítalo y envíalo de nuevo.")
+                    Text("Desliza un envío hacia la izquierda para cancelarlo o quitarlo de la lista. Si uno se queda en «Preparando» o en «Subiendo 0 %» varios minutos, quítalo y envíalo de nuevo.")
                 }
                 Section {} footer: {
                     Text("TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. Los enlaces de Gofile, 1fichier y Pixeldrain los puede abrir cualquiera que los tenga.")

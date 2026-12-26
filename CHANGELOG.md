@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Your Gofile, 1fichier, Pixeldrain, Google Drive and OneDrive accounts have their own page: Account › Connected services. Transfers to other services now shows only the transfers.
 - A service with a working API key says Connected.
 - The What's new window shows every version you skipped, not only the last one.
+- Transfers to other services: the help also says what to do when a transfer stays on Uploading 0%.
 
 ### Fixed
 - T-Box checks a Gofile, 1fichier or Pixeldrain API key when you add it, and doesn't save it if the service rejects it.
