@@ -31825,40 +31825,6 @@
         }
       }
     },
-    "Conecta Google Drive, OneDrive, Gofile, 1fichier y Pixeldrain en Cuenta › Servicios conectados, y elige la carpeta donde quedan tus archivos.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connect Google Drive, OneDrive, Gofile, 1fichier and Pixeldrain in Account › Connected services, and choose the folder your files go to."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conecte Google Drive, OneDrive, Gofile, 1fichier e Pixeldrain em Conta › Serviços conectados e escolha a pasta dos seus arquivos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connectez Google Drive, OneDrive, Gofile, 1fichier et Pixeldrain dans Compte › Services connectés, et choisissez le dossier de vos fichiers."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbinde Google Drive, OneDrive, Gofile, 1fichier und Pixeldrain unter Account › Verbundene Dienste und wähle den Ordner für deine Dateien."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Collega Google Drive, OneDrive, Gofile, 1fichier e Pixeldrain in Account › Servizi collegati e scegli la cartella dei tuoi file."
-          }
-        }
-      }
-    },
     "Al agregar una API key, T-Box comprueba que el servicio la acepte.": {
       "localizations": {
         "en": {
@@ -31923,6 +31889,686 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non valida"
+          }
+        }
+      }
+    },
+    "Google Drive, OneDrive, Gofile, 1fichier y Pixeldrain ahora se configuran en Cuenta › Servicios conectados.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive, Gofile, 1fichier and Pixeldrain are now set up in Account › Connected services."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive, Gofile, 1fichier e Pixeldrain agora são configurados em Conta › Serviços conectados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive, Gofile, 1fichier et Pixeldrain se configurent maintenant dans Compte › Services connectés."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive, Gofile, 1fichier und Pixeldrain richtest du jetzt unter Account › Verbundene Dienste ein."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive, Gofile, 1fichier e Pixeldrain ora si configurano in Account › Servizi collegati."
+          }
+        }
+      }
+    },
+    "Google Drive, OneDrive y más": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive and more"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive e mais"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive et plus encore"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive und mehr"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Drive, OneDrive e altro"
+          }
+        }
+      }
+    },
+    "Envía archivos a tu Google Drive u OneDrive y elige en qué carpeta quedan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send files to your Google Drive or OneDrive and choose the folder they go to."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie arquivos para o seu Google Drive ou OneDrive e escolha em qual pasta ficam."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez des fichiers vers votre Google Drive ou OneDrive et choisissez leur dossier."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende Dateien an dein Google Drive oder OneDrive und wähle, in welchem Ordner sie landen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia file al tuo Google Drive o OneDrive e scegli in quale cartella finiscono."
+          }
+        }
+      }
+    },
+    "Agrega tu API key de Gofile o 1fichier para que los archivos que envías queden en tu cuenta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your Gofile or 1fichier API key so the files you send stay in your account."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione sua chave de API do Gofile ou do 1fichier para que os arquivos enviados fiquem na sua conta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez votre clé API Gofile ou 1fichier pour que les fichiers envoyés restent dans votre compte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge deinen API-Schlüssel von Gofile oder 1fichier hinzu, damit gesendete Dateien in deinem Account bleiben."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi la tua chiave API di Gofile o 1fichier perché i file che invii restino nel tuo account."
+          }
+        }
+      }
+    },
+    "Si falla una descarga automática por etiqueta, T-Box la intenta de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If an automatic download by tag fails, T-Box tries again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se um download automático por etiqueta falhar, o T-Box tenta de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un téléchargement automatique par étiquette échoue, T-Box réessaie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn ein automatischer Download per Tag fehlschlägt, versucht T-Box es erneut."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se un download automatico per etichetta non riesce, T-Box riprova."
+          }
+        }
+      }
+    },
+    "Más control de tus torrents": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More control over your torrents"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais controle dos seus torrents"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus de contrôle sur vos torrents"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr Kontrolle über deine Torrents"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più controllo sui tuoi torrent"
+          }
+        }
+      }
+    },
+    "Deja de sembrar un torrent terminado o reanuda uno detenido desde su menú.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop seeding a finished torrent, or resume a stopped one, from its menu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pare de semear um torrent concluído ou retome um parado pelo menu dele."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêtez le partage d'un torrent terminé ou reprenez un torrent arrêté depuis son menu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beende das Seeden eines fertigen Torrents oder setze einen gestoppten über sein Menü fort."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrompi il seeding di un torrent completato o riprendine uno fermo dal suo menu."
+          }
+        }
+      }
+    },
+    "Oculta los nombres de la biblioteca para mostrar la pantalla o hacer una captura.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide the names in your library to show your screen or take a screenshot."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oculte os nomes da biblioteca para mostrar a tela ou fazer uma captura."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquez les noms de la bibliothèque pour montrer votre écran ou faire une capture."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blende die Namen in der Bibliothek aus, um den Bildschirm zu zeigen oder ein Foto davon zu machen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi i nomi della libreria per mostrare lo schermo o fare uno screenshot."
+          }
+        }
+      }
+    },
+    "La biblioteca abre al instante con la última lista guardada, mientras responde TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The library opens instantly with the last saved list while TorBox answers."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A biblioteca abre na hora com a última lista salva, enquanto o TorBox responde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bibliothèque s'ouvre aussitôt avec la dernière liste enregistrée, en attendant la réponse de TorBox."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bibliothek öffnet sich sofort mit der zuletzt gespeicherten Liste, während TorBox antwortet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La libreria si apre subito con l'ultimo elenco salvato, mentre TorBox risponde."
+          }
+        }
+      }
+    },
+    "Chromecast, varias cuentas y más": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, several accounts and more"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, várias contas e mais"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, plusieurs comptes et plus"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, mehrere Accounts und mehr"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast, più account e altro"
+          }
+        }
+      }
+    },
+    "Reproduce MKV y casi todos los formatos dentro de la app, y elige el audio y los subtítulos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play MKV and almost any format inside the app, and choose the audio and subtitles."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduza MKV e quase todos os formatos dentro do app e escolha o áudio e as legendas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez les MKV et presque tous les formats dans l'app, et choisissez l'audio et les sous-titres."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele MKV und fast alle Formate direkt in der App ab und wähle Ton und Untertitel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduci MKV e quasi tutti i formati nell'app e scegli audio e sottotitoli."
+          }
+        }
+      }
+    },
+    "Envía tus videos a un Chromecast o a un televisor con Google Cast y contrólalos desde el iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send your videos to a Chromecast or a TV with Google Cast and control them from the iPhone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie seus vídeos para um Chromecast ou uma TV com Google Cast e controle pelo iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez vos vidéos vers un Chromecast ou un téléviseur avec Google Cast et contrôlez-les depuis l'iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende deine Videos an einen Chromecast oder einen Fernseher mit Google Cast und steuere sie vom iPhone aus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia i tuoi video a un Chromecast o a una TV con Google Cast e controllali dall'iPhone."
+          }
+        }
+      }
+    },
+    "Usa varias cuentas de TorBox y cambia de una a otra en Cuenta › Cuentas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use several TorBox accounts and switch between them in Account › Accounts."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use várias contas do TorBox e troque entre elas em Conta › Contas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez plusieurs comptes TorBox et passez de l'un à l'autre dans Compte › Comptes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutze mehrere TorBox-Accounts und wechsle zwischen ihnen unter Account › Accounts."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa più account TorBox e passa dall'uno all'altro in Account › Account."
+          }
+        }
+      }
+    },
+    "Respalda tus ajustes y favoritos en un archivo (Cuenta › Respaldo de ajustes).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up your settings and favorites to a file (Account › Settings backup)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça backup dos seus ajustes e favoritos em um arquivo (Conta › Backup dos ajustes)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegardez vos réglages et favoris dans un fichier (Compte › Sauvegarde des réglages)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichere deine Einstellungen und Favoriten in einer Datei (Account › Einstellungen sichern)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva impostazioni e preferiti in un file (Account › Backup delle impostazioni)."
+          }
+        }
+      }
+    },
+    "El aviso de «Listo en TorBox» trae botones para bajar al iPhone o abrir la descarga. T-Box también te avisa antes de que venza tu plan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The “Ready on TorBox” alert has buttons to download to the iPhone or open the download. T-Box also alerts you before your plan expires."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aviso “Pronto no TorBox” traz botões para baixar no iPhone ou abrir o download. O T-Box também avisa antes de o seu plano vencer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'alerte « Prêt sur TorBox » a des boutons pour télécharger sur l'iPhone ou ouvrir le téléchargement. T-Box vous alerte aussi avant l'expiration de votre forfait."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mitteilung „Fertig bei TorBox“ hat Tasten, um aufs iPhone zu laden oder den Download zu öffnen. T-Box meldet sich auch, bevor dein Tarif abläuft."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'avviso «Pronto su TorBox» ha pulsanti per scaricare su iPhone o aprire il download. T-Box ti avvisa anche prima che scada il tuo piano."
+          }
+        }
+      }
+    },
+    "Envía archivos a Pixeldrain e inicia de una vez todo lo que está en la cola de TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send files to Pixeldrain, and start everything in the TorBox queue at once."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envie arquivos para o Pixeldrain e inicie de uma vez tudo o que está na fila do TorBox."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyez des fichiers vers Pixeldrain et démarrez d'un coup tout ce qui est dans la file d'attente de TorBox."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende Dateien an Pixeldrain und starte alles in der TorBox-Warteschlange auf einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia file a Pixeldrain e avvia in una volta tutto ciò che è nella coda di TorBox."
+          }
+        }
+      }
+    },
+    "T-Box llega a la versión 1.0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box reaches version 1.0"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O T-Box chega à versão 1.0"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box passe à la version 1.0"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box erreicht Version 1.0"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box arriva alla versione 1.0"
+          }
+        }
+      }
+    },
+    "Mira qué trae un magnet antes de agregarlo: sus archivos y cuánto pesa. Los enlaces web también avisan si quedan listos al instante.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See what's in a magnet before you add it: its files and how big it is. Web links now say if they'll be ready instantly too."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja o que tem em um magnet antes de adicionar: os arquivos e o tamanho. Os links da web também avisam se ficam prontos na hora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voyez ce que contient un magnet avant de l'ajouter : ses fichiers et sa taille. Les liens web indiquent aussi s'ils seront prêts tout de suite."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh dir an, was in einem Magnet steckt, bevor du ihn hinzufügst: Dateien und Größe. Auch Weblinks zeigen jetzt, ob sie sofort bereit sind."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda cosa contiene un magnet prima di aggiungerlo: i file e quanto pesa. Anche i link web dicono se saranno pronti subito."
+          }
+        }
+      }
+    },
+    "Copia o comparte el magnet de lo que ya tienes, o pide a TorBox que suba un archivo a Gofile o 1fichier para compartirlo con un enlace.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy or share the magnet of what you already have, or ask TorBox to upload a file to Gofile or 1fichier and share it with a link."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie ou compartilhe o magnet do que você já tem, ou peça ao TorBox para enviar um arquivo ao Gofile ou 1fichier e compartilhe com um link."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez ou partagez le magnet de ce que vous avez déjà, ou demandez à TorBox d'envoyer un fichier vers Gofile ou 1fichier pour le partager avec un lien."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiere oder teile den Magnet von dem, was du schon hast, oder lass TorBox eine Datei zu Gofile oder 1fichier hochladen und teile sie per Link."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia o condividi il magnet di ciò che hai già, oppure chiedi a TorBox di caricare un file su Gofile o 1fichier per condividerlo con un link."
+          }
+        }
+      }
+    },
+    "Mantén presionado el ícono de T-Box para agregar más rápido.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold the T-Box icon to add faster."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha o ícone do T-Box pressionado para adicionar mais rápido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez l'icône T-Box appuyée pour ajouter plus vite."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte das T-Box-Symbol gedrückt, um schneller hinzuzufügen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni premuta l'icona di T-Box per aggiungere più in fretta."
           }
         }
       }

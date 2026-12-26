@@ -33,3 +33,40 @@ final class KeyCheckTests: XCTestCase {
         for status in [0, 302, 403, 404, 429, 500, 503] { XCTAssertEqual(KeyState(status: status), .unknown, "\(status)") }
     }
 }
+
+// MARK: - Novedades de las versiones que se saltó
+
+final class MissedNewsTests: XCTestCase {
+    private func versions(since seen: String) -> [String] { WelcomeRule.missed(since: seen).map(\.version) }
+
+    func testShowsEveryVersionSkippedNewestFirst() {
+        XCTAssertEqual(versions(since: "1.0.0"), ["2.2.1", "2.2.0", "2.1.0", "2.0.0"])
+        XCTAssertEqual(versions(since: "0.9.0"), ["2.2.1", "2.2.0", "2.1.0", "2.0.0", "1.0.0"])
+    }
+
+    func testComingFromThePreviousVersionShowsOnlyTheLastOne() {
+        XCTAssertEqual(versions(since: "2.2.0"), ["2.2.1"])
+    }
+
+    /// La 2.1.0 salió sin ventana y dejó anotada la 2.0.0: sus novedades tampoco se vieron.
+    func testVersionWithoutAWindowIsStillShown() {
+        XCTAssertEqual(versions(since: "2.0.0"), ["2.2.1", "2.2.0", "2.1.0"])
+    }
+
+    /// Las versiones se comparan por número: la 0.10 es posterior a la 0.9 y anterior a la 1.0.
+    func testComparesByNumber() {
+        XCTAssertEqual(versions(since: "0.10.1").last, "1.0.0")
+        XCTAssertEqual(versions(since: "2.1.10"), ["2.2.1", "2.2.0"])
+    }
+
+    /// Si volvió de una versión más nueva, igual ve algo: una ventana vacía no sirve.
+    func testNeverEmpty() {
+        XCTAssertEqual(versions(since: "9.0.0"), ["2.2.1"])
+    }
+
+    func testHistoryIsOrderedAndHasNews() {
+        let all = WelcomeRule.history.map(\.version)
+        XCTAssertEqual(all, all.sorted { $0.compare($1, options: .numeric) == .orderedDescending })
+        XCTAssertTrue(WelcomeRule.history.allSatisfy { !$0.items.isEmpty })
+    }
+}

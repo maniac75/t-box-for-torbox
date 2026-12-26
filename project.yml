@@ -141,6 +141,7 @@ targets:
       - path: TBox/Transfers.swift
       - path: TBox/LocalFiles.swift
       - path: TBox/SmallRules.swift
+      - path: TBox/WhatsNew.swift
       - path: TBox/Backup.swift
       - path: TBox/Accounts.swift
       - path: TBox/CastProtocol.swift

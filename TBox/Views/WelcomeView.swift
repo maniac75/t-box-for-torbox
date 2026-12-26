@@ -10,8 +10,8 @@ struct WelcomeView: View {
         edition.split(separator: ".").prefix(2).joined(separator: ".")
     }
 
-    /// true: quien ya vio una bienvenida anterior ve solo las novedades de esta versión.
-    var whatsNew = false
+    /// La última versión cuyas novedades vio. Vacía en quien abre T-Box por primera vez, que ve la bienvenida.
+    var seen = ""
     let onDone: () -> Void
 
     @State private var step = 0
@@ -41,7 +41,7 @@ struct WelcomeView: View {
         ZStack {
             Brand.background
             MovingGrid()
-            if whatsNew {
+            if !seen.isEmpty {
                 whatsNewStep
             } else {
                 switch step {
@@ -148,28 +148,28 @@ struct WelcomeView: View {
     }
 
     private var whatsNewStep: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        let news = WelcomeRule.missed(since: seen)
+        return VStack(alignment: .leading, spacing: 0) {
             BrandCube().frame(width: 34, height: 34).frame(minHeight: 44)
             // Si el texto no cabe (idiomas más largos, letra grande), se desliza; el botón queda fijo abajo.
             GeometryReader { geo in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
-                        Text("Nuevo en \(WelcomeRule.name(Self.edition))").font(.footnote.weight(.semibold)).textCase(.uppercase)
-                            .foregroundStyle(Brand.mint)
-                        Text("Tus servicios, en un solo lugar").font(.system(size: 32, weight: .bold))
-                            .fixedSize(horizontal: false, vertical: true)
-                        newRow(icon: "link",
-                               text: "Conecta Google Drive, OneDrive, Gofile, 1fichier y Pixeldrain en Cuenta › Servicios conectados, y elige la carpeta donde quedan tus archivos.")
-                        newRow(icon: "key",
-                               text: "Al agregar una API key, T-Box comprueba que el servicio la acepte.")
-                        newRow(icon: "play.rectangle",
-                               text: "Abre videos en Outplayer. El menú muestra solo los reproductores que tienes instalados.")
+                        ForEach(news, id: \.version) { entry in
+                            let isLatest = entry.version == Self.edition
+                            Text("Nuevo en \(WelcomeRule.name(entry.version))").font(.footnote.weight(.semibold)).textCase(.uppercase)
+                                .foregroundStyle(Brand.mint)
+                                .padding(.top, isLatest ? 0 : 18)
+                            Text(entry.title).font(.system(size: isLatest ? 32 : 24, weight: .bold))
+                                .fixedSize(horizontal: false, vertical: true)
+                            ForEach(entry.items, id: \.icon) { newRow(icon: $0.icon, text: $0.text) }
+                        }
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, 14)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .leading)
                 }
                 .scrollBounceBehavior(.basedOnSize)
-                .scrollIndicators(.hidden)
+                .scrollIndicators(news.count > 1 ? .visible : .hidden)
             }
             discordButton.padding(.top, 8)
             primaryButton("Entendido") { onDone() }.padding(.top, 10)

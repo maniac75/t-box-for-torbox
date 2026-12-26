@@ -54,18 +54,6 @@ enum SupportRule {
     static func markTapped() { UserDefaults.standard.set(true, forKey: tappedKey) }
 }
 
-/// La ventana de novedades que sale una vez después de actualizar.
-enum WelcomeRule {
-    /// La versión a la que corresponden las novedades de `WelcomeView`. Cambia con cada versión que se publica.
-    static let edition = "2.2.1"
-
-    /// Cómo se nombra una versión en la ventana: «2.2» para la 2.2.0 y «2.2.1» para la 2.2.1.
-    static func name(_ version: String) -> String {
-        let parts = version.split(separator: ".")
-        return parts.count == 3 && parts[2] == "0" ? parts.prefix(2).joined(separator: ".") : version
-    }
-}
-
 /// Cuándo avisar que el plan está por vencer: siete días antes, el día anterior y el día que vence.
 enum PlanAlertRule {
     /// Días antes del vencimiento en que se avisa (0 = el mismo día).
