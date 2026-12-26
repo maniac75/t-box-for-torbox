@@ -230,7 +230,31 @@ final class CloudDriveTests: XCTestCase {
         let o = TransferRules.body(kind: .torrent, id: 7, fileID: nil, service: .onedrive, key: "o")
         XCTAssertEqual(o["onedrive_token"] as? String, "o")
         XCTAssertEqual(o["zip"] as? Bool, true)
-        XCTAssertEqual(TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .gofile, key: "z").count, 4)
+    }
+
+    func testGofileAnd1fichierTakeAnOptionalKey() {
+        let g = TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .gofile, key: "g")
+        XCTAssertEqual(g["gofile_token"] as? String, "g")
+        XCTAssertEqual(g.count, 5)
+        let f = TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .onefichier, key: "f")
+        XCTAssertEqual(f["onefichier_token"] as? String, "f")
+        XCTAssertEqual(f.count, 5)
+        // Sin llave, el envío sale igual que siempre.
+        XCTAssertEqual(TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .gofile).count, 4)
+        XCTAssertEqual(TransferRules.body(kind: .torrent, id: 7, fileID: 2, service: .onefichier).count, 4)
+    }
+
+    func testWhereEachKeyIsKept() {
+        // El de Pixeldrain no puede cambiar: ahí está la llave de quien ya la guardó.
+        XCTAssertEqual(TransferService.pixeldrain.keyAccount, "pixeldrain_api_key")
+        XCTAssertEqual(TransferService.gofile.keyAccount, "gofile_api_key")
+        XCTAssertEqual(TransferService.onefichier.keyAccount, "onefichier_api_key")
+        XCTAssertNil(TransferService.googledrive.keyAccount)
+        XCTAssertNil(TransferService.onedrive.keyAccount)
+        for service in TransferService.allCases {
+            XCTAssertEqual(service.keyAccount == nil, service.keyPage == nil, service.title)
+            XCTAssertEqual(service.keyAccount == nil, service.signInProvider != nil, service.title)
+        }
     }
 
     func testWhereToSignIn() {

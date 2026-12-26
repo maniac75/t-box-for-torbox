@@ -8,10 +8,8 @@ struct TransfersView: View {
     @State private var errorText: String?
     @State private var share: IdentifiedURL?
     @State private var notice: String?
-    @State private var hasPixeldrainKey = PixeldrainKey.value != nil
-    @State private var clouds: [(service: TransferService, pass: CloudPass)] = []
-    @State private var askKey = false
-    @State private var keyText = ""
+    /// Lo que se ve al lado de cada servicio: si ya está conectado o tiene su API key.
+    @State private var status: [TransferService: String] = [:]
 
     var body: some View {
         List {
@@ -48,51 +46,19 @@ struct TransfersView: View {
                     Text("TorBox guarda los envíos terminados unos 7 días y los fallidos una hora. Los enlaces de Gofile, 1fichier y Pixeldrain los puede abrir cualquiera que los tenga.")
                 }
             }
-            if !clouds.isEmpty {
-                Section {
-                    ForEach(clouds, id: \.service) { cloud in
-                        LabeledContent(cloud.service.title,
-                                       value: String(format: L("Conectado hasta las %@"), cloud.pass.expires.formatted(date: .omitted, time: .shortened)))
-                    }
-                    Button("Desconectar", role: .destructive) {
-                        CloudAccess.disconnect()
-                        clouds = []
-                    }
-                } header: {
-                    Text("Tu nube")
-                } footer: {
-                    Text("El permiso dura cerca de una hora y queda solo en el llavero del iPhone. Google deja a TorBox ver solo los archivos que sube; Microsoft le da acceso a todo tu OneDrive.")
-                }
-            }
             Section {
-                if hasPixeldrainKey {
-                    LabeledContent("API key", value: L("Guardada"))
-                    Button("Quitar la API key", role: .destructive) {
-                        PixeldrainKey.value = nil
-                        hasPixeldrainKey = false
+                ForEach(TransferService.allCases) { service in
+                    NavigationLink { TransferServiceView(service: service) } label: {
+                        LabeledContent { Text(status[service] ?? "") } label: { Text(verbatim: service.title) }
                     }
-                } else {
-                    Button("Agregar API key de Pixeldrain") { askKey = true }
                 }
             } header: {
-                Text(verbatim: "Pixeldrain")
+                Text("Tus cuentas")
             } footer: {
-                Text("Gofile y 1fichier no piden cuenta. Pixeldrain sí: crea una API key en pixeldrain.com/user/api_keys. Se guarda en el llavero del iPhone.")
+                Text("Gofile y 1fichier funcionan sin cuenta. Aquí conectas las tuyas y eliges la carpeta de Google Drive y OneDrive.")
             }
         }
-        .alert("API key de Pixeldrain", isPresented: $askKey) {
-            SecureField("API key", text: $keyText)
-            Button("Guardar") {
-                PixeldrainKey.value = keyText
-                keyText = ""
-                hasPixeldrainKey = PixeldrainKey.value != nil
-            }
-            Button("Cancelar", role: .cancel) { keyText = "" }
-        }
-        .onAppear {
-            hasPixeldrainKey = PixeldrainKey.value != nil
-            clouds = [TransferService.googledrive, .onedrive].compactMap { s in CloudAccess.pass(for: s).map { (s, $0) } }
-        }
+        .onAppear { status = Dictionary(uniqueKeysWithValues: TransferService.allCases.map { ($0, Self.accountText($0)) }) }
         .overlay(alignment: .bottom) {
             if let notice {
                 Text(notice).font(.footnote.weight(.semibold))
@@ -157,6 +123,12 @@ struct TransfersView: View {
             return item.name
         }
         return L("Archivo")
+    }
+
+    private static func accountText(_ service: TransferService) -> String {
+        if service.signInProvider != nil { return CloudAccess.pass(for: service) == nil ? L("Sin conectar") : L("Conectado") }
+        if ServiceKey.value(for: service) != nil { return L("Con tu cuenta") }
+        return service.needsKey ? L("Falta la API key") : L("Sin cuenta")
     }
 
     static func statusText(_ job: TransferJob) -> String {

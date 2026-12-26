@@ -1,7 +1,7 @@
 import Foundation
 
 /// Respaldo de los ajustes de T-Box en un archivo, para recuperarlos después de reinstalar la app.
-/// Lleva solo lo de la lista de abajo: nunca la API key de TorBox ni la de Pixeldrain, ni el tema de ntfy,
+/// Lleva solo lo de la lista de abajo: nunca la API key de TorBox ni las de otros servicios, ni el tema de ntfy,
 /// ni el bloqueo de la app, ni los archivos bajados.
 enum Backup {
     static let format = 1

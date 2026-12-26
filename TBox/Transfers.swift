@@ -1,7 +1,7 @@
 import Foundation
 
-/// Servicios a los que TorBox puede subir un archivo. Gofile y 1fichier no piden cuenta; Pixeldrain pide
-/// la API key de la cuenta del usuario; Google Drive y OneDrive, entrar en la cuenta (ver `CloudPass`).
+/// Servicios a los que TorBox puede subir un archivo. Gofile y 1fichier funcionan sin cuenta o con la API key
+/// de una; Pixeldrain siempre pide la API key; Google Drive y OneDrive, entrar en la cuenta (ver `CloudPass`).
 enum TransferService: String, CaseIterable, Identifiable {
     case gofile, onefichier = "1fichier", pixeldrain, googledrive, onedrive
 
@@ -20,10 +20,29 @@ enum TransferService: String, CaseIterable, Identifiable {
     /// El campo del envío donde TorBox espera la llave o el permiso de la cuenta.
     var keyField: String? {
         switch self {
-        case .gofile, .onefichier: return nil
+        case .gofile: return "gofile_token"
+        case .onefichier: return "onefichier_token"
         case .pixeldrain: return "pixeldrain_token"
         case .googledrive: return "google_token"
         case .onedrive: return "onedrive_token"
+        }
+    }
+    /// Dónde se guarda en el llavero la API key de los servicios que la usan. Nil en los que se entra con la cuenta.
+    var keyAccount: String? {
+        switch self {
+        case .gofile: return "gofile_api_key"
+        case .onefichier: return "onefichier_api_key"
+        case .pixeldrain: return "pixeldrain_api_key"
+        case .googledrive, .onedrive: return nil
+        }
+    }
+    /// La página del servicio donde está su API key.
+    var keyPage: URL? {
+        switch self {
+        case .gofile: return URL(string: "https://gofile.io/myProfile")
+        case .onefichier: return URL(string: "https://1fichier.com/console/params.pl")
+        case .pixeldrain: return URL(string: "https://pixeldrain.com/user/api_keys")
+        case .googledrive, .onedrive: return nil
         }
     }
     /// Cómo llama TorBox a la cuenta en la que hay que entrar. Nil si no hay que entrar en ninguna.
@@ -144,7 +163,7 @@ struct TransferJob: Decodable, Identifiable, Equatable {
 enum TransferRules {
     /// El cuerpo que espera TorBox para subir un archivo de una descarga.
     /// Sin `fileID` se sube la descarga completa como un .zip.
-    /// `key` (API key o permiso) va en el campo propio de cada servicio, y solo si ese servicio la pide.
+    /// `key` (API key o permiso) va en el campo propio de cada servicio, y solo si la hay.
     static func body(kind: ItemKind, id: Int, fileID: Int?, service: TransferService = .gofile, key: String? = nil) -> [String: Any] {
         var body: [String: Any] = ["id": id, "zip": fileID == nil, "type": kind == .torrent ? "torrent" : "webdownload"]
         if let fileID { body["file_id"] = fileID }

@@ -7,9 +7,6 @@ struct TorBoxSettingsView: View {
     @State private var loaded = false
     @State private var failure: String?
     @State private var saving = false
-    @State private var editingGoogle = false
-    @State private var editingOneDrive = false
-    @State private var folderText = ""
 
     var body: some View {
         Form {
@@ -54,15 +51,6 @@ struct TorBoxSettingsView: View {
                     Text("Son los avisos del propio TorBox, aparte de las notificaciones de T-Box. Discord y Telegram necesitan estar conectados en torbox.app.")
                 }
 
-                Section {
-                    folderRow("Google Drive", settings.googleDriveFolder) { editingGoogle = true }
-                    folderRow("OneDrive", settings.oneDrivePath) { editingOneDrive = true }
-                } header: {
-                    Text("Carpetas de tu nube")
-                } footer: {
-                    Text("Dónde deja TorBox los archivos que envías a Google Drive y OneDrive.")
-                }
-
                 if let failure {
                     Section { Label(failure, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
                 }
@@ -77,48 +65,10 @@ struct TorBoxSettingsView: View {
             }
         }
         .disabled(saving)
-        .alert(Text(verbatim: "Google Drive"), isPresented: $editingGoogle) {
-            TextField("Enlace de la carpeta", text: $folderText)
-                .textInputAutocapitalization(.never).autocorrectionDisabled()
-            Button("Guardar") { setFolder(CloudFolder.googleID(from: folderText), \.googleDriveFolder, "google_drive_folder_id") }
-            Button("Cancelar", role: .cancel) {}
-        } message: {
-            Text("Abre la carpeta en Google Drive, copia su enlace y pégalo aquí. Déjalo vacío para usar la carpeta principal.")
-        }
-        .alert(Text(verbatim: "OneDrive"), isPresented: $editingOneDrive) {
-            TextField(text: $folderText) { Text(verbatim: "/Movies") }
-                .textInputAutocapitalization(.never).autocorrectionDisabled()
-            Button("Guardar") { setFolder(CloudFolder.oneDrivePath(from: folderText), \.oneDrivePath, "onedrive_save_path") }
-            Button("Cancelar", role: .cancel) {}
-        } message: {
-            Text("Escribe el nombre de la carpeta igual que en OneDrive. Si está dentro de otra, sepáralas con una barra. Déjalo vacío para usar la carpeta principal.")
-        }
         .navigationTitle("Ajustes de TorBox")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .refreshable { await load() }
-    }
-
-    private func folderRow(_ title: String, _ folder: String, edit: @escaping () -> Void) -> some View {
-        Button {
-            folderText = folder
-            edit()
-        } label: {
-            LabeledContent {
-                Text(folder.isEmpty ? L("Carpeta principal") : folder).lineLimit(1).truncationMode(.middle)
-            } label: {
-                Text(verbatim: title).foregroundStyle(Color.primary)
-            }
-        }
-    }
-
-    private func setFolder(_ folder: String?, _ path: WritableKeyPath<TorBoxSettings, String>, _ key: String) {
-        guard let folder else {
-            failure = L("Eso no parece una carpeta. No se cambió nada.")
-            return
-        }
-        failure = nil
-        bind(path, key).wrappedValue = folder
     }
 
     private func load() async {

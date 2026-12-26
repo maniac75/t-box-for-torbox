@@ -23,6 +23,7 @@ struct SettingsView: View {
     #if DEBUG
     @State private var demoUsage = false
     @State private var demoTorBoxSettings = false
+    @State private var demoTransfers = false
     @State private var demoUsenet = false
     @State private var demoRSS = false
     @State private var demoRSSEdit = false
@@ -180,6 +181,7 @@ struct SettingsView: View {
             #if DEBUG
             .navigationDestination(isPresented: $demoUsage) { UsageView() }
             .navigationDestination(isPresented: $demoTorBoxSettings) { TorBoxSettingsView() }
+            .navigationDestination(isPresented: $demoTransfers) { TransfersView() }
             .navigationDestination(isPresented: $demoUsenet) { UsenetView() }
             .navigationDestination(isPresented: $demoRSS) { RSSView() }
             .sheet(isPresented: $demoRSSEdit) { RSSEditView(feed: Demo.rssFeeds[0], creating: true) {} }
@@ -190,6 +192,7 @@ struct SettingsView: View {
             .task {
                 if Demo.isOn, Demo.screen == "usage" { demoUsage = true }
                 if Demo.isOn, Demo.screen == "torbox-settings" { demoTorBoxSettings = true }
+                if Demo.isOn, Demo.screen == "transfers" { demoTransfers = true }
                 if Demo.isOn, Demo.screen == "usenet" { demoUsenet = true }
                 if Demo.isOn, Demo.screen == "rss" { demoRSS = true }
                 if Demo.isOn, Demo.screen == "rss-edit" { demoRSSEdit = true }

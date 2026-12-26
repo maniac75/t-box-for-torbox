@@ -90,8 +90,8 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 - **Save photos and videos straight to Photos**, e.g. from Instagram or X.
 - **Download everything as .zip** and **unzip** automatically or on demand.
 - Copy or share the temporary link (it doesn't expose your API key).
-- **Send a file to Gofile, 1fichier or Pixeldrain**: TorBox uploads it for you and gives you a link that lasts longer than its own. Gofile and 1fichier need no account; Pixeldrain needs the API key of yours (kept in the iPhone keychain). Follow the uploads in Account › Transfers to other services.
-- **Send a file to your Google Drive or OneDrive**: TorBox uploads it straight to your account, without using your data. You sign in with Google or Microsoft in Safari, so T-Box never sees your password, and tap Share on the last page to finish. The permission lasts about an hour, stays in the iPhone keychain and you can disconnect in Account › Transfers to other services. Google only lets TorBox see the files it uploads; Microsoft gives it access to your whole OneDrive.
+- **Send a file to Gofile, 1fichier or Pixeldrain**: TorBox uploads it for you and gives you a link that lasts longer than its own. Gofile and 1fichier need no account, but you can add your API key so the files stay in yours; Pixeldrain always needs it. Keys are kept in the iPhone keychain. Follow the uploads in Account › Transfers to other services.
+- **Send a file to your Google Drive or OneDrive**: TorBox uploads it straight to your account, without using your data. You sign in with Google or Microsoft in Safari, so T-Box never sees your password, and tap Share on the last page to finish. Choose the folder, connect or disconnect in Account › Transfers to other services. The permission lasts about an hour and stays in the iPhone keychain. Google only lets TorBox see the files it uploads; Microsoft gives it access to your whole OneDrive.
 - **Expired downloads**: what TorBox removed for lack of use shows as "Expired" instead of "Ready", with a filter to see them together. Add it again from its original link or delete it.
 
 ### Share
@@ -131,7 +131,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Account and privacy
 - **Account usage**: what your library adds up to today, a chart of what TorBox downloaded each day of the last 30 days, TorBox's totals for your account, the days left on your plan, your subscription and your payments.
-- **TorBox settings**: change seeding, .zip downloads, the file name in links and TorBox's own email, Discord and Telegram alerts, and choose the Google Drive and OneDrive folders it uploads to, without opening the website.
+- **TorBox settings**: change seeding, .zip downloads, the file name in links and TorBox's own email, Discord and Telegram alerts without opening the website.
 - **Seeding end**: torrents that seed with an end date show when they stop; filter the ones ending within 24 h, get an optional alert two hours before, and save the .torrent file.
 - **Lock with Face ID**, Touch ID or the iPhone passcode. T-Box's content is hidden in the app switcher too.
 - **Several TorBox accounts**: add them in Account › Accounts and switch with one tap. Each API key stays in the iPhone keychain.

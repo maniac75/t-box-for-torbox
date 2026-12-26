@@ -24039,74 +24039,6 @@
         }
       }
     },
-    "Agregar API key de Pixeldrain": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add Pixeldrain API key"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar API key do Pixeldrain"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter la clé API Pixeldrain"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pixeldrain-API-Schlüssel hinzufügen"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiungi la chiave API di Pixeldrain"
-          }
-        }
-      }
-    },
-    "Gofile y 1fichier no piden cuenta. Pixeldrain sí: crea una API key en pixeldrain.com/user/api_keys. Se guarda en el llavero del iPhone.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gofile and 1fichier need no account. Pixeldrain does: create an API key at pixeldrain.com/user/api_keys. It's kept in the iPhone keychain."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gofile e 1fichier não pedem conta. O Pixeldrain pede: crie uma API key em pixeldrain.com/user/api_keys. Ela fica nas chaves do iPhone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gofile et 1fichier ne demandent pas de compte. Pixeldrain si : créez une clé API sur pixeldrain.com/user/api_keys. Elle est gardée dans le trousseau de l'iPhone."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gofile und 1fichier brauchen keinen Account. Pixeldrain schon: Erstelle einen API-Schlüssel unter pixeldrain.com/user/api_keys. Er bleibt im Schlüsselbund des iPhone."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gofile e 1fichier non chiedono un account. Pixeldrain sì: crea una chiave API su pixeldrain.com/user/api_keys. Resta nel portachiavi dell'iPhone."
-          }
-        }
-      }
-    },
     "Iniciadas: %d": {
       "localizations": {
         "en": {
@@ -30907,40 +30839,6 @@
         }
       }
     },
-    "Tu nube": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your cloud"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sua nuvem"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre cloud"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Cloud"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tuo cloud"
-          }
-        }
-      }
-    },
     "Desconectar": {
       "localizations": {
         "en": {
@@ -30971,74 +30869,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disconnetti"
-          }
-        }
-      }
-    },
-    "Conectado hasta las %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connected until %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conectado até %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connecté jusqu'à %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbunden bis %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connesso fino alle %@"
-          }
-        }
-      }
-    },
-    "El permiso dura cerca de una hora y queda solo en el llavero del iPhone. Google deja a TorBox ver solo los archivos que sube; Microsoft le da acceso a todo tu OneDrive.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The permission lasts about an hour and is only kept in the iPhone keychain. Google lets TorBox see only the files it uploads; Microsoft gives it access to your whole OneDrive."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A permissão dura cerca de uma hora e fica só nas chaves do iPhone. O Google deixa o TorBox ver só os arquivos que ele envia; a Microsoft dá acesso a todo o seu OneDrive."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'autorisation dure environ une heure et reste seulement dans le trousseau de l'iPhone. Google ne laisse TorBox voir que les fichiers qu'il envoie ; Microsoft lui donne accès à tout votre OneDrive."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Berechtigung gilt etwa eine Stunde und bleibt nur im Schlüsselbund des iPhone. Google zeigt TorBox nur die Dateien, die es hochlädt; Microsoft gibt ihm Zugriff auf dein ganzes OneDrive."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'autorizzazione dura circa un'ora e resta solo nel portachiavi dell'iPhone. Google lascia vedere a TorBox solo i file che carica; Microsoft gli dà accesso a tutto il tuo OneDrive."
           }
         }
       }
@@ -31179,40 +31009,6 @@
         }
       }
     },
-    "Carpetas de tu nube": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your cloud folders"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pastas da sua nuvem"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dossiers de votre cloud"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Cloud-Ordner"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cartelle del tuo cloud"
-          }
-        }
-      }
-    },
     "Carpeta principal": {
       "localizations": {
         "en": {
@@ -31243,40 +31039,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cartella principale"
-          }
-        }
-      }
-    },
-    "Dónde deja TorBox los archivos que envías a Google Drive y OneDrive.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Where TorBox puts the files you send to Google Drive and OneDrive."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onde o TorBox coloca os arquivos que você envia para o Google Drive e o OneDrive."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Où TorBox met les fichiers que vous envoyez dans Google Drive et OneDrive."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wo TorBox die Dateien ablegt, die du an Google Drive und OneDrive sendest."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dove TorBox mette i file che invii a Google Drive e OneDrive."
           }
         }
       }
@@ -31413,6 +31175,720 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non sembra una cartella. Non è stato cambiato nulla."
+          }
+        }
+      }
+    },
+    "Agregar API key": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add API key"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar chave de API"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une clé API"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel hinzufügen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi chiave API"
+          }
+        }
+      }
+    },
+    "Buscar mi API key en %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find my API key on %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontrar minha chave de API no %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouver ma clé API sur %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meinen API-Schlüssel auf %@ finden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trova la mia chiave API su %@"
+          }
+        }
+      }
+    },
+    "Tu cuenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua conta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre compte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Account"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo account"
+          }
+        }
+      }
+    },
+    "Tus cuentas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your accounts"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suas contas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos comptes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Accounts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi account"
+          }
+        }
+      }
+    },
+    "Es opcional: sin ella, Gofile recibe los archivos igual, pero no quedan en tu cuenta. En la página de tu perfil aparece como «Account Token».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional: Gofile takes files without it, but they won't be in your account. On your profile page it's called “Account Token”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional: sem ela, o Gofile recebe os arquivos mesmo assim, mas eles não ficam na sua conta. Na página do seu perfil, ela aparece como “Account Token”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif : sans elle, Gofile accepte quand même les fichiers, mais ils ne sont pas dans votre compte. Sur la page de votre profil, elle s'appelle « Account Token »."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional: Gofile nimmt Dateien auch ohne ihn an, sie liegen dann aber nicht in deinem Account. Auf deiner Profilseite heißt er „Account Token“."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativa: Gofile accetta i file anche senza, ma non finiscono nel tuo account. Nella pagina del profilo si chiama “Account Token”."
+          }
+        }
+      }
+    },
+    "Es opcional: sin ella, 1fichier recibe los archivos igual, pero no quedan en tu cuenta. En la página de tu cuenta está en «API Key - Associated Devices».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional: 1fichier takes files without it, but they won't be in your account. On your account page it's under “API Key - Associated Devices”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional: sem ela, o 1fichier recebe os arquivos mesmo assim, mas eles não ficam na sua conta. Na página da sua conta, está em “API Key - Associated Devices”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif : sans elle, 1fichier accepte quand même les fichiers, mais ils ne sont pas dans votre compte. Sur la page de votre compte, elle est sous « API Key - Associated Devices »."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional: 1fichier nimmt Dateien auch ohne ihn an, sie liegen dann aber nicht in deinem Account. Auf deiner Account-Seite steht er unter „API Key - Associated Devices“."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativa: 1fichier accetta i file anche senza, ma non finiscono nel tuo account. Nella pagina del tuo account è sotto “API Key - Associated Devices”."
+          }
+        }
+      }
+    },
+    "Pixeldrain solo recibe archivos en una cuenta, así que sin la API key no se puede enviar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain only takes files into an account, so you can't send without the API key."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pixeldrain só recebe arquivos em uma conta, então não dá para enviar sem a chave de API."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain n'accepte des fichiers que dans un compte : sans la clé API, l'envoi est impossible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain nimmt Dateien nur in einem Account an, ohne API-Schlüssel geht das Senden also nicht."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixeldrain accetta file solo in un account, quindi senza la chiave API non si può inviare."
+          }
+        }
+      }
+    },
+    "Se guarda en el llavero del iPhone y se manda a TorBox solo al enviar un archivo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's kept in the iPhone keychain and sent to TorBox only when you send a file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ela fica nas chaves do iPhone e só é enviada ao TorBox quando você envia um arquivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle est conservée dans le trousseau de l'iPhone et transmise à TorBox seulement quand vous envoyez un fichier."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er bleibt im Schlüsselbund des iPhones und geht nur dann an TorBox, wenn du eine Datei sendest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resta nel portachiavi dell'iPhone e viene mandata a TorBox solo quando invii un file."
+          }
+        }
+      }
+    },
+    "Conexión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbunden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connesso"
+          }
+        }
+      }
+    },
+    "Hasta las %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu'à %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fino alle %@"
+          }
+        }
+      }
+    },
+    "Conectado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbunden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connesso"
+          }
+        }
+      }
+    },
+    "Sin conectar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não conectado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non connecté"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht verbunden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non connesso"
+          }
+        }
+      }
+    },
+    "Con tu cuenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With your account"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com sua conta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec votre compte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit deinem Account"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con il tuo account"
+          }
+        }
+      }
+    },
+    "Sin cuenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No account"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem conta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans compte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Account"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza account"
+          }
+        }
+      }
+    },
+    "Falta la API key": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key missing"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta a chave de API"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé API manquante"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel fehlt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manca la chiave API"
+          }
+        }
+      }
+    },
+    "El permiso dura cerca de una hora y queda solo en el llavero del iPhone. Si no estás conectado, T-Box te lo pide al enviar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The permission lasts about an hour and stays only in the iPhone keychain. If you're not connected, T-Box asks when you send."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A permissão dura cerca de uma hora e fica só nas chaves do iPhone. Se você não estiver conectado, o T-Box pede ao enviar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'autorisation dure environ une heure et reste uniquement dans le trousseau de l'iPhone. Si vous n'êtes pas connecté, T-Box la demande au moment de l'envoi."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Erlaubnis gilt etwa eine Stunde und bleibt nur im Schlüsselbund des iPhones. Wenn du nicht verbunden bist, fragt T-Box beim Senden danach."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il permesso dura circa un'ora e resta solo nel portachiavi dell'iPhone. Se non sei connesso, T-Box lo chiede quando invii."
+          }
+        }
+      }
+    },
+    "Google deja a TorBox ver solo los archivos que sube.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google only lets TorBox see the files it uploads."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Google só deixa o TorBox ver os arquivos que ele envia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google ne laisse TorBox voir que les fichiers qu'il envoie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google lässt TorBox nur die Dateien sehen, die es hochlädt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google permette a TorBox di vedere solo i file che carica."
+          }
+        }
+      }
+    },
+    "Microsoft le da a TorBox acceso a todo tu OneDrive.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft gives TorBox access to your whole OneDrive."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Microsoft dá ao TorBox acesso a todo o seu OneDrive."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft donne à TorBox l'accès à tout votre OneDrive."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft gibt TorBox Zugriff auf dein gesamtes OneDrive."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft dà a TorBox accesso a tutto il tuo OneDrive."
+          }
+        }
+      }
+    },
+    "Dónde quedan los archivos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where files go"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onde ficam os arquivos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où vont les fichiers"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo die Dateien landen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dove finiscono i file"
+          }
+        }
+      }
+    },
+    "Es el mismo ajuste de torbox.app: vale también para lo que envíes desde la web.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's the same setting as on torbox.app, so it also applies to what you send from the website."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É o mesmo ajuste do torbox.app: vale também para o que você enviar pelo site."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est le même réglage que sur torbox.app : il vaut aussi pour ce que vous envoyez depuis le site."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist dieselbe Einstellung wie auf torbox.app und gilt auch für alles, was du von der Website sendest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È la stessa impostazione di torbox.app: vale anche per ciò che invii dal sito."
+          }
+        }
+      }
+    },
+    "Gofile y 1fichier funcionan sin cuenta. Aquí conectas las tuyas y eliges la carpeta de Google Drive y OneDrive.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile and 1fichier work without an account. Connect yours here, and choose the Google Drive and OneDrive folder."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile e 1fichier funcionam sem conta. Aqui você conecta as suas e escolhe a pasta do Google Drive e do OneDrive."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile et 1fichier fonctionnent sans compte. Connectez les vôtres ici et choisissez le dossier de Google Drive et OneDrive."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile und 1fichier funktionieren ohne Account. Hier verbindest du deine und wählst den Ordner für Google Drive und OneDrive."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gofile e 1fichier funzionano senza account. Qui colleghi i tuoi e scegli la cartella di Google Drive e OneDrive."
           }
         }
       }

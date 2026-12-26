@@ -168,7 +168,7 @@ final class AppState: ObservableObject {
         stopPolling()
         Keychain.delete(account: Self.keyAccount)
         SharedKeychain.delete()
-        PixeldrainKey.value = nil
+        ServiceKey.removeAll()
         CloudAccess.disconnect()
         apiKey = nil
         api.apiKey = nil

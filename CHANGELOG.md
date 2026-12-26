@@ -6,7 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 
 ### Added
 - Send a file to your Google Drive or OneDrive. You sign in with Safari, so T-Box never sees your password.
-- Choose the Google Drive and OneDrive folders TorBox uploads to, in Account › TorBox settings.
+- Choose the Google Drive and OneDrive folders TorBox uploads to, in Account › Transfers to other services.
+- Add your Gofile or 1fichier API key so the files you send stay in your account. It's optional.
 - Open in Outplayer, alongside Infuse, VLC and VidHub.
 - The video menu only shows the players you have installed, and you can turn off the ones you don't use in Account › Library and playback.
 

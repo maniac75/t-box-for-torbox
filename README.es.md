@@ -85,8 +85,8 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 - **Guardar fotos y videos directo en Fotos**, por ejemplo de Instagram o X.
 - **Descargar todo como .zip** y **descomprimir** automáticamente o a pedido.
 - Copiar o compartir el enlace temporal (no expone tu API key).
-- **Enviar un archivo a Gofile, 1fichier o Pixeldrain**: TorBox lo sube por ti y te da un enlace que dura más que el suyo. Gofile y 1fichier no piden cuenta; Pixeldrain pide la API key de la tuya (se guarda en el llavero del iPhone). Los envíos se siguen en Cuenta › Envíos a otros servicios.
-- **Enviar un archivo a tu Google Drive u OneDrive**: TorBox lo sube directo a tu cuenta, sin gastar tus datos. Entras con Google o Microsoft en Safari, así que T-Box nunca ve tu contraseña, y tocas Compartir en la última página para terminar. El permiso dura cerca de una hora, queda en el llavero del iPhone y puedes desconectarlo en Cuenta › Envíos a otros servicios. Google solo deja a TorBox ver los archivos que sube; Microsoft le da acceso a todo tu OneDrive.
+- **Enviar un archivo a Gofile, 1fichier o Pixeldrain**: TorBox lo sube por ti y te da un enlace que dura más que el suyo. Gofile y 1fichier no piden cuenta, pero puedes agregar tu API key para que los archivos queden en la tuya; Pixeldrain siempre la pide. Las llaves se guardan en el llavero del iPhone. Los envíos se siguen en Cuenta › Envíos a otros servicios.
+- **Enviar un archivo a tu Google Drive u OneDrive**: TorBox lo sube directo a tu cuenta, sin gastar tus datos. Entras con Google o Microsoft en Safari, así que T-Box nunca ve tu contraseña, y tocas Compartir en la última página para terminar. Eliges la carpeta, conectas o desconectas en Cuenta › Envíos a otros servicios. El permiso dura cerca de una hora y queda en el llavero del iPhone. Google solo deja a TorBox ver los archivos que sube; Microsoft le da acceso a todo tu OneDrive.
 - **Descargas vencidas**: lo que TorBox borró por falta de uso aparece como «Vencido» en vez de «Listo», con un filtro para verlas juntas. Se puede agregar de nuevo desde su enlace original o eliminar.
 
 ### Compartir
@@ -126,7 +126,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Cuenta y privacidad
 - **Uso de la cuenta**: cuánto suma hoy tu biblioteca, un gráfico de lo que TorBox bajó cada día de los últimos 30 días, los totales que TorBox lleva de tu cuenta, los días que le quedan a tu plan, tu suscripción y tus pagos.
-- **Ajustes de TorBox**: cambia la siembra, las descargas en .zip, el nombre del archivo en los enlaces y los avisos del propio TorBox por correo, Discord y Telegram, y elige las carpetas de Google Drive y OneDrive donde sube, sin abrir la web.
+- **Ajustes de TorBox**: cambia la siembra, las descargas en .zip, el nombre del archivo en los enlaces y los avisos del propio TorBox por correo, Discord y Telegram sin abrir la web.
 - **Fin de la siembra**: los torrents que siembran con fecha de término muestran cuándo dejan de hacerlo; filtra los que terminan en 24 h, recibe un aviso opcional dos horas antes y guarda el archivo .torrent.
 - **Bloqueo con Face ID**, Touch ID o el código del iPhone. El contenido de T-Box tampoco se ve en el selector de apps.
 - **Varias cuentas de TorBox**: agrégalas en Cuenta › Cuentas y cambia con un toque. Cada API key queda en el llavero del iPhone.

@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Se activa con argumentos de arranque:
 ///   -demo 1                      activa el modo
-///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings, usenet, rss, rss-edit
+///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings, transfers, usenet, rss, rss-edit
 /// Los filtros de la biblioteca también se pueden fijar así: -library.filter Favoritos, -library.type Video.
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
@@ -30,7 +30,7 @@ enum Demo {
     static var tab: Int {
         switch screen {
         case "downloads": return 1
-        case "account", "tag-list", "usage", "torbox-settings", "usenet", "rss", "rss-edit": return 2
+        case "account", "tag-list", "usage", "torbox-settings", "transfers", "usenet", "rss", "rss-edit": return 2
         case "assistant": return 3
         default: return 0
         }

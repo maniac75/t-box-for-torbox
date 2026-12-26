@@ -359,9 +359,9 @@ struct TorrentDetailView: View {
                                                                set: { if !$0 { needsPixeldrainKey = nil } })) {
             SecureField("API key", text: $pixeldrainKeyText)
             Button("Guardar") {
-                PixeldrainKey.value = pixeldrainKeyText
+                ServiceKey.save(pixeldrainKeyText, for: .pixeldrain)
                 pixeldrainKeyText = ""
-                if PixeldrainKey.value != nil, let p = needsPixeldrainKey { pendingTransfer = p }
+                if ServiceKey.value(for: .pixeldrain) != nil, let p = needsPixeldrainKey { pendingTransfer = p }
                 needsPixeldrainKey = nil
             }
             Button("Cancelar", role: .cancel) { pixeldrainKeyText = "" }
@@ -503,7 +503,7 @@ struct TorrentDetailView: View {
 
     /// Pide confirmar un envío. Si falta la API key o el permiso de la cuenta, primero lo pide.
     private func askTransfer(_ p: PendingTransfer) {
-        if p.service.needsKey && PixeldrainKey.value == nil {
+        if p.service.needsKey && ServiceKey.value(for: p.service) == nil {
             needsPixeldrainKey = p
         } else if p.service.signInProvider != nil && CloudAccess.pass(for: p.service) == nil {
             signingIn = p
@@ -543,7 +543,7 @@ struct TorrentDetailView: View {
         if p.service.signInProvider != nil && pass == nil { signingIn = p; return }
         do {
             _ = try await state.api.startTransfer(p.service, kind: t.kind, id: t.id, fileID: p.file?.id,
-                                                  key: p.service.needsKey ? PixeldrainKey.value : pass?.token)
+                                                  key: ServiceKey.value(for: p.service) ?? pass?.token)
             showTransfers = true
         } catch {
             flash(error.localizedDescription)
