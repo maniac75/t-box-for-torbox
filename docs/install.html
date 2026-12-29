@@ -4,32 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Install T-Box with Feather</title>
+<title>Install T-Box</title>
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#05170e;color:#f2f2f2;font:16px -apple-system,system-ui,sans-serif;text-align:center}
 main{max-width:340px;padding:24px}
 h1{font-size:22px;margin:0 0 6px}
 p{color:#a9c4b4;margin:0 0 18px;line-height:1.4}
-a.b{display:block;min-height:50px;line-height:50px;border-radius:14px;background:#1b8248;color:#fff;font-weight:600;text-decoration:none;margin-bottom:12px}
-a.s{color:#7aeba2;font-size:14px}
-small{display:block;margin-top:18px;color:#6f8a7a}
+nav a{display:block;margin-bottom:10px;border-radius:16px}
+nav a:focus-visible{outline:3px solid #7aeba2;outline-offset:2px}
+nav img{display:block;width:100%;height:auto}
+small{display:block;margin-top:18px;color:#8fae9d;line-height:1.4}
 </style>
 </head>
 <body>
 <main>
 <h1>T-Box</h1>
-<p id="what">Opening Feather… / Abriendo Feather…</p>
-<a class="b" id="feather" href="#">Install with Feather / Instalar con Feather</a>
-<a class="s" id="ipa" href="https://github.com/maniac75/t-box-for-torbox/releases">Download the .ipa / Bajar la .ipa</a>
+<p id="what">Choose your store / Elige tu tienda</p>
+<nav>
+<a id="feather" href="#"><img src="buttons/feather.svg" width="240" height="64" alt="Feather"></a>
+<a id="sidestore" href="#"><img src="buttons/sidestore.svg" width="240" height="64" alt="SideStore"></a>
+<a id="altstore" href="#"><img src="buttons/altstore.svg" width="240" height="64" alt="AltStore"></a>
+<a id="flarestore" href="#"><img src="buttons/flarestore.svg" width="240" height="64" alt="FlareStore"></a>
+<a id="ipa" href="https://github.com/maniac75/t-box-for-torbox/releases"><img src="buttons/ipa.svg" width="240" height="64" alt="Download the .ipa / Bajar la .ipa"></a>
+</nav>
+<small>SideStore and AltStore open the T-Box source: install it from there. / SideStore y AltStore abren la fuente de T-Box: instálala desde ahí.</small>
 <small>Unofficial app for TorBox · maniac75</small>
 </main>
 <script>
 (async () => {
   const repo = 'maniac75/t-box-for-torbox';
+  const source = encodeURIComponent('https://raw.githubusercontent.com/' + repo + '/main/docs/source.json');
+  // Los mismos enlaces que usa la app (TBox/Sideloader.swift).
+  const links = ipa => ({
+    feather: 'feather://install/' + ipa,
+    sidestore: 'sidestore://source?url=' + source,
+    altstore: 'altstore-classic://source?url=' + source,
+    flarestore: 'flarestore://downloadApp=' + ipa
+  });
+  const names = { feather: 'Feather', sidestore: 'SideStore', altstore: 'AltStore', flarestore: 'FlareStore' };
+  const show = ipa => {
+    const all = links(ipa);
+    for (const id in all) document.getElementById(id).href = all[id];
+    document.getElementById('ipa').href = ipa;
+    return all;
+  };
+  const params = new URLSearchParams(location.search);
   // ?v=stable manda la última estable; sin nada, la más nueva (incluye las de prueba).
-  const want = new URLSearchParams(location.search).get('v');
+  const want = params.get('v');
+  // ?app= dice qué tienda abrir; sin nada, Feather, como los enlaces que ya se repartieron.
+  const app = Object.hasOwn(names, params.get('app') || '') ? params.get('app') : 'feather';
   let url = 'https://github.com/' + repo + '/releases/latest/download/T-Box.ipa';
   let name = '';
+  show(url);
   if (want !== 'stable') {
     try {
       const r = await fetch('https://api.github.com/repos/' + repo + '/releases?per_page=5');
@@ -41,11 +67,9 @@ small{display:block;margin-top:18px;color:#6f8a7a}
       }
     } catch (e) {}
   }
-  const link = 'feather://install/' + url;
-  document.getElementById('feather').href = link;
-  document.getElementById('ipa').href = url;
-  if (name) document.getElementById('what').textContent = name;
-  location.href = link;
+  const all = show(url);
+  document.getElementById('what').textContent = (name ? name + ' · ' : '') + 'Opening / Abriendo ' + names[app] + '…';
+  location.href = all[app];
 })();
 </script>
 </body>

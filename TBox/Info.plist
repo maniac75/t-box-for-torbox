@@ -127,6 +127,9 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>feather</string>
+		<string>sidestore</string>
+		<string>altstore-classic</string>
+		<string>flarestore</string>
 		<string>infuse</string>
 		<string>vlc-x-callback</string>
 		<string>open-vidhub</string>

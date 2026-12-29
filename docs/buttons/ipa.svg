@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="T-Box.ipa">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#999"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient></defs>
+  <rect width="240" height="64" rx="16" fill="#38383b"/>
+  <rect x="10" y="10" width="44" height="44" rx="11" fill="url(#g)"/>
+  <path d="M32 21v16m-7-6l7 7 7-7M23 44h18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="68" y="38.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#fff">T-Box.ipa</text>
+  <path d="M216 25l7 7-7 7" fill="none" stroke="#8e8e93" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

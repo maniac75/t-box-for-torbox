@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="Feather">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2a3e6"/><stop offset="1" stop-color="#785aa3"/></linearGradient></defs>
+  <rect width="240" height="64" rx="16" fill="#38383b"/>
+  <rect x="10" y="10" width="44" height="44" rx="11" fill="url(#g)"/>
+  <path d="M22 43c0-13 7-21 22-22 0 14-7 20-18 19" fill="#fff"/><path d="M20 45l13-14" fill="none" stroke="#785aa3" stroke-width="2" stroke-linecap="round"/>
+  <text x="68" y="38.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#fff">Feather</text>
+  <path d="M216 25l7 7-7 7" fill="none" stroke="#8e8e93" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

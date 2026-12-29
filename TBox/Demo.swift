@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Se activa con argumentos de arranque:
 ///   -demo 1                      activa el modo
-///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings, transfers, services, usenet, rss, rss-edit
+///   -demo.screen <pantalla>      library (por omisión), select, detail, file-menu, pick, tags, report, cast, tag-list, assistant, downloads, account, usage, torbox-settings, transfers, services, usenet, rss, rss-edit, update
 /// Los filtros de la biblioteca también se pueden fijar así: -library.filter Favoritos, -library.type Video.
 enum Demo {
     static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") }
@@ -27,6 +27,13 @@ enum Demo {
         guard let s = UserDefaults.standard.string(forKey: "demo.players") else { return Set(ExternalPlayer.allCases) }
         if s == "real" { return nil }
         return Set(s.split(separator: ",").compactMap { ExternalPlayer(rawValue: String($0)) })
+    }
+
+    /// Tiendas «instaladas»: Feather, o las de -demo.stores feather,sidestore (none: ninguna).
+    /// La ventana de actualización se ve con -demo.screen update -update.latest 9.0.0.
+    static var stores: Set<Sideloader> {
+        guard let s = UserDefaults.standard.string(forKey: "demo.stores") else { return [.feather] }
+        return Set(s.split(separator: ",").compactMap { Sideloader(rawValue: String($0)) })
     }
 
     /// Pestaña inicial: 0 biblioteca, 1 en el iPhone, 2 cuenta, 3 asistente.

@@ -90,7 +90,7 @@ struct RootView: View {
     /// en esta sesión, nunca al abrir (ni encima de la bienvenida).
     @State private var completedAtLaunch = UserDefaults.standard.integer(forKey: "support.completed")
     private var cardsAllowed: Bool {
-        welcomeSeen == WelcomeView.edition && !state.showAdd && completedDownloads > completedAtLaunch
+        welcomeSeen == WelcomeView.edition && !state.showAdd && !showUpdate && completedDownloads > completedAtLaunch
     }
     private var supportDue: Bool {
         SupportRule.shouldAsk(completed: completedDownloads, tapped: supportTapped,
@@ -104,6 +104,8 @@ struct RootView: View {
     }
     @ObservedObject private var updates = UpdateChecker.shared
     @State private var tab = RootView.initialTab
+    @AppStorage(UpdatePrompt.shownKey) private var updateShown = ""
+    @State private var showUpdate = false
 
     /// La pestaña con la que abre la app (en modo demostración, la que pida la captura).
     private static var initialTab: Int {
@@ -185,6 +187,16 @@ struct RootView: View {
         state.pendingOpen = ref
     }
 
+    /// Abre la ventana de actualización si hay una versión nueva que todavía no se le mostró.
+    /// Solo al entrar a la app, y nunca encima de las novedades ni de algo que esté agregando.
+    private func offerUpdate() {
+        #if DEBUG
+        if Demo.isOn, Demo.screen != "update" { return }
+        #endif
+        guard welcomeSeen == WelcomeView.edition, !state.showAdd else { return }
+        showUpdate = UpdatePrompt.isDue(available: updates.updateAvailable, key: updates.promptKey, shown: updateShown)
+    }
+
     /// Las pestañas de la app (el asistente se puede ocultar en Cuenta), con sus hojas.
     private var tabs: some View {
         TabView(selection: $tab) {
@@ -207,9 +219,14 @@ struct RootView: View {
         }
         .task {
             await updates.check()
+            offerUpdate()
             #if DEBUG
             if Demo.isOn, Demo.screen == "downloads" { DownloadManager.shared.loadDemo() }
             #endif
+        }
+        .sheet(isPresented: $showUpdate) {
+            // Se anota al mostrarse: si algo la tapó, vuelve a salir la próxima vez que abra la app.
+            UpdateView().onAppear { updateShown = updates.promptKey }
         }
         .sheet(isPresented: $state.showAdd) {
             AddView(initialText: state.incomingText, initialFiles: state.incomingTorrentFiles)

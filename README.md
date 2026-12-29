@@ -12,7 +12,13 @@ Native, fast, for iPhone and iPad, in English, Spanish, Portuguese, French, Germ
 ![iOS 17.4+](https://img.shields.io/badge/iOS-17.4%2B-black?logo=apple)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-native-orange?logo=swift)
 
-**[⬇️ Download T-Box.ipa](https://github.com/maniac75/t-box-for-torbox/releases/latest/download/T-Box.ipa)** · [What's new](CHANGELOG.md) · [Supported sites](docs/SITES.md) · **[🇪🇸 Español](README.es.md)**
+<a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=feather"><img src="docs/buttons/feather.svg" width="200" alt="Install with Feather" /></a>
+<a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=sidestore"><img src="docs/buttons/sidestore.svg" width="200" alt="Install with SideStore" /></a><br />
+<a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=altstore"><img src="docs/buttons/altstore.svg" width="200" alt="Install with AltStore" /></a>
+<a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=flarestore"><img src="docs/buttons/flarestore.svg" width="200" alt="Install with FlareStore" /></a><br />
+<a href="https://github.com/maniac75/t-box-for-torbox/releases/latest/download/T-Box.ipa"><img src="docs/buttons/ipa.svg" width="200" alt="Download T-Box.ipa" /></a>
+
+[What's new](CHANGELOG.md) · [Supported sites](docs/SITES.md) · **[🇪🇸 Español](README.es.md)**
 
 </div>
 
@@ -139,7 +145,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Updates
 - **Update notice** in Account, checked every hour, with a **Check for updates** button in Account › About T-Box. It also catches a newer build of the same version.
-- **Update in Feather** with one tap. From a browser, [this page](https://maniac75.github.io/t-box-for-torbox/install.html) opens Feather with the newest build.
+- **Update window** when a new version is out: choose Feather, SideStore, AltStore or FlareStore, or download the .ipa. It opens by itself once per version and stays in Account. SideStore and AltStore open the T-Box source, and you update from there. From a browser, [this page](https://maniac75.github.io/t-box-for-torbox/install.html) has the same buttons.
 
 ## What works on each TorBox plan
 
@@ -158,10 +164,10 @@ No account yet? **[Create one with the author's referral code](https://torbox.ap
 
 ## Install
 
-1. Download **[T-Box.ipa](https://github.com/maniac75/t-box-for-torbox/releases/latest/download/T-Box.ipa)** on your iPhone.
+1. On your iPhone, tap your store in [the buttons at the top](#t-box), or download **[T-Box.ipa](https://github.com/maniac75/t-box-for-torbox/releases/latest/download/T-Box.ipa)**.
 2. Sign and install it with your sideloading method:
-   - **Your own certificate**: Feather, ESign, KSign or another signing app.
-   - **Free Apple ID**: SideStore or AltStore. The signature expires every 7 days and renews itself.
+   - **Your own certificate**: Feather, FlareStore, ESign, KSign or another signing app.
+   - **Free Apple ID**: SideStore or AltStore (AltStore Classic, not PAL). The signature expires every 7 days and renews itself.
    - **Or add the T-Box source** to Feather, ESign, SideStore or AltStore to install it and get update notices right there:
      ```
      https://raw.githubusercontent.com/maniac75/t-box-for-torbox/main/docs/source.json

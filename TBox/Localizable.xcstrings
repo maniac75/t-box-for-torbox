@@ -1599,40 +1599,6 @@
         }
       }
     },
-    "Actualizar a T-Box %@ en Feather": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Update to T-Box %@ in Feather"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atualizar para o T-Box %@ no Feather"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mettre à jour vers T-Box %@ dans Feather"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Feather auf T-Box %@ aktualisieren"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiorna a T-Box %@ in Feather"
-          }
-        }
-      }
-    },
     "Afecta a": {
       "localizations": {
         "en": {
@@ -15059,74 +15025,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tempo rimanente"
-          }
-        }
-      }
-    },
-    "Tienes la %@. Descarga la nueva y fírmala como siempre, o actualízala desde la fuente de T-Box en Feather.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You have %@. Download the new one and sign it as usual, or update it from the T-Box source in Feather."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você tem a %@. Baixe a nova e assine como sempre, ou atualize pela fonte do T-Box no Feather."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous avez la version %@. Téléchargez la nouvelle et signez-la comme d'habitude, ou mettez-la à jour depuis la source T-Box dans Feather."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du hast %@. Lade die neue Version und signiere sie wie immer, oder aktualisiere sie über die T-Box-Quelle in Feather."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hai la %@. Scarica quella nuova e firmala come sempre, oppure aggiornala dalla sorgente di T-Box in Feather."
-          }
-        }
-      }
-    },
-    "Tienes la %@. Feather baja la versión nueva y la deja en Biblioteca › Importadas: tócala y firma como siempre.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You have %@. Feather downloads the new version to Library › Imported: tap it and sign as usual."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você tem a %@. O Feather baixa a versão nova e a deixa em Biblioteca › Importados: toque nela e assine como sempre."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous avez la version %@. Feather télécharge la nouvelle version et la place dans Bibliothèque › Importées : touchez-la et signez comme d'habitude."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du hast %@. Feather lädt die neue Version und legt sie unter Bibliothek › Importiert ab: Tippe sie an und signiere wie immer."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hai la %@. Feather scarica la nuova versione e la mette in Libreria › Importate: toccala e firma come sempre."
           }
         }
       }
@@ -32569,6 +32467,482 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scorri un invio verso sinistra per annullarlo o toglierlo dall'elenco. Se uno resta su «Preparazione» o «Caricamento 0%» per diversi minuti, toglilo e invialo di nuovo."
+          }
+        }
+      }
+    },
+    "Actualizar T-Box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update T-Box"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar o T-Box"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour T-Box"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box aktualisieren"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna T-Box"
+          }
+        }
+      }
+    },
+    "Tienes la %1$@ · Nueva: %2$@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have %1$@ · New: %2$@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tem a %1$@ · Nova: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la %1$@ · Nouvelle : %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast %1$@ · Neu: %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai la %1$@ · Nuova: %2$@"
+          }
+        }
+      }
+    },
+    "Continuar en %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue in %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar no %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer dans %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter in %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua in %@"
+          }
+        }
+      }
+    },
+    "No instalada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não instalada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non installée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht installiert"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non installata"
+          }
+        }
+      }
+    },
+    "Bajar la IPA": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download IPA"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar a IPA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger l'IPA"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPA laden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica l'IPA"
+          }
+        }
+      }
+    },
+    "Para instalarla a mano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To install it yourself"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para instalar manualmente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour l'installer vous-même"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum manuellen Installieren"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per installarla a mano"
+          }
+        }
+      }
+    },
+    "Más tarde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais tarde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tard"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più tardi"
+          }
+        }
+      }
+    },
+    "Feather la deja en Biblioteca › Importadas: tócala y fírmala como siempre.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather puts it in Library › Imported: tap it and sign as usual."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Feather a deixa em Biblioteca › Importados: toque nela e assine como sempre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather la place dans Bibliothèque › Importées : touchez-la et signez comme d'habitude."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather legt sie unter Bibliothek › Importiert ab: Tippe sie an und signiere wie immer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feather la mette in Libreria › Importate: toccala e firmala come sempre."
+          }
+        }
+      }
+    },
+    "SideStore y AltStore abren la fuente de T-Box: actualízala desde ahí.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore and AltStore open the T-Box source: update from there."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O SideStore e o AltStore abrem a fonte do T-Box: atualize por lá."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore et AltStore ouvrent la source T-Box : mettez à jour depuis là."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore und AltStore öffnen die T-Box-Quelle: Aktualisiere von dort."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore e AltStore aprono la sorgente di T-Box: aggiorna da lì."
+          }
+        }
+      }
+    },
+    "Si firmas con otra app, baja la IPA y ábrela con ella.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you sign with another app, download the IPA and open it there."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você assina com outro app, baixe a IPA e abra nele."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous signez avec une autre app, téléchargez l'IPA et ouvrez-la avec celle-ci."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du mit einer anderen App signierst, lade die IPA und öffne sie dort."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se firmi con un'altra app, scarica l'IPA e aprila lì."
+          }
+        }
+      }
+    },
+    "Tienes la %@. Toca para elegir cómo actualizar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have %@. Tap to choose how to update."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tem a %@. Toque para escolher como atualizar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la version %@. Touchez pour choisir comment mettre à jour."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast %@. Tippe, um auszuwählen, wie du aktualisierst."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai la %@. Tocca per scegliere come aggiornare."
+          }
+        }
+      }
+    },
+    "Actualizar es más fácil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating is easier"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar ficou mais fácil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour est plus facile"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren ist einfacher"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiornare è più facile"
+          }
+        }
+      }
+    },
+    "Cuando sale una versión nueva, T-Box te avisa y eliges con qué actualizarla: Feather, SideStore, AltStore o FlareStore.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When a new version is out, T-Box tells you and you choose how to update: Feather, SideStore, AltStore or FlareStore."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando sai uma versão nova, o T-Box avisa e você escolhe como atualizar: Feather, SideStore, AltStore ou FlareStore."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand une nouvelle version sort, T-Box vous prévient et vous choisissez comment la mettre à jour : Feather, SideStore, AltStore ou FlareStore."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn eine neue Version erscheint, sagt dir T-Box Bescheid und du wählst, womit du aktualisierst: Feather, SideStore, AltStore oder FlareStore."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando esce una nuova versione, T-Box ti avvisa e scegli come aggiornarla: Feather, SideStore, AltStore o FlareStore."
+          }
+        }
+      }
+    },
+    "Si firmas con otra app, baja la IPA desde la misma ventana.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you sign with another app, download the IPA from the same window."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você assina com outro app, baixe a IPA na mesma janela."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous signez avec une autre app, téléchargez l'IPA depuis la même fenêtre."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du mit einer anderen App signierst, lade die IPA im selben Fenster."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se firmi con un'altra app, scarica l'IPA dalla stessa finestra."
           }
         }
       }

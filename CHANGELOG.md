@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [2.3.0] - Unreleased
+
+### Added
+- An update window when a new version is out: choose Feather, SideStore, AltStore or FlareStore, or download the .ipa. It opens once per version and stays in Account.
+- Install buttons for each store on GitHub and on the install page.
+
 ## [2.2.1] - 2026-12-26
 
 ### Changed

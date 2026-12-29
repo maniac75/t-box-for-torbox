@@ -1,5 +1,4 @@
 import Foundation
-import UIKit
 
 /// Revisa en GitHub si hay una versión más nueva de T-Box, o una compilación más nueva de la misma versión.
 /// Una consulta pública a api.github.com, sin cuenta ni datos personales; como máximo una vez por hora (cada 5 minutos al entrar a Cuenta).
@@ -9,14 +8,6 @@ final class UpdateChecker: ObservableObject {
     @Published private(set) var latestVersion: String?
     /// Número de compilación de la última versión publicada (viene en sus notas: "Build 56 · …").
     @Published private(set) var latestBuild: Int?
-    /// Enlace que abre Feather y le pasa la ipa de la versión nueva (queda en "Imported", lista para firmar).
-    /// Nil si no hay versión nueva o Feather no está instalado.
-    var featherInstallURL: URL? {
-        guard updateAvailable, let v = latestVersion,
-              let feather = URL(string: "feather://"), UIApplication.shared.canOpenURL(feather) else { return nil }
-        return URL(string: "feather://install/https://github.com/maniac75/t-box-for-torbox/releases/download/v\(v)/T-Box-\(v).ipa")
-    }
-
     @Published private(set) var releaseURL = URL(string: "https://github.com/maniac75/t-box-for-torbox/releases/latest")!
 
     var current: String {
@@ -44,6 +35,9 @@ final class UpdateChecker: ObservableObject {
         return latestVersion
     }
     var currentLabel: String { sameVersion ? "\(current) (\(currentBuild))" : current }
+
+    /// Identifica lo publicado, para abrir la ventana de actualización una sola vez por cada novedad.
+    var promptKey: String { UpdatePrompt.key(version: latestVersion ?? "", build: latestBuild) }
 
     private init() {
         latestVersion = UserDefaults.standard.string(forKey: "update.latest")

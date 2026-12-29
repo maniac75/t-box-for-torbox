@@ -13,6 +13,7 @@ struct SettingsView: View {
     @State private var travel: TravelHint = .none
     @State private var openServer = false
     @State private var openTags = false
+    @State private var showUpdate = false
     /// Usenet y RSS son del plan Pro de TorBox: solo se muestran a quien lo tiene.
     private var showsPro: Bool {
         #if DEBUG
@@ -37,28 +38,13 @@ struct SettingsView: View {
             Form {
                 TravelHintCard(hint: $travel) { openServer = true }
                 if updates.updateAvailable, updates.latestVersion != nil {
-                    let v = updates.latestLabel
                     Section {
-                        if let feather = updates.featherInstallURL {
-                            Link(destination: feather) {
-                                Label(String(format: L("Actualizar a T-Box %@ en Feather"), v), systemImage: "arrow.down.app.fill")
-                                    .font(.headline)
-                            }
-                            Link(destination: updates.releaseURL) {
-                                Label("Ver qué hay de nuevo", systemImage: "doc.text")
-                            }
-                        } else {
-                            Link(destination: updates.releaseURL) {
-                                Label(String(format: L("T-Box %@ disponible"), v), systemImage: "arrow.down.app.fill")
-                                    .font(.headline)
-                            }
+                        Button { showUpdate = true } label: {
+                            Label(String(format: L("T-Box %@ disponible"), updates.latestLabel), systemImage: "arrow.down.app.fill")
+                                .font(.headline)
                         }
                     } footer: {
-                        if updates.featherInstallURL != nil {
-                            Text(String(format: L("Tienes la %@. Feather baja la versión nueva y la deja en Biblioteca › Importadas: tócala y firma como siempre."), updates.currentLabel))
-                        } else {
-                            Text(String(format: L("Tienes la %@. Descarga la nueva y fírmala como siempre, o actualízala desde la fuente de T-Box en Feather."), updates.currentLabel))
-                        }
+                        Text(String(format: L("Tienes la %@. Toca para elegir cómo actualizar."), updates.currentLabel))
                     }
                 }
 
@@ -180,6 +166,7 @@ struct SettingsView: View {
                 await status.refresh()
             }
             .onAppear { serverCode = ServerPrefs.accountCDN }
+            .sheet(isPresented: $showUpdate) { UpdateView() }
             .navigationDestination(isPresented: $openServer) { ServerView(status: status) }
             .navigationDestination(isPresented: $openTags) { TagsView() }
             #if DEBUG

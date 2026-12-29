@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.2.1"
+    MARKETING_VERSION: "2.3.0"
     CURRENT_PROJECT_VERSION: "1"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -132,6 +132,7 @@ targets:
       - path: TBox/Config.swift
       - path: TBox/Diagnostics.swift
       - path: TBox/UpdateChecker.swift
+      - path: TBox/Sideloader.swift
       - path: TBox/CleanTitle.swift
       - path: TBox/TurboJob.swift
       - path: TBox/CacheCheck.swift
