@@ -32946,6 +32946,142 @@
           }
         }
       }
+    },
+    "Instalar o actualizar T-Box": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install or update T-Box"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar ou atualizar o T-Box"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer ou mettre à jour T-Box"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box installieren oder aktualisieren"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installa o aggiorna T-Box"
+          }
+        }
+      }
+    },
+    "Tienes la %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tem a %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la version %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai la %@"
+          }
+        }
+      }
+    },
+    "Reinstala o cambia de tienda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reinstall or switch stores"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reinstale ou troque de loja"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinstallez ou changez de boutique"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu installieren oder Store wechseln"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reinstalla o cambia store"
+          }
+        }
+      }
+    },
+    "En Cuenta › Instalar o actualizar T-Box puedes elegir la tienda cuando quieras, aunque no haya una versión nueva.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Account › Install or update T-Box you can choose the store whenever you want, even with no new version."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em Conta › Instalar ou atualizar o T-Box você escolhe a loja quando quiser, mesmo sem versão nova."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Compte › Installer ou mettre à jour T-Box, choisissez la boutique quand vous voulez, même sans nouvelle version."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter Account › T-Box installieren oder aktualisieren wählst du den Store jederzeit, auch ohne neue Version."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Account › Installa o aggiorna T-Box scegli lo store quando vuoi, anche senza una nuova versione."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

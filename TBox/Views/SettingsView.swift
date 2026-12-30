@@ -143,6 +143,10 @@ struct SettingsView: View {
                     NavigationLink { SupportSettingsView() } label: {
                         Label("Apoyar T-Box", systemImage: "heart")
                     }
+                    // Siempre a mano, también sin actualización pendiente: para reinstalar o cambiar de tienda.
+                    Button { showUpdate = true } label: {
+                        Label("Instalar o actualizar T-Box", systemImage: "arrow.down.app")
+                    }
                     NavigationLink { AboutView() } label: {
                         Label("Acerca de T-Box", systemImage: "info.circle")
                     }

@@ -30,7 +30,7 @@ extension Sideloader {
     }
 }
 
-/// Ventana para elegir con qué actualizar T-Box. Se abre sola una vez por versión nueva y también desde Cuenta.
+/// Ventana para elegir con qué instalar o actualizar T-Box. Se abre sola una vez por versión nueva, y desde Cuenta cuando se quiera.
 struct UpdateView: View {
     @ObservedObject private var updates = UpdateChecker.shared
     @Environment(\.dismiss) private var dismiss
@@ -43,27 +43,25 @@ struct UpdateView: View {
             VStack(spacing: 12) {
                 VStack(spacing: 6) {
                     BrandCube().frame(width: 60, height: 60)
-                    Text("Actualizar T-Box").font(.title.bold())
-                    Text(String(format: L("Tienes la %1$@ · Nueva: %2$@"), updates.currentLabel, updates.latestLabel))
+                    Text(updates.updateAvailable ? "Actualizar T-Box" : "Instalar o actualizar T-Box").font(.title.bold())
+                    Text(verbatim: status)
                         .foregroundStyle(.secondary)
                 }
                 .multilineTextAlignment(.center)
                 .padding(.bottom, 12)
 
-                if let version = updates.latestVersion {
-                    ForEach(Sideloader.ordered(installed: installed), id: \.rawValue) { store in
-                        let isInstalled = installed.contains(store)
-                        row(name: store.name,
-                            detail: isInstalled ? String(format: L("Continuar en %@"), store.name) : L("No instalada"),
-                            symbol: store.symbol, colors: store.colors) { open(store.link(version: version)) }
-                            .disabled(!isInstalled)
-                            .opacity(isInstalled ? 1 : 0.45)
-                    }
-                    Divider().padding(.vertical, 4)
-                    row(name: L("Bajar la IPA"), detail: L("Para instalarla a mano"),
-                        symbol: "arrow.down.to.line", colors: [Color(white: 0.60), Color(white: 0.48)]) {
-                        open(Sideloader.ipaURL(version: version))
-                    }
+                ForEach(Sideloader.ordered(installed: installed), id: \.rawValue) { store in
+                    let isInstalled = installed.contains(store)
+                    row(name: store.name,
+                        detail: isInstalled ? String(format: L("Continuar en %@"), store.name) : L("No instalada"),
+                        symbol: store.symbol, colors: store.colors) { open(store.link(version: version)) }
+                        .disabled(!isInstalled)
+                        .opacity(isInstalled ? 1 : 0.45)
+                }
+                Divider().padding(.vertical, 4)
+                row(name: L("Bajar la IPA"), detail: L("Para instalarla a mano"),
+                    symbol: "arrow.down.to.line", colors: [Color(white: 0.60), Color(white: 0.48)]) {
+                    open(Sideloader.ipaURL(version: version))
                 }
 
                 help.padding(.top, 4)
@@ -71,7 +69,7 @@ struct UpdateView: View {
                 HStack {
                     Link("Ver qué hay de nuevo", destination: updates.releaseURL).frame(minHeight: 44)
                     Spacer()
-                    Button("Más tarde") { dismiss() }.foregroundStyle(.secondary).frame(minHeight: 44)
+                    Button(updates.updateAvailable ? "Más tarde" : "Cerrar") { dismiss() }.foregroundStyle(.secondary).frame(minHeight: 44)
                 }
             }
             .padding(.horizontal, 20)
@@ -86,6 +84,17 @@ struct UpdateView: View {
         .tint(Brand.accent)
         // Pudo instalar una tienda y volver.
         .onChange(of: scenePhase) { _, phase in if phase == .active { installed = Sideloader.installed } }
+    }
+
+    private var version: String {
+        UpdatePrompt.version(available: updates.updateAvailable, latest: updates.latestVersion, current: updates.current)
+    }
+
+    /// Solo dice que es la última si se pudo consultar.
+    private var status: String {
+        if updates.updateAvailable { return String(format: L("Tienes la %1$@ · Nueva: %2$@"), updates.currentLabel, updates.latestLabel) }
+        if updates.latestVersion != nil { return L("Tienes la última versión") + " · " + updates.currentLabel }
+        return String(format: L("Tienes la %@"), updates.currentLabel)
     }
 
     /// Qué pasa después de tocar, solo para las tiendas que tiene.

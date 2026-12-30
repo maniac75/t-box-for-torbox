@@ -145,7 +145,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Updates
 - **Update notice** in Account, checked every hour, with a **Check for updates** button in Account › About T-Box. It also catches a newer build of the same version.
-- **Update window** when a new version is out: choose Feather, SideStore, AltStore or FlareStore, or download the .ipa. It opens by itself once per version and stays in Account. SideStore and AltStore open the T-Box source, and you update from there. From a browser, [this page](https://maniac75.github.io/t-box-for-torbox/install.html) has the same buttons.
+- **Update window** when a new version is out: choose Feather, SideStore, AltStore or FlareStore, or download the .ipa. It opens by itself once per version, and any time from Account › Install or update T-Box, to reinstall or switch stores. SideStore and AltStore open the T-Box source, and you update from there. From a browser, [this page](https://maniac75.github.io/t-box-for-torbox/install.html) has the same buttons.
 
 ## What works on each TorBox plan
 

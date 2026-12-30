@@ -59,4 +59,9 @@ enum UpdatePrompt {
     static func key(version: String, build: Int?) -> String { "\(version)-\(build ?? 0)" }
 
     static func isDue(available: Bool, key: String, shown: String) -> Bool { available && key != shown }
+
+    /// La versión que ofrece la ventana: la nueva, o la instalada si se abrió desde Cuenta sin nada pendiente.
+    static func version(available: Bool, latest: String?, current: String) -> String {
+        available ? latest ?? current : current
+    }
 }

@@ -65,4 +65,13 @@ final class UpdatePromptTests: XCTestCase {
     func testNothingToShowWhenUpToDate() {
         XCTAssertFalse(UpdatePrompt.isDue(available: false, key: "2.4.0-120", shown: ""))
     }
+
+    /// La ventana también se abre desde Cuenta sin actualización pendiente: ahí ofrece la versión instalada,
+    /// nunca una anterior (quien prueba una versión todavía no publicada tiene una mayor que la estable).
+    func testOffersTheInstalledVersionWhenUpToDate() {
+        XCTAssertEqual(UpdatePrompt.version(available: true, latest: "2.4.0", current: "2.3.0"), "2.4.0")
+        XCTAssertEqual(UpdatePrompt.version(available: false, latest: "2.4.0", current: "2.4.0"), "2.4.0")
+        XCTAssertEqual(UpdatePrompt.version(available: false, latest: "2.3.0", current: "2.4.0"), "2.4.0")
+        XCTAssertEqual(UpdatePrompt.version(available: false, latest: nil, current: "2.4.0"), "2.4.0")
+    }
 }
