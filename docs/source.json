@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "2.3.0",
+          "buildVersion": "111",
+          "date": "2026-12-30",
+          "localizedDescription": "• An update window when a new version is out\n• Install buttons for each store on GitHub and on the install page",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.0/T-Box-2.3.0.ipa",
+          "size": 18245951,
+          "minOSVersion": "17.4"
+        },
+        {
           "version": "2.2.1",
           "buildVersion": "110",
           "date": "2026-12-26",
@@ -283,11 +292,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "2.2.1",
-      "versionDate": "2026-12-26",
-      "versionDescription": "• Your Gofile, 1fichier, Pixeldrain, Google Drive and OneDrive accounts have their own page\n• A service with a working API key says Connected\n• The What's new window shows every version you skipped, not only the last one\n• Transfers to other services\n• T-Box checks a Gofile, 1fichier or Pixeldrain API key when you add it, and doesn't save it if the service rejects it",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.2.1/T-Box-2.2.1.ipa",
-      "size": 18198366
+      "version": "2.3.0",
+      "versionDate": "2026-12-30",
+      "versionDescription": "• An update window when a new version is out\n• Install buttons for each store on GitHub and on the install page",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.0/T-Box-2.3.0.ipa",
+      "size": 18245951
     }
   ],
   "news": []
