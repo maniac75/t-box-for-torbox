@@ -1,9 +1,9 @@
 import Foundation
 
 /// Las tiendas con las que se instala T-Box y se le puede pasar una versión nueva.
-/// Feather y FlareStore reciben la .ipa; SideStore y AltStore no tienen un enlace para eso: se les abre la fuente de T-Box.
+/// Feather, FlareStore y ESign reciben la .ipa; SideStore y AltStore no tienen un enlace para eso: se les abre la fuente de T-Box.
 enum Sideloader: String, CaseIterable {
-    case feather, sidestore, altstore, flarestore
+    case feather, sidestore, altstore, flarestore, esign
 
     var name: String {
         switch self {
@@ -11,6 +11,7 @@ enum Sideloader: String, CaseIterable {
         case .sidestore: return "SideStore"
         case .altstore: return "AltStore"
         case .flarestore: return "FlareStore"
+        case .esign: return "ESign"
         }
     }
 
@@ -25,6 +26,7 @@ enum Sideloader: String, CaseIterable {
         case .sidestore: return URL(string: "sidestore://")!
         case .altstore: return URL(string: "altstore-classic://")!
         case .flarestore: return URL(string: "flarestore://")!
+        case .esign: return URL(string: "esign://")!
         }
     }
 
@@ -40,6 +42,8 @@ enum Sideloader: String, CaseIterable {
         switch self {
         case .feather: return URL(string: start + "install/" + Self.ipaURL(version: version).absoluteString)!
         case .flarestore: return URL(string: start + "downloadApp=" + Self.ipaURL(version: version).absoluteString)!
+        // ESign no documenta su enlace: es el que usan otras apps.
+        case .esign: return URL(string: start + "install?url=" + Self.ipaURL(version: version).absoluteString)!
         case .sidestore, .altstore:
             let source = Self.sourceURL.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(.init(charactersIn: "-._~")))!
             return URL(string: start + "source?url=" + source)!

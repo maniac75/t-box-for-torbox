@@ -33082,6 +33082,40 @@
           }
         }
       }
+    },
+    "ESign también está en la lista.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESign is on the list too."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ESign também está na lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESign est aussi dans la liste."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESign ist auch in der Liste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anche ESign è nell'elenco."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

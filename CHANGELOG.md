@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 
 ### Added
 - Account › Install or update T-Box: open the store window at any time, to reinstall or switch stores.
+- ESign in the store window, on the install page and on GitHub.
 
 ## [2.3.0] - 2026-12-29
 

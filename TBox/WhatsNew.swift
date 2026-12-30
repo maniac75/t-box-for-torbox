@@ -13,7 +13,8 @@ enum WelcomeRule {
     /// Una entrada por cada versión que se publica, la más nueva primero. La primera tiene que ser la de project.yml.
     static let history: [VersionNews] = [
         VersionNews(version: "2.3.1", title: "Reinstala o cambia de tienda", items: [
-            .init(icon: "arrow.down.app", text: "En Cuenta › Instalar o actualizar T-Box puedes elegir la tienda cuando quieras, aunque no haya una versión nueva.")
+            .init(icon: "arrow.down.app", text: "En Cuenta › Instalar o actualizar T-Box puedes elegir la tienda cuando quieras, aunque no haya una versión nueva."),
+            .init(icon: "signature", text: "ESign también está en la lista.")
         ]),
         VersionNews(version: "2.3.0", title: "Actualizar es más fácil", items: [
             .init(icon: "arrow.down.app", text: "Cuando sale una versión nueva, T-Box te avisa y eliges con qué actualizarla: Feather, SideStore, AltStore o FlareStore."),

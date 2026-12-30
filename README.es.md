@@ -11,6 +11,7 @@ Nativo, rápido, para iPhone y iPad, en español, inglés, portugués, francés,
 <a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=sidestore"><img src="docs/buttons/sidestore.svg" width="200" alt="Instalar con SideStore" /></a><br />
 <a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=altstore"><img src="docs/buttons/altstore.svg" width="200" alt="Instalar con AltStore" /></a>
 <a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=flarestore"><img src="docs/buttons/flarestore.svg" width="200" alt="Instalar con FlareStore" /></a><br />
+<a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=esign"><img src="docs/buttons/esign.svg" width="200" alt="Instalar con ESign" /></a>
 <a href="https://github.com/maniac75/t-box-for-torbox/releases/latest/download/T-Box.ipa"><img src="docs/buttons/ipa.svg" width="200" alt="Descargar T-Box.ipa" /></a>
 
 [Novedades (en inglés)](CHANGELOG.md) · [Sitios compatibles](docs/SITES.md) · **[🇬🇧 English](README.md)**
@@ -140,7 +141,7 @@ TorBox es un servicio en la nube que descarga torrents, archivos de sitios como 
 
 ### Actualizaciones
 - **Aviso de nueva versión** en Cuenta, que se revisa cada hora, con botón **Revisar si hay actualización** en Cuenta › Acerca de T-Box. También avisa si hay una compilación más nueva de la misma versión.
-- **Ventana de actualización** cuando sale una versión nueva: elige Feather, SideStore, AltStore o FlareStore, o baja la .ipa. Se abre sola una vez por versión, y cuando quieras desde Cuenta › Instalar o actualizar T-Box, para reinstalar o cambiar de tienda. SideStore y AltStore abren la fuente de T-Box, y actualizas desde ahí. Desde el navegador, [esta página](https://maniac75.github.io/t-box-for-torbox/install.html) tiene los mismos botones.
+- **Ventana de actualización** cuando sale una versión nueva: elige Feather, SideStore, AltStore, FlareStore o ESign, o baja la .ipa. Se abre sola una vez por versión, y cuando quieras desde Cuenta › Instalar o actualizar T-Box, para reinstalar o cambiar de tienda. SideStore y AltStore abren la fuente de T-Box, y actualizas desde ahí. Desde el navegador, [esta página](https://maniac75.github.io/t-box-for-torbox/install.html) tiene los mismos botones.
 
 ## Qué funciona en cada plan de TorBox
 

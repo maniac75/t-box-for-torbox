@@ -16,6 +16,7 @@ Native, fast, for iPhone and iPad, in English, Spanish, Portuguese, French, Germ
 <a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=sidestore"><img src="docs/buttons/sidestore.svg" width="200" alt="Install with SideStore" /></a><br />
 <a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=altstore"><img src="docs/buttons/altstore.svg" width="200" alt="Install with AltStore" /></a>
 <a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=flarestore"><img src="docs/buttons/flarestore.svg" width="200" alt="Install with FlareStore" /></a><br />
+<a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable&app=esign"><img src="docs/buttons/esign.svg" width="200" alt="Install with ESign" /></a>
 <a href="https://github.com/maniac75/t-box-for-torbox/releases/latest/download/T-Box.ipa"><img src="docs/buttons/ipa.svg" width="200" alt="Download T-Box.ipa" /></a>
 
 [What's new](CHANGELOG.md) · [Supported sites](docs/SITES.md) · **[🇪🇸 Español](README.es.md)**
@@ -145,7 +146,7 @@ TorBox is a cloud service that downloads torrents, files from hosts like Mega or
 
 ### Updates
 - **Update notice** in Account, checked every hour, with a **Check for updates** button in Account › About T-Box. It also catches a newer build of the same version.
-- **Update window** when a new version is out: choose Feather, SideStore, AltStore or FlareStore, or download the .ipa. It opens by itself once per version, and any time from Account › Install or update T-Box, to reinstall or switch stores. SideStore and AltStore open the T-Box source, and you update from there. From a browser, [this page](https://maniac75.github.io/t-box-for-torbox/install.html) has the same buttons.
+- **Update window** when a new version is out: choose Feather, SideStore, AltStore, FlareStore or ESign, or download the .ipa. It opens by itself once per version, and any time from Account › Install or update T-Box, to reinstall or switch stores. SideStore and AltStore open the T-Box source, and you update from there. From a browser, [this page](https://maniac75.github.io/t-box-for-torbox/install.html) has the same buttons.
 
 ## What works on each TorBox plan
 

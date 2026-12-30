@@ -17,6 +17,7 @@ extension Sideloader {
         case .sidestore: return "arrow.triangle.branch"
         case .altstore: return "diamond.fill"
         case .flarestore: return "hexagon"
+        case .esign: return "signature"
         }
     }
 
@@ -26,6 +27,7 @@ extension Sideloader {
         case .sidestore: return [Color(red: 0.05, green: 0.70, blue: 0.95), Color(red: 0.66, green: 0.10, blue: 0.86)]
         case .altstore: return [Color(red: 0.24, green: 0.60, blue: 0.62), Color(red: 0.03, green: 0.42, blue: 0.45)]
         case .flarestore: return [Color(white: 0.10), .black]
+        case .esign: return [Color(red: 0.36, green: 0.62, blue: 1.0), Color(red: 0.11, green: 0.33, blue: 0.80)]
         }
     }
 }
@@ -40,7 +42,7 @@ struct UpdateView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: 9) {
                 VStack(spacing: 6) {
                     BrandCube().frame(width: 60, height: 60)
                     Text(updates.updateAvailable ? "Actualizar T-Box" : "Instalar o actualizar T-Box").font(.title.bold())
@@ -48,7 +50,7 @@ struct UpdateView: View {
                         .foregroundStyle(.secondary)
                 }
                 .multilineTextAlignment(.center)
-                .padding(.bottom, 12)
+                .padding(.bottom, 8)
 
                 ForEach(Sideloader.ordered(installed: installed), id: \.rawValue) { store in
                     let isInstalled = installed.contains(store)
@@ -73,7 +75,7 @@ struct UpdateView: View {
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.top, 32)
+            .padding(.top, 26)
             .padding(.bottom, 12)
             // En iPad los botones no se estiran de borde a borde.
             .frame(maxWidth: 560)
@@ -133,7 +135,7 @@ struct UpdateView: View {
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
             }
-            .padding(12)
+            .padding(.horizontal, 12).padding(.vertical, 10)
             .background(Color(uiColor: .secondarySystemFill), in: RoundedRectangle(cornerRadius: 18))
             .contentShape(RoundedRectangle(cornerRadius: 18))
         }

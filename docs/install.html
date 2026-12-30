@@ -25,6 +25,7 @@ small{display:block;margin-top:18px;color:#8fae9d;line-height:1.4}
 <a id="sidestore" href="#"><img src="buttons/sidestore.svg" width="240" height="64" alt="SideStore"></a>
 <a id="altstore" href="#"><img src="buttons/altstore.svg" width="240" height="64" alt="AltStore"></a>
 <a id="flarestore" href="#"><img src="buttons/flarestore.svg" width="240" height="64" alt="FlareStore"></a>
+<a id="esign" href="#"><img src="buttons/esign.svg" width="240" height="64" alt="ESign"></a>
 <a id="ipa" href="https://github.com/maniac75/t-box-for-torbox/releases"><img src="buttons/ipa.svg" width="240" height="64" alt="Download the .ipa / Bajar la .ipa"></a>
 </nav>
 <small>SideStore and AltStore open the T-Box source: install it from there. / SideStore y AltStore abren la fuente de T-Box: instálala desde ahí.</small>
@@ -39,9 +40,10 @@ small{display:block;margin-top:18px;color:#8fae9d;line-height:1.4}
     feather: 'feather://install/' + ipa,
     sidestore: 'sidestore://source?url=' + source,
     altstore: 'altstore-classic://source?url=' + source,
-    flarestore: 'flarestore://downloadApp=' + ipa
+    flarestore: 'flarestore://downloadApp=' + ipa,
+    esign: 'esign://install?url=' + ipa
   });
-  const names = { feather: 'Feather', sidestore: 'SideStore', altstore: 'AltStore', flarestore: 'FlareStore' };
+  const names = { feather: 'Feather', sidestore: 'SideStore', altstore: 'AltStore', flarestore: 'FlareStore', esign: 'ESign' };
   const show = ipa => {
     const all = links(ipa);
     for (const id in all) document.getElementById(id).href = all[id];
