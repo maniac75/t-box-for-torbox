@@ -8,7 +8,8 @@ final class SideloaderTests: XCTestCase {
         XCTAssertEqual(Sideloader.ipaURL(version: "2.4.0").absoluteString, ipa)
         XCTAssertEqual(Sideloader.feather.link(version: "2.4.0").absoluteString, "feather://install/" + ipa)
         XCTAssertEqual(Sideloader.flarestore.link(version: "2.4.0").absoluteString, "flarestore://downloadApp=" + ipa)
-        XCTAssertEqual(Sideloader.esign.link(version: "2.4.0").absoluteString, "esign://install?url=" + ipa)
+        XCTAssertEqual(Sideloader.esign.link(version: "2.4.0").absoluteString, "esign://addsource?url=" + Sideloader.sourceURL)
+        XCTAssertEqual(Sideloader.allCases.filter(\.usesSource), [.sidestore, .altstore, .esign])
         XCTAssertEqual(Sideloader.sidestore.link(version: "2.4.0").absoluteString, "sidestore://source?url=" + source)
         XCTAssertEqual(Sideloader.altstore.link(version: "2.4.0").absoluteString, "altstore-classic://source?url=" + source)
     }

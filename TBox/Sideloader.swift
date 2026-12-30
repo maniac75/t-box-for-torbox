@@ -1,7 +1,7 @@
 import Foundation
 
 /// Las tiendas con las que se instala T-Box y se le puede pasar una versión nueva.
-/// Feather, FlareStore y ESign reciben la .ipa; SideStore y AltStore no tienen un enlace para eso: se les abre la fuente de T-Box.
+/// Feather y FlareStore reciben la .ipa; SideStore, AltStore y ESign no tienen un enlace que sirva para eso: se les abre la fuente de T-Box.
 enum Sideloader: String, CaseIterable {
     case feather, sidestore, altstore, flarestore, esign
 
@@ -16,7 +16,7 @@ enum Sideloader: String, CaseIterable {
     }
 
     /// Las que abren la fuente de T-Box en vez de recibir la .ipa.
-    var usesSource: Bool { self == .sidestore || self == .altstore }
+    var usesSource: Bool { self == .sidestore || self == .altstore || self == .esign }
 
     /// Dirección con que se pregunta a iOS si la app está instalada (declarada en Info.plist).
     /// «altstore-classic» deja fuera a AltStore PAL, que solo instala apps aprobadas por Apple.
@@ -42,8 +42,8 @@ enum Sideloader: String, CaseIterable {
         switch self {
         case .feather: return URL(string: start + "install/" + Self.ipaURL(version: version).absoluteString)!
         case .flarestore: return URL(string: start + "downloadApp=" + Self.ipaURL(version: version).absoluteString)!
-        // ESign no documenta su enlace: es el que usan otras apps.
-        case .esign: return URL(string: start + "install?url=" + Self.ipaURL(version: version).absoluteString)!
+        // Con «install?url=» ESign se abre, pero no baja nada (probado en un iPhone).
+        case .esign: return URL(string: start + "addsource?url=" + Self.sourceURL)!
         case .sidestore, .altstore:
             let source = Self.sourceURL.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(.init(charactersIn: "-._~")))!
             return URL(string: start + "source?url=" + source)!

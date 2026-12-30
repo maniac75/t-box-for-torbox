@@ -32743,40 +32743,6 @@
         }
       }
     },
-    "SideStore y AltStore abren la fuente de T-Box: actualízala desde ahí.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SideStore and AltStore open the T-Box source: update from there."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O SideStore e o AltStore abrem a fonte do T-Box: atualize por lá."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SideStore et AltStore ouvrent la source T-Box : mettez à jour depuis là."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SideStore und AltStore öffnen die T-Box-Quelle: Aktualisiere von dort."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SideStore e AltStore aprono la sorgente di T-Box: aggiorna da lì."
-          }
-        }
-      }
-    },
     "Si firmas con otra app, baja la IPA y ábrela con ella.": {
       "localizations": {
         "en": {
@@ -33113,6 +33079,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anche ESign è nell'elenco."
+          }
+        }
+      }
+    },
+    "SideStore, AltStore y ESign abren la fuente de T-Box: actualízala desde ahí.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore, AltStore and ESign open the T-Box source: update from there."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O SideStore, o AltStore e o ESign abrem a fonte do T-Box: atualize por lá."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore, AltStore et ESign ouvrent la source T-Box : mettez à jour depuis là."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore, AltStore und ESign öffnen die T-Box-Quelle: Aktualisiere von dort."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SideStore, AltStore ed ESign aprono la sorgente di T-Box: aggiorna da lì."
           }
         }
       }

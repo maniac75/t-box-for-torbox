@@ -103,7 +103,7 @@ struct UpdateView: View {
     private var help: some View {
         VStack(alignment: .leading, spacing: 6) {
             if installed.contains(.feather) { Text("Feather la deja en Biblioteca › Importadas: tócala y fírmala como siempre.") }
-            if installed.contains(where: \.usesSource) { Text("SideStore y AltStore abren la fuente de T-Box: actualízala desde ahí.") }
+            if installed.contains(where: \.usesSource) { Text("SideStore, AltStore y ESign abren la fuente de T-Box: actualízala desde ahí.") }
             Text("Si firmas con otra app, baja la IPA y ábrela con ella.")
         }
         .font(.footnote)

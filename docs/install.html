@@ -28,20 +28,21 @@ small{display:block;margin-top:18px;color:#8fae9d;line-height:1.4}
 <a id="esign" href="#"><img src="buttons/esign.svg" width="240" height="64" alt="ESign"></a>
 <a id="ipa" href="https://github.com/maniac75/t-box-for-torbox/releases"><img src="buttons/ipa.svg" width="240" height="64" alt="Download the .ipa / Bajar la .ipa"></a>
 </nav>
-<small>SideStore and AltStore open the T-Box source: install it from there. / SideStore y AltStore abren la fuente de T-Box: instálala desde ahí.</small>
+<small>SideStore, AltStore and ESign open the T-Box source: install it from there. / SideStore, AltStore y ESign abren la fuente de T-Box: instálala desde ahí.</small>
 <small>Unofficial app for TorBox · maniac75</small>
 </main>
 <script>
 (async () => {
   const repo = 'maniac75/t-box-for-torbox';
-  const source = encodeURIComponent('https://raw.githubusercontent.com/' + repo + '/main/docs/source.json');
+  const feed = 'https://raw.githubusercontent.com/' + repo + '/main/docs/source.json';
+  const source = encodeURIComponent(feed);
   // Los mismos enlaces que usa la app (TBox/Sideloader.swift).
   const links = ipa => ({
     feather: 'feather://install/' + ipa,
     sidestore: 'sidestore://source?url=' + source,
     altstore: 'altstore-classic://source?url=' + source,
     flarestore: 'flarestore://downloadApp=' + ipa,
-    esign: 'esign://install?url=' + ipa
+    esign: 'esign://addsource?url=' + feed
   });
   const names = { feather: 'Feather', sidestore: 'SideStore', altstore: 'AltStore', flarestore: 'FlareStore', esign: 'ESign' };
   const show = ipa => {
