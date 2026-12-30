@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "2.3.1",
+          "buildVersion": "113",
+          "date": "2026-12-30",
+          "localizedDescription": "• Account › Install or update T-Box\n• ESign in the store window, on the install page and on GitHub",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.1/T-Box-2.3.1.ipa",
+          "size": 18249528,
+          "minOSVersion": "17.4"
+        },
+        {
           "version": "2.3.0",
           "buildVersion": "111",
           "date": "2026-12-30",
@@ -292,11 +301,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "2.3.0",
+      "version": "2.3.1",
       "versionDate": "2026-12-30",
-      "versionDescription": "• An update window when a new version is out\n• Install buttons for each store on GitHub and on the install page",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.0/T-Box-2.3.0.ipa",
-      "size": 18245951
+      "versionDescription": "• Account › Install or update T-Box\n• ESign in the store window, on the install page and on GitHub",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.1/T-Box-2.3.1.ipa",
+      "size": 18249528
     }
   ],
   "news": []
