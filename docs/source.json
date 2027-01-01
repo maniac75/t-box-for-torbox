@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "2.3.2",
+          "buildVersion": "114",
+          "date": "2027-01-01",
+          "localizedDescription": "• Auto-download no longer downloads your files again when you switch accounts and come back",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.2/T-Box-2.3.2.ipa",
+          "size": 18257740,
+          "minOSVersion": "17.4"
+        },
+        {
           "version": "2.3.1",
           "buildVersion": "113",
           "date": "2026-12-30",
@@ -301,11 +310,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "2.3.1",
-      "versionDate": "2026-12-30",
-      "versionDescription": "• Account › Install or update T-Box\n• ESign in the store window, on the install page and on GitHub",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.1/T-Box-2.3.1.ipa",
-      "size": 18249528
+      "version": "2.3.2",
+      "versionDate": "2027-01-01",
+      "versionDescription": "• Auto-download no longer downloads your files again when you switch accounts and come back",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.2/T-Box-2.3.2.ipa",
+      "size": 18257740
     }
   ],
   "news": []
