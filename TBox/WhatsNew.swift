@@ -12,6 +12,9 @@ struct VersionNews {
 enum WelcomeRule {
     /// Una entrada por cada versión que se publica, la más nueva primero. La primera tiene que ser la de project.yml.
     static let history: [VersionNews] = [
+        VersionNews(version: "2.3.2", title: "Arreglo en la descarga automática", items: [
+            .init(icon: "person.2", text: "La descarga automática ya no baja de nuevo tus archivos al cambiar de cuenta y volver.")
+        ]),
         VersionNews(version: "2.3.1", title: "Reinstala o cambia de tienda", items: [
             .init(icon: "arrow.down.app", text: "En Cuenta › Instalar o actualizar T-Box puedes elegir la tienda cuando quieras, aunque no haya una versión nueva."),
             .init(icon: "signature", text: "ESign también está en la lista.")

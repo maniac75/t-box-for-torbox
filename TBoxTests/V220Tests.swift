@@ -150,12 +150,23 @@ final class AutoDownloadLogTests: XCTestCase {
         XCTAssertEqual(log, AutoDownloadLog())
     }
 
-    func testForgetsWhatIsNoLongerInTheAccount() {
+    /// Al cambiar de cuenta, la biblioteca nueva no trae lo de la anterior. Al volver, nada se baja otra vez.
+    func testSwitchingAccountsDoesNotForgetWhatWasDownloaded() {
         var log = startedLog()
-        log.started("web-2", zip: false, now: t0)
-        log.settle("web-2", zip: false)
-        log.forget { $0 == key || $0 == "web-2" }
-        XCTAssertEqual(log, AutoDownloadLog())
+        log.settle(key, zip: true)
+        log.started("torrent-2", zip: true, now: t0)
+        let other: Set = ["torrent-50"]
+        log.forget { !other.contains($0) }
+        XCTAssertNil(log.action(for: key, busy: [], now: t0.addingTimeInterval(86_400)))
+        XCTAssertEqual(log.tries["torrent-2"]?.count, 1)
+    }
+
+    /// La lista no crece sin fin: al pasar el tope se olvida lo más antiguo que ya no está en la biblioteca.
+    func testOnlyTheOldestIsForgottenWhenThereIsTooMuch() {
+        var log = AutoDownloadLog()
+        log.done = ["torrent-9", "web-10", "torrent-100", "torrent-200"]
+        log.forget(over: 2) { $0 != "torrent-9" }
+        XCTAssertEqual(log.done, ["torrent-9", "torrent-200"])
     }
 
     func testLogSurvivesReopeningAndKeepsWhatOlderVersionsSaved() {

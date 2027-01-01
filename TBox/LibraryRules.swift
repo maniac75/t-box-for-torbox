@@ -100,9 +100,16 @@ struct AutoDownloadLog: Equatable {
         done.insert(key)
     }
 
-    mutating func forget(where gone: (String) -> Bool) {
-        done = done.filter { !gone($0) }
-        tries = tries.filter { !gone($0.key) }
+    /// Evita que la lista crezca sin fin: al pasar de `limit` olvida lo más antiguo que ya no está en la biblioteca.
+    /// Antes de eso no se olvida nada: al cambiar de cuenta la biblioteca es otra, y al volver se bajaría todo de nuevo.
+    mutating func forget(over limit: Int = 2000, where gone: (String) -> Bool) {
+        func oldest(_ keys: [String]) -> ArraySlice<String> {
+            // TorBox numera lo que se agrega en orden: el número más bajo es lo más antiguo.
+            func number(_ key: String) -> Int { key.split(separator: "-").last.flatMap { Int($0) } ?? 0 }
+            return keys.filter(gone).sorted { number($0) < number($1) }.prefix(max(keys.count - limit, 0))
+        }
+        if done.count > limit { done.subtract(oldest(Array(done))) }
+        if tries.count > limit { oldest(Array(tries.keys)).forEach { tries[$0] = nil } }
     }
 
     private static let doneKey = "auto.done", triesKey = "auto.tries"

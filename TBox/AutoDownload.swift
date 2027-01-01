@@ -5,7 +5,7 @@ import Foundation
 /// (iOS decide cuándo ocurre esa, de minutos a horas).
 enum AutoDownload {
     /// Parte las descargas que falten y reintenta las que fallaron (ver `AutoDownloadLog`). `complete` son los tipos cuya lista llegó entera en este refresco:
-    /// con ellos se olvidan los elementos que ya no existen en la cuenta.
+    /// solo con ellos se puede olvidar lo antiguo que ya no está, si la lista pasa de su tope.
     /// Devuelve cuántas descargas empezó o reintentó.
     @MainActor
     @discardableResult

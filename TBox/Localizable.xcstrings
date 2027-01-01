@@ -33116,6 +33116,74 @@
           }
         }
       }
+    },
+    "Arreglo en la descarga automática": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-download fix"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correção no download automático"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction du téléchargement automatique"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korrektur beim automatischen Download"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correzione del download automatico"
+          }
+        }
+      }
+    },
+    "La descarga automática ya no baja de nuevo tus archivos al cambiar de cuenta y volver.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-download no longer downloads your files again when you switch accounts and come back."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O download automático não baixa mais seus arquivos de novo quando você troca de conta e volta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléchargement automatique ne retélécharge plus vos fichiers quand vous changez de compte puis revenez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der automatische Download lädt deine Dateien nicht mehr erneut, wenn du das Konto wechselst und zurückkehrst."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il download automatico non scarica più di nuovo i tuoi file quando cambi account e poi torni."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
