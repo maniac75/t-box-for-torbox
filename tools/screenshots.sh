@@ -10,7 +10,8 @@ APP=$2
 OUT=$3
 BID=io.github.maniac75.tbox
 # La edición vigente de la bienvenida: pasándola como "ya vista", la app abre directo.
-EDITION=$(sed -nE 's/.*static let edition = "([^"]+)".*/\1/p' TBox/Views/WelcomeView.swift | head -1)
+EDITION=$(sed -nE 's/.*version: "([^"]+)".*/\1/p' TBox/WhatsNew.swift | head -1)
+[ -n "$EDITION" ] || { echo "No se encontró la edición de la bienvenida en TBox/WhatsNew.swift"; exit 1; }
 
 mkdir -p "$OUT"
 xcrun simctl boot "$UDID" 2>/dev/null || true

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="TBox/Assets.xcassets/AppIcon.appiconset/icon.png" width="120" alt="T-Box" />
+<a href="https://maniac75.github.io/t-box-for-torbox/install.html?v=stable"><img src="docs/preview-es.png" width="720" alt="T-Box para TorBox: mira, descarga y manda a la TV desde tu iPhone o iPad" /></a>
 
 # T-Box
 
