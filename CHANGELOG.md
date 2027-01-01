@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
-## [2.3.2] - Unreleased
+## [2.3.2] - 2026-12-31
 
 ### Fixed
 - Auto-download no longer downloads your files again when you switch accounts and come back.
