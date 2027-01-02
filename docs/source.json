@@ -43,6 +43,15 @@
       ],
       "versions": [
         {
+          "version": "2.3.3",
+          "buildVersion": "115",
+          "date": "2027-01-02",
+          "localizedDescription": "• When something fails, T-Box says so and why, instead of showing it as done\n• Downloads\n• Downloads\n• Downloads\n• Downloads\n• Auto-download waits for your library to load before it turns on or changes tag, so it doesn't download everything\n• Library\n• Library and details",
+          "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.3/T-Box-2.3.3.ipa",
+          "size": 18477122,
+          "minOSVersion": "17.4"
+        },
+        {
           "version": "2.3.2",
           "buildVersion": "114",
           "date": "2027-01-01",
@@ -310,11 +319,11 @@
           "NSPhotoLibraryAddUsageDescription": "To save images and videos you download from TorBox to Photos."
         }
       },
-      "version": "2.3.2",
-      "versionDate": "2027-01-01",
-      "versionDescription": "• Auto-download no longer downloads your files again when you switch accounts and come back",
-      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.2/T-Box-2.3.2.ipa",
-      "size": 18257740
+      "version": "2.3.3",
+      "versionDate": "2027-01-02",
+      "versionDescription": "• When something fails, T-Box says so and why, instead of showing it as done\n• Downloads\n• Downloads\n• Downloads\n• Downloads\n• Auto-download waits for your library to load before it turns on or changes tag, so it doesn't download everything\n• Library\n• Library and details",
+      "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.3/T-Box-2.3.3.ipa",
+      "size": 18477122
     }
   ],
   "news": []
