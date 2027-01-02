@@ -171,24 +171,39 @@ enum PlanAlert {
             store.removeObject(forKey: handledKey)
             return
         }
-        func add(_ identifier: String, title: String, at date: Date) {
+        // Se da por atendido solo cuando iOS aceptó el aviso y hay permiso; si no, se intenta de nuevo la próxima vez.
+        func markHandled(_ error: Error?) {
+            if let error {
+                Diagnostics.logOnce("plan.alert", "PLAN alert not scheduled: \(error.localizedDescription)")
+                return
+            }
+            center.getNotificationSettings { settings in
+                guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else {
+                    Diagnostics.logOnce("plan.alert", "PLAN alert not scheduled: notifications are not allowed")
+                    return
+                }
+                store.set(PlanAlertRule.tag(expiry), forKey: handledKey)
+            }
+        }
+        func add(_ identifier: String, title: String, at date: Date, decides: Bool) {
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = String(format: L("Vence el %@. Si se renueva solo, no tienes que hacer nada."),
                                   expiry.formatted(date: .abbreviated, time: .omitted))
             content.sound = .default
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(date.timeIntervalSinceNow, 1), repeats: false)
-            center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
+            center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)) { error in
+                if decides { markHandled(error) }
+            }
         }
         for entry in plan.upcoming {
             let title = entry.daysBefore == 0 ? L("Tu plan de TorBox vence hoy")
                 : entry.daysBefore == 1 ? L("Tu plan de TorBox vence mañana") : L("Tu plan de TorBox vence pronto")
-            add("\(id)-\(entry.daysBefore)", title: title, at: entry.date)
+            add("\(id)-\(entry.daysBefore)", title: title, at: entry.date, decides: !plan.soonNow && entry == plan.upcoming.first)
         }
         if plan.soonNow {
-            add(id, title: L("Tu plan de TorBox vence pronto"), at: Date().addingTimeInterval(60))
+            add(id, title: L("Tu plan de TorBox vence pronto"), at: Date().addingTimeInterval(60), decides: true)
         }
-        store.set(PlanAlertRule.tag(expiry), forKey: handledKey)
     }
 }
 
@@ -217,7 +232,10 @@ enum AppSettings {
     /// Bajar solo al iPhone lo que tenga la etiqueta "iphone" en TorBox (desactivado por omisión).
     static var autoDownloadTagged: Bool {
         get { d.bool(forKey: "downloads.autoTagged") }
-        set { d.set(newValue, forKey: "downloads.autoTagged") }
+        set {
+            d.set(newValue, forKey: "downloads.autoTagged")
+            d.removeObject(forKey: Backup.skipTaggedKey)   // cambiada a mano: ya se preguntó qué hacer con lo etiquetado
+        }
     }
 
     /// La etiqueta de TorBox que dispara la descarga automática.
@@ -264,7 +282,8 @@ enum AppSettings {
 /// Dónde quedó cada video visto en el reproductor de T-Box, para seguir desde ahí.
 enum PlaybackPositions {
     private static let key = "playback.positions"
-    private static let limit = 200
+    /// Los vistos hace poco, del más antiguo al más nuevo: dice cuál olvidar cuando la lista se llena.
+    private static let recentKey = "playback.recent"
 
     static func get(_ id: String) -> Double {
         (UserDefaults.standard.dictionary(forKey: key) as? [String: Double])?[id] ?? 0
@@ -272,10 +291,16 @@ enum PlaybackPositions {
 
     static func set(_ id: String, _ seconds: Double) {
         var all = (UserDefaults.standard.dictionary(forKey: key) as? [String: Double]) ?? [:]
-        // Lista acotada: al llenarse se parte de nuevo en vez de crecer sin fin.
-        if all[id] == nil, all.count >= limit { all.removeAll() }
         all[id] = seconds
+        var recent = (UserDefaults.standard.stringArray(forKey: recentKey) ?? []).filter { $0 != id && all[$0] != nil } + [id]
+        // Lista acotada: al llenarse se olvida lo más antiguo; primero, lo que no se sabe cuándo se vio.
+        if all.count > Backup.positionsLimit {
+            let known = Set(recent)
+            for old in (all.keys.filter { !known.contains($0) } + recent).prefix(all.count - Backup.positionsLimit) { all[old] = nil }
+            recent.removeAll { all[$0] == nil }
+        }
         UserDefaults.standard.set(all, forKey: key)
+        UserDefaults.standard.set(recent, forKey: recentKey)
     }
 
     static func clear(_ id: String) {

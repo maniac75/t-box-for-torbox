@@ -1,4 +1,5 @@
 import Foundation
+import UserNotifications
 
 /// Respaldo de los ajustes de T-Box en un archivo, para recuperarlos después de reinstalar la app.
 /// Lleva solo lo de la lista de abajo: nunca la API key de TorBox ni las de otros servicios, ni el tema de ntfy,
@@ -58,7 +59,12 @@ enum Backup {
             "app": app, "format": format, "version": version,
             "created": ISO8601DateFormatter().string(from: now), "settings": settings
         ]
-        return (try? JSONSerialization.data(withJSONObject: file, options: [.prettyPrinted, .sortedKeys])) ?? Data()
+        do {
+            return try JSONSerialization.data(withJSONObject: file, options: [.prettyPrinted, .sortedKeys])
+        } catch {
+            Diagnostics.log("BACKUP could not be created: \(error.localizedDescription)")
+            return Data()
+        }
     }
 
     static func fileName(now: Date = Date()) -> String {
@@ -96,6 +102,7 @@ enum Backup {
     @discardableResult
     static func restore(_ data: Data, into store: UserDefaults) throws -> Int {
         let settings = try read(data)
+        let autoBefore = autoDownload(in: store)
         for (name, value) in settings {
             switch name {
             case "favorites":
@@ -103,13 +110,45 @@ enum Backup {
                 store.set(Array(Set(old).union(value as? [String] ?? [])).sorted(), forKey: name)
             case "playback.positions":
                 var all = (store.dictionary(forKey: name) as? [String: Double]) ?? [:]
-                for (id, seconds) in value as? [String: Double] ?? [:] where all[id] == nil { all[id] = seconds }
+                // Los de este iPhone mandan; los del respaldo entran hasta completar el tope.
+                let extra = (value as? [String: Double] ?? [:]).filter { all[$0.key] == nil }.sorted { $0.key < $1.key }
+                for (id, seconds) in extra.prefix(max(positionsLimit - all.count, 0)) { all[id] = seconds }
                 store.set(all, forKey: name)
             default:
                 store.set(value, forKey: name)
             }
         }
+        // Activarla a mano pregunta qué hacer con lo que ya tiene la etiqueta. Aquí no se puede preguntar:
+        // se baja solo lo que se etiquete desde ahora (ver `AutoDownload.run`).
+        if let auto = autoDownload(in: store), auto != autoBefore {
+            store.set(ItemKind.allCases.map(\.rawValue), forKey: skipTaggedKey)
+        }
+        // Lo mismo que al encender un aviso a mano: iOS pregunta solo si todavía no se le ha respondido.
+        if store === UserDefaults.standard, turnsOnAlerts(settings) {
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { allowed, _ in
+                if !allowed { Diagnostics.log("BACKUP restored with alerts on, but iOS does not allow notifications") }
+            }
+        }
         return settings.count
+    }
+
+    /// Tipos de descarga cuyo contenido ya etiquetado falta dar por atendido después de restaurar.
+    static let skipTaggedKey = "auto.skipTagged"
+    /// Cuántos puntos de reproducción se guardan como máximo.
+    static let positionsLimit = 200
+
+    /// La etiqueta que se baja sola, o nil si la descarga automática está apagada.
+    private static func autoDownload(in store: UserDefaults) -> String? {
+        guard store.bool(forKey: "downloads.autoTagged") else { return nil }
+        let tag = (store.string(forKey: "downloads.autoTag") ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        return tag.isEmpty ? "iphone" : tag.lowercased()
+    }
+
+    /// true si un respaldo deja encendido algún aviso, para pedir el permiso de iOS al restaurarlo.
+    static func turnsOnAlerts(_ settings: [String: Any]) -> Bool {
+        guard settings["notifications.enabled"] as? Bool != false else { return false }
+        return ["notifications.enabled", "plan.expiryAlert", "status.outageAlerts", "seeding.alert"]
+            .contains { settings[$0] as? Bool == true }
     }
 
     /// El valor con el tipo que corresponde a su ajuste, o nil si trae otra cosa.

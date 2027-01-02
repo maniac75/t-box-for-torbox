@@ -14,6 +14,8 @@ final class LiveDownloads {
     private var lastSentAt = Date.distantPast
     /// Velocidad suavizada (bytes/s) para estimar el fin.
     private var speed: Double = 0
+    /// Filas que esta actividad ha mostrado en curso: solo ellas deciden cómo se cierra.
+    private var shown: Set<Int> = []
 
     func start() {
         guard cancellable == nil else { return }
@@ -24,8 +26,10 @@ final class LiveDownloads {
         }
         cancellable = DownloadManager.shared.$items
             .receive(on: RunLoop.main)
-            .sink { [weak self] items in
-                Task { @MainActor in self?.update(items) }
+            .sink { [weak self] _ in
+                // Se lee la lista ya asentada: al pasar de una descarga a la siguiente hay un instante sin ninguna
+                // en curso, y cerrar ahí la actividad puede impedir abrir otra con la app en segundo plano.
+                Task { @MainActor in self?.update(DownloadManager.shared.items) }
             }
     }
 
@@ -33,14 +37,16 @@ final class LiveDownloads {
         let running = items.filter { $0.status == .running }
 
         guard !running.isEmpty else {
-            guard let current = activity else { return }
-            let anyDone = items.contains { $0.status == .done || $0.status == .savedToPhotos }
+            guard let current = activity else { shown = []; return }
+            let done = Set(items.filter { $0.status == .done || $0.status == .savedToPhotos }.map(\.id))
+            let ready = DownloadRules.liveEnd(shown: shown, done: done, pending: Set(items.map(\.id)).subtracting(done)) == .ready
             let total = lastSent?.expected ?? 0
             let final = DownloadActivityAttributes.ContentState(
-                title: anyDone ? L("Descargas listas") : L("Descargas detenidas"),
-                count: 0, progress: anyDone ? 1 : (lastSent?.progress ?? 0),
-                received: anyDone ? total : (lastSent?.received ?? 0), expected: total, finished: true)
+                title: ready ? L("Descargas listas") : L("Descargas detenidas"),
+                count: 0, progress: ready ? 1 : (lastSent?.progress ?? 0),
+                received: ready ? total : (lastSent?.received ?? 0), expected: total, finished: true)
             activity = nil
+            shown = []
             lastSent = nil
             speed = 0
             Task {
@@ -50,6 +56,7 @@ final class LiveDownloads {
             return
         }
 
+        shown.formUnion(running.map(\.id))
         let expected = running.reduce(Int64(0)) { $0 + max($1.expected, 0) }
         let received = running.reduce(Int64(0)) { $0 + max($1.received, 0) }
         let rawProgress = expected > 0
@@ -74,6 +81,9 @@ final class LiveDownloads {
             }
         }
 
+        // Desde el fin estimado el dato ya es viejo: el widget detiene la barra si la app no alcanzó a corregirla.
+        // Sin estimación la barra no avanza sola y basta un plazo largo.
+        let stale = state.estimatedEnd ?? now.addingTimeInterval(10 * 60)
         if let current = activity {
             // iOS limita cuántas veces se puede actualizar: como mucho una vez por segundo,
             // y solo si cambió algo que se nota (1 % de avance, el número o el nombre).
@@ -86,13 +96,12 @@ final class LiveDownloads {
             if sameShape && (elapsed < 1 || (smallStep && elapsed < 10) || (state.estimate != nil && elapsed < minGap)) { return }
             lastSent = state
             lastSentAt = Date()
-            let stale = (state.estimatedEnd ?? Date.now).addingTimeInterval(10 * 60)
             Task { await current.update(ActivityContent(state: state, staleDate: stale)) }
         } else {
             guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
             do {
                 activity = try Activity.request(attributes: DownloadActivityAttributes(),
-                                                content: ActivityContent(state: state, staleDate: nil),
+                                                content: ActivityContent(state: state, staleDate: stale),
                                                 pushType: nil)
                 lastSent = state
                 lastSentAt = Date()

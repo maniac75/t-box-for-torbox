@@ -12,6 +12,16 @@ enum AutoDownload {
     static func run(_ items: [Torrent], complete: Set<ItemKind> = []) -> Int {
         guard AppSettings.autoDownloadTagged else { return 0 }
         let store = UserDefaults.standard
+        var items = items
+        let skipping = kindsToSkip
+        if !skipping.isEmpty {
+            // Se encendió al restaurar un respaldo: lo que ya tenía la etiqueta se da por atendido, tipo por tipo,
+            // apenas llega su lista completa. Mientras tanto no se baja nada de ese tipo.
+            skipExisting(items.filter { skipping.contains($0.kind) && complete.contains($0.kind) })
+            kindsToSkip = skipping.subtracting(complete)
+            let waiting = kindsToSkip
+            items.removeAll { waiting.contains($0.kind) }
+        }
         var log = AutoDownloadLog.load(from: store)
         if !complete.isEmpty {
             let alive = Set(items.map(\.autoKey))
@@ -51,6 +61,15 @@ enum AutoDownload {
         if log != before { log.save(to: .standard) }
     }
 
+    /// Tipos de descarga que falta dar por atendidos después de restaurar un respaldo (ver `Backup.restore`).
+    private static var kindsToSkip: Set<ItemKind> {
+        get { Set((UserDefaults.standard.stringArray(forKey: Backup.skipTaggedKey) ?? []).compactMap(ItemKind.init(rawValue:))) }
+        set {
+            if newValue.isEmpty { UserDefaults.standard.removeObject(forKey: Backup.skipTaggedKey) }
+            else { UserDefaults.standard.set(newValue.map(\.rawValue), forKey: Backup.skipTaggedKey) }
+        }
+    }
+
     /// Lo que ya está listo con la etiqueta y todavía no se ha pedido.
     @MainActor
     static func waiting(_ items: [Torrent]) -> [Torrent] {
@@ -72,7 +91,8 @@ enum AutoDownload {
 
     /// Revisión liviana para el segundo plano, donde iOS da pocos segundos: pide a TorBox solo lo etiquetado
     /// «iphone» (downloads/mylist, una consulta) y el detalle de lo que aún no se bajó, en vez de toda la biblioteca.
-    /// Devuelve cuántas descargas empezó, o nil si TorBox no respondió a la consulta (se usa la lista completa).
+    /// Devuelve cuántas descargas empezó, o nil si TorBox no respondió a la consulta, o si no partió nada y
+    /// algún detalle no se pudo leer (se usa la lista completa).
     static func quickCheck(api: TorBoxAPI) async -> Int? {
         guard AppSettings.autoDownloadTagged else { return 0 }
         let refs: [ItemRef]
@@ -80,13 +100,20 @@ enum AutoDownload {
             Diagnostics.log("AUTO quick check failed: \(error.localizedDescription)")
             return nil
         }
+        // Recién restaurado un respaldo, primero hay que dar por atendido lo ya etiquetado: eso pide la lista completa.
+        guard kindsToSkip.isEmpty else { return nil }
         let log = AutoDownloadLog.load(from: .standard)
         let busy = await MainActor.run { DownloadManager.shared.busyKeys }
         var items: [Torrent] = []
-        for ref in refs.filter({ log.action(for: Torrent.autoKey($0), busy: busy, now: Date()) != nil }).prefix(quickLimit) {
-            if let t = try? await api.item(ref.kind, id: ref.id) { items.append(t) }
+        let wanted = refs.filter { log.action(for: Torrent.autoKey($0), busy: busy, now: Date()) != nil }.prefix(quickLimit)
+        var failure: Error?
+        for ref in wanted {
+            do { items.append(try await api.item(ref.kind, id: ref.id)) } catch { failure = error }
+        }
+        if let failure {
+            Diagnostics.log("AUTO quick check: \(wanted.count - items.count) of \(wanted.count) items could not be read: \(failure.localizedDescription)")
         }
         let list = items
-        return await MainActor.run { run(list) }
+        return DownloadRules.quickResult(started: await MainActor.run { run(list) }, unread: wanted.count - list.count)
     }
 }

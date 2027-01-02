@@ -55,19 +55,14 @@ enum DownloadStore {
     private static var historyURL: URL { dir.appendingPathComponent("history.json") }
     private static var pendingURL: URL { dir.appendingPathComponent("pending.json") }
 
-    static func loadHistory() -> [Record] {
-        guard let data = try? Data(contentsOf: historyURL) else { return [] }
-        return (try? JSONDecoder().decode([Record].self, from: data)) ?? []
-    }
+    static func loadHistory() -> [Record] { JSONIndex.read([Record].self, from: historyURL) ?? [] }
 
-    static func loadPending() -> [String: Pending] {
-        guard let data = try? Data(contentsOf: pendingURL) else { return [:] }
-        return (try? JSONDecoder().decode([String: Pending].self, from: data)) ?? [:]
-    }
+    static func loadPending() -> [String: Pending] { JSONIndex.read([String: Pending].self, from: pendingURL) ?? [:] }
 
-    static func save(history: [Record], pending: [String: Pending]) {
-        if let data = try? JSONEncoder().encode(history) { try? data.write(to: historyURL, options: .atomic) }
-        if let data = try? JSONEncoder().encode(pending) { try? data.write(to: pendingURL, options: .atomic) }
+    /// false si algo no se pudo guardar.
+    static func save(history: [Record], pending: [String: Pending]) -> Bool {
+        let savedHistory = JSONIndex.write(history, to: historyURL)
+        return JSONIndex.write(pending, to: pendingURL) && savedHistory
     }
 }
 
@@ -86,8 +81,12 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     static let maxSimultaneous = 3
     /// TorBox abre cada enlace por 3 horas; pasado este margen se pide uno nuevo.
     static let linkLifetime: TimeInterval = 2.5 * 3600
-    /// La app la define al iniciar: pide a TorBox un enlace nuevo para una descarga.
-    static var linkProvider: ((DownloadSource) async throws -> URL)?
+    /// Pide a TorBox un enlace nuevo para una descarga. La app la define al iniciar; si iOS despierta la app
+    /// en segundo plano antes de eso, se usa la key guardada.
+    static var linkProvider: ((DownloadSource) async throws -> URL)? = { source in
+        try await TorBoxAPI(apiKey: Keychain.load(account: AppState.keyAccount))
+            .downloadLink(source.kind, id: source.itemID, fileID: source.fileID, zip: source.zip)
+    }
     /// Se llama cuando una descarga venida de TorBox quedó completa en el iPhone (en Archivos o en Fotos).
     static var finishedHandler: ((DownloadSource) -> Void)?
 
@@ -96,6 +95,9 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         DispatchQueue.main.async {
             guard let source = self.items.first(where: { $0.id == id })?.source else { return }
             AutoDownload.settle(source)
+            if Self.finishedHandler == nil, AppSettings.deleteAfterDownload {
+                Diagnostics.log("AUTOCLEAN skipped: a download finished before the app was ready")
+            }
             Self.finishedHandler?(source)
         }
     }
@@ -180,7 +182,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     /// Espacio libre del iPhone.
     @Published var freeBytes: Int64?
     /// true si esta instalación descarga por la vía normal (plan B): la app debe quedar abierta.
-    @Published private(set) var usesForegroundDownloads = UserDefaults.standard.bool(forKey: "downloads.useForeground")
+    @Published private(set) var usesForegroundDownloads = DownloadRules.usesForeground(.standard, build: build)
     var backgroundCompletion: (() -> Void)?
     /// Descargas en varias partes en curso (solo se tocan desde el hilo principal).
     var turboJobs: [String: TurboJob] = TurboStore.load()
@@ -193,6 +195,8 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         let filename: String
         let toPhotos: Bool
         let source: DownloadSource?
+        /// Lo que pesa según la biblioteca, si se sabe.
+        let size: Int64?
     }
     /// Descargas en espera de cupo, por id de fila (hilo principal).
     private var waiting: [Int: Waiting] = [:]
@@ -228,11 +232,14 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         session === foregroundSession ? task.taskIdentifier + Self.foregroundOffset : task.taskIdentifier
     }
 
-    /// Si la sesión de fondo ya falló así una vez, las siguientes descargas van directo por la normal.
+    private static let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
+
+    /// Si la sesión de fondo ya falló así una vez, las siguientes descargas van directo por la normal
+    /// (hasta la próxima actualización: ver `DownloadRules.usesForeground`).
     static var useForeground: Bool {
-        get { UserDefaults.standard.bool(forKey: "downloads.useForeground") }
+        get { UserDefaults.standard.bool(forKey: DownloadRules.foregroundKey) }
         set {
-            UserDefaults.standard.set(newValue, forKey: "downloads.useForeground")
+            DownloadRules.setForeground(newValue, .standard, build: build)
             DispatchQueue.main.async { DownloadManager.shared.usesForegroundDownloads = newValue }
         }
     }
@@ -292,9 +299,18 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     private func restore(running: [Item], saved: [String: DownloadStore.Pending], history: [DownloadStore.Record]) {
         let liveIDs = Set(running.map(\.id))
         var list = running
+        let savedNames = saved.values.map(\.name)
+        let unrecorded = Dictionary(uniqueKeysWithValues: running.filter { saved[String($0.id)] == nil }.map { ($0.id, $0.name) })
         for (key, p) in saved {
             guard let id = Int(key), !liveIDs.contains(id) else { continue }
-            if id >= Self.foregroundOffset {
+            if turboJobs.values.contains(where: { $0.itemID == id }) { continue }   // alcanzó a partir en varias partes
+            if id >= Self.foregroundOffset,
+               let live = DownloadRules.liveTask(named: p.name, savedNames: savedNames, unrecorded: unrecorded),
+               let i = list.firstIndex(where: { $0.id == live }) {
+                // Se guardó como «Iniciando…», pero alcanzó a partir en segundo plano: es la misma descarga.
+                list[i].source = p.source
+                list[i].url = p.url ?? list[i].url
+            } else if id >= Self.foregroundOffset {
                 // Descarga normal o en espera: no sobrevive al cierre de la app.
                 list.append(Item(id: nextHistoryID(), name: p.name, progress: 0, received: 0, expected: 0,
                                  status: .failed(L("Se interrumpió al cerrar la app. Toca para reintentar.")),
@@ -334,9 +350,12 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
 
     /// Guarda solo cuando cambió algo que importa (una fila nueva, una que terminó o falló), no en cada avance.
     private func persist(_ items: [Item]) {
-        let signature = items.map { "\($0.id)\($0.statusKey)" }.joined(separator: ",")
+        func isStarting(_ item: Item) -> Bool {
+            item.id >= Self.foregroundOffset
+                && DownloadRules.isStillStarting(hasTask: item.task != nil, hasJob: hasTurboJob(item.id), expected: item.expected)
+        }
+        let signature = items.map { "\($0.id)\($0.statusKey)\(isStarting($0) ? "i" : "")" }.joined(separator: ",")
         guard signature != lastSignature else { return }
-        lastSignature = signature
         var history: [DownloadStore.Record] = []
         var pending: [String: DownloadStore.Pending] = [:]
         for item in items {
@@ -353,14 +372,16 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 history.append(.init(name: item.name, state: "failed", message: message, toPhotos: item.toPhotos,
                                      source: item.source, url: item.url))
             case .queued, .running, .paused:
-                // Las descargas en varias partes se guardan aparte (TurboStore): aquí van las simples y las en espera.
-                if item.task != nil || item.status == .queued {
+                // Las descargas en varias partes se guardan aparte (TurboStore): aquí van las simples, las en espera
+                // y las que todavía dicen «Iniciando…», para que no desaparezcan si la app se cierra.
+                if item.task != nil || item.status == .queued || isStarting(item) {
                     pending[String(item.id)] = .init(name: item.name, toPhotos: item.toPhotos,
                                                      source: item.source, url: item.url)
                 }
             }
         }
-        DownloadStore.save(history: Array(history.prefix(40)), pending: pending)
+        // Si no se pudo guardar, se intenta de nuevo con el próximo cambio.
+        if DownloadStore.save(history: Array(history.prefix(40)), pending: pending) { lastSignature = signature }
     }
 
     /// Si iOS avisa de una tarea que no está en la lista (terminó o falló con la app cerrada), se agrega su fila.
@@ -402,33 +423,34 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
 
     /// Pide una descarga de la que todavía no hay enlace: se pide a TorBox recién cuando le toca su turno.
     /// Así, al encolar varias, una demora de TorBox con un enlace no frena a las demás.
-    func start(source: DownloadSource, filename: String, saveToPhotos: Bool = false) {
-        enqueue(url: nil, filename: filename, saveToPhotos: saveToPhotos, source: source)
+    /// `size` es lo que pesa según la biblioteca: sirve para preguntar con datos móviles si el servidor no lo dice.
+    func start(source: DownloadSource, filename: String, saveToPhotos: Bool = false, size: Int64? = nil) {
+        enqueue(url: nil, filename: filename, saveToPhotos: saveToPhotos, source: source, size: size)
     }
 
     /// Baja un elemento completo de la biblioteca: si trae un solo archivo, ese archivo; si trae varios, un .zip.
     func startWhole(_ t: Torrent) {
         if t.files.count == 1, let f = t.files.first {
-            start(source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false), filename: f.displayName)
+            start(source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false), filename: f.displayName, size: f.size)
         } else {
-            start(source: DownloadSource(kind: t.kind, itemID: t.id, fileID: nil, zip: true), filename: t.name + ".zip")
+            start(source: DownloadSource(kind: t.kind, itemID: t.id, fileID: nil, zip: true), filename: t.name + ".zip", size: t.size)
         }
     }
 
     /// Pide una descarga. Si ya hay varias corriendo, queda en espera y parte sola cuando se libera un cupo.
-    func start(url: URL, filename: String, saveToPhotos: Bool = false, source: DownloadSource? = nil) {
-        enqueue(url: url, filename: filename, saveToPhotos: saveToPhotos, source: source)
+    func start(url: URL, filename: String, saveToPhotos: Bool = false, source: DownloadSource? = nil, size: Int64? = nil) {
+        enqueue(url: url, filename: filename, saveToPhotos: saveToPhotos, source: source, size: size)
     }
 
-    private func enqueue(url: URL?, filename: String, saveToPhotos: Bool, source: DownloadSource?) {
+    private func enqueue(url: URL?, filename: String, saveToPhotos: Bool, source: DownloadSource?, size: Int64?) {
         onMain {
             if self.runningCount >= Self.maxSimultaneous {
                 let id = self.nextTurboID()
-                self.waiting[id] = Waiting(url: url, filename: filename, toPhotos: saveToPhotos, source: source)
+                self.waiting[id] = Waiting(url: url, filename: filename, toPhotos: saveToPhotos, source: source, size: size)
                 self.items.insert(Item(id: id, name: filename, progress: 0, received: 0, expected: 0,
                                        status: .queued, toPhotos: saveToPhotos, task: nil, url: url, source: source), at: 0)
             } else {
-                self.begin(url: url, filename: filename, saveToPhotos: saveToPhotos, source: source)
+                self.begin(url: url, filename: filename, saveToPhotos: saveToPhotos, source: source, size: size)
             }
         }
     }
@@ -436,7 +458,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     /// Parte una descarga ahora (hilo principal). La fila aparece al tiro; después de medir el archivo
     /// se revisa el espacio y se decide si va en varias partes.
     /// Sin enlace (`url` nil) lo pide primero a TorBox con `source`.
-    private func begin(url given: URL?, filename: String, saveToPhotos: Bool, source: DownloadSource?) {
+    private func begin(url given: URL?, filename: String, saveToPhotos: Bool, source: DownloadSource?, size: Int64?) {
         let placeholder = nextTurboID()
         items.insert(Item(id: placeholder, name: filename, progress: 0, received: 0, expected: 0,
                           status: .running, toPhotos: saveToPhotos, task: nil, url: given, source: source), at: 0)
@@ -461,7 +483,10 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 Diagnostics.log(String(format: "DOWNLOAD slow start: link %.1f s, size check %.1f s", linkTime, probeTime))
             }
             // Con datos móviles y un archivo grande, primero se pregunta (si está activado en Ajustes).
-            if let total = probe?.1 {
+            // Si el servidor no dijo cuánto pesa, vale lo que dice la biblioteca.
+            let known = probe?.total ?? size.flatMap { $0 > 0 ? $0 : nil }
+            if known == nil { Diagnostics.log("DOWNLOAD unknown size: the mobile data question was skipped") }
+            if let total = known {
                 switch await CellularGuard.check(name: filename, size: total) {
                 case .allowed:
                     break
@@ -485,8 +510,11 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                 guard let row = self.items.firstIndex(where: { $0.id == placeholder }) else { return }   // cancelada
                 self.items[row].url = url
                 if given == nil { self.items[row].startedAt = linked }
-                if let (resolved, total) = probe {
-                    let multipart = AppSettings.multipartDownloads && total >= TurboJob.minimumSize
+                // La pausaron mientras decía «Iniciando…»: queda creada, pero en pausa.
+                let paused = self.items[row].status == .paused
+                if let probe {
+                    let total = probe.total
+                    let multipart = AppSettings.multipartDownloads && probe.acceptsParts && total >= TurboJob.minimumSize
                     let needed = Disk.needed(for: total, multipart: multipart)
                     if let free = Disk.free, free < needed {
                         Diagnostics.log("DOWNLOAD no space: need \(Fmt.bytes(needed)), free \(Fmt.bytes(free))")
@@ -495,26 +523,30 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
                         return
                     }
                     if multipart {
-                        self.startTurbo(TurboJob.make(original: url, url: resolved, name: filename, toPhotos: saveToPhotos,
-                                                      total: total, itemID: placeholder, foreground: Self.useForeground,
-                                                      source: source))
+                        var job = TurboJob.make(original: url, url: probe.url, name: filename, toPhotos: saveToPhotos,
+                                                total: total, itemID: placeholder, foreground: Self.useForeground,
+                                                source: source)
+                        if paused { job.paused = true }
+                        self.startTurbo(job)
                         return
                     }
                 }
                 self.items.removeAll { $0.id == placeholder }
-                self.startSingle(url: url, filename: filename, saveToPhotos: saveToPhotos, source: source)
+                self.startSingle(url: url, filename: filename, saveToPhotos: saveToPhotos, source: source, paused: paused)
             }
         }
     }
 
     /// Una sola conexión (archivos chicos, o servidores que no aceptan tramos). Hilo principal.
-    func startSingle(url: URL, filename: String, saveToPhotos: Bool, source: DownloadSource? = nil) {
+    func startSingle(url: URL, filename: String, saveToPhotos: Bool, source: DownloadSource? = nil, paused: Bool = false) {
         let s = Self.useForeground ? foregroundSession : session
         let task = s.downloadTask(with: Self.request(url))
         task.taskDescription = (saveToPhotos ? Self.photosPrefix : "") + filename
         items.insert(Item(id: itemID(s, task), name: filename, progress: 0, received: 0, expected: 0,
-                          status: .running, toPhotos: saveToPhotos, task: task, url: url, source: source), at: 0)
+                          status: paused ? .paused : .running, toPhotos: saveToPhotos, task: task, url: url, source: source), at: 0)
         task.resume()
+        // iOS no cuenta una tarea que nunca partió: sin esto, una en pausa se perdería al cerrar la app.
+        if paused { task.suspend() }
     }
 
     /// Si hay cupo, parte las descargas en espera, de la más antigua a la más nueva. Hilo principal.
@@ -525,7 +557,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             // Esperó tanto que el enlace pudo vencer: se pide uno nuevo al partir.
             let stale = w.source != nil && Self.linkProvider != nil
                 && Date().timeIntervalSince(next.startedAt) > Self.linkLifetime
-            begin(url: stale ? nil : w.url, filename: w.filename, saveToPhotos: w.toPhotos, source: w.source)
+            begin(url: stale ? nil : w.url, filename: w.filename, saveToPhotos: w.toPhotos, source: w.source, size: w.size)
         }
     }
 
@@ -556,28 +588,14 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             return
         }
         items.removeAll { $0.id == item.id }
-        if let source = item.source, let provider = Self.linkProvider {
-            // El enlace anterior pudo vencer: se pide otro. Mientras tanto se muestra la fila.
-            let placeholder = nextTurboID()
-            items.insert(Item(id: placeholder, name: item.name, progress: 0, received: 0, expected: 0,
-                              status: .running, toPhotos: item.toPhotos, task: nil, url: item.url, source: source), at: 0)
-            Task {
-                do {
-                    let url = try await provider(source)
-                    await MainActor.run {
-                        guard self.items.contains(where: { $0.id == placeholder }) else { return }   // cancelada
-                        self.items.removeAll { $0.id == placeholder }
-                        self.start(url: url, filename: item.name, saveToPhotos: item.toPhotos, source: source)
-                    }
-                } catch {
-                    let message = error.localizedDescription
-                    self.update(placeholder) { $0.status = .failed(message) }
-                }
-            }
+        let size = item.expected > 0 ? item.expected : nil
+        if let source = item.source, Self.linkProvider != nil {
+            // El enlace anterior pudo vencer: se pide otro.
+            start(source: source, filename: item.name, saveToPhotos: item.toPhotos, size: size)
             return
         }
         if let url = item.url ?? item.task?.originalRequest?.url {
-            start(url: url, filename: item.name, saveToPhotos: item.toPhotos, source: item.source)
+            start(url: url, filename: item.name, saveToPhotos: item.toPhotos, source: item.source, size: size)
         }
     }
 
@@ -602,6 +620,12 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
 
     func resume(_ item: Item) {
         guard item.status == .paused else { return }
+        if waiting[item.id] != nil {
+            // Estaba en espera al pausar todas: vuelve a la fila y parte cuando haya cupo.
+            update(item.id) { $0.status = .queued }
+            DispatchQueue.main.async { self.pump() }
+            return
+        }
         if let job = turboJobs.values.first(where: { $0.itemID == item.id }) {
             setTurboPaused(job.jobID, false)
         } else {
@@ -611,8 +635,17 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     }
 
     var canPauseAll: Bool { items.contains { $0.status == .running } }
-    func pauseAll() { items.filter { $0.status == .running }.forEach(pause) }
-    func resumeAll() { items.filter { $0.status == .paused }.forEach(resume) }
+    func pauseAll() {
+        // Primero las en espera: cada pausa libera un cupo y, si no, partirían ellas.
+        for i in items.indices where items[i].status == .queued { items[i].status = .paused }
+        items.filter { $0.status == .running }.forEach(pause)
+    }
+    func resumeAll() {
+        // Primero las que ya habían partido; después las en espera, de la más antigua a la más nueva.
+        let paused = items.filter { $0.status == .paused }
+        paused.filter { waiting[$0.id] == nil }.forEach(resume)
+        paused.filter { waiting[$0.id] != nil }.reversed().forEach(resume)
+    }
 
     func cancel(_ item: Item) {
         AutoDownload.settle(item.source)   // quien la quita no quiere que vuelva sola
@@ -626,12 +659,14 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     /// Cancela todo lo que está bajando, incluidas tareas que quedaron colgadas en la sesión de fondo.
     func cancelAll() {
         session.getAllTasks { tasks in tasks.forEach { $0.cancel() } }
-        foregroundSession.getAllTasks { tasks in
-            tasks.filter { TurboStore.parse($0.taskDescription) != nil }.forEach { $0.cancel() }
-        }
+        foregroundSession.getAllTasks { tasks in tasks.forEach { $0.cancel() } }
         DispatchQueue.main.async {
-            for id in self.turboJobs.keys { TurboStore.remove(id) }
-            self.turboJobs.removeAll()
+            // Las que se detuvieron por un error siguen en la lista: conservan lo bajado para reintentar.
+            let stopped = Set(self.items.filter { !$0.isActive }.map(\.id))
+            for job in self.turboJobs.values where !stopped.contains(job.itemID) {
+                self.turboJobs[job.jobID] = nil
+                TurboStore.remove(job.jobID)
+            }
             TurboStore.save(self.turboJobs)
             self.waiting.removeAll()
             self.items.filter(\.isActive).forEach { AutoDownload.settle($0.source) }
@@ -679,7 +714,17 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     /// en medio de una animación y cerrar la app.
     func deleteLocal(_ url: URL) {
         localFiles.removeAll { $0 == url }
-        try? FileManager.default.removeItem(at: url)
+        do {
+            try FileManager.default.removeItem(at: url)
+        } catch {
+            // Si ya no estaba, da lo mismo. Si no se pudo borrar, vuelve a la lista y se dice por qué.
+            if FileManager.default.fileExists(atPath: url.path) {
+                Diagnostics.log("LOCAL delete failed: \(error.localizedDescription)")
+                Notifier.announce(L("No se pudo borrar el archivo"), detail: error.localizedDescription)
+            }
+            reloadLocalFiles()
+            return
+        }
         refreshStorage()
     }
 
@@ -818,6 +863,12 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             }
             return
         }
+        let size = (try? FileManager.default.attributesOfItem(atPath: location.path)[.size] as? Int64) ?? nil
+        if let size, let expected = DownloadRules.announcedSize(downloadTask.response), size < expected {
+            Diagnostics.log("DOWNLOAD incomplete: \(size) of \(expected) bytes")
+            update(id) { $0.status = .failed(L("La descarga llegó incompleta. Toca para reintentar.")); $0.task = nil }
+            return
+        }
         let dest = Self.uniqueDestination(for: info.name)
         do {
             try FileManager.default.moveItem(at: location, to: dest)
@@ -858,9 +909,14 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         // Descomprimir (si está activado), fuera del hilo de la sesión.
         DispatchQueue.global(qos: .utility).async { [weak self] in
             guard let self else { return }
-            if AppSettings.unzipAfterDownload, dest.pathExtension.lowercased() == "zip",
-               (try? Self.unzip(dest)) != nil {
-                try? FileManager.default.removeItem(at: dest)
+            if AppSettings.unzipAfterDownload, dest.pathExtension.lowercased() == "zip" {
+                do {
+                    _ = try Self.unzip(dest)
+                    try? FileManager.default.removeItem(at: dest)
+                } catch {
+                    self.unzipFailed(id, name: info.name, error: error)
+                    return
+                }
             }
             self.update(id) { $0.status = .done }
             self.announceFinished(id)
@@ -871,6 +927,16 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
     }
 
     // MARK: Descompresión
+
+    /// El .zip llegó, pero no se pudo descomprimir: se dice, y no se borra de TorBox. La descarga automática
+    /// la da por atendida, para no bajar una y otra vez el mismo archivo.
+    private func unzipFailed(_ id: Int, name: String, error: Error) {
+        let message = L("El .zip quedó en Archivos, pero no se pudo descomprimir: ") + error.localizedDescription
+        DispatchQueue.main.async { AutoDownload.settle(self.items.first { $0.id == id }?.source) }
+        update(id) { $0.status = .failed(message) }
+        reloadLocalFiles()
+        Notifier.announce(L("No se pudo descomprimir"), detail: name, id: "dl-\(id)")
+    }
 
     /// Descomprime un .zip en una carpeta con su mismo nombre, junto al archivo.
     static func unzip(_ zip: URL) throws -> URL {
@@ -923,8 +989,13 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         }
         let old = itemID(session, task)
         Diagnostics.log("DOWNLOAD error \(task.taskDescription ?? "") [\(session === foregroundSession ? "normal" : "background")]: \(Self.describe(error))")
+        let isFileError = ns.domain == NSURLErrorDomain && Self.fallbackCodes.contains(ns.code)
+        let remaining = max(task.countOfBytesExpectedToReceive - task.countOfBytesReceived, 0)
+        let free = Disk.free
+        let isFull = isFileError && DownloadRules.isOutOfSpace(error, remaining: remaining, free: free)
         // Plan B: si iOS no pudo crear el archivo en la sesión de fondo, se repite como descarga normal.
-        if session !== foregroundSession, ns.domain == NSURLErrorDomain, Self.fallbackCodes.contains(ns.code),
+        // Sin espacio fallaría igual: ahí se avisa y no se cambia de vía.
+        if session !== foregroundSession, isFileError, !isFull,
            let url = task.originalRequest?.url {
             Self.useForeground = true
             Diagnostics.log("DOWNLOAD retrying as normal download")
@@ -932,19 +1003,22 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             retry.taskDescription = task.taskDescription
             let newID = itemID(foregroundSession, retry)
             DispatchQueue.main.async {
+                var paused = false
                 if let i = self.items.firstIndex(where: { $0.id == old }) {
+                    paused = self.items[i].status == .paused
                     self.items[i].id = newID
                     self.items[i].task = retry
-                    self.items[i].status = .running
+                    if !paused { self.items[i].status = .running }
                     self.items[i].progress = 0
                 }
                 retry.resume()
+                if paused { retry.suspend() }
             }
             return
         }
         let info = Self.parse(task.taskDescription)
         let resume = ns.userInfo[NSURLSessionDownloadTaskResumeData] as? Data
-        let message = error.localizedDescription
+        let message = isFull ? Disk.message(needed: remaining + Disk.margin, free: free ?? 0) : error.localizedDescription
         ensureItem(old, name: info.name, toPhotos: info.toPhotos)
         update(old) {
             $0.status = .failed(message)

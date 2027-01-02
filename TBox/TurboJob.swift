@@ -56,6 +56,8 @@ struct TurboJob: Codable {
     var cooling: Set<Int> = []
     /// Se está pidiendo un enlace nuevo a TorBox (no se guarda).
     var refreshing = false
+    /// Se están uniendo los tramos (no se guarda).
+    var merging = false
 
     enum CodingKeys: String, CodingKey {
         case jobID, itemID, original, url, name, toPhotos, total, starts, ends, done, retries, foreground, paused, stopped, source, linkedAt
@@ -148,16 +150,31 @@ enum TurboStore {
     }
 
     private static var indexURL: URL { root.appendingPathComponent("jobs.json") }
+    /// Un índice que no se pudo leer se aparta aquí en vez de pisarlo: al abrir de nuevo se intenta otra vez.
+    private static var asideURL: URL { root.appendingPathComponent("jobs-unread.json") }
+    /// true si al abrir había trabajos guardados que no se pudieron leer: sus tramos no se borran.
+    private(set) static var indexUnreadable = false
 
     static func load() -> [String: TurboJob] {
-        guard let data = try? Data(contentsOf: indexURL),
-              var jobs = try? JSONDecoder().decode([String: TurboJob].self, from: data) else { return [:] }
+        var jobs: [String: TurboJob] = [:]
+        if let old = JSONIndex.read([String: TurboJob].self, from: asideURL) { jobs = old }
+        try? FileManager.default.removeItem(at: asideURL)
+        if let current = JSONIndex.read([String: TurboJob].self, from: indexURL) {
+            jobs.merge(current) { $1 }
+        } else {
+            indexUnreadable = FileManager.default.fileExists(atPath: indexURL.path)
+        }
         for (k, job) in jobs { jobs[k]?.received = Array(repeating: 0, count: job.partCount) }
         return jobs
     }
 
     static func save(_ jobs: [String: TurboJob]) {
-        if let data = try? JSONEncoder().encode(jobs) { try? data.write(to: indexURL, options: .atomic) }
+        if indexUnreadable {
+            guard !jobs.isEmpty else { return }
+            try? FileManager.default.moveItem(at: indexURL, to: asideURL)
+            indexUnreadable = false
+        }
+        JSONIndex.write(jobs, to: indexURL)
     }
 
     static func remove(_ jobID: String) {
@@ -182,13 +199,36 @@ enum TurboStore {
         return (parts[0], i)
     }
 
-    /// Une los tramos en el archivo final, de a 8 MB para no llenar la memoria.
-    static func merge(_ job: TurboJob, into dest: URL) throws {
-        FileManager.default.createFile(atPath: dest.path, contents: nil)
-        let out = try FileHandle(forWritingTo: dest)
+    /// Falta un tramo o el resultado no mide lo que debe: no queda nada que seguir uniendo.
+    static let incompleteCode = 1
+    static func isIncomplete(_ error: Error) -> Bool {
+        let ns = error as NSError
+        return ns.domain == "T-Box" && ns.code == incompleteCode
+    }
+    private static var incomplete: NSError {
+        NSError(domain: "T-Box", code: incompleteCode,
+                userInfo: [NSLocalizedDescriptionKey: L("El archivo unido quedó incompleto. Reintenta la descarga.")])
+    }
+
+    /// Une los tramos, de a 8 MB para no llenar la memoria. Se arma en la carpeta del trabajo y recién al estar
+    /// completo pasa a `dest`, que se decide en ese momento. Si se corta a mitad, al llamarla otra vez sigue desde ahí.
+    @discardableResult
+    static func merge(_ job: TurboJob, into dest: @autoclosure () -> URL) throws -> URL {
+        let fm = FileManager.default
+        let staged = dir(job.jobID).appendingPathComponent("merged")
+        if !fm.fileExists(atPath: staged.path) { fm.createFile(atPath: staged.path, contents: nil) }
+        let out = try FileHandle(forWritingTo: staged)
         defer { try? out.close() }
         for i in 0..<job.partCount {
             let part = partURL(job.jobID, i)
+            let written = Int64(try out.seekToEnd())
+            guard fm.fileExists(atPath: part.path) else {
+                // Ya se copió y se borró en un intento anterior; si no, el archivo no se puede completar.
+                guard written > job.ends[i] else { throw incomplete }
+                continue
+            }
+            guard written >= job.starts[i] else { throw incomplete }
+            try out.truncate(atOffset: UInt64(job.starts[i]))   // un tramo a medio copiar se copia de nuevo
             do {
                 let input = try FileHandle(forReadingFrom: part)
                 defer { try? input.close() }
@@ -199,13 +239,110 @@ enum TurboStore {
                 }
             }
             // Cada tramo se borra apenas se copió: así unir no necesita el doble de espacio.
-            try? FileManager.default.removeItem(at: part)
+            try out.synchronize()
+            try? fm.removeItem(at: part)
         }
-        let size = (try? FileManager.default.attributesOfItem(atPath: dest.path)[.size] as? Int64) ?? -1
-        guard size == job.total else {
-            try? FileManager.default.removeItem(at: dest)
-            throw NSError(domain: "T-Box", code: 1,
-                          userInfo: [NSLocalizedDescriptionKey: L("El archivo unido quedó incompleto. Reintenta la descarga.")])
+        guard Int64(try out.seekToEnd()) == job.total else { throw incomplete }
+        let final = dest()
+        try fm.moveItem(at: staged, to: final)
+        return final
+    }
+}
+
+/// Los índices que guardan las descargas: lo que no se puede leer o escribir queda anotado.
+enum JSONIndex {
+    /// nil si el archivo no existe o no se pudo leer (esto último se anota).
+    static func read<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
+        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        do {
+            return try JSONDecoder().decode(type, from: Data(contentsOf: url))
+        } catch {
+            Diagnostics.log("DOWNLOAD could not read \(url.lastPathComponent): \(error.localizedDescription)")
+            return nil
         }
+    }
+
+    @discardableResult
+    static func write<T: Encodable>(_ value: T, to url: URL) -> Bool {
+        do {
+            try JSONEncoder().encode(value).write(to: url, options: .atomic)
+            return true
+        } catch {
+            Diagnostics.log("DOWNLOAD could not save \(url.lastPathComponent): \(error.localizedDescription)")
+            return false
+        }
+    }
+}
+
+/// Reglas de las descargas al iPhone que no dependen de la red.
+enum DownloadRules {
+    /// El tamaño completo que anuncia el servidor; nil si no lo dice (o si viene comprimido y no se puede comparar).
+    static func announcedSize(_ response: URLResponse?) -> Int64? {
+        guard let http = response as? HTTPURLResponse else { return nil }
+        if http.statusCode == 206 {
+            return http.value(forHTTPHeaderField: "Content-Range")?.split(separator: "/").last
+                .flatMap { Int64($0) }.flatMap { $0 > 0 ? $0 : nil }
+        }
+        let encoding = http.value(forHTTPHeaderField: "Content-Encoding") ?? "identity"
+        guard http.statusCode == 200, encoding.lowercased() == "identity", http.expectedContentLength > 0 else { return nil }
+        return http.expectedContentLength
+    }
+
+    /// true si un error al escribir se explica por falta de espacio y no porque iOS no deje crear el archivo.
+    static func isOutOfSpace(_ error: Error, remaining: Int64, free: Int64?) -> Bool {
+        var next: NSError? = error as NSError
+        while let e = next {
+            if e.domain == NSPOSIXErrorDomain && e.code == Int(ENOSPC) { return true }
+            if e.domain == NSCocoaErrorDomain && e.code == NSFileWriteOutOfSpaceError { return true }
+            next = e.userInfo[NSUnderlyingErrorKey] as? NSError
+        }
+        guard let free else { return false }
+        return free < max(remaining, 20 * 1024 * 1024)
+    }
+
+    static let foregroundKey = "downloads.useForeground"
+    private static let foregroundBuildKey = "downloads.useForegroundBuild"
+
+    /// Si esta instalación baja por la vía normal. Vale para la versión en que falló la de segundo plano:
+    /// al actualizar la app se prueba de nuevo, porque un solo error no dice que siempre vaya a fallar.
+    static func usesForeground(_ store: UserDefaults, build: String) -> Bool {
+        guard store.bool(forKey: foregroundKey) else { return false }
+        if store.string(forKey: foregroundBuildKey) == build { return true }
+        store.removeObject(forKey: foregroundKey)
+        return false
+    }
+
+    static func setForeground(_ on: Bool, _ store: UserDefaults, build: String) {
+        store.set(on, forKey: foregroundKey)
+        store.set(build, forKey: foregroundBuildKey)
+    }
+
+    /// Una fila sin tarea ni tramos todavía no parte solo si no se sabe cuánto pesa. Con el tamaño ya puesto es una
+    /// que se unió y se está descomprimiendo o pasando a Fotos: el archivo está completo, no se interrumpió.
+    static func isStillStarting(hasTask: Bool, hasJob: Bool, expected: Int64) -> Bool {
+        !hasTask && !hasJob && expected == 0
+    }
+
+    /// La tarea viva que corresponde a una fila guardada como «Iniciando…», si no hay duda: una sola fila guardada
+    /// y una sola tarea sin registro con ese nombre. Con nombres repetidos no se adivina: un origen cambiado
+    /// podría borrar de TorBox otro elemento.
+    static func liveTask(named name: String, savedNames: [String], unrecorded: [Int: String]) -> Int? {
+        let tasks = unrecorded.filter { $0.value == name }
+        guard tasks.count == 1, savedNames.filter({ $0 == name }).count == 1 else { return nil }
+        return tasks.first?.key
+    }
+
+    /// Lo que informa la revisión liviana: nil si no partió nada y hubo elementos que no se pudieron leer,
+    /// porque ahí no se sabe si había algo nuevo.
+    static func quickResult(started: Int, unread: Int) -> Int? {
+        started == 0 && unread > 0 ? nil : started
+    }
+
+    enum LiveEnd { case ready, stopped }
+
+    /// Cómo se cierra la actividad en vivo: «listas» solo si terminó alguna de las que mostraba
+    /// y ninguna de ellas quedó detenida o en pausa. `done` y `pending` son ids de filas.
+    static func liveEnd(shown: Set<Int>, done: Set<Int>, pending: Set<Int>) -> LiveEnd {
+        !shown.isDisjoint(with: done) && shown.isDisjoint(with: pending) ? .ready : .stopped
     }
 }

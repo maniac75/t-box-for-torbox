@@ -5,17 +5,24 @@ import UIKit
 
 extension TurboStore {
     /// Pide el primer byte para saber el tamaño y si el servidor acepta tramos.
-    /// Devuelve la URL final (tras redirecciones) y el tamaño total.
-    static func probe(_ url: URL) async -> (URL, Int64)? {
+    /// Devuelve la URL final (tras redirecciones), el tamaño total y si acepta tramos.
+    static func probe(_ url: URL) async -> (url: URL, total: Int64, acceptsParts: Bool)? {
         var req = DownloadManager.request(url)
         req.setValue("bytes=0-0", forHTTPHeaderField: "Range")
         req.timeoutInterval = 20
-        guard let (_, resp) = try? await URLSession.shared.data(for: req),
-              let http = resp as? HTTPURLResponse, http.statusCode == 206,
-              let range = http.value(forHTTPHeaderField: "Content-Range"),
-              let totalText = range.split(separator: "/").last,
-              let total = Int64(totalText), total > 0 else { return nil }
-        return (http.url ?? url, total)
+        do {
+            // Solo interesan las cabeceras: un servidor que no acepta tramos manda el archivo entero.
+            let (bytes, resp) = try await URLSession.shared.bytes(for: req)
+            bytes.task.cancel()
+            guard let http = resp as? HTTPURLResponse, let total = DownloadRules.announcedSize(http) else {
+                Diagnostics.log("DOWNLOAD size check: no size (HTTP \((resp as? HTTPURLResponse)?.statusCode ?? 0))")
+                return nil
+            }
+            return (http.url ?? url, total, http.statusCode == 206)
+        } catch {
+            Diagnostics.log("DOWNLOAD size check failed: \(error.localizedDescription)")
+            return nil
+        }
     }
 }
 
@@ -164,7 +171,7 @@ extension DownloadManager {
             if let i = self.items.firstIndex(where: { $0.id == job.itemID }) {
                 Self.applyProgress(&self.items[i], received: job.receivedTotal, expected: job.total)
             }
-            if job.done.allSatisfy({ $0 }) { self.mergeTurbo(job) } else { self.pumpTurbo(jobID) }
+            if job.done.allSatisfy({ $0 }) { self.mergeTurbo(jobID) } else { self.pumpTurbo(jobID) }
         }
     }
 
@@ -204,6 +211,12 @@ extension DownloadManager {
             // iOS no pudo crear el archivo en la sesión de fondo: se sigue por la vía normal, en una sola conexión.
             if ns.domain == NSURLErrorDomain, [NSURLErrorCannotCreateFile, NSURLErrorCannotOpenFile,
                                                 NSURLErrorCannotWriteToFile, NSURLErrorCannotMoveFile].contains(ns.code) {
+                // Por falta de espacio fallaría igual: se detiene con lo bajado y no se cambia de vía.
+                let remaining = job.total - job.receivedTotal, free = Disk.free
+                if DownloadRules.isOutOfSpace(error, remaining: remaining, free: free) {
+                    self.failTurbo(jobID, message: Disk.message(needed: remaining + Disk.margin, free: free ?? 0))
+                    return
+                }
                 Self.useForeground = true
                 self.fallBackToSingle(jobID)
                 return
@@ -258,6 +271,7 @@ extension DownloadManager {
         job.paused = true
         job.stopped = message
         job.refreshing = false
+        job.merging = false
         job.flying = [:]
         job.cooling = []
         job.retries = Array(repeating: 0, count: job.partCount)
@@ -286,18 +300,27 @@ extension DownloadManager {
         Diagnostics.log("DOWNLOAD multipart asking TorBox for a fresh link")
         let total = job.total
         Task {
-            var fresh: (URL, Int64)?
-            if let link = try? await provider(source) { fresh = await TurboStore.probe(link) }
-            let found = fresh
+            var fresh: (url: URL, total: Int64, acceptsParts: Bool)?
+            var problem = L("El servidor de descarga no respondió. Toca para reintentar.")
+            do {
+                let link = try await provider(source)
+                fresh = await TurboStore.probe(link)
+            } catch {
+                problem = error.localizedDescription
+            }
+            if let fresh, fresh.total != total {
+                problem = L("El archivo cambió en TorBox. Quita esta descarga y bájalo de nuevo.")
+            }
+            let found = fresh, message = problem
             await MainActor.run {
                 guard var j = self.turboJobs[jobID] else { return }
                 j.refreshing = false
-                guard let (resolved, size) = found, size == total else {
+                guard let found, found.acceptsParts, found.total == total else {
                     self.turboJobs[jobID] = j
-                    self.failTurbo(jobID, message: L("El enlace venció. Toca para pedir uno nuevo."))
+                    self.failTurbo(jobID, message: message)
                     return
                 }
-                j.url = resolved
+                j.url = found.url
                 j.linkedAt = Date()
                 self.turboJobs[jobID] = j
                 TurboStore.save(self.turboJobs)
@@ -311,7 +334,8 @@ extension DownloadManager {
         guard let job = turboJobs[jobID] else { return }
         dropTurbo(jobID)
         items.removeAll { $0.id == job.itemID }
-        startSingle(url: job.original, filename: job.name, saveToPhotos: job.toPhotos, source: job.source)
+        startSingle(url: job.original, filename: job.name, saveToPhotos: job.toPhotos, source: job.source,
+                    paused: job.paused == true && job.stopped == nil)
     }
 
     /// Suspende o reanuda todos los tramos de un trabajo. Al reanudar sigue con los que faltan.
@@ -336,7 +360,8 @@ extension DownloadManager {
                 guard var j = self.turboJobs[jobID] else { return }
                 j.flying = live
                 self.turboJobs[jobID] = j
-                self.pumpTurbo(jobID)
+                // Si ya estaban todos los tramos, lo que faltó fue unirlos.
+                if j.done.allSatisfy({ $0 }) { self.mergeTurbo(jobID) } else { self.pumpTurbo(jobID) }
             }
         }
     }
@@ -358,9 +383,13 @@ extension DownloadManager {
         DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 1) { TurboStore.remove(jobID) }
     }
 
-    private func mergeTurbo(_ job: TurboJob) {
-        turboJobs[job.jobID] = nil
-        TurboStore.save(turboJobs)
+    /// Une los tramos. El trabajo se olvida recién cuando el archivo quedó completo: si la app se cierra antes,
+    /// al abrirla sigue uniendo. Hilo principal.
+    private func mergeTurbo(_ jobID: String) {
+        guard var job = turboJobs[jobID], !job.merging else { return }
+        job.merging = true
+        turboJobs[jobID] = job
+        let name = job.name, work = job
         // Unir 1 GB toma un par de segundos: se pide tiempo por si la app está en segundo plano.
         var bg = UIBackgroundTaskIdentifier.invalid
         bg = UIApplication.shared.beginBackgroundTask(withName: "merge") {
@@ -368,26 +397,43 @@ extension DownloadManager {
             bg = .invalid
         }
         DispatchQueue.global(qos: .userInitiated).async {
-            defer {
-                TurboStore.remove(job.jobID)
-                DispatchQueue.main.async { if bg != .invalid { UIApplication.shared.endBackgroundTask(bg) } }
+            let result = Result { try TurboStore.merge(work, into: Self.uniqueDestination(for: name)) }
+            DispatchQueue.main.async {
+                self.mergeEnded(jobID, result)
+                if bg != .invalid { UIApplication.shared.endBackgroundTask(bg) }
             }
-            let dest = Self.uniqueDestination(for: job.name)
-            do {
-                try TurboStore.merge(job, into: dest)
-            } catch {
-                Diagnostics.log("DOWNLOAD multipart merge failed: \(Self.describe(error))")
-                self.update(job.itemID) { $0.status = .failed(error.localizedDescription) }
+        }
+    }
+
+    private func mergeEnded(_ jobID: String, _ result: Result<URL, Error>) {
+        guard let job = turboJobs[jobID] else {
+            // La cancelaron mientras se unía.
+            if case .success(let dest) = result { try? FileManager.default.removeItem(at: dest) }
+            TurboStore.remove(jobID)
+            return
+        }
+        if case .failure(let error) = result {
+            Diagnostics.log("DOWNLOAD multipart merge failed: \(Self.describe(error))")
+            // Sin espacio o sin poder escribir, los tramos siguen ahí: al reintentar solo se vuelve a unir.
+            guard TurboStore.isIncomplete(error) else {
+                failTurbo(jobID, message: error.localizedDescription)
                 return
             }
-            self.finalize(dest, name: job.name, toPhotos: job.toPhotos, id: job.itemID)
+        }
+        turboJobs[jobID] = nil
+        TurboStore.save(turboJobs)
+        TurboStore.remove(jobID)
+        switch result {
+        case .success(let dest): finalize(dest, name: job.name, toPhotos: job.toPhotos, id: job.itemID)
+        case .failure(let error): update(job.itemID) { $0.status = .failed(error.localizedDescription) }
         }
     }
 
     /// Al abrir la app: vuelve a mostrar los trabajos guardados y sigue con los tramos que faltan.
     /// `live` son las tareas que siguieron vivas en la sesión de fondo: "trabajo::tramo" → id de la tarea.
     func restoreTurbo(live: [String: Int]) {
-        TurboStore.removeOrphans(keeping: Set(turboJobs.keys))
+        // Si el índice no se pudo leer, no se sabe de quién es cada tramo: no se borra ninguno.
+        if !TurboStore.indexUnreadable { TurboStore.removeOrphans(keeping: Set(turboJobs.keys)) }
         for (id, var job) in turboJobs {
             let row = nextTurboID()
             job.itemID = row
@@ -400,8 +446,8 @@ extension DownloadManager {
                             task: nil, url: job.original, source: job.source)
             Self.applyProgress(&item, received: job.receivedTotal, expected: job.total)
             items.insert(item, at: 0)
-            if job.done.allSatisfy({ $0 }) {
-                mergeTurbo(job)
+            if job.done.allSatisfy({ $0 }), job.stopped == nil {
+                mergeTurbo(id)
                 continue
             }
             pumpTurbo(id)
