@@ -39,7 +39,25 @@ final class UpdateChecker: ObservableObject {
     /// Identifica lo publicado, para abrir la ventana de actualización una sola vez por cada novedad.
     var promptKey: String { UpdatePrompt.key(version: latestVersion ?? "", build: latestBuild) }
 
+    /// true si la última consulta a GitHub falló.
+    @Published private(set) var lastCheckFailed = false
+    /// Cuándo se consultó por última vez con éxito.
+    @Published private(set) var lastChecked: Date?
+
+    /// Hay una consulta exitosa y reciente: solo entonces se puede decir «Tienes la última versión».
+    var isConfirmed: Bool {
+        latestVersion != nil && Self.isFresh(checkedAt: lastChecked, failed: lastCheckFailed)
+    }
+
+    /// Una consulta vale por un día, salvo que la siguiente haya fallado.
+    static func isFresh(checkedAt: Date?, failed: Bool, now: Date = Date()) -> Bool {
+        guard let checkedAt, !failed else { return false }
+        return now.timeIntervalSince(checkedAt) < 86_400
+    }
+
     private init() {
+        let checked = UserDefaults.standard.double(forKey: "update.checkedAt")
+        lastChecked = checked > 0 ? Date(timeIntervalSince1970: checked) : nil
         latestVersion = UserDefaults.standard.string(forKey: "update.latest")
         let build = UserDefaults.standard.integer(forKey: "update.latestBuild")
         latestBuild = build > 0 ? build : nil
@@ -58,10 +76,21 @@ final class UpdateChecker: ObservableObject {
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/maniac75/t-box-for-torbox/releases/latest")!)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         req.timeoutInterval = 15
-        guard let (data, resp) = try? await URLSession.shared.data(for: req),
-              (resp as? HTTPURLResponse)?.statusCode == 200,
+        let data: Data
+        let resp: URLResponse
+        do { (data, resp) = try await URLSession.shared.data(for: req) }
+        catch {
+            // Cerrar la pantalla que preguntaba no es una falla.
+            if !(error is CancellationError), (error as? URLError)?.code != .cancelled { await failed(error.localizedDescription) }
+            return false
+        }
+        let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200,
               let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let tag = obj["tag_name"] as? String else { return false }
+              let tag = obj["tag_name"] as? String else {
+            await failed("HTTP \(status)")
+            return false
+        }
         let version = tag.hasPrefix("v") ? String(tag.dropFirst()) : tag
         let page = (obj["html_url"] as? String).flatMap(URL.init(string:))
         let build = Self.build(inNotes: obj["body"] as? String ?? "")
@@ -69,11 +98,18 @@ final class UpdateChecker: ObservableObject {
             self.latestVersion = version
             self.latestBuild = build
             if let page { self.releaseURL = page }
+            self.lastCheckFailed = false
+            self.lastChecked = Date()
         }
         UserDefaults.standard.set(version, forKey: "update.latest")
         UserDefaults.standard.set(build ?? 0, forKey: "update.latestBuild")
         UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "update.checkedAt")
         return true
+    }
+
+    private func failed(_ reason: String) async {
+        Diagnostics.logNet("GET latest release", reason)
+        await MainActor.run { self.lastCheckFailed = true }
     }
 
     /// El número de compilación que el proceso de publicación deja en las notas ("Build 56 · d45ac29").

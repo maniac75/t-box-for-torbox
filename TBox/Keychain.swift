@@ -13,27 +13,58 @@ enum Keychain {
         ]
     }
 
-    static func save(_ value: String, account: String) {
-        let query = baseQuery(account)
-        SecItemDelete(query as CFDictionary)
-        var add = query
-        add[kSecValueData as String] = Data(value.utf8)
-        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-        SecItemAdd(add as CFDictionary, nil)
+    /// Actualiza lo que haya o lo crea si no existe. Nunca borra antes: si falla, queda el valor anterior.
+    fileprivate static func write(_ value: String, query: [String: Any]) -> OSStatus {
+        let values: [String: Any] = [
+            kSecValueData as String: Data(value.utf8),
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock
+        ]
+        let status = SecItemUpdate(query as CFDictionary, values as CFDictionary)
+        guard status == errSecItemNotFound else { return status }
+        return SecItemAdd(query.merging(values) { $1 } as CFDictionary, nil)
     }
 
-    static func load(account: String) -> String? {
+    /// Devuelve false si no se pudo guardar (queda en el diagnóstico, sin el valor).
+    @discardableResult
+    static func save(_ value: String, account: String) -> Bool {
+        let status = write(value, query: baseQuery(account))
+        if status != errSecSuccess { Diagnostics.log("KEYCHAIN save \(account) failed: status \(status)") }
+        return status == errSecSuccess
+    }
+
+    /// Lo que contestó el llavero: no es lo mismo que no haya nada a que no se haya podido leer.
+    enum Answer {
+        case value(String)
+        case missing
+        case failed
+    }
+
+    static func read(account: String) -> Answer {
         var query = baseQuery(account)
         query[kSecReturnData as String] = true
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         var item: CFTypeRef?
-        guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
-              let data = item as? Data else { return nil }
-        return String(data: data, encoding: .utf8)
+        let status = SecItemCopyMatching(query as CFDictionary, &item)
+        if status == errSecItemNotFound { return .missing }
+        guard status == errSecSuccess, let data = item as? Data, let text = String(data: data, encoding: .utf8) else {
+            Diagnostics.logOnce("keychain.read." + account, "KEYCHAIN read \(account) failed: status \(status)")
+            return .failed
+        }
+        return .value(text)
     }
 
-    static func delete(account: String) {
-        SecItemDelete(baseQuery(account) as CFDictionary)
+    static func load(account: String) -> String? {
+        if case .value(let text) = read(account: account) { return text }
+        return nil
+    }
+
+    /// Devuelve false si sigue guardado. Que no existiera también cuenta como borrado.
+    @discardableResult
+    static func delete(account: String) -> Bool {
+        let status = SecItemDelete(baseQuery(account) as CFDictionary)
+        let gone = status == errSecSuccess || status == errSecItemNotFound
+        if !gone { Diagnostics.log("KEYCHAIN delete \(account) failed: status \(status)") }
+        return gone
     }
 }
 
@@ -84,12 +115,12 @@ enum SharedKeychain {
     @discardableResult
     static func save(_ value: String) -> Bool {
         guard let group = defaultGroup else { return false }
-        SecItemDelete(baseQuery as CFDictionary)
-        var add = baseQuery
-        add[kSecAttrAccessGroup as String] = group
-        add[kSecValueData as String] = Data(value.utf8)
-        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-        let status = SecItemAdd(add as CFDictionary, nil)
+        // Aquí sí se borra antes: si no se puede guardar, es mejor que la extensión no encuentre llave (y abra
+        // T-Box) a que siga enviando a la cuenta anterior.
+        delete()
+        var query = baseQuery
+        query[kSecAttrAccessGroup as String] = group
+        let status = Keychain.write(value, query: query)
         if status != errSecSuccess { Diagnostics.log("SHARE save to \(group) failed: status \(status)") }
         else { Diagnostics.logOnce("share.saved", "SHARE key saved to \(group)") }
         return status == errSecSuccess
@@ -105,7 +136,11 @@ enum SharedKeychain {
         return String(data: data, encoding: .utf8)
     }
 
-    static func delete() {
-        SecItemDelete(baseQuery as CFDictionary)
+    @discardableResult
+    static func delete() -> Bool {
+        let status = SecItemDelete(baseQuery as CFDictionary)
+        let gone = status == errSecSuccess || status == errSecItemNotFound
+        if !gone { Diagnostics.log("SHARE delete failed: status \(status)") }
+        return gone
     }
 }

@@ -1,5 +1,15 @@
 import Foundation
 import SwiftUI
+import WidgetKit
+
+/// Qué pasó al intentar iniciar toda la cola.
+struct QueueStart: Equatable {
+    var started = 0
+    /// Por qué no partió la última que falló. nil si partieron todas.
+    var reason: String?
+    /// true si TorBox contestó que no (lo habitual: sin cupos). false si fue la red, la sesión o una falla de TorBox.
+    var refused = false
+}
 
 @MainActor
 final class AppState: ObservableObject {
@@ -78,6 +88,7 @@ final class AppState: ObservableObject {
             accounts = [SavedAccount(key: "demo", email: Demo.user?.email, plan: Demo.user?.plan)]
             favorites = Demo.favorites
             didLoadOnce = true
+            libraryConfirmed = true
             return
         }
         #endif
@@ -87,10 +98,12 @@ final class AppState: ObservableObject {
         Diagnostics.shared.setSecret(stored)
         if let stored, !stored.isEmpty { shareKeyWithExtension(stored) }
         // Quien viene de una versión de una sola cuenta parte con esa cuenta en la lista.
-        var saved = AccountList.decode(Keychain.load(account: Self.accountsAccount))
+        let readable = Self.storedAccounts()
+        accountsUnreadable = readable == nil
+        var saved = readable ?? []
         if let stored, !stored.isEmpty, !saved.contains(where: { $0.key == stored }) {
             saved = AccountList.upsert(saved, key: stored, email: nil, plan: nil)
-            Keychain.save(AccountList.encode(saved), account: Self.accountsAccount)
+            if !accountsUnreadable { Keychain.save(AccountList.encode(saved), account: Self.accountsAccount) }
         }
         accounts = saved
         // Las descargas al iPhone piden por aquí un enlace nuevo cuando el anterior venció.
@@ -125,21 +138,27 @@ final class AppState: ObservableObject {
     func login(with key: String) async -> Bool {
         let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return false }
-        api.apiKey = trimmed
         Diagnostics.shared.setSecret(trimmed)
         do {
-            let fresh = try await api.me()
+            // Se valida aparte: mientras no resulte, la app sigue consultando con la cuenta en uso.
+            let fresh = try await TorBoxAPI(apiKey: trimmed).me()
             // Al cambiar de cuenta, nada de la anterior debe quedar a la vista de la nueva.
             if let old = apiKey, !old.isEmpty, old != trimmed { await clearAccountData() }
-            Keychain.save(trimmed, account: Self.keyAccount)
+            let changed = apiKey != trimmed
+            if !Keychain.save(trimmed, account: Self.keyAccount) {
+                // Si quedara la llave anterior, Atajos y los avisos usarían esa cuenta, y al reabrir volvería.
+                if changed { Keychain.delete(account: Self.keyAccount) }
+                warnNotSaved()
+            }
             shareKeyWithExtension(trimmed)
+            api.apiKey = trimmed
             apiKey = trimmed
+            if changed { accountEntered(trimmed) }
             user = fresh
             errorMessage = nil
             await refresh()
             return true
         } catch {
-            api.apiKey = apiKey
             Diagnostics.shared.setSecret(apiKey)
             Diagnostics.log("LOGIN failed: \(error.localizedDescription)")
             errorMessage = error.localizedDescription
@@ -152,27 +171,49 @@ final class AppState: ObservableObject {
     func logout() {
         guard !isDemo else { return }
         let leaving = apiKey
-        if let leaving { saveAccounts(AccountList.removing(accounts, key: leaving)) }
+        if let leaving { saveAccounts(AccountList.removing(accounts, key: leaving), removed: leaving) }
+        // No hace falta esperarlo: un refresco cancelado ya no toca nada (ver `performRefresh`).
         refreshTask?.cancel()
         refreshTask = nil
         resetAccountState()
         if let next = accounts.first {
-            Keychain.save(next.key, account: Self.keyAccount)
+            if !Keychain.save(next.key, account: Self.keyAccount) {
+                // Si quedara la llave anterior, al reabrir volvería la cuenta que se acaba de cerrar.
+                Keychain.delete(account: Self.keyAccount)
+                warnNotSaved()
+            }
             shareKeyWithExtension(next.key)
             api.apiKey = next.key
             apiKey = next.key
+            accountEntered(next.key)
             Diagnostics.shared.setSecret(next.key)
             Task { await refresh() }
             return
         }
         stopPolling()
-        Keychain.delete(account: Self.keyAccount)
+        let gone = Keychain.delete(account: Self.keyAccount)
         SharedKeychain.delete()
+        if !gone {
+            Toaster.shared.show(L("El iPhone no pudo borrar tu sesión"), detail: L("Puede volver a aparecer al abrir T-Box."))
+        }
         ServiceKey.removeAll()
         CloudAccess.disconnect()
         apiKey = nil
         api.apiKey = nil
         Diagnostics.shared.setSecret(nil)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private func warnNotSaved() {
+        Toaster.shared.show(L("El iPhone no pudo guardar tu cuenta"),
+                            detail: L("Puede que tengas que iniciar sesión de nuevo al abrir T-Box."))
+    }
+
+    /// Lo que se recupera o se actualiza al empezar a usar otra cuenta.
+    private func accountEntered(_ key: String) {
+        AppSettings.ntfyTopic = AccountTopics.entering(LibraryCache.owner(for: key), current: AppSettings.ntfyTopic)
+        // Sin esto los widgets siguen mostrando la cuenta anterior hasta que iOS decida actualizarlos.
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Cambia a otra cuenta guardada. Devuelve nil si resultó, o el motivo si no (la app sigue en la anterior).
@@ -187,15 +228,47 @@ final class AppState: ObservableObject {
     /// Saca una cuenta de la lista. Si es la que está en uso, equivale a cerrar su sesión.
     func removeAccount(_ account: SavedAccount) {
         guard !isDemo else { return }
-        if account.key == apiKey { logout() } else { saveAccounts(AccountList.removing(accounts, key: account.key)) }
+        if account.key == apiKey { logout() } else { saveAccounts(AccountList.removing(accounts, key: account.key), removed: account.key) }
     }
 
-    private func saveAccounts(_ list: [SavedAccount]) {
+    /// true si al abrir no se pudo leer la lista guardada: escribir encima borraría las otras cuentas.
+    private var accountsUnreadable = false
+
+    /// La lista guardada en el llavero. Vacía si no hay; nil si no se pudo leer o está dañada.
+    private static func storedAccounts() -> [SavedAccount]? {
+        switch Keychain.read(account: accountsAccount) {
+        case .missing: return []
+        case .failed: return nil
+        case .value(let text):
+            let list = AccountList.read(text)
+            if list == nil { Diagnostics.logOnce("accounts.damaged", "ACCOUNTS stored list is damaged") }
+            return list
+        }
+    }
+
+    /// `removed`: la cuenta que se está quitando, por si sigue en una lista que recién ahora se puede leer.
+    private func saveAccounts(_ list: [SavedAccount], removed: String? = nil) {
+        var list = list
+        if accountsUnreadable {
+            guard let saved = Self.storedAccounts() else {
+                accounts = list
+                Diagnostics.log("ACCOUNTS not saved: the stored list can't be read and would be lost")
+                // Una lista dañada no se puede recuperar; al cerrar la última sesión no debe quedar en el iPhone.
+                if list.isEmpty, case .value = Keychain.read(account: Self.accountsAccount) {
+                    Keychain.delete(account: Self.accountsAccount)
+                    accountsUnreadable = false
+                }
+                return
+            }
+            list = AccountList.merge(saved: saved, current: list)
+            if let removed { list = AccountList.removing(list, key: removed) }
+            accountsUnreadable = false
+        }
         accounts = list
         if list.isEmpty {
             Keychain.delete(account: Self.accountsAccount)
-        } else {
-            Keychain.save(AccountList.encode(list), account: Self.accountsAccount)
+        } else if !Keychain.save(AccountList.encode(list), account: Self.accountsAccount) {
+            warnNotSaved()
         }
     }
 
@@ -218,6 +291,8 @@ final class AppState: ObservableObject {
 
     /// Lo que es de una cuenta y no debe verse en otra.
     private func resetAccountState() {
+        // El webhook sigue activo en TorBox: se recuerda el tema de la cuenta que se deja.
+        if let key = apiKey, !key.isEmpty { AccountTopics.set(AppSettings.ntfyTopic, for: LibraryCache.owner(for: key)) }
         torrents = []
         webDownloads = []
         user = nil
@@ -225,8 +300,10 @@ final class AppState: ObservableObject {
         queuedWeb = []
         referral = nil
         errorMessage = nil
+        isLoading = false
         didLoadOnce = false
         transientFailures = 0
+        retry = RefreshRetry()
         singleFetchWorks = true
         libraryConfirmed = false
         LibraryCache.clear()
@@ -287,40 +364,65 @@ final class AppState: ObservableObject {
         }
         refreshTask = task
         await task.value
-        refreshTask = nil
+        // Si mientras tanto se cambió de cuenta, ya puede haber otro refresco en curso.
+        if refreshTask == task { refreshTask = nil }
     }
 
     private func performRefresh() async {
         isLoading = true
-        defer { isLoading = false; didLoadOnce = true }
-        // Si mientras tanto se cambia de cuenta, lo que llegue ya no es de la cuenta en uso: no se guarda.
+        // Si mientras tanto se cambia de cuenta, lo que llegue ya no es de la cuenta en uso: no se toca nada.
         let account = apiKey
+        func stillCurrent() -> Bool { apiKey == account && !Task.isCancelled }
+        defer { if stillCurrent() { isLoading = false; didLoadOnce = true } }
         var errors: [String] = []
         var transientOnly = true
+        var keyRejected = false
+        func note(_ error: Error) {
+            if !TorBoxAPI.isTransient(error) { transientOnly = false }
+            if case APIError.http(let code, _) = error, code == 401 || code == 403 { keyRejected = true }
+        }
         var loaded: Set<ItemKind> = []
         // La cola se consulta aparte y sin mostrar errores: es información complementaria.
         async let qt = try? api.queued(.torrent)
         async let qw = try? api.queued(.web)
         async let t = api.items(.torrent)
         async let w = api.items(.web)
-        do { torrents = Self.sorted(try await t); loaded.insert(.torrent) }
+        do {
+            let list = try await t
+            guard stillCurrent() else { return }
+            torrents = Self.sorted(list)
+            loaded.insert(.torrent)
+        }
         catch where !TorBoxAPI.isCancellation(error) {
             errors.append("Torrents: " + error.localizedDescription)
-            if !TorBoxAPI.isTransient(error) { transientOnly = false }
+            note(error)
         }
         catch {}
-        do { webDownloads = Self.sorted(try await w); loaded.insert(.web) }
+        do {
+            let list = try await w
+            guard stillCurrent() else { return }
+            webDownloads = Self.sorted(list)
+            loaded.insert(.web)
+        }
         catch where !TorBoxAPI.isCancellation(error) {
             errors.append("Web: " + error.localizedDescription)
-            if !TorBoxAPI.isTransient(error) { transientOnly = false }
+            note(error)
         }
         catch {}
-        if let q = await qt { queuedTorrents = q }
-        if let q = await qw { queuedWeb = q }
-        // Un corte de red aislado (app en segundo plano, cambio de wifi) no se muestra: se reintenta en la siguiente vuelta.
+        let (waitingTorrents, waitingWeb) = (await qt, await qw)
+        guard stillCurrent() else { return }
+        if let waitingTorrents { queuedTorrents = waitingTorrents }
+        if let waitingWeb { queuedWeb = waitingWeb }
+        // Lo que falló se vuelve a pedir en la siguiente vuelta del sondeo, aunque no haya nada en curso.
+        // Con la llave rechazada no sirve insistir.
+        if loaded.count == 2 || keyRejected { retry.succeeded() } else { retry.failed() }
+        // Un corte de red aislado (app en segundo plano, cambio de wifi) no se muestra si hay biblioteca a la vista.
         if !errors.isEmpty && transientOnly {
             transientFailures += 1
-            if transientFailures < 3 { errors.removeAll() }
+            if RefreshRetry.hides(transientOnly: true, failures: transientFailures,
+                                  hasSomethingToShow: libraryConfirmed || !torrents.isEmpty || !webDownloads.isEmpty) {
+                errors.removeAll()
+            }
         } else if errors.isEmpty {
             transientFailures = 0
         }
@@ -330,7 +432,7 @@ final class AppState: ObservableObject {
         } else {
             checkServiceStatus()
         }
-        if loaded.count == 2, apiKey == account {
+        if loaded.count == 2 {
             libraryConfirmed = true
             saveLibrary()
         }
@@ -342,7 +444,7 @@ final class AppState: ObservableObject {
             AutoDownload.run(torrents + webDownloads, complete: loaded)
             SeedingAlert.update(torrents)
         }
-        if user == nil { user = try? await api.me() }
+        if user == nil, let fresh = try? await api.me(), stillCurrent() { user = fresh }
     }
 
     private static func sorted(_ list: [Torrent]) -> [Torrent] {
@@ -353,7 +455,15 @@ final class AppState: ObservableObject {
 
     /// true cuando TorBox ya entregó la biblioteca completa de esta cuenta: desde ahí lo que hay en memoria
     /// es lo vigente, y se puede guardar.
-    private var libraryConfirmed = false
+    @Published private(set) var libraryConfirmed = false
+
+    /// No hay nada que mostrar porque TorBox todavía no entregó la biblioteca. No es lo mismo que estar vacía:
+    /// la pantalla debe decir que no se pudo cargar y ofrecer reintentar (`refresh()`).
+    var libraryUnavailable: Bool {
+        didLoadOnce && !libraryConfirmed && torrents.isEmpty && webDownloads.isEmpty
+    }
+
+    private var retry = RefreshRetry()
 
     /// Al abrir, muestra la última biblioteca guardada mientras llega la respuesta de TorBox.
     private func showSavedLibrary(for key: String) {
@@ -386,7 +496,11 @@ final class AppState: ObservableObject {
                 try? await Task.sleep(nanoseconds: 5_000_000_000)
                 guard let self else { return }
                 let active = self.activeInTorBox + self.followUp.next(self.torrents)
-                if active.isEmpty { round = 0; continue }
+                if active.isEmpty {
+                    round = 0
+                    if self.retry.isDue() { await self.refresh() }
+                    continue
+                }
                 round += 1
                 if active.count <= 4, round % 6 != 0, self.singleFetchWorks {
                     if await self.refreshOnly(active) { continue }
@@ -401,6 +515,7 @@ final class AppState: ObservableObject {
 
     /// Actualiza solo los elementos indicados. Devuelve false si no se pudo (y entonces toca el refresco completo).
     private func refreshOnly(_ list: [Torrent]) async -> Bool {
+        let account = apiKey
         var fresh: [Torrent] = []
         for t in list {
             do {
@@ -412,6 +527,7 @@ final class AppState: ObservableObject {
                 return false
             }
         }
+        guard apiKey == account else { return true }
         for item in fresh {
             if item.kind == .torrent, let i = torrents.firstIndex(where: { $0.id == item.id }) { torrents[i] = item }
             if item.kind == .web, let i = webDownloads.firstIndex(where: { $0.id == item.id }) { webDownloads[i] = item }
@@ -449,17 +565,25 @@ final class AppState: ObservableObject {
 
     /// Vuelve a pedir los datos de la cuenta (plan, vencimiento y totales).
     func reloadUser() async {
-        guard !isDemo, let fresh = try? await api.me() else { return }
+        let account = apiKey
+        guard !isDemo, let fresh = try? await api.me(), apiKey == account else { return }
         user = fresh
     }
 
-    func delete(_ t: Torrent) async {
+    /// Devuelve el error para mostrarlo donde se pidió, o nil si resultó. También queda en `errorMessage`, pero
+    /// de ahí lo borra el siguiente refresco.
+    @discardableResult
+    func delete(_ t: Torrent) async -> String? {
         do {
             try await api.control(t.kind, id: t.id, operation: "delete")
             if t.kind == .torrent { torrents.removeAll { $0.id == t.id } }
             else { webDownloads.removeAll { $0.id == t.id } }
             saveLibrary()
-        } catch { errorMessage = error.localizedDescription }
+            return nil
+        } catch {
+            errorMessage = error.localizedDescription
+            return error.localizedDescription
+        }
     }
 
     /// Borra varios, de a uno (TorBox no tiene borrado en lote). Devuelve cuántos fallaron.
@@ -495,37 +619,48 @@ final class AppState: ObservableObject {
         catch { return error.localizedDescription }
     }
 
-    func controlQueued(_ q: QueuedItem, kind: ItemKind, operation: String) async {
+    /// Devuelve el error para mostrarlo, o nil si resultó.
+    @discardableResult
+    func controlQueued(_ q: QueuedItem, kind: ItemKind, operation: String) async -> String? {
         do {
             try await api.controlQueued(id: q.id, operation: operation)
             if kind == .torrent { queuedTorrents.removeAll { $0.id == q.id } } else { queuedWeb.removeAll { $0.id == q.id } }
             await refresh()
-        } catch { errorMessage = error.localizedDescription }
+            return nil
+        } catch {
+            errorMessage = error.localizedDescription
+            return error.localizedDescription
+        }
     }
 
     /// Intenta iniciar todo lo que está en la cola de TorBox, de a uno (TorBox no acepta «todos» al iniciar).
-    /// Devuelve cuántos partieron; los que no caben siguen en la cola.
-    func startAllQueued() async -> Int {
-        var started = 0
+    /// Devuelve cuántos partieron y, si alguno no, el motivo; los que no caben siguen en la cola.
+    func startQueue() async -> QueueStart {
+        var result = QueueStart()
         // Dos rechazos seguidos significan que no quedan cupos: no se insiste con el resto de la cola.
         var refusals = 0
         outer: for (kind, list) in [(ItemKind.torrent, queuedTorrents), (.web, queuedWeb)] {
             for q in list {
                 do {
                     try await api.controlQueued(id: q.id, operation: "start")
-                    started += 1
+                    result.started += 1
                     refusals = 0
                     if kind == .torrent { queuedTorrents.removeAll { $0.id == q.id } } else { queuedWeb.removeAll { $0.id == q.id } }
                 } catch {
                     Diagnostics.log("QUEUE start \(q.id) failed: \(error.localizedDescription)")
+                    result.reason = error.localizedDescription
+                    result.refused = TorBoxAPI.isRefusal(error)
                     refusals += 1
                     if refusals >= 2 { break outer }
                 }
             }
         }
         await refresh()
-        return started
+        return result
     }
+
+    /// Como `startQueue`, pero solo con cuántos partieron.
+    func startAllQueued() async -> Int { await startQueue().started }
 
     /// Vuelve a leer del iPhone lo que la app tiene en memoria, después de restaurar un respaldo.
     func reloadLocalSettings() {
@@ -535,7 +670,9 @@ final class AppState: ObservableObject {
 
     func loadReferral() async {
         if isDemo { return }
-        referral = try? await api.referralData()
+        let account = apiKey
+        let info = try? await api.referralData()
+        if apiKey == account { referral = info }
     }
 
     var currentAPIKey: String? { apiKey }
@@ -575,10 +712,18 @@ final class AppState: ObservableObject {
         }
     }
 
-    func reannounce(_ t: Torrent) async {
-        guard t.kind == .torrent else { return }
-        do { try await api.control(.torrent, id: t.id, operation: "reannounce"); await refresh() }
-        catch { errorMessage = error.localizedDescription }
+    /// Busca más peers. Devuelve el error para mostrarlo, o nil si resultó.
+    @discardableResult
+    func reannounce(_ t: Torrent) async -> String? {
+        guard t.kind == .torrent else { return nil }
+        do {
+            try await api.control(.torrent, id: t.id, operation: "reannounce")
+            await refresh()
+            return nil
+        } catch {
+            errorMessage = error.localizedDescription
+            return error.localizedDescription
+        }
     }
 
     /// Reanuda un torrent detenido, deja de sembrar uno que ya terminó o le busca más peers.
@@ -615,13 +760,19 @@ final class AppState: ObservableObject {
     func openAdd(text: String? = nil, files: [URL] = []) {
         incomingText = text
         incomingTorrentFiles = files
+        incomingCount += 1
         showAdd = true
     }
+
+    /// Cambia con cada entrada. Si la hoja Agregar ya está abierta, así se entera de que llegó algo más
+    /// y lo suma a lo que tiene (`incomingText`, `incomingTorrentFiles`, `incomingFileError`).
+    @Published private(set) var incomingCount = 0
 
     /// magnet:…            → agregar (se detecta solo)
     /// archivo .torrent     → agregar torrent
     /// tbox://add?url=…     → magnet o enlace web (para usar desde un Atajo en el menú Compartir)
     /// tbox://add?name=…&torrent=… → archivos .torrent que manda la extensión de Compartir
+    /// Si vienen enlaces y archivos juntos, pasan los dos.
     func handle(url: URL) {
         if url.scheme?.lowercased() == "magnet" {
             openAdd(text: url.absoluteString)
@@ -635,15 +786,34 @@ final class AppState: ObservableObject {
                 incomingFileError = "\(url.lastPathComponent): \(error.localizedDescription)"
                 openAdd()
             }
-        } else if url.scheme?.lowercased() == "tbox", case let shared = IncomingFiles.payloads(in: url), !shared.isEmpty {
+        } else if url.scheme?.lowercased() == "tbox" {
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            let text = items.first { $0.name == "url" || $0.name == "link" || $0.name == "text" }?.value?
+                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let sent = items.filter { $0.name == "torrent" }.count
+            guard sent > 0 || !text.isEmpty else {
+                guard url.host?.lowercased() == "add" else { return }
+                Diagnostics.log("LINK tbox://add arrived empty")
+                Toaster.shared.show(L("No llegó ningún enlace ni archivo"), detail: L("Inténtalo de nuevo desde la otra app."))
+                return
+            }
             // Archivos .torrent que manda la extensión de Compartir dentro del enlace.
-            let saved = shared.compactMap { try? IncomingFiles.store($0.data, name: $0.name) }
-            Diagnostics.log("FILE share: \(saved.count)/\(shared.count)")
-            openAdd(files: saved)
-        } else if url.scheme?.lowercased() == "tbox",
-                  let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?
-                    .queryItems?.first(where: { $0.name == "url" || $0.name == "link" || $0.name == "text" })?.value {
-            openAdd(text: value.trimmingCharacters(in: .whitespacesAndNewlines))
+            let shared = IncomingFiles.payloads(in: url)
+            var saved: [URL] = []
+            var problems: [String] = []
+            for file in shared {
+                do {
+                    saved.append(try IncomingFiles.store(file.data, name: file.name))
+                } catch {
+                    Diagnostics.log("FILE share: \(error.localizedDescription)")
+                    problems.append("\(file.name): \(error.localizedDescription)")
+                }
+            }
+            // Los que no traían un .torrent legible no llegan a `shared`.
+            if shared.count < sent { problems.append(L("No se pudo leer ese archivo.")) }
+            if sent > 0 { Diagnostics.log("FILE share: \(saved.count)/\(sent)") }
+            if !problems.isEmpty { incomingFileError = problems.joined(separator: "\n") }
+            openAdd(text: text.isEmpty ? nil : text, files: saved)
         }
     }
 }

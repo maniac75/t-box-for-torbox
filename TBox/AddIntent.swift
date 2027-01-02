@@ -32,10 +32,14 @@ struct AddToTorBoxIntent: AppIntent {
                 added += 1
             } catch {
                 lastError = error.localizedDescription
+                Diagnostics.log("SHORTCUT add \(item.kind) failed: \(lastError)")
             }
         }
         guard added > 0 else { throw AddIntentError.rejected(lastError) }
-        let message = added == 1 ? L("Enviado a TorBox.") : String(format: L("%d enviados a TorBox."), added)
+        var message = added == 1 ? L("Enviado a TorBox.") : String(format: L("%d enviados a TorBox."), added)
+        if added < links.count {
+            message += " " + String(format: L("No se aceptaron %d: %@"), links.count - added, lastError)
+        }
         return .result(dialog: "\(message)")
     }
 }
@@ -52,18 +56,23 @@ struct TorBoxStatusIntent: AppIntent {
         }
         let api = TorBoxAPI(apiKey: key)
         var all: [Torrent] = []
-        var answered = false
+        var missing: [ItemKind] = []
         var lastError = ""
         for kind in ItemKind.allCases {
             do {
                 all += try await api.items(kind)
-                answered = true
             } catch {
+                missing.append(kind)
                 lastError = error.localizedDescription
             }
         }
-        guard answered else { throw AddIntentError.noAnswer(lastError) }
-        let text = Self.summary(of: all)
+        guard missing.count < ItemKind.allCases.count else { throw AddIntentError.noAnswer(lastError) }
+        var text = Self.summary(of: all)
+        // Con una lista sin respuesta, el resumen es solo de la otra: se dice antes que nada.
+        if let kind = missing.first {
+            text = L(kind == .torrent ? "TorBox no entregó la lista de torrents, así que esto es solo una parte."
+                                      : "TorBox no entregó la lista de descargas web, así que esto es solo una parte.") + " " + text
+        }
         return .result(value: text, dialog: "\(text)")
     }
 

@@ -90,8 +90,11 @@ struct TorBoxSettings: Equatable {
 
     init(_ settings: JSONValue?) {
         func bool(_ key: String, _ fallback: Bool) -> Bool {
-            if case .bool(let b)? = settings?[key] { return b }
-            return fallback
+            switch settings?[key] {
+            case .bool(let b)?: return b
+            case .number(let n)?: return n != 0
+            default: return fallback
+            }
         }
         seedTorrents = settings?["seed_torrents"]?.intValue ?? 1
         if !(1...3).contains(seedTorrents) { seedTorrents = 1 }
@@ -147,11 +150,9 @@ extension TorBoxAPI {
         return UserStats(json)
     }
 
-    /// Los ajustes de la cuenta que T-Box muestra.
+    /// Los ajustes de la cuenta que T-Box muestra. Lanza si TorBox no los mandó.
     func torBoxSettings() async throws -> TorBoxSettings {
-        let data = try await sendRequest("user/me", query: [URLQueryItem(name: "settings", value: "true")])
-        let json = try decodeEnvelope(JSONValue.self, from: data)
-        return TorBoxSettings(json?["settings"])
+        TorBoxSettings(try await accountSettings())
     }
 
     /// El archivo .torrent de un torrent de la cuenta. TorBox no lo entrega para los que vinieron de su caché;

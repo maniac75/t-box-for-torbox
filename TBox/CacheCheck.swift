@@ -44,15 +44,27 @@ private struct CachedHit: Decodable {
 }
 
 extension TorBoxAPI {
+    /// Cuántos hashes se consultan por vez, para que la dirección no quede demasiado larga.
+    static let cacheBatch = 100
+
     /// De los hashes pedidos, cuáles ya están guardados en TorBox (se agregan y quedan listos al instante).
     /// TorBox devuelve solo los que tiene: los demás no aparecen en la respuesta.
     func cachedHashes(_ hashes: [String]) async throws -> Set<String> {
-        guard !hashes.isEmpty else { return [] }
-        var query = hashes.prefix(100).map { URLQueryItem(name: "hash", value: $0) }
-        query.append(URLQueryItem(name: "format", value: "list"))
-        query.append(URLQueryItem(name: "list_files", value: "false"))
-        let data = try await sendRequest("torrents/checkcached", query: query)
-        let hits = try decodeEnvelope([CachedHit].self, from: data) ?? []
-        return Set(hits.compactMap { $0.hash?.lowercased() })
+        try await cachedHashes(hashes, path: "torrents/checkcached")
+    }
+
+    /// Lo mismo para cualquiera de las rutas checkcached. Pregunta por tandas hasta cubrirlos todos;
+    /// si una falla, lanza el error: de esos no se sabe nada.
+    func cachedHashes(_ hashes: [String], path: String) async throws -> Set<String> {
+        var found = Set<String>()
+        for start in stride(from: 0, to: hashes.count, by: Self.cacheBatch) {
+            var query = hashes[start..<min(start + Self.cacheBatch, hashes.count)].map { URLQueryItem(name: "hash", value: $0) }
+            query.append(URLQueryItem(name: "format", value: "list"))
+            query.append(URLQueryItem(name: "list_files", value: "false"))
+            let data = try await sendRequest(path, query: query)
+            let hits = try decodeEnvelope([CachedHit].self, from: data) ?? []
+            found.formUnion(hits.compactMap { $0.hash?.lowercased() })
+        }
+        return found
     }
 }

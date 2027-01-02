@@ -26,14 +26,15 @@ final class TorBoxAPI: @unchecked Sendable {
     static let baseURL = "https://api.torbox.app/v1/api/"
     var apiKey: String?
 
-    private let session: URLSession = {
-        let c = URLSessionConfiguration.default
-        c.timeoutIntervalForRequest = 30
-        return URLSession(configuration: c)
-    }()
+    private let session: URLSession
     private let decoder = JSONDecoder()
 
-    init(apiKey: String?) { self.apiKey = apiKey }
+    /// `configuration` solo la cambian las pruebas, para responder sin red.
+    init(apiKey: String?, configuration: URLSessionConfiguration = .default) {
+        self.apiKey = apiKey
+        configuration.timeoutIntervalForRequest = 30
+        session = URLSession(configuration: configuration)
+    }
 
     /// Cancelar una petición no es un error que deba ver el usuario.
     /// Errores de red pasajeros: se reintentan solos en el siguiente refresco.
@@ -47,6 +48,16 @@ final class TorBoxAPI: @unchecked Sendable {
         if let u = error as? URLError, u.code == .cancelled { return true }
         let ns = error as NSError
         return ns.domain == NSURLErrorDomain && ns.code == NSURLErrorCancelled
+    }
+
+    /// true si TorBox contestó que no (sin cupos, límite del plan…). false si el problema fue otro: la red,
+    /// la sesión o una falla de TorBox.
+    static func isRefusal(_ error: Error) -> Bool {
+        switch error as? APIError {
+        case .api: return true
+        case .http(let code, _): return (400..<500).contains(code) && ![401, 403, 408, 429].contains(code)
+        default: return false
+        }
     }
 
     // MARK: Núcleo
@@ -107,6 +118,21 @@ final class TorBoxAPI: @unchecked Sendable {
         return env.data
     }
 
+    /// Una respuesta que trae un texto para la persona en `detail`. Anota y lanza el rechazo.
+    private func accepted(_ data: Data, fallback: String) throws -> APIEnvelope<JSONValue> {
+        let env: APIEnvelope<JSONValue>
+        do { env = try decoder.decode(APIEnvelope<JSONValue>.self, from: data) }
+        catch {
+            Diagnostics.log("DECODE answer: \(error)")
+            throw APIError.decoding(String(describing: error))
+        }
+        if env.success == false {
+            Diagnostics.log("API refused: \(env.error ?? "-") \(env.detail ?? "")")
+            throw APIError.api(env.detail ?? env.error ?? fallback)
+        }
+        return env
+    }
+
     /// Para las extensiones de esta clase en otros archivos: una consulta GET con la sesión de la cuenta.
     func sendRequest(_ path: String, query: [URLQueryItem] = [], auth: Bool = true,
                      timeout: TimeInterval? = nil) async throws -> Data {
@@ -144,9 +170,7 @@ final class TorBoxAPI: @unchecked Sendable {
         let req = try makeRequest("user/addreferral", method: "POST",
                                   query: [URLQueryItem(name: "referral", value: code)])
         let data = try await send(req)
-        let env = try decoder.decode(APIEnvelope<JSONValue>.self, from: data)
-        if env.success == false { throw APIError.api(env.detail ?? env.error ?? L("No se pudo agregar el código.")) }
-        return env.detail
+        return try accepted(data, fallback: L("No se pudo agregar el código.")).detail
     }
 
     // MARK: Torrents
@@ -163,7 +187,10 @@ final class TorBoxAPI: @unchecked Sendable {
                 URLQueryItem(name: "limit", value: String(pageSize))
             ])
             let data = try await send(req)
-            let list = try unwrap([Torrent].self, from: data) ?? []
+            let answer = try unwrap([Torrent].self, from: data)
+            // No se sabe si TorBox manda null por una lista vacía o por un tropiezo: se anota para poder distinguirlo.
+            if answer == nil, page == 0 { Diagnostics.logOnce("list.null.\(kind.rawValue)", "API \(kind.listPath): data was null, taken as an empty list") }
+            let list = answer ?? []
             for var t in list where seen.insert(t.id).inserted {
                 t.kind = kind
                 all.append(t)
@@ -228,8 +255,7 @@ final class TorBoxAPI: @unchecked Sendable {
     }
 
     private func createResult(from data: Data, idKeys: [String]) throws -> CreateResult {
-        let env = try decoder.decode(APIEnvelope<JSONValue>.self, from: data)
-        if env.success == false { throw APIError.api(env.detail ?? env.error ?? L("No se pudo agregar.")) }
+        let env = try accepted(data, fallback: L("No se pudo agregar."))
         var r = CreateResult(message: env.detail)
         for k in idKeys { if let n = env.data?[k]?.intValue { r.itemID = n; break } }
         r.queuedID = env.data?["queued_id"]?.intValue
@@ -378,15 +404,37 @@ final class TorBoxAPI: @unchecked Sendable {
         return try unwrap(AssistantThread.self, from: data)
     }
 
+    /// Como `assistantConversation`, pero devuelve nil solo si TorBox respondió que ya no existe (o vino sin
+    /// mensajes). Sin red o con otro error, lanza: la conversación puede seguir ahí.
+    func assistantConversationIfExists(_ id: String) async throws -> AssistantThread? {
+        let (data, resp) = try await assistantData(try makeRequest("assistant/conversations/\(Self.pathSafe(id))"),
+                                                   path: "assistant/conversations/…")
+        let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        let env = try? decoder.decode(APIEnvelope<JSONValue>.self, from: data)
+        if status == 404 || env?.error == "ITEM_NOT_FOUND" { return nil }
+        guard (200..<300).contains(status) else {
+            throw assistantFailure(status: status, data: data, path: "assistant/conversations/…")
+        }
+        let thread = try unwrap(AssistantThread.self, from: data)
+        return thread?.messages.isEmpty == false ? thread : nil
+    }
+
     /// Borra una conversación. El uso del día no se devuelve.
     func deleteAssistantConversation(_ id: String) async throws {
         let path = "assistant/conversations/\(Self.pathSafe(id))"
-        _ = try await assistantSend(try makeRequest(path, method: "DELETE"), path: "assistant/conversations/…")
+        try checkDeleted(await assistantSend(try makeRequest(path, method: "DELETE"), path: "assistant/conversations/…"))
     }
 
     /// Borra todas las conversaciones.
     func deleteAllAssistantConversations() async throws {
-        _ = try await assistantSend(try makeRequest("assistant/conversations", method: "DELETE"), path: "assistant/conversations")
+        try checkDeleted(await assistantSend(try makeRequest("assistant/conversations", method: "DELETE"), path: "assistant/conversations"))
+    }
+
+    /// Un 200 con `success: false` no es un borrado. Una respuesta aceptada sin cuerpo sí lo es.
+    private func checkDeleted(_ data: Data) throws {
+        guard let env = try? decoder.decode(APIEnvelope<JSONValue>.self, from: data), env.success == false else { return }
+        Diagnostics.log("API assistant delete refused: \(env.error ?? "-") \(env.detail ?? "")")
+        throw APIError.api(AssistantErrorText.message(code: env.error, detail: env.detail ?? env.error, status: 200))
     }
 
     /// El id de conversación solo puede tener letras, números, - y _ (así lo exige TorBox).
@@ -396,10 +444,18 @@ final class TorBoxAPI: @unchecked Sendable {
 
     /// Como `send`, pero con mensajes propios para los rechazos del asistente (IA apagada, plan, límite diario).
     private func assistantSend(_ req: URLRequest, path: String) async throws -> Data {
-        let (data, resp) = try await session.data(for: req)
+        let (data, resp) = try await assistantData(req, path: path)
         let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else { throw assistantFailure(status: status, data: data, path: path) }
         return data
+    }
+
+    private func assistantData(_ req: URLRequest, path: String) async throws -> (Data, URLResponse) {
+        do { return try await session.data(for: req) }
+        catch {
+            if !Self.isCancellation(error) { Diagnostics.logNet("\(req.httpMethod ?? "GET") \(path)", error.localizedDescription) }
+            throw error
+        }
     }
 
     private func assistantFailure(status: Int, data: Data, path: String) -> Error {
@@ -498,13 +554,26 @@ final class TorBoxAPI: @unchecked Sendable {
         _ = try unwrap(JSONValue.self, from: data)
     }
 
-    /// El webhook que la cuenta tiene hoy en TorBox (nil si no hay o no se pudo leer).
-    func currentWebhookURL() async -> String? {
-        guard let req = try? makeRequest("user/me", query: [URLQueryItem(name: "settings", value: "true")]),
-              let data = try? await send(req),
-              let env = try? decoder.decode(APIEnvelope<JSONValue>.self, from: data) else { return nil }
-        let url = env.data?["settings"]?["webhook_url"]?.stringValue ?? ""
+    /// Los ajustes de la cuenta tal como los manda TorBox. Si no vienen, lanza: mostrar valores por defecto
+    /// como si fueran los de la persona sería falso.
+    func accountSettings() async throws -> JSONValue {
+        let data = try await send(makeRequest("user/me", query: [URLQueryItem(name: "settings", value: "true")]))
+        guard let settings = try unwrap(JSONValue.self, from: data)?["settings"], case .object = settings else {
+            Diagnostics.log("API user/me: no settings in the answer")
+            throw APIError.decoding("sin ajustes")
+        }
+        return settings
+    }
+
+    /// El webhook que la cuenta tiene hoy en TorBox: nil solo si no hay ninguno. Si no se pudo leer, lanza el error.
+    func webhookURL() async throws -> String? {
+        let url = try await accountSettings()["webhook_url"]?.stringValue ?? ""
         return url.isEmpty ? nil : url
+    }
+
+    /// Como `webhookURL`, pero nil también si no se pudo leer.
+    func currentWebhookURL() async -> String? {
+        (try? await webhookURL()) ?? nil
     }
 
     // MARK: Servidor (CDN)
@@ -521,10 +590,7 @@ final class TorBoxAPI: @unchecked Sendable {
 
     /// El servidor que la cuenta tiene elegido (`cdn_selection`: un código como "latm", o "auto").
     func cdnSelection() async throws -> String {
-        let req = try makeRequest("user/me", query: [URLQueryItem(name: "settings", value: "true")])
-        let data = try await send(req)
-        let env = try decoder.decode(APIEnvelope<JSONValue>.self, from: data)
-        let value = env.data?["settings"]?["cdn_selection"]?.stringValue ?? ""
+        let value = try await accountSettings()["cdn_selection"]?.stringValue ?? ""
         return value.isEmpty ? CDNServer.autoCode : value.lowercased()
     }
 
@@ -537,9 +603,7 @@ final class TorBoxAPI: @unchecked Sendable {
     func sendTestNotification() async throws -> String? {
         let req = try makeRequest("notifications/test", method: "POST")
         let data = try await send(req)
-        let env = try decoder.decode(APIEnvelope<JSONValue>.self, from: data)
-        if env.success == false { throw APIError.api(env.detail ?? env.error ?? L("Respuesta inesperada.")) }
-        return env.detail
+        return try accepted(data, fallback: L("Respuesta inesperada.")).detail
     }
 
     /// GET /notifications/mynotifications: los avisos de la cuenta, del más nuevo al más antiguo.
@@ -597,6 +661,38 @@ final class TorBoxAPI: @unchecked Sendable {
             if let s = v[k]?.stringValue, !s.isEmpty { return s }
         }
         return nil
+    }
+}
+
+// MARK: - Reintento de la biblioteca
+
+/// Cuándo volver a pedir la biblioteca después de una falla: a la vuelta siguiente del sondeo y después cada vez
+/// más espaciado, hasta una vez por minuto (cada vuelta son 5 s).
+struct RefreshRetry: Equatable {
+    private(set) var pending = false
+    private var wait = 1
+    private var left = 0
+
+    init() {}
+
+    mutating func failed() {
+        left = wait
+        wait = min(wait * 2, 12)
+        pending = true
+    }
+
+    mutating func succeeded() { self = RefreshRetry() }
+
+    /// Se llama una vez por vuelta: true si en esta toca reintentar.
+    mutating func isDue() -> Bool {
+        guard pending else { return false }
+        left -= 1
+        return left <= 0
+    }
+
+    /// Un corte pasajero se calla solo si hay algo que mostrar: con la pantalla vacía parecería que no hay nada.
+    static func hides(transientOnly: Bool, failures: Int, hasSomethingToShow: Bool) -> Bool {
+        transientOnly && failures < 3 && hasSomethingToShow
     }
 }
 

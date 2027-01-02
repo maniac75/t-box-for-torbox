@@ -49,7 +49,46 @@ enum AccountList {
     }
 
     static func decode(_ text: String?) -> [SavedAccount] {
-        guard let text, let list = try? JSONDecoder().decode([SavedAccount].self, from: Data(text.utf8)) else { return [] }
-        return list.filter { !$0.key.isEmpty }
+        text.flatMap(read) ?? []
+    }
+
+    /// Como `decode`, pero nil si el texto está dañado: eso no es lo mismo que no tener cuentas.
+    static func read(_ text: String) -> [SavedAccount]? {
+        (try? JSONDecoder().decode([SavedAccount].self, from: Data(text.utf8)))?.filter { !$0.key.isEmpty }
+    }
+
+    /// Junta lo guardado con lo que la app tiene en memoria (cuando al abrir no se pudo leer lo guardado).
+    static func merge(saved: [SavedAccount], current: [SavedAccount]) -> [SavedAccount] {
+        current.reduce(saved) { upsert($0, key: $1.key, email: $1.email, plan: $1.plan) }
+    }
+}
+
+/// El tema de ntfy de cada cuenta. El webhook sigue activo en TorBox aunque se cambie de cuenta, así que al
+/// volver hay que saber cuál es. Se guarda por la huella de la cuenta (`LibraryCache.owner`), nunca por su llave.
+enum AccountTopics {
+    private static let key = "ntfy.topics"
+
+    static func topic(for owner: String, in store: UserDefaults = .standard) -> String? {
+        (store.dictionary(forKey: key) as? [String: String])?[owner]
+    }
+
+    /// El tema que queda al entrar a una cuenta: el suyo o, si no hay ninguno anotado, el que ya estaba.
+    /// Al dejar una cuenta el vigente se borra, así que aquí nunca llega el de otra.
+    static func entering(_ owner: String, current: String?, in store: UserDefaults = .standard) -> String? {
+        topic(for: owner, in: store) ?? current
+    }
+
+    /// nil borra el tema de esa cuenta (se desactivó).
+    static func set(_ topic: String?, for owner: String, in store: UserDefaults = .standard) {
+        var all = (store.dictionary(forKey: key) as? [String: String]) ?? [:]
+        all[owner] = topic
+        store.set(all, forKey: key)
+    }
+
+    /// El tema, si el webhook que la cuenta tiene en TorBox lo puso T-Box. nil si es de otra cosa.
+    static func topic(inWebhook url: String) -> String? {
+        guard let link = URL(string: url), link.host == "ntfy.sh" else { return nil }
+        let topic = link.lastPathComponent
+        return topic.hasPrefix("tbox-") ? topic : nil
     }
 }

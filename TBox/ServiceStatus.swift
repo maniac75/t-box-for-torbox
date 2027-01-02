@@ -162,7 +162,8 @@ struct StatusPage: Equatable {
                 break
             }
         }
-        guard !resources.isEmpty else { return nil }
+        // Si no se reconoce el estado de ninguno, la página cambió sus nombres: es como no haberla leído.
+        guard resources.contains(where: { $0.status != .unknown }) else { return nil }
         for r in resources.sorted(by: { $0.position < $1.position }) {
             sections[r.sectionID, default: Section(id: r.sectionID, name: "", position: .max, resources: [])]
                 .resources.append(r)
@@ -211,7 +212,8 @@ struct ServiceSummary: Equatable {
     /// - Parameter accountCDN: el servidor de la cuenta ("latm"); con "auto" o nil no se mira ningún servidor.
     static func make(_ page: StatusPage?, accountCDN: String?) -> ServiceSummary {
         guard let page else { return ServiceSummary(level: .unknown, affected: []) }
-        let relevant = Self.relevant(page, accountCDN: accountCDN)
+        let counted = Self.relevant(page, accountCDN: accountCDN)
+        let relevant = counted
         .filter { $0.status != .notMonitored && $0.status != .unknown }
         .sorted { $0.status.severity > $1.status.severity }
 
@@ -223,6 +225,10 @@ struct ServiceSummary: Equatable {
         if !problems.isEmpty { return ServiceSummary(level: .degraded, affected: problems.map(\.displayName)) }
         let maintenance = relevant.filter { $0.status == .maintenance }
         if !maintenance.isEmpty { return ServiceSummary(level: .maintenance, affected: maintenance.map(\.displayName)) }
+        // Sin saber cómo está lo esencial no se puede decir que todo funciona.
+        if relevant.isEmpty || counted.contains(where: { core.contains($0.name) && $0.status == .unknown }) {
+            return ServiceSummary(level: .unknown, affected: [])
+        }
         return ServiceSummary(level: .ok, affected: [])
     }
 

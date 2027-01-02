@@ -241,10 +241,17 @@ final class ServerTester: ObservableObject {
                                    multiConnections: 3, multiSeconds: 3, multiCap: 30_000_000, longFile: false)
     }
 
+    /// true si no se pudo leer el servidor de la cuenta (y no se conoce de antes).
+    @Published private(set) var currentFailed = false
+
     func loadCurrent(_ api: TorBoxAPI) async {
-        if let value = try? await api.cdnSelection() {
+        currentFailed = false
+        do {
+            let value = try await api.cdnSelection()
             current = value
             ServerPrefs.accountCDN = value
+        } catch {
+            currentFailed = current == nil && !TorBoxAPI.isCancellation(error)
         }
     }
 
@@ -254,6 +261,22 @@ final class ServerTester: ObservableObject {
         var map: [String: StatusLevel] = [:]
         for r in page.resources { if let code = r.cdnCode { map[code] = r.status } }
         cdnStatus = map
+    }
+
+    /// Un servidor midió cero: ¿fue él o se cortó internet? Se pregunta a otros que sí habían respondido.
+    private func networkIsDown(besides code: String? = nil) async -> Bool {
+        let others = servers.filter { $0.region != code && (results[$0.region]?.quick ?? 0) >= 1 }.prefix(2)
+        guard !others.isEmpty else { return false }
+        for server in others where await SpeedProbe.latency(server.url, samples: 1) != nil { return false }
+        return !Task.isCancelled
+    }
+
+    /// La prueba no sirve: no se guarda y vuelve a mostrarse la última completa.
+    private func discard(_ why: String) {
+        status = ""
+        loadSaved()
+        interruptedNotice = L("Se cortó la conexión durante la prueba, así que no se guardó. Revisa tu internet y vuelve a probar.")
+        Diagnostics.log("CDN test discarded: \(why)")
     }
 
     func checkNetwork() async { cellular = await SpeedProbe.onCellular() }
@@ -306,7 +329,12 @@ final class ServerTester: ObservableObject {
             bytesUsed += quick.bytes
             results[server.region] = m
             progress = 0.5 * Double(i + 1) / total
+            if (quick.mbps ?? 0) < 1, await networkIsDown(besides: server.region) { discard("no network"); return }
         }
+        if Task.isCancelled { return }
+        // Si la mayoría no respondió, lo raro es la conexión, no los servidores.
+        let responded = results.values.filter { ($0.quick ?? 0) > 0 }.count
+        if responded * 2 < results.count { discard("only \(responded) of \(results.count) servers answered"); return }
 
         // 2. Prueba larga de los mejores, más el actual y el más cercano.
         phase = .deep
@@ -331,9 +359,13 @@ final class ServerTester: ObservableObject {
                                                     seconds: plan.multiSeconds, cap: plan.multiCap)
             bytesUsed += multi.bytes
             m.multi = multi.mbps
+            if Task.isCancelled { return }
+            if min(m.single.min() ?? 0, multi.mbps ?? 0) < 1, await networkIsDown(besides: code) { discard("no network"); return }
             results[code] = m
             progress = 0.5 + 0.5 * Double(i + 1) / Double(max(short.count, 1))
         }
+        // Un corte al final deja una medición baja sin llegar a cero.
+        if await networkIsDown() { discard("no network at the end"); return }
         if Task.isCancelled { return }
 
         phase = .done
@@ -364,10 +396,21 @@ final class ServerTester: ObservableObject {
             let onCell = await SpeedProbe.onCellular()
             var list = servers
             if list.isEmpty {
-                list = (try? await api.speedtestServers(long: false)) ?? []
-                servers = list
+                do {
+                    list = try await api.speedtestServers(long: false)
+                    servers = list
+                } catch {
+                    if !TorBoxAPI.isCancellation(error), !Task.isCancelled {
+                        interruptedNotice = L("No se pudo revisar") + ": " + error.localizedDescription
+                    }
+                    return
+                }
             }
-            guard let server = list.first(where: { $0.region == code }) else { return }
+            guard let server = list.first(where: { $0.region == code }) else {
+                interruptedNotice = list.isEmpty ? L("TorBox no entregó la lista de servidores.")
+                    : String(format: L("%@ no aparece en la lista de servidores de TorBox."), CDNServer.displayName(code))
+                return
+            }
             var url = server.url
             if !onCell, let long = try? await api.speedtestServers(long: true),
                let match = long.first(where: { $0.region == code }) { url = match.url }
@@ -417,6 +460,19 @@ final class ServerTester: ObservableObject {
             ServerPrefs.homeChoice = code
             ServerPrefs.changedAway = false
         }
+    }
+
+    /// Vuelve al servidor de casa después de un viaje y lo deja anotado. Lanza el error si TorBox no lo cambió.
+    static func goHome(_ home: String, api: TorBoxAPI) async throws {
+        do {
+            try await api.setCDN(home)
+        } catch {
+            Diagnostics.log("CDN back home failed: \(error.localizedDescription)")
+            throw error
+        }
+        ServerPrefs.accountCDN = home
+        ServerPrefs.changedAway = false
+        Diagnostics.log("CDN set to \(home) (back home)")
     }
 
     /// Revisa si conviene sugerir una prueba (de viaje) o volver al servidor de casa. Pide la lista de servidores
