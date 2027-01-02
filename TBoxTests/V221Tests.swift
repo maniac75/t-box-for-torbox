@@ -61,7 +61,7 @@ final class MissedNewsTests: XCTestCase {
 
     /// Si volvió de una versión más nueva, igual ve algo: una ventana vacía no sirve.
     func testNeverEmpty() {
-        XCTAssertEqual(versions(since: "9.0.0"), ["2.3.2"])
+        XCTAssertEqual(versions(since: "9.0.0"), ["2.3.3"])
     }
 
     func testHistoryIsOrderedAndHasNews() {
