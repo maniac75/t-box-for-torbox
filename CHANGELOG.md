@@ -14,8 +14,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions befor
 - Library: "empty" shows only when TorBox returned the whole library; otherwise it says it couldn't load, with Retry.
 - Library and details: delete, start, rename, AirLock and queue actions that fail say why.
 - Add: what arrives while the sheet is open is added to what's there, and what couldn't be sent is kept to retry.
-- Chromecast: a lost connection or a playback error is reported, with Retry, instead of "Playing on…".
-- Share: the sheet closes only when T-Box opened; what couldn't be read or is too large says what to do.
+- Chromecast: a lost connection (with Retry) or a playback error is reported instead of "Playing on…".
+- Share: if iOS reports that T-Box couldn't open, the sheet stays with a message instead of closing; what couldn't be read or is too large says what to do.
 - Widgets and Live Activity: out-of-date progress and a rejected API key are shown as such.
 - Players: a video that can't open or gets cut shows the reason, and the full-screen player always has a close button.
 - Account: if the iPhone can't save or delete your API key, session or a permission, T-Box tells you.
