@@ -46,7 +46,7 @@
           "version": "2.3.3",
           "buildVersion": "115",
           "date": "2027-01-02",
-          "localizedDescription": "• When something fails, T-Box says so and why, instead of showing it as done\n• Downloads\n• Downloads\n• Downloads\n• Downloads\n• Auto-download waits for your library to load before it turns on or changes tag, so it doesn't download everything\n• Library\n• Library and details",
+          "localizedDescription": "• When something fails, T-Box says so and why\n• Failed unzips and incomplete downloads are reported\n• Pause all and Cancel all reach every download\n• Auto-download waits for your library before turning on\n• Chromecast reports a lost connection, with Retry and Disconnect\n• Library, details and Add say why an action failed",
           "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.3/T-Box-2.3.3.ipa",
           "size": 18477122,
           "minOSVersion": "17.4"
@@ -321,7 +321,7 @@
       },
       "version": "2.3.3",
       "versionDate": "2027-01-02",
-      "versionDescription": "• When something fails, T-Box says so and why, instead of showing it as done\n• Downloads\n• Downloads\n• Downloads\n• Downloads\n• Auto-download waits for your library to load before it turns on or changes tag, so it doesn't download everything\n• Library\n• Library and details",
+      "versionDescription": "• When something fails, T-Box says so and why\n• Failed unzips and incomplete downloads are reported\n• Pause all and Cancel all reach every download\n• Auto-download waits for your library before turning on\n• Chromecast reports a lost connection, with Retry and Disconnect\n• Library, details and Add say why an action failed",
       "downloadURL": "https://github.com/maniac75/t-box-for-torbox/releases/download/v2.3.3/T-Box-2.3.3.ipa",
       "size": 18477122
     }

@@ -1,0 +1,6 @@
+• When something fails, T-Box says so and why
+• Failed unzips and incomplete downloads are reported
+• Pause all and Cancel all reach every download
+• Auto-download waits for your library before turning on
+• Chromecast reports a lost connection, with Retry and Disconnect
+• Library, details and Add say why an action failed
