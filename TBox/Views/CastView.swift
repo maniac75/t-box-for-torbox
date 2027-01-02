@@ -121,6 +121,11 @@ struct CastView: View {
                     Button("Reintentar") { cast.resume() }
                         .buttonStyle(.borderedProminent)
                 }
+                // Si el equipo ya no está, así se quita el aviso y el ícono de la biblioteca.
+                if cast.canRetry, request == nil {
+                    Button("Desconectar", role: .destructive) { cast.dismissFailure(); dismiss() }
+                        .buttonStyle(.bordered)
+                }
                 if request != nil {
                     Button("Elegir otro equipo") {
                         cast.dismissFailure()

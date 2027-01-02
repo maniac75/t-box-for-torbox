@@ -149,6 +149,20 @@ final class CastFailureTests: XCTestCase {
         XCTAssertFalse(cast.isActive)
     }
 
+    /// «Desconectar» tras no poder detener: queda en reposo y el video se recuerda por si el equipo vuelve.
+    func testDisconnectingLeavesNothingPending() {
+        play()
+        cast.connectionLost()
+        XCTAssertFalse(cast.stop())
+        cast.dismissFailure()
+        XCTAssertEqual(cast.phase, .idle)
+        XCTAssertFalse(cast.isActive)
+        XCTAssertFalse(cast.reconnecting)
+        cast.resume()
+        XCTAssertEqual(cast.phase, .idle)
+        XCTAssertNotNil(UserDefaults.standard.data(forKey: "cast.session"))
+    }
+
     /// Un error que no es de conexión se olvida al cerrar la hoja, como siempre.
     func testClosingTheSheetForgetsOtherFailures() {
         play()
