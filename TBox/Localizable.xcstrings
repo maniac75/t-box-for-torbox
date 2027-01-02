@@ -33184,6 +33184,2250 @@
           }
         }
       }
+    },
+    "No se aceptaron %d: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d not accepted: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d não foram aceitos: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d non acceptés : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d nicht angenommen: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d non accettati: %@"
+          }
+        }
+      }
+    },
+    "TorBox no entregó la lista de torrents, así que esto es solo una parte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox didn't return the torrent list, so this is only part of it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox não entregou a lista de torrents, então isto é só uma parte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox n'a pas renvoyé la liste des torrents, ce n'est donc qu'une partie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox hat die Torrent-Liste nicht geliefert, das ist also nur ein Teil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox non ha restituito l'elenco dei torrent, quindi questa è solo una parte."
+          }
+        }
+      }
+    },
+    "TorBox no entregó la lista de descargas web, así que esto es solo una parte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox didn't return the web download list, so this is only part of it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox não entregou a lista de downloads da web, então isto é só uma parte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox n'a pas renvoyé la liste des téléchargements web, ce n'est donc qu'une partie."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox hat die Liste der Web-Downloads nicht geliefert, das ist also nur ein Teil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox non ha restituito l'elenco dei download web, quindi questa è solo una parte."
+          }
+        }
+      }
+    },
+    "El iPhone no pudo borrar tu sesión": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone couldn't delete your session"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone não conseguiu apagar sua sessão"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone n'a pas pu supprimer votre session"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das iPhone konnte deine Sitzung nicht löschen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone non è riuscito a eliminare la tua sessione"
+          }
+        }
+      }
+    },
+    "Puede volver a aparecer al abrir T-Box.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It may come back when you open T-Box."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ela pode voltar a aparecer ao abrir o T-Box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle peut réapparaître à l'ouverture de T-Box."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie kann beim Öffnen von T-Box wieder auftauchen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potrebbe ricomparire all'apertura di T-Box."
+          }
+        }
+      }
+    },
+    "El iPhone no pudo guardar tu cuenta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone couldn't save your account"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone não conseguiu salvar sua conta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone n'a pas pu enregistrer votre compte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das iPhone konnte deinen Account nicht speichern"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone non è riuscito a salvare il tuo account"
+          }
+        }
+      }
+    },
+    "Puede que tengas que iniciar sesión de nuevo al abrir T-Box.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You may have to sign in again when you open T-Box."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talvez você precise entrar de novo ao abrir o T-Box."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous devrez peut-être vous reconnecter à l'ouverture de T-Box."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vielleicht musst du dich beim Öffnen von T-Box neu anmelden."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potresti dover effettuare di nuovo l'accesso all'apertura di T-Box."
+          }
+        }
+      }
+    },
+    "No llegó ningún enlace ni archivo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No link or file arrived"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não chegou nenhum link nem arquivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun lien ni fichier n'est arrivé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist kein Link und keine Datei angekommen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è arrivato nessun link né file"
+          }
+        }
+      }
+    },
+    "Inténtalo de nuevo desde la otra app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again from the other app."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tente de novo a partir do outro app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayez depuis l'autre app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuch es noch einmal aus der anderen App."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova dall'altra app."
+          }
+        }
+      }
+    },
+    "No se pudo detener el video: T-Box perdió la conexión con %@. Detenlo desde el equipo o toca Reintentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't stop the video: T-Box lost the connection to %@. Stop it from the device or tap Retry."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível parar o vídeo: o T-Box perdeu a conexão com %@. Pare pelo aparelho ou toque em Tentar de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'arrêter la vidéo : T-Box a perdu la connexion avec %@. Arrêtez-la depuis l'appareil ou touchez Réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Video konnte nicht gestoppt werden: T-Box hat die Verbindung zu %@ verloren. Stoppe es am Gerät oder tippe auf „Erneut versuchen“."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile fermare il video: T-Box ha perso la connessione con %@. Fermalo dal dispositivo o tocca Riprova."
+          }
+        }
+      }
+    },
+    "Se perdió la conexión con %@, que puede seguir reproduciendo. Revisa que el iPhone esté en la misma red wifi y toca Reintentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lost the connection to %@, which may still be playing. Check that the iPhone is on the same Wi-Fi network and tap Retry."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A conexão com %@ foi perdida, e ele pode continuar reproduzindo. Confira se o iPhone está na mesma rede Wi-Fi e toque em Tentar de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec %@ a été perdue, et la lecture peut continuer dessus. Vérifiez que l'iPhone est sur le même réseau Wi-Fi et touchez Réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Verbindung zu %@ ist abgebrochen; die Wiedergabe läuft dort vielleicht weiter. Prüfe, ob das iPhone im selben WLAN ist, und tippe auf „Erneut versuchen“."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connessione con %@ si è interrotta, ma potrebbe continuare a riprodurre. Controlla che l'iPhone sia sulla stessa rete Wi-Fi e tocca Riprova."
+          }
+        }
+      }
+    },
+    "%@ dejó de reproducir el video por un error. Puede que el enlace haya vencido o que el equipo se haya quedado sin internet. Envíalo de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ stopped playing the video because of an error. The link may have expired or the device may have lost its internet connection. Send it again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ parou de reproduzir o vídeo por causa de um erro. O link pode ter vencido ou o aparelho pode ter ficado sem internet. Envie de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ a arrêté la lecture de la vidéo à cause d'une erreur. Le lien a peut-être expiré ou l'appareil n'a plus d'accès à Internet. Envoyez-la de nouveau."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat die Wiedergabe wegen eines Fehlers beendet. Vielleicht ist der Link abgelaufen oder das Gerät hat kein Internet mehr. Sende das Video noch einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ha smesso di riprodurre il video per un errore. Il link potrebbe essere scaduto o il dispositivo potrebbe essere rimasto senza internet. Invialo di nuovo."
+          }
+        }
+      }
+    },
+    "No se pudo borrar el archivo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't delete the file"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível apagar o arquivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de supprimer le fichier"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei konnte nicht gelöscht werden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile eliminare il file"
+          }
+        }
+      }
+    },
+    "La descarga llegó incompleta. Toca para reintentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The download arrived incomplete. Tap to retry."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O download chegou incompleto. Toque para tentar de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléchargement est arrivé incomplet. Touchez pour réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Download ist unvollständig angekommen. Tippe, um es erneut zu versuchen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il download è arrivato incompleto. Tocca per riprovare."
+          }
+        }
+      }
+    },
+    "El .zip quedó en Archivos, pero no se pudo descomprimir: ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The .zip is in Files, but it couldn't be unzipped: "
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O .zip ficou em Arquivos, mas não foi possível descompactar: "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le .zip est dans Fichiers, mais il n'a pas pu être décompressé : "
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die .zip-Datei liegt in Dateien, konnte aber nicht entpackt werden: "
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file .zip è in File, ma non è stato possibile decomprimerlo: "
+          }
+        }
+      }
+    },
+    "No se pudo descomprimir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't unzip"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível descompactar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décompression impossible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entpacken fehlgeschlagen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile decomprimere"
+          }
+        }
+      }
+    },
+    "Se cortó la conexión durante la prueba, así que no se guardó. Revisa tu internet y vuelve a probar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection dropped during the test, so it wasn't saved. Check your internet and test again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A conexão caiu durante o teste, então ele não foi salvo. Confira sua internet e teste de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion a été coupée pendant le test, il n'a donc pas été enregistré. Vérifiez votre connexion Internet et refaites le test."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Verbindung ist während des Tests abgebrochen, deshalb wurde er nicht gespeichert. Prüfe dein Internet und teste noch einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connessione si è interrotta durante il test, quindi non è stato salvato. Controlla la connessione a internet e riprova."
+          }
+        }
+      }
+    },
+    "%@ no aparece en la lista de servidores de TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ isn't in TorBox's server list."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ não aparece na lista de servidores do TorBox."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne figure pas dans la liste des serveurs de TorBox."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ steht nicht in der Serverliste von TorBox."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ non compare nell'elenco dei server di TorBox."
+          }
+        }
+      }
+    },
+    "El servidor de descarga no respondió. Toca para reintentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The download server didn't respond. Tap to retry."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O servidor de download não respondeu. Toque para tentar de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur de téléchargement n'a pas répondu. Touchez pour réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Download-Server hat nicht geantwortet. Tippe, um es erneut zu versuchen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server di download non ha risposto. Tocca per riprovare."
+          }
+        }
+      }
+    },
+    "El archivo cambió en TorBox. Quita esta descarga y bájalo de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file changed on TorBox. Remove this download and download it again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O arquivo mudou no TorBox. Remova este download e baixe de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier a changé sur TorBox. Retirez ce téléchargement et téléchargez-le de nouveau."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei hat sich bei TorBox geändert. Entferne diesen Download und lade sie neu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file è cambiato su TorBox. Rimuovi questo download e scaricalo di nuovo."
+          }
+        }
+      }
+    },
+    "No se pudo eliminar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't delete"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível apagar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suppression impossible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen fehlgeschlagen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile eliminare"
+          }
+        }
+      }
+    },
+    "No se pudo cargar la lista de sitios de TorBox.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load TorBox's list of sites."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível carregar a lista de sites do TorBox."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de charger la liste des sites de TorBox."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Liste der Seiten von TorBox konnte nicht geladen werden."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile caricare l'elenco dei siti di TorBox."
+          }
+        }
+      }
+    },
+    "No se pudieron agregar: %d": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't be added: %d"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível adicionar: %d"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajout impossible : %d"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht hinzugefügt: %d"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non aggiunti: %d"
+          }
+        }
+      }
+    },
+    "Toca + para reintentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap + to retry."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque em + para tentar de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez + pour réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf +, um es erneut zu versuchen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca + per riprovare."
+          }
+        }
+      }
+    },
+    "No se pudo comprobar si TorBox acepta este sitio. Puedes agregarlo igual.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check whether TorBox supports this site. You can add it anyway."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível verificar se o TorBox aceita este site. Você pode adicionar mesmo assim."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de vérifier si TorBox accepte ce site. Vous pouvez l'ajouter quand même."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es konnte nicht geprüft werden, ob TorBox diese Seite unterstützt. Du kannst sie trotzdem hinzufügen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile verificare se TorBox accetta questo sito. Puoi aggiungerlo comunque."
+          }
+        }
+      }
+    },
+    "TorBox ya no tiene esa conversación.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox no longer has that conversation."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O TorBox não tem mais essa conversa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox n'a plus cette conversation."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox hat diese Unterhaltung nicht mehr."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TorBox non ha più quella conversazione."
+          }
+        }
+      }
+    },
+    "No se pudo recuperar tu conversación: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load your conversation: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível recuperar sua conversa: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de récupérer votre conversation : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Unterhaltung konnte nicht geladen werden: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile recuperare la tua conversazione: %@"
+          }
+        }
+      }
+    },
+    "Esa dirección IP no es válida. Escribe solo los números, por ejemplo 192.168.1.20.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That IP address isn't valid. Type only the numbers, for example 192.168.1.20."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esse endereço IP não é válido. Digite só os números, por exemplo 192.168.1.20."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette adresse IP n'est pas valide. Saisissez seulement les chiffres, par exemple 192.168.1.20."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese IP-Adresse ist ungültig. Gib nur die Zahlen ein, zum Beispiel 192.168.1.20."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quell'indirizzo IP non è valido. Scrivi solo i numeri, per esempio 192.168.1.20."
+          }
+        }
+      }
+    },
+    "Reconectando con %@…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnecting to %@…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconectando com %@…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnexion à %@…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung zu %@ wird wiederhergestellt …"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riconnessione a %@…"
+          }
+        }
+      }
+    },
+    "El iPhone no pudo guardar el permiso. Toca Compartir otra vez para reintentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone couldn't save the permission. Tap Share again to retry."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone não conseguiu salvar a permissão. Toque em Compartilhar outra vez para tentar de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone n'a pas pu enregistrer l'autorisation. Touchez de nouveau Partager pour réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das iPhone konnte die Erlaubnis nicht speichern. Tippe noch einmal auf „Teilen“, um es erneut zu versuchen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone non è riuscito a salvare il permesso. Tocca di nuovo Condividi per riprovare."
+          }
+        }
+      }
+    },
+    "No se pudo cambiar AirLock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't change AirLock"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível mudar o AirLock"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de modifier AirLock"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirLock konnte nicht geändert werden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile cambiare AirLock"
+          }
+        }
+      }
+    },
+    "No se pudo iniciar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't start"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível iniciar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrage impossible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start fehlgeschlagen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile avviare"
+          }
+        }
+      }
+    },
+    "No se pudo cargar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível carregar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement impossible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden fehlgeschlagen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile caricare"
+          }
+        }
+      }
+    },
+    "No se pudo reproducir el video.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't play the video."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível reproduzir o vídeo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire la vidéo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Video konnte nicht abgespielt werden."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile riprodurre il video."
+          }
+        }
+      }
+    },
+    "Ciérralo y ábrelo de nuevo: puede que el enlace haya vencido o que no haya conexión.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close it and open it again: the link may have expired or there may be no connection."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feche e abra de novo: o link pode ter vencido ou pode não haver conexão."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermez-la et rouvrez-la : le lien a peut-être expiré ou il n'y a peut-être pas de connexion."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe es und öffne es erneut: Vielleicht ist der Link abgelaufen oder es besteht keine Verbindung."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudilo e riaprilo: il link potrebbe essere scaduto o potrebbe mancare la connessione."
+          }
+        }
+      }
+    },
+    "No se pudo leer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read it"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture impossible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konnte nicht gelesen werden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere"
+          }
+        }
+      }
+    },
+    "No se activó la descarga automática": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-download wasn't turned on"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O download automático não foi ativado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléchargement automatique n'a pas été activé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der automatische Download wurde nicht aktiviert"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il download automatico non è stato attivato"
+          }
+        }
+      }
+    },
+    "No se cambió la etiqueta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tag wasn't changed"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A etiqueta não foi alterada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'étiquette n'a pas été modifiée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Tag wurde nicht geändert"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'etichetta non è stata cambiata"
+          }
+        }
+      }
+    },
+    "La etiqueta ahora es «%@»": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tag is now “%@”"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A etiqueta agora é “%@”"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'étiquette est maintenant « %@ »"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Tag ist jetzt „%@“"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'etichetta ora è «%@»"
+          }
+        }
+      }
+    },
+    "Se bajará solo lo que etiquetes desde ahora. Lo que ya la tenía, bájalo desde la biblioteca.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only what you tag from now on will download. For anything that already had it, download it from the library."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só vai baixar o que você etiquetar a partir de agora. O que já tinha a etiqueta, baixe pela biblioteca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul ce que vous étiquetterez désormais sera téléchargé. Ce qui l'avait déjà, téléchargez-le depuis la bibliothèque."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wird nur geladen, was du ab jetzt taggst. Was den Tag schon hatte, lädst du aus der Mediathek."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrà scaricato solo ciò che etichetti da ora in poi. Quello che l'aveva già, scaricalo dalla libreria."
+          }
+        }
+      }
+    },
+    "Tu biblioteca todavía no termina de cargar. Inténtalo de nuevo en un momento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your library hasn't finished loading. Try again in a moment."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua biblioteca ainda não terminou de carregar. Tente de novo daqui a pouco."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre bibliothèque n'a pas fini de se charger. Réessayez dans un instant."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Mediathek ist noch nicht fertig geladen. Versuch es gleich noch einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua libreria non ha ancora finito di caricarsi. Riprova tra un momento."
+          }
+        }
+      }
+    },
+    "No se pudo revisar si tu cuenta ya tiene un webhook, así que no se activó nada: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check whether your account already has a webhook, so nothing was turned on: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível verificar se sua conta já tem um webhook, então nada foi ativado: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de vérifier si votre compte a déjà un webhook, rien n'a donc été activé : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es konnte nicht geprüft werden, ob dein Account schon einen Webhook hat, deshalb wurde nichts aktiviert: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile verificare se il tuo account ha già un webhook, quindi non è stato attivato nulla: %@"
+          }
+        }
+      }
+    },
+    "Ya estaban activados en tu cuenta. Este es tu tema.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They were already on in your account. This is your topic."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já estavam ativados na sua conta. Este é o seu tópico."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils étaient déjà activés dans votre compte. Voici votre sujet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie waren in deinem Account schon aktiviert. Das ist dein Thema."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erano già attivi nel tuo account. Questo è il tuo argomento."
+          }
+        }
+      }
+    },
+    "No se pudo crear el archivo del diagnóstico. Revisa que el iPhone tenga espacio libre.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't create the diagnostics file. Check that the iPhone has free space."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível criar o arquivo do diagnóstico. Confira se o iPhone tem espaço livre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de créer le fichier de diagnostic. Vérifiez que l'iPhone a de l'espace libre."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Diagnosedatei konnte nicht erstellt werden. Prüfe, ob das iPhone freien Speicher hat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile creare il file di diagnostica. Controlla che l'iPhone abbia spazio libero."
+          }
+        }
+      }
+    },
+    "El nombre no puede quedar vacío": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name can't be empty"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O nome não pode ficar vazio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nom ne peut pas rester vide"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Name darf nicht leer sein"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il nome non può restare vuoto"
+          }
+        }
+      }
+    },
+    "El iPhone no pudo guardar la API key. Inténtalo de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone couldn't save the API key. Try again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone não conseguiu salvar a API key. Tente de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone n'a pas pu enregistrer la clé API. Réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das iPhone konnte den API-Schlüssel nicht speichern. Versuch es noch einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone non è riuscito a salvare la chiave API. Riprova."
+          }
+        }
+      }
+    },
+    "El iPhone no pudo borrar la API key. Inténtalo de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone couldn't delete the API key. Try again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone não conseguiu apagar a API key. Tente de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone n'a pas pu supprimer la clé API. Réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das iPhone konnte den API-Schlüssel nicht löschen. Versuch es noch einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone non è riuscito a eliminare la chiave API. Riprova."
+          }
+        }
+      }
+    },
+    "El iPhone no pudo borrar el permiso. Inténtalo de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone couldn't delete the permission. Try again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPhone não conseguiu apagar a permissão. Tente de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone n'a pas pu supprimer l'autorisation. Réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das iPhone konnte die Erlaubnis nicht löschen. Versuch es noch einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'iPhone non è riuscito a eliminare il permesso. Riprova."
+          }
+        }
+      }
+    },
+    "No se pudo actualizar, así que el avance puede ser antiguo: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't refresh, so the progress may be out of date: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível atualizar, então o progresso pode estar desatualizado: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualisation impossible, la progression n'est peut-être plus à jour : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren fehlgeschlagen, der Fortschritt ist deshalb vielleicht veraltet: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aggiornare, quindi l'avanzamento potrebbe non essere aggiornato: %@"
+          }
+        }
+      }
+    },
+    "No se pudieron quitar todos: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't remove all of them: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível remover todos: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de tous les retirer : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es konnten nicht alle entfernt werden: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile rimuoverli tutti: %@"
+          }
+        }
+      }
+    },
+    "No se pudo abrir. Prueba con otra opción de la lista.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open it. Try another option from the list."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir. Tente outra opção da lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouverture impossible. Essayez une autre option de la liste."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen fehlgeschlagen. Versuch eine andere Option aus der Liste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aprire. Prova un'altra opzione dell'elenco."
+          }
+        }
+      }
+    },
+    "No se pudo revisar si hay una más nueva": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check for a newer one"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível verificar se há uma mais nova"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de vérifier s'il en existe une plus récente"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es konnte nicht geprüft werden, ob es eine neuere gibt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile verificare se ce n'è una più recente"
+          }
+        }
+      }
+    },
+    "Enlace o texto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link or text"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link ou texto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lien ou texte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link oder Text"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link o testo"
+          }
+        }
+      }
+    },
+    "No se pudo leer. Cópialo y pégalo en T-Box con +.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read it. Copy it and paste it into T-Box with +."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler. Copie e cole no T-Box com +."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture impossible. Copiez-le et collez-le dans T-Box avec +."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konnte nicht gelesen werden. Kopiere es und füge es in T-Box mit + ein."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere. Copialo e incollalo in T-Box con +."
+          }
+        }
+      }
+    },
+    "El archivo .torrent pesa más de 20 MB y no se puede enviar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The .torrent file is larger than 20 MB and can't be sent."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O arquivo .torrent tem mais de 20 MB e não pode ser enviado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier .torrent pèse plus de 20 Mo et ne peut pas être envoyé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die .torrent-Datei ist größer als 20 MB und kann nicht gesendet werden."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file .torrent supera i 20 MB e non può essere inviato."
+          }
+        }
+      }
+    },
+    "El archivo es muy grande para pasarlo a T-Box. Envíalo desde aquí con «Enviar a TorBox».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is too large to hand over to T-Box. Send it from here with “Send to TorBox”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O arquivo é grande demais para passar ao T-Box. Envie daqui com “Enviar ao TorBox”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier est trop volumineux pour être transmis à T-Box. Envoyez-le d'ici avec « Envoyer à TorBox »."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei ist zu groß, um sie an T-Box zu übergeben. Sende sie von hier aus mit „An TorBox senden“."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file è troppo grande per passarlo a T-Box. Invialo da qui con «Invia a TorBox»."
+          }
+        }
+      }
+    },
+    "El archivo es muy grande para pasarlo a T-Box desde aquí. Guárdalo en la app Archivos y elígelo en T-Box con + › Archivo .torrent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is too large to hand over to T-Box from here. Save it to the Files app and choose it in T-Box with + › .torrent file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O arquivo é grande demais para passar ao T-Box daqui. Salve no app Arquivos e escolha no T-Box com + › Arquivo .torrent."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier est trop volumineux pour être transmis à T-Box d'ici. Enregistrez-le dans l'app Fichiers et choisissez-le dans T-Box avec + › Fichier .torrent."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei ist zu groß, um sie von hier an T-Box zu übergeben. Sichere sie in der App „Dateien“ und wähle sie in T-Box mit + › .torrent-Datei."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file è troppo grande per passarlo a T-Box da qui. Salvalo nell'app File e sceglilo in T-Box con + › File .torrent."
+          }
+        }
+      }
+    },
+    "No se pudo abrir T-Box con el archivo. Guárdalo en la app Archivos y elígelo en T-Box con + › Archivo .torrent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open T-Box with the file. Save it to the Files app and choose it in T-Box with + › .torrent file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir o T-Box com o arquivo. Salve no app Arquivos e escolha no T-Box com + › Arquivo .torrent."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'ouvrir T-Box avec le fichier. Enregistrez-le dans l'app Fichiers et choisissez-le dans T-Box avec + › Fichier .torrent."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box konnte mit der Datei nicht geöffnet werden. Sichere sie in der App „Dateien“ und wähle sie in T-Box mit + › .torrent-Datei."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aprire T-Box con il file. Salvalo nell'app File e sceglilo in T-Box con + › File .torrent."
+          }
+        }
+      }
+    },
+    "Abre T-Box para ver el avance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open T-Box to see the progress"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o T-Box para ver o progresso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez T-Box pour voir la progression"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne T-Box, um den Fortschritt zu sehen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri T-Box per vedere l'avanzamento"
+          }
+        }
+      }
+    },
+    "T-Box avisa cuando algo falla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box tells you when something fails"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O T-Box avisa quando algo falha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box vous prévient quand quelque chose échoue"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box sagt dir, wenn etwas fehlschlägt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Box ti avvisa quando qualcosa non riesce"
+          }
+        }
+      }
+    },
+    "Cuando algo no resulta, T-Box te lo dice y te explica por qué, en vez de mostrarlo como hecho.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When something doesn't work, T-Box tells you and explains why, instead of showing it as done."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando algo não dá certo, o T-Box avisa e explica por quê, em vez de mostrar como feito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand quelque chose ne fonctionne pas, T-Box vous le dit et vous explique pourquoi, au lieu de l'afficher comme terminé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn etwas nicht klappt, sagt T-Box es dir und erklärt warum, statt es als erledigt anzuzeigen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando qualcosa non riesce, T-Box te lo dice e ti spiega perché, invece di mostrarlo come fatto."
+          }
+        }
+      }
+    },
+    "Descargas: un .zip que no se puede descomprimir o un archivo que llega incompleto ahora se avisan, y pausar o cancelar todo alcanza a todas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads: a .zip that can't be unzipped or a file that arrives incomplete is now reported, and pausing or canceling all reaches every download."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads: um .zip que não pode ser descompactado ou um arquivo que chega incompleto agora são avisados, e pausar ou cancelar tudo alcança todos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargements : un .zip impossible à décompresser ou un fichier arrivé incomplet sont désormais signalés, et tout mettre en pause ou tout annuler s'applique à tous."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads: Eine .zip-Datei, die sich nicht entpacken lässt, oder eine unvollständig angekommene Datei wird jetzt gemeldet, und „Alle pausieren“ oder „Alle abbrechen“ erreicht jeden Download."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download: un file .zip che non si può decomprimere o un file arrivato incompleto ora vengono segnalati, e mettere in pausa o annullare tutto vale per tutti."
+          }
+        }
+      }
+    },
+    "Chromecast: si se pierde la conexión con el televisor, T-Box lo avisa y puedes reintentar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast: if the connection to the TV is lost, T-Box tells you and you can retry."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast: se a conexão com a TV cair, o T-Box avisa e você pode tentar de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast : si la connexion avec le téléviseur est perdue, T-Box vous prévient et vous pouvez réessayer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast: Wenn die Verbindung zum Fernseher abbricht, meldet T-Box das und du kannst es erneut versuchen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromecast: se si perde la connessione con il televisore, T-Box ti avvisa e puoi riprovare."
+          }
+        }
+      }
+    },
+    "La descarga automática espera a que cargue tu biblioteca antes de activarse, para no bajar de más.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-download waits for your library to load before turning on, so it doesn't download too much."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O download automático espera sua biblioteca carregar antes de ser ativado, para não baixar demais."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléchargement automatique attend le chargement de votre bibliothèque avant de s'activer, pour ne pas télécharger plus que nécessaire."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der automatische Download wartet, bis deine Mediathek geladen ist, bevor er sich aktiviert, damit er nicht zu viel lädt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il download automatico aspetta che la libreria sia caricata prima di attivarsi, per non scaricare troppo."
+          }
+        }
+      }
+    },
+    "No se pudo crear el respaldo. Inténtalo de nuevo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't create the backup. Try again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível criar o backup. Tente de novo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de créer la sauvegarde. Réessayez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Backup konnte nicht erstellt werden. Versuch es noch einmal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile creare il backup. Riprova."
+          }
+        }
+      }
+    },
+    "La descarga automática quedó activada con la etiqueta «%@»: bajará solo lo que etiquetes desde ahora. Lo que ya la tenía, bájalo desde la biblioteca.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-download is on with the tag “%@”: only what you tag from now on will download. For anything that already had it, download it from the library."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O download automático ficou ativado com a etiqueta “%@”: só vai baixar o que você etiquetar a partir de agora. O que já tinha a etiqueta, baixe pela biblioteca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléchargement automatique est activé avec l'étiquette « %@ » : seul ce que vous étiquetterez désormais sera téléchargé. Ce qui l'avait déjà, téléchargez-le depuis la bibliothèque."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der automatische Download ist mit dem Tag „%@“ aktiviert: Es wird nur geladen, was du ab jetzt taggst. Was den Tag schon hatte, lädst du aus der Mediathek."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il download automatico è attivo con l'etichetta «%@»: verrà scaricato solo ciò che etichetti da ora in poi. Quello che l'aveva già, scaricalo dalla libreria."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -2,6 +2,26 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.3.0 are pre-releases.
 
+## [2.3.3] - 2027-01-02
+
+### Fixed
+- When something fails, T-Box says so and why, instead of showing it as done. This covers 70+ cases found in a full review.
+- Downloads: a .zip that can't be unzipped is reported, stays in Files and is no longer deleted from TorBox.
+- Downloads: a file that arrives incomplete, or cut while its parts are joined, is reported instead of shown as finished.
+- Downloads: Pause all and Cancel all reach every download, including the ones still starting or waiting.
+- Downloads: without enough free space, T-Box says how much is missing. One interrupted when the app closed comes back as "Tap to retry".
+- Auto-download waits for your library to load before it turns on or changes tag, so it doesn't download everything.
+- Library: "empty" shows only when TorBox returned the whole library; otherwise it says it couldn't load, with Retry.
+- Library and details: delete, start, rename, AirLock and queue actions that fail say why.
+- Add: what arrives while the sheet is open is added to what's there, and what couldn't be sent is kept to retry.
+- Chromecast: a lost connection or a playback error is reported, with Retry, instead of "Playing on…".
+- Share: the sheet closes only when T-Box opened; what couldn't be read or is too large says what to do.
+- Widgets and Live Activity: out-of-date progress and a rejected API key are shown as such.
+- Players: a video that can't open or gets cut shows the reason, and the full-screen player always has a close button.
+- Account: if the iPhone can't save or delete your API key, session or a permission, T-Box tells you.
+- ntfy alerts: T-Box doesn't turn them on if it couldn't check your current webhook, and each account keeps its topic.
+- Transfers, assistant, server test, notices and the update window: errors stay on screen instead of an empty or outdated list.
+
 ## [2.3.2] - 2026-12-31
 
 ### Fixed

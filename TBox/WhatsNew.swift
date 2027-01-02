@@ -12,6 +12,12 @@ struct VersionNews {
 enum WelcomeRule {
     /// Una entrada por cada versión que se publica, la más nueva primero. La primera tiene que ser la de project.yml.
     static let history: [VersionNews] = [
+        VersionNews(version: "2.3.3", title: "T-Box avisa cuando algo falla", items: [
+            .init(icon: "exclamationmark.bubble", text: "Cuando algo no resulta, T-Box te lo dice y te explica por qué, en vez de mostrarlo como hecho."),
+            .init(icon: "arrow.down.circle", text: "Descargas: un .zip que no se puede descomprimir o un archivo que llega incompleto ahora se avisan, y pausar o cancelar todo alcanza a todas."),
+            .init(icon: "tv", text: "Chromecast: si se pierde la conexión con el televisor, T-Box lo avisa y puedes reintentar."),
+            .init(icon: "tag", text: "La descarga automática espera a que cargue tu biblioteca antes de activarse, para no bajar de más.")
+        ]),
         VersionNews(version: "2.3.2", title: "Arreglo en la descarga automática", items: [
             .init(icon: "person.2", text: "La descarga automática ya no baja de nuevo tus archivos al cambiar de cuenta y volver.")
         ]),
