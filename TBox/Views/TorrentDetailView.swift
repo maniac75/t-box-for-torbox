@@ -457,7 +457,7 @@ struct TorrentDetailView: View {
     private func downloadPicked(_ t: Torrent, _ files: [TorrentFile]) {
         for f in files {
             downloads.start(source: DownloadSource(kind: t.kind, itemID: t.id, fileID: f.id, zip: false),
-                            filename: f.displayName)
+                            filename: f.displayName, size: f.size)
         }
         withAnimation {
             picking = false
@@ -492,12 +492,12 @@ struct TorrentDetailView: View {
             run(t, f) { url in openExternal(.outplayer, url, f) }
         case .photos:
             run(t, f) { url in
-                downloads.start(url: url, filename: f.displayName, saveToPhotos: true, source: source)
+                downloads.start(url: url, filename: f.displayName, saveToPhotos: true, source: source, size: f.size)
                 flash(L("Bajando a Fotos…"))
             }
         case .files:
             run(t, f) { url in
-                downloads.start(url: url, filename: f.displayName, source: source)
+                downloads.start(url: url, filename: f.displayName, source: source, size: f.size)
                 flash(L("Descarga iniciada"))
             }
         case .copyLink:
@@ -531,12 +531,19 @@ struct TorrentDetailView: View {
         }
     }
 
-    /// Comprueba la API key nueva y sigue con el envío, salvo que el servicio la rechace.
+    /// Comprueba la API key nueva y sigue con el envío, salvo que el servicio la rechace o el llavero no la guarde.
     private func addKey(_ key: String, then p: PendingTransfer) async {
         flash(L("Comprobando…"))
         keyRejected = await ServiceKey.saveChecked(key, for: p.service) == .rejected
         // Rechazada: se vuelve a pedir, explicando por qué.
-        if keyRejected { needsPixeldrainKey = p } else { pendingTransfer = p }
+        if keyRejected { needsPixeldrainKey = p; return }
+        // Aceptada, pero el llavero no la guardó: el envío saldría sin llave.
+        guard ServiceKey.value(for: p.service) == key.trimmingCharacters(in: .whitespacesAndNewlines) else {
+            withAnimation { toast = nil }
+            Toaster.shared.show(L("El iPhone no pudo guardar la API key. Inténtalo de nuevo."), isError: true)
+            return
+        }
+        pendingTransfer = p
     }
 
     private static func rejected(_ service: TransferService) -> String {
@@ -639,7 +646,7 @@ struct TorrentDetailView: View {
     private func control(_ operation: TorrentOperation, _ t: Torrent) {
         Task {
             if let error = await state.run(operation, on: t) {
-                Toaster.shared.show(L("Error"), detail: error)
+                Toaster.shared.show(L("Error"), detail: error, isError: true)
                 return
             }
             switch operation {
@@ -656,7 +663,7 @@ struct TorrentDetailView: View {
         do {
             let url = try await state.api.downloadLink(t.kind, id: t.id, fileID: nil, zip: true)
             downloads.start(url: url, filename: t.name + ".zip",
-                            source: DownloadSource(kind: t.kind, itemID: t.id, fileID: nil, zip: true))
+                            source: DownloadSource(kind: t.kind, itemID: t.id, fileID: nil, zip: true), size: t.size)
             flash(L("Descarga iniciada"))
         } catch { flash(error.localizedDescription) }
     }

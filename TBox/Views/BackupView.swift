@@ -64,6 +64,11 @@ struct BackupView: View {
         notice = nil
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
         let data = Backup.export(from: .standard, version: version)
+        // Un archivo vacío no es un respaldo: no se comparte (el motivo queda en el diagnóstico).
+        guard !data.isEmpty else {
+            errorText = L("No se pudo crear el respaldo. Inténtalo de nuevo.")
+            return
+        }
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Backup", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let url = folder.appendingPathComponent(Backup.fileName())
@@ -98,6 +103,10 @@ struct BackupView: View {
             try Backup.restore(item.data, into: .standard)
             state.reloadLocalSettings()
             notice = L("Respaldo restaurado.")
+            // El respaldo encendió la descarga automática o cambió su etiqueta (ver `Backup.restore`).
+            if AppSettings.autoDownloadTagged, UserDefaults.standard.object(forKey: Backup.skipTaggedKey) != nil {
+                notice = L("Respaldo restaurado.") + " " + String(format: L("La descarga automática quedó activada con la etiqueta «%@»: bajará solo lo que etiquetes desde ahora. Lo que ya la tenía, bájalo desde la biblioteca."), AppSettings.autoDownloadTag)
+            }
             Diagnostics.log("BACKUP restored: \(item.summary.settings) settings, \(item.summary.favorites) favorites")
         } catch {
             errorText = L("Ese archivo no es un respaldo de T-Box.")

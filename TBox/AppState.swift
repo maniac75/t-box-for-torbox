@@ -194,7 +194,7 @@ final class AppState: ObservableObject {
         let gone = Keychain.delete(account: Self.keyAccount)
         SharedKeychain.delete()
         if !gone {
-            Toaster.shared.show(L("El iPhone no pudo borrar tu sesión"), detail: L("Puede volver a aparecer al abrir T-Box."))
+            Toaster.shared.show(L("El iPhone no pudo borrar tu sesión"), detail: L("Puede volver a aparecer al abrir T-Box."), isError: true)
         }
         ServiceKey.removeAll()
         CloudAccess.disconnect()
@@ -206,7 +206,7 @@ final class AppState: ObservableObject {
 
     private func warnNotSaved() {
         Toaster.shared.show(L("El iPhone no pudo guardar tu cuenta"),
-                            detail: L("Puede que tengas que iniciar sesión de nuevo al abrir T-Box."))
+                            detail: L("Puede que tengas que iniciar sesión de nuevo al abrir T-Box."), isError: true)
     }
 
     /// Lo que se recupera o se actualiza al empezar a usar otra cuenta.
@@ -795,7 +795,7 @@ final class AppState: ObservableObject {
             guard sent > 0 || !text.isEmpty else {
                 guard url.host?.lowercased() == "add" else { return }
                 Diagnostics.log("LINK tbox://add arrived empty")
-                Toaster.shared.show(L("No llegó ningún enlace ni archivo"), detail: L("Inténtalo de nuevo desde la otra app."))
+                Toaster.shared.show(L("No llegó ningún enlace ni archivo"), detail: L("Inténtalo de nuevo desde la otra app."), isError: true)
                 return
             }
             // Archivos .torrent que manda la extensión de Compartir dentro del enlace.

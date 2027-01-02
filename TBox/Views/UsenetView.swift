@@ -161,7 +161,7 @@ struct UsenetDetailView: View {
 
     private func save(_ file: TorrentFile) async {
         guard let url = await link(file) else { return }
-        downloads.start(url: url, filename: file.displayName)
+        downloads.start(url: url, filename: file.displayName, size: file.size)
         message = L("Descarga iniciada")
     }
 
@@ -180,7 +180,7 @@ struct UsenetDetailView: View {
     private func saveAll() async {
         do {
             let url = try await state.api.usenetLink(id: item.id, fileID: nil, zip: true)
-            downloads.start(url: url, filename: item.name + ".zip")
+            downloads.start(url: url, filename: item.name + ".zip", size: item.size)
             message = L("Descarga iniciada")
         } catch { message = error.localizedDescription }
     }

@@ -280,7 +280,8 @@ struct ToastView: View {
     var body: some View {
         if let t = toaster.current {
             HStack(spacing: 10) {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(Brand.accent)
+                Image(systemName: t.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                    .foregroundStyle(t.isError ? Color.orange : Brand.accent)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(t.title).font(.footnote.weight(.semibold))
                     if let d = t.detail { Text(d).font(.caption).foregroundStyle(.secondary).lineLimit(2) }

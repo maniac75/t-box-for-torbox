@@ -52,7 +52,7 @@ struct AboutView: View {
         let ok = await updates.check(minInterval: 0)
         checkingUpdate = false
         if !ok {
-            Toaster.shared.show(L("No se pudo revisar"), detail: L("Revisa tu conexión e inténtalo de nuevo."))
+            Toaster.shared.show(L("No se pudo revisar"), detail: L("Revisa tu conexión e inténtalo de nuevo."), isError: true)
         } else if updates.updateAvailable, updates.latestVersion != nil {
             let v = updates.latestLabel
             Toaster.shared.show(String(format: L("T-Box %@ disponible"), v), detail: L("Está arriba, en Cuenta."))

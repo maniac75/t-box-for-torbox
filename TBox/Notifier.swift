@@ -12,13 +12,15 @@ final class Toaster: ObservableObject {
         let id = UUID()
         let title: String
         let detail: String?
+        var isError = false
     }
 
     @Published var current: Toast?
     private var hideTask: Task<Void, Never>?
 
-    func show(_ title: String, detail: String? = nil) {
-        current = Toast(title: title, detail: detail)
+    /// `isError` cambia el visto por un signo de advertencia.
+    func show(_ title: String, detail: String? = nil, isError: Bool = false) {
+        current = Toast(title: title, detail: detail, isError: isError)
         hideTask?.cancel()
         hideTask = Task {
             try? await Task.sleep(nanoseconds: 3_500_000_000)
@@ -49,10 +51,11 @@ enum Notifier {
     }
 
     /// Aviso único: dentro de la app si está activa, notificación del sistema si no.
-    static func announce(_ title: String, detail: String?, id: String = UUID().uuidString, ready: ItemRef? = nil) {
+    static func announce(_ title: String, detail: String?, id: String = UUID().uuidString, ready: ItemRef? = nil,
+                         isError: Bool = false) {
         Task { @MainActor in
             if UIApplication.shared.applicationState == .active {
-                Toaster.shared.show(title, detail: detail)
+                Toaster.shared.show(title, detail: detail, isError: isError)
             } else {
                 post(title, detail: detail, id: id, ready: ready)
             }

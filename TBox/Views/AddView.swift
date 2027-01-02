@@ -351,7 +351,7 @@ struct AddView: View {
                 Diagnostics.log("ADD \(failed) failed after closing the sheet")
                 state.keepForAdd(text: failedLinks.isEmpty ? nil : failedLinks.joined(separator: "\n"), files: failedFiles)
                 Notifier.announce(String(format: L("No se pudieron agregar: %d"), failed),
-                                  detail: L("Toca + para reintentar.") + " " + lastError)
+                                  detail: L("Toca + para reintentar.") + " " + lastError, isError: true)
             }
         } else {
             // Lo que entró bien se borra del cuadro; lo que falló queda para corregirlo, junto con lo que se
@@ -397,15 +397,15 @@ struct AddView: View {
             if item.files.count == 1, let f = item.files.first {
                 let url = try await state.api.downloadLink(item.kind, id: item.id, fileID: f.id)
                 downloads.start(url: url, filename: f.displayName, saveToPhotos: toPhotos && f.canSaveToPhotos,
-                                source: DownloadSource(kind: item.kind, itemID: item.id, fileID: f.id, zip: false))
+                                source: DownloadSource(kind: item.kind, itemID: item.id, fileID: f.id, zip: false), size: f.size)
             } else {
                 let url = try await state.api.downloadLink(item.kind, id: item.id, fileID: nil, zip: true)
                 downloads.start(url: url, filename: item.name + ".zip",
-                                source: DownloadSource(kind: item.kind, itemID: item.id, fileID: nil, zip: true))
+                                source: DownloadSource(kind: item.kind, itemID: item.id, fileID: nil, zip: true), size: item.size)
             }
             Toaster.shared.show(toPhotos ? L("Bajando a Fotos…") : L("Descarga iniciada"), detail: item.name)
         } catch {
-            Toaster.shared.show(L("Error"), detail: error.localizedDescription)
+            Toaster.shared.show(L("Error"), detail: error.localizedDescription, isError: true)
         }
     }
 }

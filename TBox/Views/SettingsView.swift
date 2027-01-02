@@ -304,7 +304,7 @@ extension DownloadSettingsView {
     }
 
     private func warnNotLoaded(_ title: String) {
-        Toaster.shared.show(title, detail: L("Tu biblioteca todavía no termina de cargar. Inténtalo de nuevo en un momento."))
+        Toaster.shared.show(title, detail: L("Tu biblioteca todavía no termina de cargar. Inténtalo de nuevo en un momento."), isError: true)
     }
 }
 

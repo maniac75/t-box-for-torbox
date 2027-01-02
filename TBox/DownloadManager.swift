@@ -720,7 +720,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
             // Si ya no estaba, da lo mismo. Si no se pudo borrar, vuelve a la lista y se dice por qué.
             if FileManager.default.fileExists(atPath: url.path) {
                 Diagnostics.log("LOCAL delete failed: \(error.localizedDescription)")
-                Notifier.announce(L("No se pudo borrar el archivo"), detail: error.localizedDescription)
+                Notifier.announce(L("No se pudo borrar el archivo"), detail: error.localizedDescription, isError: true)
             }
             reloadLocalFiles()
             return
@@ -935,7 +935,7 @@ final class DownloadManager: NSObject, ObservableObject, URLSessionDownloadDeleg
         DispatchQueue.main.async { AutoDownload.settle(self.items.first { $0.id == id }?.source) }
         update(id) { $0.status = .failed(message) }
         reloadLocalFiles()
-        Notifier.announce(L("No se pudo descomprimir"), detail: name, id: "dl-\(id)")
+        Notifier.announce(L("No se pudo descomprimir"), detail: name, id: "dl-\(id)", isError: true)
     }
 
     /// Descomprime un .zip en una carpeta con su mismo nombre, junto al archivo.
