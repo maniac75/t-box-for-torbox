@@ -7,7 +7,8 @@ struct MagnetPreviewView: View {
 
     @EnvironmentObject private var state: AppState
     @State private var info: MagnetInfo?
-    @State private var failed = false
+    /// Qué decir si no se pudo leer.
+    @State private var failure: String?
 
     var body: some View {
         List {
@@ -40,11 +41,11 @@ struct MagnetPreviewView: View {
                         }
                     }
                 }
-            } else if failed {
+            } else if let failure {
                 ContentUnavailableView {
                     Label("No se pudo leer este torrent", systemImage: "questionmark.folder")
                 } description: {
-                    Text("TorBox no encontró sus datos en la red ahora. Puedes agregarlo igual.")
+                    Text(failure)
                 } actions: {
                     Button("Reintentar") { Task { await load() } }
                 }
@@ -61,8 +62,13 @@ struct MagnetPreviewView: View {
     }
 
     private func load() async {
-        failed = false
+        failure = nil
         do { info = try await state.api.magnetInfo(hash: hash) }
-        catch { if !TorBoxAPI.isCancellation(error) { failed = true } }
+        catch {
+            guard !TorBoxAPI.isCancellation(error) else { return }
+            failure = MagnetInfo.wasNotFound(error)
+                ? L("TorBox no encontró sus datos en la red ahora. Puedes agregarlo igual.")
+                : error.localizedDescription
+        }
     }
 }

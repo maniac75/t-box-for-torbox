@@ -197,7 +197,6 @@ struct UsenetAddView: View {
     @State private var name = ""
     @State private var password = ""
     @State private var onlyIfCached = false
-    @State private var picking = false
     @State private var working = false
     @State private var failure: String?
 
@@ -211,7 +210,7 @@ struct UsenetAddView: View {
                     TextField("https://…/archivo.nzb", text: $link)
                         .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                         .disabled(file != nil)
-                    Button { picking = true } label: {
+                    Button { pick() } label: {
                         Label(file?.name ?? L("Elegir un archivo .nzb"), systemImage: "doc.badge.plus")
                     }
                     if file != nil {
@@ -240,18 +239,23 @@ struct UsenetAddView: View {
                     Button("Agregar") { Task { await add() } }.disabled(!canAdd || working)
                 }
             }
-            .fileImporter(isPresented: $picking, allowedContentTypes: [UTType(filenameExtension: "nzb") ?? .data, .data]) { result in
-                guard case .success(let url) = result else { return }
-                let scoped = url.startAccessingSecurityScopedResource()
-                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                if let data = try? Data(contentsOf: url) {
-                    file = (data, url.lastPathComponent)
-                    failure = nil
-                } else {
-                    failure = L("No se pudo leer ese archivo.")
-                }
+        }
+    }
+
+    /// El mismo selector que usa Agregar: el del sistema no responde en algunos iPhone (ver `TorrentFilePicker`).
+    private func pick() {
+        let types = [UTType(filenameExtension: "nzb") ?? .data, .data]
+        let shown = TorrentFilePicker.present(types: types, multiple: false) { urls in
+            guard let url = urls.first else { return }
+            do {
+                file = (try Data(contentsOf: url), url.lastPathComponent)
+                failure = nil
+            } catch {
+                Diagnostics.log("FILE nzb: \(error.localizedDescription)")
+                failure = L("No se pudo leer ese archivo.") + " " + error.localizedDescription
             }
         }
+        if !shown { Diagnostics.log("FILE picker: no screen to present on") }
     }
 
     private func add() async {

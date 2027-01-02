@@ -229,7 +229,7 @@ struct RootView: View {
             UpdateView().onAppear { updateShown = updates.promptKey }
         }
         .sheet(isPresented: $state.showAdd) {
-            AddView(initialText: state.incomingText, initialFiles: state.incomingTorrentFiles)
+            AddView()
         }
         // Una tarjeta a la vez: compartir tras la 3.ª descarga, apoyar tras la 10.ª (una vez por versión grande).
         .sheet(isPresented: Binding(get: { cardsAllowed && completedDownloads >= 3 && !shareAsked },

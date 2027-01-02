@@ -4,9 +4,6 @@ import UniformTypeIdentifiers
 /// Hoja única para agregar: magnets, enlaces web y archivos .torrent en un solo lugar.
 /// Cada línea se reconoce sola y va a donde corresponde (Torrents o Web).
 struct AddView: View {
-    let initialText: String?
-    let initialFiles: [URL]
-
     @EnvironmentObject private var state: AppState
     @EnvironmentObject private var downloads: DownloadManager
     @Environment(\.dismiss) private var dismiss
@@ -16,7 +13,9 @@ struct AddView: View {
     @State private var password = ""
     @State private var onlyCached = false
     @State private var sending = false
-    @State private var hosters: [Hoster] = []
+    /// Sitios que TorBox acepta. nil mientras no se hayan podido leer.
+    @State private var hosters: [Hoster]?
+    @State private var hostersFailed = false
     @State private var entries: [AddEntry] = []
     /// Por hash (de magnet o de enlace web): si TorBox ya lo tiene guardado (true) o tendría que descargarlo (false).
     @State private var cacheInfo: [String: Bool] = [:]
@@ -24,6 +23,10 @@ struct AddView: View {
 
     /// Lo que falló al recibir un archivo: se muestra tal cual lo entrega el iPhone.
     @State private var fileError: String?
+
+    /// Si la hoja ya se cerró. Va en una clase para que un envío en curso lo pueda consultar.
+    private final class Presence { var closed = false }
+    @State private var presence = Presence()
 
     private var parsed: (links: [ParsedLink], ignored: [String]) { LinkParser.parse(text) }
     private var pendingCount: Int { parsed.links.count + files.count }
@@ -111,7 +114,7 @@ struct AddView: View {
                                 }
                                 .accessibilityHint(Text("Muestra los archivos y el tamaño antes de agregarlo."))
                             } else {
-                                DetectedRow(link: link, hoster: hoster(for: link), cache: cacheState(for: link))
+                                DetectedRow(link: link, hoster: hoster(for: link), cache: cacheState(for: link), hosters: hosterList)
                             }
                         }
                         ForEach(parsed.ignored, id: \.self) { token in
@@ -137,6 +140,7 @@ struct AddView: View {
                             Text("Resultado")
                             Spacer()
                             Button("Limpiar") { entries.removeAll() }.font(.caption)
+                                .disabled(sending)   // borraría el resultado de lo que falta
                         }
                     }
                 }
@@ -154,8 +158,13 @@ struct AddView: View {
                 }
 
                 Section {
-                    NavigationLink("Ver sitios compatibles") { HostersView(hosters: hosters) }
-                        .disabled(hosters.isEmpty)
+                    NavigationLink("Ver sitios compatibles") { HostersView(hosters: hosters ?? []) }
+                        .disabled(hosters == nil)
+                    if hostersFailed {
+                        Button("Reintentar") { Task { await loadHosters() } }
+                    }
+                } footer: {
+                    if hostersFailed { Text("No se pudo cargar la lista de sitios de TorBox.") }
                 }
             }
             .navigationTitle("Agregar")
@@ -164,22 +173,58 @@ struct AddView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { dismiss() } }
             }
             .safeAreaInset(edge: .bottom) { submitBar }
-            .alert("No se pudo abrir el archivo", isPresented: Binding(get: { fileError != nil },
-                                                                     set: { if !$0 { fileError = nil } })) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(fileError ?? "")
-            }
             .onAppear {
-                if let initialText, text.isEmpty { text = initialText }
-                for file in initialFiles where !files.contains(file) { files.append(file) }
-                if let problem = state.incomingFileError { fileError = problem; state.incomingFileError = nil }
-                if initialText == nil && initialFiles.isEmpty { editorFocused = true }
+                if !takeIncoming(), text.isEmpty, files.isEmpty { editorFocused = true }
             }
-            .task { hosters = (try? await state.api.hosters()) ?? [] }
+            .task { if hosters == nil { await loadHosters() } }
             .task(id: magnetHashes) { await checkCache() }
             .task(id: webHashes) { await checkWebCache() }
         }
+        // Van en la pila y no en el formulario: así valen también con «Qué trae» o los sitios abiertos encima.
+        .alert("No se pudo abrir el archivo", isPresented: Binding(get: { fileError != nil },
+                                                                 set: { if !$0 { fileError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(fileError ?? "")
+        }
+        // Los avisos de la app quedan tapados por esta hoja: se muestran también aquí.
+        .overlay(alignment: .top) { ToastView() }
+        .onAppear { presence.closed = false }
+        // Cuenta como cerrada desde que se pide, no al terminar la animación: lo que falle o llegue en ese
+        // instante se iría con esta hoja.
+        .onChange(of: state.showAdd) { _, open in if !open { presence.closed = true } }
+        .onDisappear { presence.closed = true }
+        .onChange(of: state.incomingCount) { _, _ in
+            // Si ya se está cerrando, lo que llega queda para la hoja siguiente.
+            if !presence.closed && state.showAdd { takeIncoming() }
+        }
+    }
+
+    /// Suma a la hoja lo que llegó desde fuera, sin tocar lo que ya había. Devuelve false si no había nada.
+    @discardableResult
+    private func takeIncoming() -> Bool {
+        let newText = state.incomingText, newFiles = state.incomingTorrentFiles, problem = state.incomingFileError
+        guard newText != nil || !newFiles.isEmpty || problem != nil else { return false }
+        state.clearIncoming()
+        if let newText { text = AddDraft.adding(newText, to: text) }
+        files = AddDraft.adding(newFiles, to: files)
+        if let problem { fileError = [fileError, problem].compactMap { $0 }.joined(separator: "\n") }
+        return true
+    }
+
+    private func loadHosters() async {
+        hostersFailed = false
+        do {
+            let list = try await state.api.hosters()
+            // Una lista vacía no dice nada: todos los sitios saldrían como no listados.
+            if list.isEmpty { hostersFailed = true } else { hosters = list }
+        } catch {
+            if !TorBoxAPI.isCancellation(error) { hostersFailed = true }
+        }
+    }
+
+    private var hosterList: DetectedRow.HosterList {
+        hosters != nil ? .loaded : hostersFailed ? .failed : .loading
     }
 
     /// Botón grande abajo: sube con el teclado y queda junto a lo que pegaste.
@@ -206,7 +251,7 @@ struct AddView: View {
 
     private func hoster(for link: ParsedLink) -> Hoster? {
         guard link.kind == .web, let host = URL(string: link.value)?.host else { return nil }
-        return hosters.first { $0.matches(host: host) }
+        return hosters?.first { $0.matches(host: host) }
     }
 
     /// Lo que se sabe de un magnet antes de agregarlo: si ya está en la biblioteca o guardado en TorBox.
@@ -248,16 +293,17 @@ struct AddView: View {
 
     private func submit() async {
         let links = parsed.links
-        let ignored = parsed.ignored
         let fileQueue = files
         guard !links.isEmpty || !fileQueue.isEmpty else { return }
+        let (password, onlyCached, presence) = (password, onlyCached, presence)
         sending = true
         editorFocused = false
         defer { sending = false }
         await Notifier.requestPermission()
 
-        var failedOriginals: [String] = []
-        var failedFiles: [URL] = []
+        var sentLinks = Set<String>()
+        var sentFiles = Set<URL>()
+        var lastError = ""
 
         for link in links {
             let entry = AddEntry(title: link.displayName, kind: link.isTorrent ? .torrent : .web)
@@ -273,8 +319,9 @@ struct AddView: View {
                                                            name: nil, onlyIfCached: onlyCached)
                 }
                 update(entry.id, with: r)
+                sentLinks.insert(link.value)
             } catch {
-                failedOriginals.append(link.original)
+                lastError = error.localizedDescription
                 setStatus(entry.id, .failed(error.localizedDescription))
             }
         }
@@ -288,15 +335,30 @@ struct AddView: View {
                 let data = try Data(contentsOf: url)
                 let r = try await state.api.addTorrentFile(data, filename: url.lastPathComponent, onlyIfCached: onlyCached)
                 update(entry.id, with: r)
+                sentFiles.insert(url)
             } catch {
-                failedFiles.append(url)
+                lastError = error.localizedDescription
                 setStatus(entry.id, .failed(error.localizedDescription))
             }
         }
 
-        // Lo que entró bien se borra del cuadro; lo que falló queda para corregirlo.
-        text = (failedOriginals + ignored).joined(separator: "\n")
-        files = failedFiles
+        if presence.closed || !state.showAdd {
+            // Cerró la hoja antes de que terminara: se avisa, y lo que falló espera en «Agregar».
+            let failedLinks = links.filter { !sentLinks.contains($0.value) }.map(\.original)
+            let failedFiles = fileQueue.filter { !sentFiles.contains($0) }
+            let failed = failedLinks.count + failedFiles.count
+            if failed > 0 {
+                Diagnostics.log("ADD \(failed) failed after closing the sheet")
+                state.keepForAdd(text: failedLinks.isEmpty ? nil : failedLinks.joined(separator: "\n"), files: failedFiles)
+                Notifier.announce(String(format: L("No se pudieron agregar: %d"), failed),
+                                  detail: L("Toca + para reintentar.") + " " + lastError)
+            }
+        } else {
+            // Lo que entró bien se borra del cuadro; lo que falló queda para corregirlo, junto con lo que se
+            // haya escrito o elegido mientras tanto.
+            text = AddDraft.removing(sentLinks, from: text)
+            files.removeAll { sentFiles.contains($0) }
+        }
         await state.refresh()
     }
 
@@ -305,8 +367,7 @@ struct AddView: View {
         var problems: [String] = []
         for url in urls {
             do {
-                let copy = try IncomingFiles.adopt(url)
-                if !files.contains(where: { $0.lastPathComponent == copy.lastPathComponent }) { files.append(copy) }
+                files = AddDraft.adding([try IncomingFiles.adopt(url)], to: files)
             } catch {
                 Diagnostics.log("FILE picker \(url.pathExtension): \(error.localizedDescription)")
                 problems.append("\(url.lastPathComponent): \(error.localizedDescription)")
@@ -367,9 +428,13 @@ private struct DetectedRow: View {
     /// Lo que se sabe de un magnet antes de agregarlo.
     enum Cache { case unknown, inLibrary, cached, notCached }
 
+    /// Si se sabe qué sitios acepta TorBox: sin la lista no se puede decir que uno no está.
+    enum HosterList { case loading, loaded, failed }
+
     let link: ParsedLink
     let hoster: Hoster?
     var cache: Cache = .unknown
+    var hosters: HosterList = .loaded
 
     var body: some View {
         HStack(spacing: 12) {
@@ -404,8 +469,16 @@ private struct DetectedRow: View {
                 } else if let note = hoster?.note, !note.isEmpty {
                     Text(note).font(.caption).foregroundStyle(.secondary)
                 } else if hoster == nil {
-                    Text("Sitio no listado: TorBox lo intentará como enlace directo.")
-                        .font(.caption).foregroundStyle(.secondary)
+                    switch hosters {
+                    case .loaded:
+                        Text("Sitio no listado: TorBox lo intentará como enlace directo.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    case .loading:
+                        Text("Comprobando…").font(.caption).foregroundStyle(.secondary)
+                    case .failed:
+                        Text("No se pudo comprobar si TorBox acepta este sitio. Puedes agregarlo igual.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                 }
             }
             Spacer()

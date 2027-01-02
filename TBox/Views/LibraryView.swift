@@ -56,6 +56,7 @@ struct LibraryView: View {
     @State private var confirmBulkDelete = false
     @State private var working = false
     @State private var notice: String?
+    @State private var failure: ActionFailure?
     /// En iPad: el elemento abierto en la columna derecha.
     @State private var opened: ItemRef?
     @State private var path = NavigationPath()
@@ -262,7 +263,13 @@ struct LibraryView: View {
                                 isPresented: Binding(get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }),
                                 titleVisibility: .visible,
                                 presenting: toDelete) { t in
-                Button("Eliminar", role: .destructive) { Task { await state.delete(t) } }
+                Button("Eliminar", role: .destructive) {
+                    Task {
+                        if let reason = await state.delete(t) {
+                            failure = await .afterDialog(L("No se pudo eliminar"), reason)
+                        }
+                    }
+                }
             } message: { t in
                 if !hideNames { Text(t.name) }
             }
@@ -283,6 +290,7 @@ struct LibraryView: View {
             } message: {
                 Text("Se borran de tu cuenta de TorBox. Lo que ya bajaste al iPhone no se toca.")
             }
+            .failureAlert($failure)
             .onChange(of: visible.map(\.ref)) { _, refs in
                 // Si algo seleccionado desaparece (otro filtro, se borró), deja de contar.
                 selection.formIntersection(refs)
@@ -340,7 +348,9 @@ struct LibraryView: View {
                 if t.isReady && canAirlock {
                     Button {
                         Task {
-                            if let e = await state.setAirlock(t, on: !t.airlocked) { state.errorMessage = e }
+                            if let reason = await state.setAirlock(t, on: !t.airlocked) {
+                                failure = ActionFailure(title: L("No se pudo cambiar AirLock"), reason: reason)
+                            }
                         }
                     } label: {
                         Label(t.airlocked ? L("Quitar AirLock") : L("AirLock"),
@@ -389,13 +399,13 @@ struct LibraryView: View {
                 }
                 .swipeActions {
                     Button {
-                        Task { await state.controlQueued(q.item, kind: q.kind, operation: "delete") }
+                        controlQueued(q, "delete", failed: L("No se pudo eliminar"))
                     } label: { Label("Eliminar", systemImage: "trash") }
                     .tint(.red)
                 }
                 .swipeActions(edge: .leading) {
                     Button {
-                        Task { await state.controlQueued(q.item, kind: q.kind, operation: "start") }
+                        controlQueued(q, "start", failed: L("No se pudo iniciar"))
                     } label: { Label("Iniciar", systemImage: "play.fill") }
                     .tint(Brand.accent)
                 }
@@ -404,10 +414,15 @@ struct LibraryView: View {
                 Button {
                     Task {
                         startingQueue = true
-                        let n = await state.startAllQueued()
+                        let result = await state.startQueue()
                         startingQueue = false
-                        Toaster.shared.show(n > 0 ? String(format: L("Iniciadas: %d"), n)
-                                                  : L("No hay cupos libres. Siguen en la cola."))
+                        if result.started > 0 {
+                            Toaster.shared.show(String(format: L("Iniciadas: %d"), result.started), detail: result.reason)
+                        } else if let reason = result.reason {
+                            // TorBox no dice con un código que falten cupos: se muestra también lo que contestó.
+                            failure = ActionFailure(title: result.refused ? L("No hay cupos libres. Siguen en la cola.")
+                                                                          : L("No se pudo iniciar"), reason: reason)
+                        }
                     }
                 } label: {
                     Label("Iniciar todas", systemImage: "play.fill")
@@ -428,7 +443,22 @@ struct LibraryView: View {
 
     @ViewBuilder
     private var emptyState: some View {
-        if source.isEmpty && queue.isEmpty && !state.isLoading {
+        if source.isEmpty && queue.isEmpty && !state.libraryConfirmed {
+            // TorBox todavía no entregó la biblioteca completa: no se sabe si está vacía. Antes del primer
+            // intento se ve la pantalla de carga.
+            if state.didLoadOnce {
+                ContentUnavailableView {
+                    Label("No se pudo cargar", systemImage: "wifi.exclamationmark")
+                } description: {
+                    // El motivo, si lo hay, ya sale arriba de la lista.
+                    if state.errorMessage == nil { Text("Revisa tu conexión e inténtalo de nuevo.") }
+                } actions: {
+                    Button("Reintentar") { Task { await state.refresh() } }
+                        .buttonStyle(.bordered)
+                        .disabled(state.isLoading)
+                }
+            }
+        } else if source.isEmpty && queue.isEmpty && !state.isLoading {
             ContentUnavailableView {
                 Label {
                     Text("Tu biblioteca está vacía")
@@ -630,6 +660,15 @@ struct LibraryView: View {
             case .reannounce: flash(L("Buscando más peers"))
             case .resume: flash(String(format: L("Reanudados: %d"), items.count))
             case .stopSeeding: flash(String(format: L("Dejaron de sembrar: %d"), items.count))
+            }
+        }
+    }
+
+    /// Inicia o borra algo de la cola de TorBox y, si no resulta, dice por qué.
+    private func controlQueued(_ q: QueueEntry, _ operation: String, failed: String) {
+        Task {
+            if let reason = await state.controlQueued(q.item, kind: q.kind, operation: operation) {
+                failure = ActionFailure(title: failed, reason: reason)
             }
         }
     }

@@ -18,6 +18,7 @@ struct TorrentDetailView: View {
     @State private var shareURL: IdentifiedURL?
     @State private var toast: String?
     @State private var confirmDelete = false
+    @State private var failure: ActionFailure?
     @State private var readding = false
     @State private var readdError: String?
     @State private var previewURL: URL?
@@ -258,7 +259,7 @@ struct TorrentDetailView: View {
                         }
                     }
                     if TorrentOperation.reannounce.applies(to: t) {
-                        Button { Task { await state.reannounce(t) } } label: {
+                        Button { control(.reannounce, t) } label: {
                             Label("Buscar más peers", systemImage: "arrow.triangle.2.circlepath")
                         }
                     }
@@ -396,6 +397,10 @@ struct TorrentDetailView: View {
             Button("Cancelar", role: .cancel) {}
             Button("Guardar") {
                 let name = newName
+                guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    flash(L("El nombre no puede quedar vacío"))
+                    return
+                }
                 Task { if let e = await state.rename(t, to: name) { flash(e) } else { flash(L("Renombrado")) } }
             }
         } message: {
@@ -403,9 +408,16 @@ struct TorrentDetailView: View {
         }
         .confirmationDialog("¿Eliminar de TorBox?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Eliminar", role: .destructive) {
-                Task { await state.delete(t); dismiss() }
+                Task {
+                    if let reason = await state.delete(t) {
+                        failure = await .afterDialog(L("No se pudo eliminar"), reason)
+                    } else {
+                        dismiss()
+                    }
+                }
             }
         }
+        .failureAlert($failure)
     }
 
     // MARK: Elegir varios archivos
@@ -543,13 +555,15 @@ struct TorrentDetailView: View {
         readding = true
         readdError = nil
         do {
+            let r: CreateResult
             if t.kind == .torrent {
-                _ = try await state.api.addMagnet(source, onlyIfCached: false)
+                r = try await state.api.addMagnet(source, onlyIfCached: false)
             } else {
-                _ = try await state.api.addWebDownload(link: source, password: nil, name: nil, onlyIfCached: false)
+                r = try await state.api.addWebDownload(link: source, password: nil, name: nil, onlyIfCached: false)
             }
             await state.refresh()
-            flash(L("TorBox la está bajando de nuevo"))
+            flash(r.queuedID != nil && r.itemID == nil ? L("En cola de TorBox: no hay cupos libres ahora")
+                                                       : L("TorBox la está bajando de nuevo"))
         } catch {
             readdError = error.localizedDescription
         }
@@ -582,8 +596,15 @@ struct TorrentDetailView: View {
             defer { working = false; workingText = nil; previewTask = nil }
             do {
                 let remote = try await state.api.downloadLink(t.kind, id: t.id, fileID: f.id)
-                let (tmp, _) = try await URLSession.shared.download(from: remote)
+                let (tmp, response) = try await URLSession.shared.download(from: remote)
                 if Task.isCancelled { return }
+                // Con otra respuesta, lo que llegó es una página de error y no el archivo.
+                let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+                guard (200..<300).contains(status) else {
+                    Diagnostics.log("PREVIEW HTTP \(status)")
+                    flash(L("No se pudo descargar") + ". " + String(format: L("Error HTTP %d."), status))
+                    return
+                }
                 let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
                     .appendingPathComponent("preview", isDirectory: true)
                 try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -614,13 +635,17 @@ struct TorrentDetailView: View {
         }
     }
 
-    /// Reanuda el torrent o deja de sembrarlo, y avisa cómo resultó.
+    /// Busca más peers, reanuda el torrent o deja de sembrarlo, y avisa cómo resultó.
     private func control(_ operation: TorrentOperation, _ t: Torrent) {
         Task {
             if let error = await state.run(operation, on: t) {
                 Toaster.shared.show(L("Error"), detail: error)
-            } else {
-                flash(operation == .resume ? L("Reanudado") : L("Dejó de sembrar"))
+                return
+            }
+            switch operation {
+            case .reannounce: flash(L("Buscando más peers"))
+            case .resume: flash(L("Reanudado"))
+            case .stopSeeding: flash(L("Dejó de sembrar"))
             }
         }
     }
@@ -916,6 +941,8 @@ struct TagEditor: View {
     }
 
     private func save() async {
+        // Una etiqueta escrita sin tocar «Agregar» también cuenta.
+        add()
         saving = true
         errorText = nil
         let tags = options.filter { chosen.contains($0) }

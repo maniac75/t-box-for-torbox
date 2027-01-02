@@ -39,6 +39,57 @@ struct MagnetInfo: Decodable, Equatable {
     }
 }
 
+extension MagnetInfo {
+    /// true si TorBox contestó que no tiene los datos. false si no se le pudo preguntar (sin red, TorBox caído…):
+    /// ahí hay que decir el motivo.
+    static func wasNotFound(_ error: Error) -> Bool {
+        if case APIError.decoding = error { return true }
+        return TorBoxAPI.isRefusal(error)
+    }
+}
+
+/// Lo que está escrito o elegido en la hoja Agregar, cuando llega algo más o cuando se termina de enviar.
+enum AddDraft {
+    /// Lo que identifica a un enlace: en un magnet, su hash (el nombre y los trackers pueden cambiar).
+    private static func identity(_ link: ParsedLink) -> String { MagnetHash.extract(link.value) ?? link.value }
+
+    /// Suma `new` a lo que ya hay, sin repetir los enlaces que ya están.
+    static func adding(_ new: String, to text: String) -> String {
+        guard !new.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return text }
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return new }
+        var seen = Set(LinkParser.parse(text).links.map(identity))
+        let lines = new.components(separatedBy: .newlines).filter { line in
+            let links = LinkParser.parse(line).links.map(identity)
+            guard !links.isEmpty else { return !line.trimmingCharacters(in: .whitespaces).isEmpty }
+            // Se recorren todos: basta uno nuevo para que la línea entre.
+            return links.filter { seen.insert($0).inserted }.count > 0
+        }
+        return ([text.trimmingCharacters(in: .newlines)] + lines).joined(separator: "\n")
+    }
+
+    /// Saca del texto los enlaces ya enviados (`sent` son sus `value`). Lo que falló, lo no reconocido y lo que
+    /// se escribió mientras se enviaba se queda.
+    static func removing(_ sent: Set<String>, from text: String) -> String {
+        text.components(separatedBy: .newlines).compactMap { line in
+            let left = line.components(separatedBy: .whitespaces).filter { token in
+                !token.isEmpty && !LinkParser.parse(token).links.contains { sent.contains($0.value) }
+            }
+            return left.isEmpty ? nil : left.joined(separator: " ")
+        }.joined(separator: "\n")
+    }
+
+    /// Suma archivos sin repetir el mismo. Dos con igual nombre y distinto contenido son dos.
+    static func adding(_ new: [URL], to files: [URL]) -> [URL] {
+        new.reduce(into: files) { all, url in
+            let repeated = all.contains {
+                $0 == url || ($0.lastPathComponent == url.lastPathComponent
+                              && FileManager.default.contentsEqual(atPath: $0.path, andPath: url.path))
+            }
+            if !repeated { all.append(url) }
+        }
+    }
+}
+
 /// Arma el magnet de un torrent a partir de su hash. No depende de TorBox: sirve también para lo que
 /// ya está guardado (TorBox no exporta el magnet de esas descargas).
 enum MagnetLink {
@@ -63,14 +114,6 @@ enum WebHash {
     }
 }
 
-private struct CachedWebHit: Decodable {
-    let hash: String?
-    enum CodingKeys: String, CodingKey { case hash }
-    init(from decoder: Decoder) throws {
-        hash = try decoder.container(keyedBy: CodingKeys.self).flexString(.hash)
-    }
-}
-
 extension TorBoxAPI {
     /// Nombre, tamaño y archivos de un torrent sin agregarlo. TorBox lo busca en la red: puede tardar
     /// o no encontrarlo (entonces lanza un error y se puede agregar igual).
@@ -85,12 +128,6 @@ extension TorBoxAPI {
 
     /// De los enlaces web pedidos (por su hash), cuáles ya están guardados en TorBox.
     func cachedWebHashes(_ hashes: [String]) async throws -> Set<String> {
-        guard !hashes.isEmpty else { return [] }
-        var query = hashes.prefix(100).map { URLQueryItem(name: "hash", value: $0) }
-        query.append(URLQueryItem(name: "format", value: "list"))
-        query.append(URLQueryItem(name: "list_files", value: "false"))
-        let data = try await sendRequest("webdl/checkcached", query: query)
-        let hits = try decodeEnvelope([CachedWebHit].self, from: data) ?? []
-        return Set(hits.compactMap { $0.hash?.lowercased() })
+        try await cachedHashes(hashes, path: "webdl/checkcached")
     }
 }

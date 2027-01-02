@@ -327,7 +327,16 @@ struct LocalFolderView: View {
             ForEach(files, id: \.self) { url in
                 LocalFileCell(url: url, ui: ui, delete: {
                     files.removeAll { $0 == url }
-                    try? FileManager.default.removeItem(at: url)
+                    do {
+                        try FileManager.default.removeItem(at: url)
+                    } catch {
+                        // Si ya no estaba, da lo mismo. Si no se pudo borrar, vuelve a la lista y se dice por qué.
+                        if FileManager.default.fileExists(atPath: url.path) {
+                            Diagnostics.log("LOCAL delete failed: \(error.localizedDescription)")
+                            ui.notice = L("No se pudo borrar el archivo") + ". " + error.localizedDescription
+                        }
+                        load()
+                    }
                     downloads.refreshStorage()
                 }) {
                     load()

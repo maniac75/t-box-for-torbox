@@ -70,6 +70,7 @@ struct ActivitySheet: View {
     @State private var toDelete: Torrent?
     @State private var confirmDeleteStalled = false
     @State private var confirmCancelAll = false
+    @State private var failure: ActionFailure?
 
     private var stalled: [Torrent] {
         state.activeInTorBox.filter { $0.downloadState.lowercased().hasPrefix("stalled") || ($0.downloadSpeed == 0 && $0.progress == 0) }
@@ -183,13 +184,28 @@ struct ActivitySheet: View {
             .confirmationDialog("¿Eliminar de TorBox?",
                                 isPresented: Binding(get: { toDelete != nil }, set: { if !$0 { toDelete = nil } }),
                                 titleVisibility: .visible, presenting: toDelete) { t in
-                Button("Eliminar", role: .destructive) { Task { await state.delete(t) } }
+                Button("Eliminar", role: .destructive) {
+                    Task {
+                        if let reason = await state.delete(t) {
+                            failure = await .afterDialog(L("No se pudo eliminar"), reason)
+                        }
+                    }
+                }
             } message: { t in if !hideNames { Text(t.name) } }
             .confirmationDialog(String(format: L("¿Eliminar de TorBox %d descargas detenidas?"), stalled.count),
                                 isPresented: $confirmDeleteStalled, titleVisibility: .visible) {
                 Button("Eliminar", role: .destructive) {
                     let list = stalled
-                    Task { for t in list { await state.delete(t) } }
+                    Task {
+                        var failed = 0
+                        var last = ""
+                        for t in list {
+                            if let reason = await state.delete(t) { failed += 1; last = reason }
+                        }
+                        if failed > 0 {
+                            failure = await .afterDialog(String(format: L("%d no se pudieron eliminar"), failed), last)
+                        }
+                    }
                 }
             } message: {
                 Text("Son las que no tienen seeds o no han avanzado nada. Se borran de tu cuenta de TorBox.")
@@ -198,6 +214,7 @@ struct ActivitySheet: View {
                                 titleVisibility: .visible) {
                 Button("Cancelar todas", role: .destructive) { downloads.cancelAll() }
             }
+            .failureAlert($failure)
         }
     }
 }
@@ -281,7 +298,31 @@ struct ToastView: View {
     }
 }
 
+/// Una acción que no resultó y por qué.
+struct ActionFailure: Equatable {
+    let title: String
+    let reason: String
+
+    /// Espera a que se cierre la pregunta que la originó: sin red el error llega al instante, y iOS puede no
+    /// mostrar un aviso encima de otro que se está cerrando.
+    static func afterDialog(_ title: String, _ reason: String) async -> ActionFailure {
+        try? await Task.sleep(nanoseconds: 550_000_000)
+        return ActionFailure(title: title, reason: reason)
+    }
+}
+
 extension View {
+    /// Dice qué no resultó y por qué. Se queda en pantalla hasta que la persona lo cierra.
+    func failureAlert(_ failure: Binding<ActionFailure?>) -> some View {
+        alert(failure.wrappedValue?.title ?? "",
+              isPresented: Binding(get: { failure.wrappedValue != nil }, set: { if !$0 { failure.wrappedValue = nil } }),
+              presenting: failure.wrappedValue) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { f in
+            Text(f.reason)
+        }
+    }
+
     /// Agrega la barra de actividad sobre la barra de pestañas.
     func withActivityBar() -> some View {
         safeAreaInset(edge: .bottom) { ActivityBar() }

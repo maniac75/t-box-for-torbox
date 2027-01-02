@@ -300,6 +300,7 @@ final class AppState: ObservableObject {
         queuedWeb = []
         referral = nil
         errorMessage = nil
+        clearIncoming()
         isLoading = false
         didLoadOnce = false
         transientFailures = 0
@@ -659,9 +660,6 @@ final class AppState: ObservableObject {
         return result
     }
 
-    /// Como `startQueue`, pero solo con cuántos partieron.
-    func startAllQueued() async -> Int { await startQueue().started }
-
     /// Vuelve a leer del iPhone lo que la app tiene en memoria, después de restaurar un respaldo.
     func reloadLocalSettings() {
         favorites = Set(UserDefaults.standard.stringArray(forKey: "favorites") ?? [])
@@ -712,20 +710,6 @@ final class AppState: ObservableObject {
         }
     }
 
-    /// Busca más peers. Devuelve el error para mostrarlo, o nil si resultó.
-    @discardableResult
-    func reannounce(_ t: Torrent) async -> String? {
-        guard t.kind == .torrent else { return nil }
-        do {
-            try await api.control(.torrent, id: t.id, operation: "reannounce")
-            await refresh()
-            return nil
-        } catch {
-            errorMessage = error.localizedDescription
-            return error.localizedDescription
-        }
-    }
-
     /// Reanuda un torrent detenido, deja de sembrar uno que ya terminó o le busca más peers.
     /// Devuelve el error para mostrarlo, o nil si resultó.
     func run(_ operation: TorrentOperation, on t: Torrent) async -> String? {
@@ -758,10 +742,27 @@ final class AppState: ObservableObject {
     // MARK: Entradas externas
 
     func openAdd(text: String? = nil, files: [URL] = []) {
-        incomingText = text
-        incomingTorrentFiles = files
-        incomingCount += 1
+        keepForAdd(text: text, files: files)
         showAdd = true
+    }
+
+    /// Deja algo esperando en «Agregar» sin abrirla. Se suma a lo que la hoja todavía no haya tomado: iOS puede
+    /// entregar varios archivos seguidos, uno por uno.
+    func keepForAdd(text: String?, files: [URL]) {
+        if let text { incomingText = AddDraft.adding(text, to: incomingText ?? "") }
+        incomingTorrentFiles = AddDraft.adding(files, to: incomingTorrentFiles)
+        incomingCount += 1
+    }
+
+    /// La hoja Agregar ya tomó lo que había llegado.
+    func clearIncoming() {
+        incomingText = nil
+        incomingTorrentFiles = []
+        incomingFileError = nil
+    }
+
+    private func noteIncomingProblem(_ text: String) {
+        incomingFileError = [incomingFileError, text].compactMap { $0 }.joined(separator: "\n")
     }
 
     /// Cambia con cada entrada. Si la hoja Agregar ya está abierta, así se entera de que llegó algo más
@@ -783,7 +784,7 @@ final class AppState: ObservableObject {
                 openAdd(files: [try IncomingFiles.adopt(url)])
             } catch {
                 Diagnostics.log("FILE open-in: \(error.localizedDescription)")
-                incomingFileError = "\(url.lastPathComponent): \(error.localizedDescription)"
+                noteIncomingProblem("\(url.lastPathComponent): \(error.localizedDescription)")
                 openAdd()
             }
         } else if url.scheme?.lowercased() == "tbox" {
@@ -812,7 +813,7 @@ final class AppState: ObservableObject {
             // Los que no traían un .torrent legible no llegan a `shared`.
             if shared.count < sent { problems.append(L("No se pudo leer ese archivo.")) }
             if sent > 0 { Diagnostics.log("FILE share: \(saved.count)/\(sent)") }
-            if !problems.isEmpty { incomingFileError = problems.joined(separator: "\n") }
+            if !problems.isEmpty { noteIncomingProblem(problems.joined(separator: "\n")) }
             openAdd(text: text.isEmpty ? nil : text, files: saved)
         }
     }
