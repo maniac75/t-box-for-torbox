@@ -39,6 +39,7 @@ struct UpdateView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @State private var installed = Sideloader.installed
+    @State private var openFailed = false
 
     var body: some View {
         ScrollView {
@@ -84,6 +85,9 @@ struct UpdateView: View {
         .scrollBounceBehavior(.basedOnSize)
         .presentationDragIndicator(.visible)
         .tint(Brand.accent)
+        .alert("No se pudo abrir. Prueba con otra opción de la lista.", isPresented: $openFailed) {
+            Button("OK", role: .cancel) {}
+        }
         // Pudo instalar una tienda y volver.
         .onChange(of: scenePhase) { _, phase in if phase == .active { installed = Sideloader.installed } }
     }
@@ -95,8 +99,9 @@ struct UpdateView: View {
     /// Solo dice que es la última si se pudo consultar.
     private var status: String {
         if updates.updateAvailable { return String(format: L("Tienes la %1$@ · Nueva: %2$@"), updates.currentLabel, updates.latestLabel) }
-        if updates.latestVersion != nil { return L("Tienes la última versión") + " · " + updates.currentLabel }
-        return String(format: L("Tienes la %@"), updates.currentLabel)
+        if updates.isConfirmed { return L("Tienes la última versión") + " · " + updates.currentLabel }
+        let mine = String(format: L("Tienes la %@"), updates.currentLabel)
+        return updates.lastCheckFailed ? mine + " · " + L("No se pudo revisar si hay una más nueva") : mine
     }
 
     /// Qué pasa después de tocar, solo para las tiendas que tiene.
@@ -113,7 +118,7 @@ struct UpdateView: View {
     }
 
     private func open(_ url: URL) {
-        openURL(url) { accepted in if accepted { dismiss() } }
+        openURL(url) { accepted in if accepted { dismiss() } else { openFailed = true } }
     }
 
     private func row(name: String, detail: String, symbol: String, colors: [Color], action: @escaping () -> Void) -> some View {

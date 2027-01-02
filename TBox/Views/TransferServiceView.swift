@@ -8,11 +8,14 @@ enum ServiceKey {
         return key?.isEmpty == false ? key : nil
     }
 
-    static func save(_ key: String?, for service: TransferService) {
-        guard let account = service.keyAccount else { return }
+    /// Devuelve false si el llavero no lo guardó (o no lo borró).
+    @discardableResult
+    static func save(_ key: String?, for service: TransferService) -> Bool {
+        guard let account = service.keyAccount else { return true }
         let clean = key?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        if clean.isEmpty { Keychain.delete(account: account) } else { Keychain.save(clean, account: account) }
+        guard clean.isEmpty ? Keychain.delete(account: account) : Keychain.save(clean, account: account) else { return false }
         UserDefaults.standard.removeObject(forKey: stateKey(service))
+        return true
     }
 
     private static func stateKey(_ service: TransferService) -> String { "service.keyState." + service.rawValue }
@@ -34,13 +37,13 @@ enum ServiceKey {
         return KeyState(status: (response as? HTTPURLResponse)?.statusCode ?? 0)
     }
 
-    /// Comprueba una llave nueva y la guarda, salvo que el servicio la rechace.
+    /// Comprueba una llave nueva y la guarda, salvo que el servicio la rechace. Para saber si el llavero la guardó,
+    /// comparar después con `value(for:)`.
     static func saveChecked(_ key: String, for service: TransferService) async -> KeyState {
         let clean = key.trimmingCharacters(in: .whitespacesAndNewlines)
         let answer = await ask(clean, service)
         if answer != .rejected {
-            save(clean, for: service)
-            remember(answer, service)
+            if save(clean, for: service) { remember(answer, service) }
         }
         return answer
     }
@@ -151,7 +154,12 @@ struct TransferServiceView: View {
         failure = nil
         checking = true
         defer { checking = false; reload() }
-        switch await ServiceKey.saveChecked(key, for: service) {
+        let answer = await ServiceKey.saveChecked(key, for: service)
+        if answer != .rejected, ServiceKey.value(for: service) != key.trimmingCharacters(in: .whitespacesAndNewlines) {
+            failure = L("El iPhone no pudo guardar la API key. Inténtalo de nuevo.")
+            return
+        }
+        switch answer {
         case .accepted: break
         case .rejected: failure = String(format: L("%@ no acepta esa API key, así que no se guardó. Revisa que la copiaste completa."), service.title)
         case .unknown: failure = notChecked
@@ -181,7 +189,7 @@ struct TransferServiceView: View {
                     Button("Comprobar de nuevo") { Task { await recheck() } }
                 }
                 Button("Quitar la API key", role: .destructive) {
-                    ServiceKey.save(nil, for: service)
+                    failure = ServiceKey.save(nil, for: service) ? nil : L("El iPhone no pudo borrar la API key. Inténtalo de nuevo.")
                     reload()
                 }
             } else {
@@ -212,11 +220,14 @@ struct TransferServiceView: View {
             if let pass {
                 LabeledContent("Conexión", value: String(format: L("Hasta las %@"), pass.expires.formatted(date: .omitted, time: .shortened)))
                 Button("Desconectar", role: .destructive) {
-                    CloudAccess.disconnect([service])
+                    failure = CloudAccess.disconnect([service]) ? nil : L("El iPhone no pudo borrar el permiso. Inténtalo de nuevo.")
                     reload()
                 }
             } else {
-                Button("Conectar") { connecting = true }
+                Button("Conectar") { failure = nil; connecting = true }
+            }
+            if let failure {
+                Label(failure, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.orange)
             }
         } header: {
             Text("Tu cuenta")

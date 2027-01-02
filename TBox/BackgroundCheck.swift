@@ -26,20 +26,29 @@ enum BackgroundCheck {
     /// Compara la página de estado con lo último avisado y notifica caídas nuevas o la vuelta a la normalidad.
     static func checkOutages() async {
         guard let page = await StatusPage.fetch() else { return }
-        let now = ServiceSummary.outages(page, accountCDN: ServerPrefs.accountCDN)
+        let notified = ServerPrefs.notifiedOutages, server = ServerPrefs.accountCDN
+        let statuses = Dictionary(page.resources.map { ($0.name, $0.status.rawValue) },
+                                  uniquingKeysWith: { $0 == StatusLevel.operational.rawValue ? $1 : $0 })
+        // Una caída avisada sigue pendiente hasta que la página confirme que volvió.
+        let check = ServerPrefs.checkNotified(notified, statuses: statuses, accountCDN: server)
+        let now = Set(ServiceSummary.outages(page, accountCDN: server) + check.pending).sorted()
         let names = { (list: [String]) in
             ServiceSummary.list(list.map { name in
                 page.resources.first { $0.name == name }?.displayName ?? name
             })
         }
-        switch ServiceSummary.change(previous: ServerPrefs.notifiedOutages, now: now) {
+        switch ServiceSummary.change(previous: notified, now: now) {
         case .down(let fresh):
             Notifier.post(L("TorBox reporta una caída"), detail: names(fresh), id: "status-down-\(fresh.joined())")
             Diagnostics.log("STATUS outage notified: \(fresh.joined(separator: ", "))")
             ServerPrefs.notifiedOutages = now
         case .back:
-            Notifier.post(L("TorBox volvió a funcionar"), detail: nil, id: "status-back")
-            Diagnostics.log("STATUS back to normal notified")
+            if check.recovered {
+                Notifier.post(L("TorBox volvió a funcionar"), detail: nil, id: "status-back")
+                Diagnostics.log("STATUS back to normal notified")
+            } else {
+                Diagnostics.log("STATUS outage no longer followed: \(notified.joined(separator: ", "))")
+            }
             ServerPrefs.notifiedOutages = []
         case .none:
             // Si algo avisado se arregló pero queda otra caída ya avisada, se actualiza sin notificar.

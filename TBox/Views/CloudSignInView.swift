@@ -14,15 +14,21 @@ import SafariServices
         return nil
     }
 
-    static func save(_ pass: CloudPass, for service: TransferService) {
-        guard let data = try? JSONEncoder().encode(pass) else { return }
-        Keychain.save(String(decoding: data, as: UTF8.self), account: account(service))
+    /// Devuelve false si el llavero no lo guardó.
+    static func save(_ pass: CloudPass, for service: TransferService) -> Bool {
+        guard let data = try? JSONEncoder().encode(pass) else { return false }
+        return Keychain.save(String(decoding: data, as: UTF8.self), account: account(service))
     }
 
-    /// Olvida el permiso y cierra las sesiones que quedaron abiertas en el Safari de la app.
-    static func disconnect(_ services: [TransferService] = TransferService.allCases) {
-        for service in services where service.signInProvider != nil { Keychain.delete(account: account(service)) }
+    /// Olvida el permiso y cierra las sesiones que quedaron abiertas en el Safari de la app. Devuelve false si algún permiso sigue guardado.
+    @discardableResult
+    static func disconnect(_ services: [TransferService] = TransferService.allCases) -> Bool {
+        var gone = true
+        for service in services where service.signInProvider != nil {
+            if !Keychain.delete(account: account(service)) { gone = false }
+        }
         SFSafariViewController.DataStore.default.clearWebsiteData()
+        return gone
     }
 }
 
@@ -35,7 +41,7 @@ struct CloudSignInView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var step = Step.signIn
 
-    private enum Step { case signIn, tooSoon, arrived }
+    private enum Step { case signIn, tooSoon, arrived, notSaved }
 
     /// Cómo se llama la cuenta en la página final de TorBox («Connected to Google»).
     private var pageName: String { service == .googledrive ? "Google" : service.title }
@@ -53,7 +59,7 @@ struct CloudSignInView: View {
                 Text(hint)
                     .fixedSize(horizontal: false, vertical: true)
             } icon: {
-                Image(systemName: "square.and.arrow.up").foregroundStyle(step == .tooSoon ? .orange : Brand.accent)
+                Image(systemName: "square.and.arrow.up").foregroundStyle(step == .tooSoon || step == .notSaved ? .orange : Brand.accent)
             }
             .font(step == .arrived ? .subheadline.weight(.semibold) : .footnote)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -74,6 +80,7 @@ struct CloudSignInView: View {
                 ? L("Entra en tu cuenta y marca todas las casillas. Cuando la página diga «Connected to %@», toca Compartir y T-Box sigue solo.")
                 : L("Entra en tu cuenta. Cuando la página diga «Connected to %@», toca Compartir y T-Box sigue solo."), pageName)
         case .tooSoon: return String(format: L("Todavía falta. Termina de entrar y toca Compartir cuando la página diga «Connected to %@»."), pageName)
+        case .notSaved: return L("El iPhone no pudo guardar el permiso. Toca Compartir otra vez para reintentar.")
         case .arrived: return L("Listo. Toca Compartir en la barra de Safari para terminar, no los botones de la página.")
         }
     }
@@ -83,7 +90,10 @@ struct CloudSignInView: View {
             withAnimation { step = .tooSoon }
             return
         }
-        CloudAccess.save(pass, for: service)
+        guard CloudAccess.save(pass, for: service) else {
+            withAnimation { step = .notSaved }
+            return
+        }
         onPass()
         dismiss()
     }

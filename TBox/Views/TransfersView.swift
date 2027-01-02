@@ -5,7 +5,12 @@ struct TransfersView: View {
     @EnvironmentObject private var state: AppState
     @State private var jobs: [TransferJob] = []
     @State private var loaded = false
+    /// Por qué no se pudo leer la lista.
     @State private var errorText: String?
+    /// Por qué no se pudo cancelar o quitar. Aparte, para que la recarga siguiente no lo borre.
+    @State private var actionError: String?
+    /// Recargas seguidas que fallaron.
+    @State private var misses = 0
     @State private var share: IdentifiedURL?
     @State private var notice: String?
 
@@ -13,6 +18,9 @@ struct TransfersView: View {
         List {
             if let errorText {
                 Label(errorText, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.orange)
+            }
+            if let actionError {
+                Label(actionError, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.orange)
             }
             ForEach(jobs) { job in
                 row(job)
@@ -55,12 +63,15 @@ struct TransfersView: View {
         }
         .navigationTitle("Envíos a otros servicios")
         .navigationBarTitleDisplayMode(.inline)
-        .refreshable { await load() }
+        .refreshable {
+            actionError = nil
+            await load(manual: true)
+        }
         .task {
-            // Mientras haya algo subiendo se vuelve a preguntar cada 3 segundos.
+            await load()
+            // Mientras haya algo subiendo se vuelve a preguntar cada 3 segundos (también si apareció al deslizar).
             while !Task.isCancelled {
-                await load()
-                guard jobs.contains(where: \.isActive) else { break }
+                if jobs.contains(where: \.isActive) { await load() }
                 try? await Task.sleep(nanoseconds: 3_000_000_000)
             }
         }
@@ -122,27 +133,40 @@ struct TransfersView: View {
         }
     }
 
-    private func load() async {
+    private func load(manual: Bool = false) async {
         #if DEBUG
         if Demo.isOn { jobs = Demo.transfers; loaded = true; return }
         #endif
         do {
             jobs = try await state.api.transferJobs()
             errorText = nil
+            misses = 0
         } catch {
-            if !TorBoxAPI.isCancellation(error) && !loaded { errorText = error.localizedDescription }
+            guard !TorBoxAPI.isCancellation(error) else { return }
+            misses += 1
+            // Un corte suelto no se avisa; varios seguidos sí, porque el avance que se ve ya es antiguo.
+            if jobs.isEmpty {
+                errorText = error.localizedDescription
+            } else if manual || misses >= 3 {
+                errorText = String(format: L("No se pudo actualizar, así que el avance puede ser antiguo: %@"), error.localizedDescription)
+            }
         }
         loaded = true
     }
 
     private func cancel(_ job: TransferJob) async {
+        actionError = nil
         do { try await state.api.cancelTransfer(id: job.id) }
-        catch { errorText = error.localizedDescription }
+        catch { actionError = error.localizedDescription }
         await load()
     }
 
     private func clearFailed() async {
-        for job in jobs where job.isFailed { try? await state.api.cancelTransfer(id: job.id) }
+        actionError = nil
+        for job in jobs where job.isFailed {
+            do { try await state.api.cancelTransfer(id: job.id) }
+            catch { actionError = String(format: L("No se pudieron quitar todos: %@"), error.localizedDescription) }
+        }
         await load()
     }
 

@@ -25,9 +25,14 @@ struct ServerView: View {
                             if let level = tester.cdnStatus[current] { StatusDot(level: level) }
                             Text(verbatim: CDNServer.displayName(current))
                         }
+                    } else if tester.currentFailed {
+                        Text("No se pudo leer")
                     } else {
                         ProgressView()
                     }
+                }
+                if tester.current == nil, tester.currentFailed {
+                    Button("Reintentar") { Task { await tester.loadCurrent(state.api) } }
                 }
             } footer: {
                 Text("Es desde donde TorBox te entrega los archivos. Es de la cuenta: si lo cambias, cambia también para Stremio, la TV y la web.")
@@ -114,7 +119,9 @@ struct ServerView: View {
             tester.useStatus(status.page)
         }
         .refreshable {
-            await status.refresh(force: true)
+            async let a: Void = tester.loadCurrent(state.api)
+            async let b: Void = status.refresh(force: true)
+            _ = await (a, b)
             tester.useStatus(status.page)
         }
         .onDisappear { tester.stop() }
@@ -322,6 +329,7 @@ struct TravelHintCard: View {
     @Binding var hint: TravelHint
     let onTest: () -> Void
     @State private var working = false
+    @State private var failure: String?
 
     init(hint: Binding<TravelHint>, onTest: @escaping () -> Void) {
         _hint = hint
@@ -365,13 +373,12 @@ struct TravelHintCard: View {
                         Button(String(format: L("Volver a %@"), home.uppercased())) {
                             Task {
                                 working = true
+                                failure = nil
                                 do {
-                                    try await state.api.setCDN(home)
-                                    Diagnostics.log("CDN set to \(home) (back home)")
-                                    ServerPrefs.changedAway = false
+                                    try await ServerTester.goHome(home, api: state.api)
                                     hint = .none
                                 } catch {
-                                    Diagnostics.log("CDN back home failed: \(error.localizedDescription)")
+                                    failure = error.localizedDescription
                                 }
                                 working = false
                             }
@@ -383,6 +390,9 @@ struct TravelHintCard: View {
                             hint = .none
                         }
                         .buttonStyle(.bordered)
+                    }
+                    if let failure {
+                        Label(failure, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote)
                     }
                 }
                 .padding(.vertical, 4)

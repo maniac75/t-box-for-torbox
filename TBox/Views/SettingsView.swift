@@ -1,6 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
+import UserNotifications
 
 struct SettingsView: View {
     @ObservedObject private var updates = UpdateChecker.shared
@@ -170,6 +171,8 @@ struct SettingsView: View {
                 await status.refresh()
             }
             .onAppear { serverCode = ServerPrefs.accountCDN }
+            // «Volver a X» cambia el servidor sin salir de esta pantalla.
+            .onChange(of: travel) { _, _ in serverCode = ServerPrefs.accountCDN }
             .sheet(isPresented: $showUpdate) { UpdateView() }
             .navigationDestination(isPresented: $openServer) { ServerView(status: status) }
             .navigationDestination(isPresented: $openTags) { TagsView() }
@@ -252,7 +255,13 @@ struct SettingsView: View {
 
 extension DownloadSettingsView {
     /// Activa la descarga automática. Si ya hay varias cosas con la etiqueta, pregunta antes de bajarlas todas.
+    /// Sin la biblioteca completa no se sabe cuántas hay, así que no se activa.
     fileprivate func startAuto() {
+        guard state.libraryConfirmed else {
+            autoTagged = false
+            warnNotLoaded(L("No se activó la descarga automática"))
+            return
+        }
         let items = state.torrents + state.webDownloads
         let count = AutoDownload.waiting(items).count
         if count >= 2 {
@@ -264,10 +273,17 @@ extension DownloadSettingsView {
     }
 
     /// Guarda la etiqueta elegida. Al cambiarla con la descarga activa, pregunta por lo que ya la tiene.
-    fileprivate func saveAutoTag() {
+    /// Al salir de la pantalla ya no se puede preguntar: se siguen bajando solo las nuevas, y se dice.
+    fileprivate func saveAutoTag(leaving: Bool = false) {
         let clean = autoTag.trimmingCharacters(in: .whitespacesAndNewlines)
         guard clean.caseInsensitiveCompare(AppSettings.autoDownloadTag) != .orderedSame else {
             autoTag = AppSettings.autoDownloadTag
+            return
+        }
+        // Sin la biblioteca completa no se sabe qué tiene ya la etiqueta nueva: al cargar se bajaría todo sin preguntar.
+        if AppSettings.autoDownloadTagged, !state.libraryConfirmed {
+            autoTag = AppSettings.autoDownloadTag
+            warnNotLoaded(L("No se cambió la etiqueta"))
             return
         }
         AppSettings.autoDownloadTag = clean
@@ -275,7 +291,20 @@ extension DownloadSettingsView {
         guard AppSettings.autoDownloadTagged else { return }
         let items = state.torrents + state.webDownloads
         let count = AutoDownload.waiting(items).count
-        if count >= 2 { AppSettings.autoDownloadTagged = false; askExisting = count } else { AutoDownload.run(items) }
+        if count < 2 {
+            AutoDownload.run(items)
+        } else if leaving {
+            AutoDownload.skipExisting(items)
+            Toaster.shared.show(String(format: L("La etiqueta ahora es «%@»"), AppSettings.autoDownloadTag),
+                                detail: L("Se bajará solo lo que etiquetes desde ahora. Lo que ya la tenía, bájalo desde la biblioteca."))
+        } else {
+            AppSettings.autoDownloadTagged = false
+            askExisting = count
+        }
+    }
+
+    private func warnNotLoaded(_ title: String) {
+        Toaster.shared.show(title, detail: L("Tu biblioteca todavía no termina de cargar. Inténtalo de nuevo en un momento."))
     }
 }
 
@@ -343,7 +372,6 @@ struct DownloadSettingsView: View {
                     if !AppSettings.autoDownloadTagged { autoTagged = false }
                 }
             }
-            .onDisappear { saveAutoTag() }
 
             Section {
                 Toggle("Descargar solo con wifi", isOn: $wifiOnly)
@@ -374,6 +402,7 @@ struct DownloadSettingsView: View {
         }
         .navigationTitle("Descargas")
         .navigationBarTitleDisplayMode(.inline)
+        .onDisappear { saveAutoTag(leaving: true) }
         .confirmationDialog("¿Activar la limpieza automática?", isPresented: $confirmAutoClean, titleVisibility: .visible) {
             Button("Activar", role: .destructive) { autoClean = true; AppSettings.deleteAfterDownload = true }
         } message: {
@@ -463,6 +492,13 @@ struct NotificationSettingsView: View {
     @State private var existingWebhook: String?
     @State private var busy = false
     @State private var notice: String?
+    /// iOS tiene negado el permiso: los avisos encendidos aquí no llegan.
+    @State private var denied = false
+    @Environment(\.scenePhase) private var scenePhase
+
+    private static var blockedText: String {
+        L("iOS tiene bloqueadas las notificaciones de T-Box. Actívalas en Ajustes › Apps › T-Box › Notificaciones.")
+    }
 
     var body: some View {
         Form {
@@ -479,14 +515,17 @@ struct NotificationSettingsView: View {
                     .onChange(of: notificationsOn) { _, v in
                         Notifier.enabled = v
                         PlanAlert.update(user: state.user)
-                        if v { Task { await Notifier.requestPermission() } }
+                        if v { Task { await askPermission() } }
                     }
+                if denied && notificationsOn {
+                    Label(Self.blockedText, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.orange)
+                }
                 Button("Probar notificación") {
                     Task {
-                        if await Notifier.requestPermission() {
+                        if await askPermission() {
                             Notifier.post(L("T-Box"), detail: L("Las notificaciones funcionan."), id: "test-\(Date().timeIntervalSince1970)")
                         } else {
-                            notice = L("iOS tiene bloqueadas las notificaciones de T-Box. Actívalas en Ajustes › Apps › T-Box › Notificaciones.")
+                            notice = Self.blockedText
                         }
                     }
                 }
@@ -502,7 +541,7 @@ struct NotificationSettingsView: View {
                     .onChange(of: planAlert) { _, v in
                         AppSettings.planAlert = v
                         PlanAlert.update(user: state.user)
-                        if v { Task { await Notifier.requestPermission() } }
+                        if v { Task { await askPermission() } }
                     }
                     .disabled(!notificationsOn)
             } footer: {
@@ -514,7 +553,7 @@ struct NotificationSettingsView: View {
                     .onChange(of: seedingAlert) { _, v in
                         AppSettings.seedingAlert = v
                         SeedingAlert.update(state.torrents)
-                        if v { Task { await Notifier.requestPermission() } }
+                        if v { Task { await askPermission() } }
                     }
                     .disabled(!notificationsOn)
             } footer: {
@@ -525,7 +564,7 @@ struct NotificationSettingsView: View {
                 Toggle("Avisarme si TorBox se cae", isOn: $outageAlerts)
                     .onChange(of: outageAlerts) { _, v in
                         AppSettings.outageAlerts = v
-                        if v { Task { await Notifier.requestPermission() } }
+                        if v { Task { await askPermission() } }
                     }
                     .disabled(!notificationsOn)
                 Link(destination: StatusPage.pageURL) {
@@ -558,6 +597,9 @@ struct NotificationSettingsView: View {
         }
         .navigationTitle("Avisos")
         .navigationBarTitleDisplayMode(.inline)
+        .task { await checkPermission() }
+        // Al volver de Ajustes de iOS.
+        .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await checkPermission() } } }
         .confirmationDialog("¿Activar avisos instantáneos?", isPresented: $confirmNtfy, titleVisibility: .visible) {
             Button("Activar") { Task { await ntfyEnable() } }
         } message: {
@@ -572,17 +614,51 @@ struct NotificationSettingsView: View {
         }
     }
 
+    private func checkPermission() async {
+        denied = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
+    }
+
+    @discardableResult
+    private func askPermission() async -> Bool {
+        let granted = await Notifier.requestPermission()
+        await checkPermission()
+        return granted
+    }
+
     /// Antes de activar, mira si la cuenta ya tiene un webhook de otra cosa: activar lo reemplazaría.
+    /// Si no se puede leer, no se ofrece activar.
     private func ntfyAsk() async {
         busy = true
-        let current = await state.api.currentWebhookURL()
-        busy = false
-        if let current, !current.contains("ntfy.sh/tbox-") {
+        defer { busy = false }
+        let settings: JSONValue
+        do {
+            settings = try await state.api.accountSettings()
+        } catch {
+            if !TorBoxAPI.isCancellation(error) {
+                notice = String(format: L("No se pudo revisar si tu cuenta ya tiene un webhook, así que no se activó nada: %@"), error.localizedDescription)
+            }
+            return
+        }
+        let current = settings["webhook_url"]?.stringValue.flatMap { $0.isEmpty ? nil : $0 }
+        let topic = current.flatMap(AccountTopics.topic(inWebhook:))
+        if let topic, !isOff(settings["webhook_notifications"]) {
+            // Ya estaba activo en la cuenta: se recupera su tema en vez de crear otro.
+            AppSettings.ntfyTopic = topic
+            ntfyTopic = topic
+            notice = L("Ya estaban activados en tu cuenta. Este es tu tema.")
+            return
+        }
+        if let current, topic == nil {
             existingWebhook = URL(string: current)?.host ?? current
         } else {
             existingWebhook = nil
         }
         confirmNtfy = true
+    }
+
+    private func isOff(_ value: JSONValue?) -> Bool {
+        if case .bool(false)? = value { return true }
+        return value?.intValue == 0
     }
 
     private func ntfyEnable() async {
@@ -735,6 +811,8 @@ struct HelpSettingsView: View {
                 Button {
                     if let file = Diagnostics.shared.exportFile(plan: state.user?.planName, background: [BackgroundCheck.summary, ServerPrefs.diagnosticsLine, "TorBox status: " + ServiceSummary.lastSeen].joined(separator: "\n")) {
                         shareURL = IdentifiedURL(url: file)
+                    } else {
+                        notice = L("No se pudo crear el archivo del diagnóstico. Revisa que el iPhone tenga espacio libre.")
                     }
                 } label: {
                     Label("Exportar diagnóstico", systemImage: "doc.text.magnifyingglass")

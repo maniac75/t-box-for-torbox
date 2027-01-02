@@ -18,6 +18,10 @@ struct AssistantView: View {
     @State private var showHistory = false
     @State private var sendTask: Task<Void, Never>?
     @State private var restored = false
+    /// No se pudo traer la conversación en curso: sigue guardada y se puede reintentar.
+    @State private var restoreFailed = false
+    /// La cuenta de lo que se ve: al cambiarla se parte de cero.
+    @State private var shownFor: String?
     @FocusState private var focused: Bool
 
     static let sessionKey = "assistant.session"
@@ -54,6 +58,7 @@ struct AssistantView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showHistory = true } label: { Image(systemName: "clock.arrow.circlepath") }
                         .accessibilityLabel(Text("Conversaciones"))
+                        .disabled(streaming)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { newConversation() } label: { Image(systemName: "square.and.pencil") }
@@ -68,7 +73,9 @@ struct AssistantView: View {
                                          if id == nil || id == sessionId { newConversation() }
                                      })
             }
-            .task {
+            .task(id: state.apiKey) {
+                if let shownFor, shownFor != state.apiKey { forgetAccount() }
+                shownFor = state.apiKey
                 #if DEBUG
                 if Demo.isOn {
                     if Demo.screen == "assistant" { messages = Demo.assistantMessages }
@@ -146,6 +153,8 @@ struct AssistantView: View {
             Label(text, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote)
             if lastPrompt != nil && !streaming {
                 Button("Reintentar") { retry() }.font(.footnote.weight(.semibold))
+            } else if restoreFailed && !streaming {
+                Button("Reintentar") { Task { await restore() } }.font(.footnote.weight(.semibold))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -206,19 +215,24 @@ struct AssistantView: View {
 
     @MainActor private func start(_ text: String) {
         failure = nil
+        restoreFailed = false
         toolNote = nil
         streaming = true
         sendTask = Task { await run(text) }
     }
 
     @MainActor private func run(_ text: String) async {
-        defer { streaming = false; toolNote = nil; sendTask = nil }
+        // Si se cambia de cuenta a mitad de la respuesta, lo que falte por llegar se descarta.
+        let owner = state.apiKey
+        defer { if state.apiKey == owner { streaming = false; toolNote = nil; sendTask = nil } }
         var reply: Int?
         var changedAccount = false
         do {
             let (newId, events) = try await state.api.assistantChat(text, sessionId: sessionId.isEmpty ? nil : sessionId)
+            guard state.apiKey == owner else { return }
             if let newId, !newId.isEmpty { sessionId = newId }
             for try await event in events {
+                guard state.apiKey == owner else { return }
                 switch event {
                 case .text(let piece):
                     if reply == nil {
@@ -240,11 +254,13 @@ struct AssistantView: View {
                     break
                 }
             }
+            guard state.apiKey == owner else { return }
             if reply == nil && failure == nil && !inSupport {
                 failure = L("El asistente no respondió. Intenta de nuevo.")
             }
             if failure == nil { lastPrompt = nil }
         } catch {
+            guard state.apiKey == owner else { return }
             if !TorBoxAPI.isCancellation(error) { failure = error.localizedDescription }
         }
         // Si el asistente cambió algo en la cuenta, la biblioteca lo muestra al tiro.
@@ -259,18 +275,39 @@ struct AssistantView: View {
         failure = nil
         lastPrompt = nil
         inSupport = false
+        restoreFailed = false
+    }
+
+    /// Nada de la cuenta anterior queda a la vista de la nueva.
+    @MainActor private func forgetAccount() {
+        newConversation()
+        streaming = false
+        toolNote = nil
+        draft = ""
+        usage = nil
+        unavailable = nil
+        restored = false
+        showHistory = false
     }
 
     @MainActor private func open(_ id: String) async {
         guard !streaming else { return }
+        let owner = state.apiKey
         do {
-            guard let thread = try await state.api.assistantConversation(id) else { return }
+            let found = try await state.api.assistantConversationIfExists(id)
+            guard state.apiKey == owner else { return }
+            guard let thread = found else {
+                failure = L("TorBox ya no tiene esa conversación.")
+                return
+            }
+            restoreFailed = false
             sessionId = id
             messages = thread.messages
             inSupport = thread.inSupport
             failure = nil
             lastPrompt = nil
         } catch {
+            guard state.apiKey == owner else { return }
             if !TorBoxAPI.isCancellation(error) { failure = error.localizedDescription }
         }
     }
@@ -280,20 +317,37 @@ struct AssistantView: View {
         guard !restored else { return }
         restored = true
         guard !sessionId.isEmpty, messages.isEmpty else { return }
-        let id = sessionId
-        if let thread = try? await state.api.assistantConversation(id), !thread.messages.isEmpty {
-            messages = thread.messages
-            inSupport = thread.inSupport
-        } else {
-            sessionId = ""
+        let id = sessionId, owner = state.apiKey
+        do {
+            let thread = try await state.api.assistantConversationIfExists(id)
+            // Mientras llegaba, pudo escribir algo, abrir otra o cambiar de cuenta.
+            guard state.apiKey == owner, sessionId == id, messages.isEmpty else { return }
+            if restoreFailed { restoreFailed = false; failure = nil }
+            if let thread {
+                messages = thread.messages
+                inSupport = thread.inSupport
+            } else {
+                sessionId = ""
+            }
+        } catch {
+            guard state.apiKey == owner, sessionId == id, messages.isEmpty else { return }
+            // Sin red la conversación puede seguir en TorBox: no se olvida y se vuelve a pedir.
+            restored = false
+            guard !TorBoxAPI.isCancellation(error) else { return }
+            restoreFailed = true
+            failure = String(format: L("No se pudo recuperar tu conversación: %@"), error.localizedDescription)
         }
     }
 
     @MainActor private func loadUsage() async {
+        let owner = state.apiKey
         do {
-            usage = try await state.api.assistantUsage()
+            let fresh = try await state.api.assistantUsage()
+            guard state.apiKey == owner else { return }
+            usage = fresh
             unavailable = nil
         } catch {
+            guard state.apiKey == owner else { return }
             if !TorBoxAPI.isCancellation(error) && !TorBoxAPI.isTransient(error) {
                 unavailable = error.localizedDescription
             }

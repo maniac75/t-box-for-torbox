@@ -56,6 +56,11 @@ struct LoginView: View {
                         .padding(.vertical, 6)
                         Button("Cancelar", role: .cancel) { cancelDevice() }
                     } else {
+                        // Por qué desapareció el código: venció o ya se usó.
+                        if let statusText {
+                            Label(statusText, systemImage: "exclamationmark.triangle")
+                                .font(.footnote).foregroundStyle(.orange)
+                        }
                         Button {
                             Task { await startDevice() }
                         } label: {
@@ -126,6 +131,7 @@ struct LoginView: View {
     private func startDevice() async {
         busy = true
         defer { busy = false }
+        statusText = nil
         do {
             let d = try await state.api.deviceStart(appName: "TBox")
             device = d
@@ -142,7 +148,10 @@ struct LoginView: View {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: UInt64(d.interval) * 1_000_000_000)
                 if Task.isCancelled { return }
-                switch await state.api.deviceToken(deviceCode: d.deviceCode) {
+                let result = await state.api.deviceToken(deviceCode: d.deviceCode)
+                // Cancelar corta la consulta en curso: eso no es una falla que mostrar.
+                if Task.isCancelled { return }
+                switch result {
                 case .pending:
                     continue
                 case .token(let key):

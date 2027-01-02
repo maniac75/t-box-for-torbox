@@ -73,10 +73,37 @@ extension ServerPrefs {
                 return "\(code) \(speed)/\(ms)"
             }
             line += " · last test \(ISO8601DateFormatter().string(from: t.date)) (\(t.cellular ? "cellular" : "wifi"), \(t.bytesUsed / 1_000_000) MB), worst of \(max(used.count, 1)) test(s): streaming \(describe(watch, multi: false)), download \(describe(down, multi: true))"
+        } else if UserDefaults.standard.data(forKey: "cdn.lastResult") != nil {
+            line += " · saved server test could not be read"
         } else {
             line += " · no server test yet"
         }
         return line
+    }
+}
+
+extension ServerPrefs {
+    /// Qué pasó con las caídas que ya se avisaron.
+    struct OutageCheck: Equatable {
+        /// Las que no se sabe que hayan vuelto: siguen caídas, en mantención o con un estado que no se reconoce.
+        var pending: [String] = []
+        /// true si la página confirma que al menos una volvió.
+        var recovered = false
+    }
+
+    /// Compara lo ya avisado con la página de estado (`statuses`: nombre del servicio → su estado).
+    /// Lo que ya no se vigila, o el servidor que la cuenta dejó de usar, se olvida sin avisar.
+    static func checkNotified(_ notified: [String], statuses: [String: String], accountCDN: String?) -> OutageCheck {
+        var out = OutageCheck()
+        for name in notified {
+            if name.hasSuffix(" CDN"), name.dropLast(4).lowercased() != accountCDN { continue }
+            switch statuses[name] {
+            case nil, "not_monitored": continue
+            case "operational", "degraded": out.recovered = true
+            default: out.pending.append(name)
+            }
+        }
+        return out
     }
 }
 
@@ -180,7 +207,12 @@ enum ServerChoice {
 
     /// Las pruebas que se pueden juntar con la más nueva: del mismo lugar (mismo servidor más cercano), con el mismo
     /// tipo de conexión (wifi o datos) y de los últimos `historyDays` días. La más nueva va al final.
-    static func comparable(_ history: [SavedServerTest], now: Date = Date()) -> [SavedServerTest] {
+    /// No cuentan las hechas con internet cortado (casi ningún servidor respondió), que antes sí se guardaban.
+    static func comparable(_ saved: [SavedServerTest], now: Date = Date()) -> [SavedServerTest] {
+        let history = saved.filter { test in
+            let answered = test.results.values.filter { max($0.quick ?? 0, $0.single.max() ?? 0) > 0 }.count
+            return answered * 2 >= test.results.count
+        }
         guard let last = history.last else { return [] }
         let place = last.servers.first(where: \.closest)?.region
         return history.filter { t in

@@ -83,8 +83,9 @@ struct NoticesView: View {
             do {
                 try await state.api.clearNotices(id: notice.id)
             } catch {
-                failure = error.localizedDescription
                 await load()
+                // Después de recargar: una recarga buena limpia el aviso.
+                failure = error.localizedDescription
             }
         }
     }
