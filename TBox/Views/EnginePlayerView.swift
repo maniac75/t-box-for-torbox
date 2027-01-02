@@ -8,10 +8,15 @@ import AetherEngine
 @MainActor
 enum EnginePlayer {
     static let shared: AetherEngine? = {
-        guard let engine = try? AetherEngine() else { return nil }
-        // Aquí no hay AVPlayerViewController, así que nadie más activa el audio al reproducir.
-        engine.nativeAudioSessionActivationEnabled = true
-        return engine
+        do {
+            let engine = try AetherEngine()
+            // Aquí no hay AVPlayerViewController, así que nadie más activa el audio al reproducir.
+            engine.nativeAudioSessionActivationEnabled = true
+            return engine
+        } catch {
+            Diagnostics.log("PLAYER engine did not start: \(error.localizedDescription)")
+            return nil
+        }
     }()
 }
 
@@ -47,7 +52,10 @@ struct EnginePlayerView: View {
                     .ignoresSafeArea()
                     .onReceive(engine.$playbackPhase) { new in
                         phase = new
-                        if case .error(let text) = new { failure = text }
+                        if case .error(let text) = new {
+                            if failure != text { Diagnostics.log("PLAYER engine failed: \(text)") }
+                            failure = text
+                        }
                     }
                     .onReceive(engine.$duration) { duration = $0 }
                     .onReceive(engine.$audioTracks) { audioTracks = $0 }
@@ -65,6 +73,10 @@ struct EnginePlayerView: View {
                 subtitles
             } else {
                 message(L("No se pudo iniciar el reproductor."))
+                // Sin motor no hay controles: la salida va aparte.
+                round("xmark", L("Cerrar")) { dismiss() }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(.horizontal, 16).padding(.vertical, 10)
             }
         }
         .preferredColorScheme(.dark)
@@ -264,6 +276,9 @@ struct EnginePlayerView: View {
             scheduleHide()
         } catch is CancellationError {
         } catch {
+            if failure != error.localizedDescription {
+                Diagnostics.log("PLAYER engine could not open the video: \(error.localizedDescription)")
+            }
             failure = error.localizedDescription
         }
     }

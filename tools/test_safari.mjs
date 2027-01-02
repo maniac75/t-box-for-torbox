@@ -188,5 +188,15 @@ ok = true;
 st = await r.state();
 check('panel con lista vacía: la vuelve a pedir', { listOK: st.listOK, compatible: st.compatible }, { listOK: true, compatible: true });
 
+// 7. Un .torrent con el nombre mal codificado (Latin-1) no rompe el botón ni el panel: se muestra tal cual.
+r = await page('https://blog.example/t', `
+  <a href="https://blog.example/files/pel%EDcula.torrent">uno</a>
+  <a href="https://blog.example/files/otra%20peli.torrent">dos</a>`);
+st = await Promise.race([r.state().catch(() => null), new Promise(res => setTimeout(() => res(null), 500))]);
+check('.torrent mal codificado: el panel responde con la lista', st && st.items.map(i => i.title), ['pel%EDcula.torrent', 'otra peli.torrent']);
+r.w.addEventListener('error', e => e.preventDefault());
+r.w.document.querySelector('.tbox-fab').click();
+check('.torrent mal codificado: el botón flotante abre la lista', r.w.document.querySelectorAll('.tbox-sheet input').length, 2);
+
 console.log(fails ? `\n${fails} prueba(s) fallaron` : '\nTodas las pruebas pasaron');
 process.exit(fails ? 1 : 0);

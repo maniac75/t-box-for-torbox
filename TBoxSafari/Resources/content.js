@@ -152,7 +152,12 @@
       return { title: name, sub: T.magnet };
     }
     const u = new URL(item.url);
-    if (item.kind === 'torrent') return { title: decodeURIComponent(u.pathname.split('/').pop()), sub: T.torrent };
+    if (item.kind === 'torrent') {
+      let name = u.pathname.split('/').pop();
+      // Hay sitios que codifican el nombre en otro formato: se muestra tal cual en vez de fallar.
+      try { name = decodeURIComponent(name); } catch (e) {}
+      return { title: name, sub: T.torrent };
+    }
     const h = hosterFor(u.hostname);
     return { title: item.url, sub: h ? h.name : u.hostname };
   }

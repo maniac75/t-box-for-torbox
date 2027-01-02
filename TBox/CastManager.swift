@@ -37,12 +37,22 @@ final class CastManager: ObservableObject {
     @Published private(set) var duration: Double = 0
     @Published private(set) var volume: Double = 0
     @Published private(set) var finished = false
+    /// Se cortó la conexión con el equipo, que puede seguir reproduciendo: por ahora los controles no llegan.
+    @Published private(set) var reconnecting = false
+
+    /// El error mostrado es por la conexión: `resume()` vuelve a intentarlo.
+    var canRetry: Bool {
+        if case .failed = phase { return needsRejoin }
+        return false
+    }
 
     var isActive: Bool {
         switch phase {
         case .connecting, .loading: return !restoring
         case .playing: return true
-        case .idle, .failed: return false
+        // Sin conexión, el equipo puede seguir reproduciendo: se deja a mano cómo volver a los controles.
+        case .failed: return canRetry
+        case .idle: return false
         }
     }
 
@@ -69,7 +79,14 @@ final class CastManager: ObservableObject {
     private var joining = false
     /// Se perdió la conexión mientras el equipo reproducía (la app pasó a segundo plano): hay que reconectar.
     private var needsRejoin = false
+    /// Cuánto se espera antes de cada intento de reconectar; agotados, se avisa.
+    nonisolated static let rejoinWaits: [Double] = [0.5, 2, 4, 8, 15]
+    private var rejoinTries = 0
+    private var rejoinTask: Task<Void, Never>?
     private var lastHeard = Date()
+    /// La conexión ya está establecida y se puede mandar algo por ella.
+    private var linked = false
+    private var openedAt = Date()
     private var heartbeat: Task<Void, Never>?
     private var ticker: Task<Void, Never>?
     /// Destino del último salto pedido y hasta cuándo se espera que el equipo llegue a él.
@@ -77,6 +94,8 @@ final class CastManager: ObservableObject {
     /// Número y hora del último pedido de carga, para no contar dos veces un mismo rechazo.
     private var loadRequestID = 0
     private var loadSentAt = Date.distantPast
+    /// El equipo ya mostró el video en cuestión: un error desde ahí no es por el formato.
+    private var begun = false
     /// Desde cuándo el equipo está cargando justo al final del archivo (algunos se quedan ahí en vez de terminar).
     private var stuckAtEndSince: Date?
     /// Marca del video que mandó T-Box, para reconocerlo como propio al volver a abrir la app.
@@ -154,6 +173,10 @@ final class CastManager: ObservableObject {
         joining = false
         needsRejoin = false
         restoring = false
+        begun = false
+        reconnecting = false
+        rejoinTries = 0
+        rejoinTask?.cancel()
         mark = UUID().uuidString
         UserDefaults.standard.set(device.id, forKey: Self.lastDeviceKey)
         phase = .connecting
@@ -212,19 +235,20 @@ final class CastManager: ObservableObject {
         finished = false
         joining = true
         restoring = true
+        begun = true
         phase = .connecting
         open(found)
     }
 
     func togglePlay() {
-        guard let transportID, let mediaSessionID else { return }
+        guard !reconnecting, let transportID, let mediaSessionID else { return }
         let type = playerState == "PLAYING" || playerState == "BUFFERING" ? "PAUSE" : "PLAY"
         if finished, type == "PLAY", pending == nil { return }
         send(to: transportID, CastWire.Channel.media, ["type": type, "mediaSessionId": mediaSessionID, "requestId": nextID()])
     }
 
     func seek(to seconds: Double) {
-        guard let transportID, let mediaSessionID else { return }
+        guard !reconnecting, let transportID, let mediaSessionID else { return }
         let target = max(0, duration > 0 ? min(seconds, duration - 1) : seconds)
         position = target
         pendingSeek = (target, Date().addingTimeInterval(12))
@@ -234,6 +258,7 @@ final class CastManager: ObservableObject {
     }
 
     func setVolume(_ level: Double) {
+        guard !reconnecting else { return }
         let clean = min(max(level, 0), 1)
         volume = clean
         send(to: CastWire.receiver, CastWire.Channel.receiver,
@@ -241,26 +266,54 @@ final class CastManager: ObservableObject {
     }
 
     /// Detiene la reproducción, cierra el reproductor del equipo y suelta la conexión.
-    func stop() {
+    /// Devuelve false, y deja el aviso en `phase`, si no hay conexión para mandar la orden.
+    @discardableResult
+    func stop() -> Bool {
+        // El equipo responde cada 5 s: más de 12 s callado es una conexión muerta que aún no se nota.
+        if phase == .playing, !finished, reconnecting || Date().timeIntervalSince(lastHeard) > 12 {
+            loseDevice(String(format: L("No se pudo detener el video: T-Box perdió la conexión con %@. Detenlo desde el equipo o toca Reintentar."), deviceName))
+            return false
+        }
         if let transportID, let mediaSessionID {
             send(to: transportID, CastWire.Channel.media, ["type": "STOP", "mediaSessionId": mediaSessionID, "requestId": nextID()])
         }
         stopReceiverApp()
         forget()
         reset(to: .idle)
+        return true
     }
 
     /// Olvida un error ya mostrado.
     func dismissFailure() {
-        if case .failed = phase { phase = .idle }
+        if case .failed = phase { reset(to: .idle) }
     }
 
-    /// Al volver a la app: retoma el control si la conexión se cortó mientras el equipo reproducía.
+    /// Se cerró la hoja del Chromecast: el error ya se vio, salvo que todavía se pueda reintentar.
+    func sheetClosed() {
+        if !canRetry { dismissFailure() }
+    }
+
+    /// Al volver a la app o al reintentar: retoma el control si la conexión se cortó mientras el equipo reproducía.
     func resume() {
+        guard needsRejoin else { return }
+        rejoinTries = 0
+        rejoin()
+    }
+
+    private func rejoin() {
         guard needsRejoin, let device else { return }
+        rejoinTask?.cancel()
         needsRejoin = false
         joining = true
+        reconnecting = !finished
+        phase = .playing
         open(device)
+    }
+
+    /// Se deja de insistir con un equipo que puede seguir reproduciendo. No se olvida el video, para poder retomarlo.
+    private func loseDevice(_ message: String) {
+        fail(message, log: "no connection to the device")
+        needsRejoin = true
     }
 
     // MARK: Conexión
@@ -274,6 +327,8 @@ final class CastManager: ObservableObject {
         appSessionID = nil
         mediaSessionID = nil
         lastHeard = Date()
+        openedAt = Date()
+        linked = false
 
         let tls = NWProtocolTLS.Options()
         // Cada equipo trae un certificado propio que ninguna autoridad firma; así funciona Google Cast.
@@ -287,12 +342,14 @@ final class CastManager: ObservableObject {
             MainActor.assumeIsolated { self?.connectionChanged(state, gen) }
         }
         c.start(queue: .main)
+        startTimers()
     }
 
     private func connectionChanged(_ state: NWConnection.State, _ gen: Int) {
         guard gen == generation, let connection else { return }
         switch state {
         case .ready:
+            linked = true
             send(to: CastWire.receiver, CastWire.Channel.connection, ["type": "CONNECT"])
             if joining {
                 send(to: CastWire.receiver, CastWire.Channel.receiver, ["type": "GET_STATUS", "requestId": nextID()])
@@ -300,9 +357,9 @@ final class CastManager: ObservableObject {
                 send(to: CastWire.receiver, CastWire.Channel.receiver,
                      ["type": "LAUNCH", "appId": CastWire.mediaReceiverApp, "requestId": nextID()])
             }
-            startTimers()
             receive(connection, gen)
-        case .failed, .waiting:
+        case .failed(let error), .waiting(let error):
+            Diagnostics.log("CAST connection: \(error.localizedDescription)")
             connectionLost()
         default:
             break
@@ -339,7 +396,15 @@ final class CastManager: ObservableObject {
     }
 
     private func send(to destination: String, _ namespace: String, _ json: [String: Any]) {
-        connection?.send(content: CastWire.frame(to: destination, namespace, json), completion: .contentProcessed { _ in })
+        let gen = generation
+        connection?.send(content: CastWire.frame(to: destination, namespace, json), completion: .contentProcessed { [weak self] error in
+            guard let error else { return }
+            MainActor.assumeIsolated {
+                guard let self, gen == self.generation else { return }
+                Diagnostics.log("CAST send: \(error.localizedDescription)")
+                self.connectionLost()
+            }
+        })
     }
 
     private func nextID() -> Int {
@@ -363,6 +428,10 @@ final class CastManager: ObservableObject {
     }
 
     private func reset(to newPhase: Phase) {
+        rejoinTask?.cancel()
+        rejoinTries = 0
+        reconnecting = false
+        linked = false
         // Lo último enviado alcanza a salir antes de cortar.
         let closing = connection
         heartbeat?.cancel()
@@ -386,18 +455,34 @@ final class CastManager: ObservableObject {
         phase = newPhase
     }
 
-    private func connectionLost() {
+    func connectionLost() {
         switch phase {
-        case .playing where !joining:
-            // El equipo sigue reproduciendo por su cuenta; al volver a la app se retoma el control.
+        case .playing:
+            // El equipo sigue reproduciendo por su cuenta: se reconecta solo, y también al volver a la app.
             closeConnection()
+            linked = false
             needsRejoin = true
-        case .connecting where joining, .playing:
+            guard !finished else { return }
+            guard rejoinTries < Self.rejoinWaits.count else {
+                loseDevice(String(format: L("Se perdió la conexión con %@, que puede seguir reproduciendo. Revisa que el iPhone esté en la misma red wifi y toca Reintentar."), deviceName))
+                return
+            }
+            reconnecting = true
+            let wait = Self.rejoinWaits[rejoinTries]
+            rejoinTries += 1
+            Diagnostics.log("CAST connection lost while playing, retry \(rejoinTries)")
+            rejoinTask?.cancel()
+            rejoinTask = Task { [weak self] in
+                try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+                guard !Task.isCancelled else { return }
+                self?.rejoin()
+            }
+        case .connecting where joining:
             reset(to: .idle)
         case .connecting where restoring, .loading where restoring:
             reset(to: .idle)
         case .connecting, .loading:
-            reset(to: .failed(L("No se pudo conectar con el equipo. Revisa que esté encendido y en la misma red wifi.")))
+            fail(L("No se pudo conectar con el equipo. Revisa que esté encendido y en la misma red wifi."), log: "could not connect")
         case .idle, .failed:
             closeConnection()
         }
@@ -405,7 +490,7 @@ final class CastManager: ObservableObject {
 
     // MARK: Lo que dice el equipo
 
-    private func handle(_ message: CastWire.Message) {
+    func handle(_ message: CastWire.Message) {
         lastHeard = Date()
         switch CastWire.event(message) {
         case .ping:
@@ -415,12 +500,18 @@ final class CastManager: ObservableObject {
         case .closed:
             if message.source == transportID { sessionEnded() }
         case .launchFailed:
-            reset(to: .failed(L("El equipo no pudo abrir su reproductor.")))
+            fail(L("El equipo no pudo abrir su reproductor."), log: "launch error")
         case .loadFailed(let id):
             // Solo cuenta el rechazo del pedido en curso: el de uno anterior ya se atendió.
             if id == nil || id == loadRequestID { tryNextType() }
         case .noMedia:
-            if joining { sessionEnded() }
+            // Tras terminar el video es lo normal; a mitad de camino, ya no hay nada que controlar.
+            if joining {
+                sessionEnded()
+            } else if phase == .playing, !finished {
+                Diagnostics.log("CAST the device reports nothing playing")
+                sessionEnded()
+            }
         case .receiver(let status):
             if let level = status.volume { volume = level }
             if let id = status.transportID {
@@ -452,8 +543,14 @@ final class CastManager: ObservableObject {
             reset(to: .idle)
             return
         }
+        // El equipo ya contestó qué tiene: la conexión está de vuelta aunque el video haya terminado.
+        joining = false
+        reconnecting = false
+        rejoinTries = 0
         if state == "IDLE" {
             switch status.idleReason {
+            case "ERROR" where phase == .playing && begun:
+                playbackFailed()
             case "ERROR":
                 // El mismo rechazo suele llegar dos veces (como respuesta y como estado). Recién enviado un pedido,
                 // un estado de error es eco del pedido anterior: el rechazo del nuevo llega con su número.
@@ -488,8 +585,8 @@ final class CastManager: ObservableObject {
             restoring = false
         }
         playerState = state
+        if state != "BUFFERING" { begun = true }
         finished = false
-        joining = false
         if phase != .playing { remember() }
         phase = .playing
     }
@@ -506,15 +603,30 @@ final class CastManager: ObservableObject {
 
     /// El equipo rechazó el archivo: se prueba anunciándolo con otro formato, y si no queda ninguno se avisa.
     private func tryNextType() {
-        guard phase == .loading, var load = pending else { return }
+        // Algunos equipos dicen que cargan antes de rechazar el archivo: mientras no haya empezado, cuenta igual.
+        guard phase == .loading || (phase == .playing && !begun), var load = pending else { return }
+        Diagnostics.log("CAST load rejected as \(load.types[load.index])")
         if load.index + 1 < load.types.count {
             load.index += 1
             pending = load
             sendLoad()
         } else {
             stopReceiverApp()
-            reset(to: .failed(L("Este equipo no pudo reproducir el archivo. Puede que no acepte su formato.")))
+            fail(L("Este equipo no pudo reproducir el archivo. Puede que no acepte su formato."), log: "no format accepted")
         }
+    }
+
+    /// El equipo estaba reproduciendo y se detuvo por un error.
+    private func playbackFailed() {
+        stopReceiverApp()
+        forget()
+        fail(String(format: L("%@ dejó de reproducir el video por un error. Puede que el enlace haya vencido o que el equipo se haya quedado sin internet. Envíalo de nuevo."), deviceName),
+             log: "error while playing at \(Int(position)) s")
+    }
+
+    private func fail(_ message: String, log: String) {
+        Diagnostics.log("CAST failed: \(log)")
+        reset(to: .failed(message))
     }
 
     private func sessionEnded() {
@@ -530,9 +642,22 @@ final class CastManager: ObservableObject {
                 try? await Task.sleep(nanoseconds: 5_000_000_000)
                 guard let self, !Task.isCancelled else { return }
                 if Date().timeIntervalSince(self.lastHeard) > 20 {
+                    Diagnostics.log("CAST the device stopped answering")
                     self.connectionLost()
                     return
                 }
+                let waited = Date().timeIntervalSince(self.openedAt)
+                // Responde, pero no dice qué está reproduciendo: se vuelve a intentar (o, al abrir la app, se deja).
+                if self.joining, waited > 20 {
+                    self.connectionLost()
+                    return
+                }
+                // Responde, pero nunca abrió su reproductor.
+                if self.phase == .connecting, waited > 60 {
+                    self.fail(L("El equipo no pudo abrir su reproductor."), log: "launch timeout")
+                    return
+                }
+                guard self.linked else { continue }
                 self.send(to: CastWire.receiver, CastWire.Channel.heartbeat, ["type": "PING"])
                 if self.phase == .playing, let transportID = self.transportID {
                     self.send(to: transportID, CastWire.Channel.media, ["type": "GET_STATUS", "requestId": self.nextID()])
@@ -540,7 +665,7 @@ final class CastManager: ObservableObject {
                 // El equipo aceptó el pedido pero nunca empezó: no se deja la pantalla esperando para siempre.
                 if self.phase == .loading, !self.restoring, Date().timeIntervalSince(self.loadSentAt) > 60 {
                     self.stopReceiverApp()
-                    self.reset(to: .failed(L("El equipo no empezó a reproducir el archivo. Prueba de nuevo o con otro equipo.")))
+                    self.fail(L("El equipo no empezó a reproducir el archivo. Prueba de nuevo o con otro equipo."), log: "load timeout")
                     return
                 }
             }
@@ -550,11 +675,11 @@ final class CastManager: ObservableObject {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 guard let self, !Task.isCancelled else { return }
-                if self.phase == .playing, self.playerState == "PLAYING" {
+                if self.phase == .playing, !self.reconnecting, self.playerState == "PLAYING" {
                     self.position = self.duration > 0 ? min(self.position + 1, self.duration) : self.position + 1
                 }
                 // Algunos equipos se quedan cargando en los últimos segundos en vez de avisar que terminó.
-                let atEnd = self.phase == .playing && self.playerState == "BUFFERING" && !self.finished
+                let atEnd = self.phase == .playing && !self.reconnecting && self.playerState == "BUFFERING" && !self.finished
                     && self.duration > 0 && self.duration - self.position <= 3
                 if !atEnd {
                     self.stuckAtEndSince = nil

@@ -32,6 +32,8 @@ struct LibraryEntry: TimelineEntry {
     var signedIn = true
     /// true: no hubo respuesta de TorBox.
     var failed = false
+    /// true: TorBox rechazó la API key; reintentar no lo arregla.
+    var rejected = false
     var active: [LibraryLine] = []
     var activeCount = 0
     var ready = 0
@@ -65,14 +67,14 @@ struct LibraryProvider: TimelineProvider {
         }
         let api = TorBoxAPI(apiKey: key)
         var all: [Torrent] = []
-        var answered = false
-        for kind in ItemKind.allCases {
-            if let list = try? await api.items(kind) {
-                all += list
-                answered = true
-            }
+        do {
+            for kind in ItemKind.allCases { all += try await api.items(kind) }
+        } catch APIError.http(401, _), APIError.http(403, _) {
+            return LibraryEntry(date: Date(), failed: true, rejected: true)
+        } catch {
+            // Con una sola de las dos listas los totales serían falsos: se dice que no hubo respuesta.
+            return LibraryEntry(date: Date(), failed: true)
         }
-        guard answered else { return LibraryEntry(date: Date(), failed: true) }
         let active = all.filter { !$0.isReady && $0.failureText == nil }
             .sorted { $0.progress > $1.progress }
         return LibraryEntry(date: Date(),
@@ -101,7 +103,8 @@ struct LibraryWidgetView: View {
                 Spacer(minLength: 0)
             } else if entry.failed {
                 Spacer(minLength: 0)
-                Text("Sin respuesta de TorBox. Se reintenta solo.")
+                Text(entry.rejected ? "TorBox rechazó tu API key. Vuelve a iniciar sesión."
+                                    : "Sin respuesta de TorBox. Se reintenta solo.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 0)
@@ -186,7 +189,7 @@ struct LockWidgetView: View {
     private var hasData: Bool { entry.signedIn && !entry.failed }
 
     private var summary: String {
-        if !entry.signedIn { return NSLocalizedString("Abre T-Box", comment: "") }
+        if !entry.signedIn || entry.rejected { return NSLocalizedString("Abre T-Box", comment: "") }
         if entry.failed { return NSLocalizedString("Sin respuesta de TorBox", comment: "") }
         if entry.activeCount > 0 {
             return String(format: NSLocalizedString("%d bajando · %d listos", comment: ""), entry.activeCount, entry.ready)

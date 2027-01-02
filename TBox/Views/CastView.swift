@@ -19,6 +19,7 @@ struct CastView: View {
     @State private var dragging = false
     @State private var askIP = false
     @State private var ipText = ""
+    @State private var badIP = false
 
     private var picking: Bool { request != nil && !started }
 
@@ -40,7 +41,7 @@ struct CastView: View {
         }
         .onDisappear {
             cast.stopBrowsing()
-            cast.dismissFailure()
+            cast.sheetClosed()
         }
         .alert("Dirección IP del equipo", isPresented: $askIP) {
             TextField("192.168.1.20", text: $ipText)
@@ -48,7 +49,7 @@ struct CastView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
             Button("Conectar") {
-                if let device = CastDevice.manual(ipText) { start(on: device) }
+                if let device = CastDevice.manual(ipText) { start(on: device) } else { badIP = true }
             }
             Button("Cancelar", role: .cancel) {}
         } message: {
@@ -84,7 +85,12 @@ struct CastView: View {
             }
 
             Section {
-                Button("Escribir la dirección IP…") { askIP = true }
+                Button("Escribir la dirección IP…") { badIP = false; askIP = true }
+                if badIP {
+                    Label("Esa dirección IP no es válida. Escribe solo los números, por ejemplo 192.168.1.20.",
+                          systemImage: "exclamationmark.triangle")
+                        .font(.footnote).foregroundStyle(.orange)
+                }
             } footer: {
                 Text("El equipo baja el video directo desde TorBox. Reproduce bien MP4 y WebM; con MKV depende de cada equipo.")
             }
@@ -111,6 +117,10 @@ struct CastView: View {
             VStack(spacing: 16) {
                 Image(systemName: "exclamationmark.triangle").font(.largeTitle).foregroundStyle(.orange)
                 Text(message).multilineTextAlignment(.center)
+                if cast.canRetry {
+                    Button("Reintentar") { cast.resume() }
+                        .buttonStyle(.borderedProminent)
+                }
                 if request != nil {
                     Button("Elegir otro equipo") {
                         cast.dismissFailure()
@@ -155,6 +165,7 @@ struct CastView: View {
             VStack(spacing: 4) {
                 Text(cast.title).font(.headline).multilineTextAlignment(.center).lineLimit(3)
                 Label(cast.finished ? String(format: L("Terminó en %@"), cast.deviceName)
+                      : cast.reconnecting ? String(format: L("Reconectando con %@…"), cast.deviceName)
                                     : String(format: L("Reproduciendo en %@"), cast.deviceName),
                       systemImage: "tv")
                     .font(.footnote).foregroundStyle(.secondary)
@@ -183,7 +194,7 @@ struct CastView: View {
                             commitScrub()
                         }
                     })
-                .disabled(cast.duration <= 0 || cast.finished)
+                .disabled(cast.duration <= 0 || cast.finished || cast.reconnecting)
                 .accessibilityLabel(Text("Posición"))
                 HStack {
                     Text(Self.clock(now))
@@ -204,7 +215,7 @@ struct CastView: View {
                     .accessibilityLabel(Text("Adelantar 30 segundos"))
             }
             .font(.title)
-            .disabled(cast.finished)
+            .disabled(cast.finished || cast.reconnecting)
 
             HStack(spacing: 10) {
                 Image(systemName: "speaker.fill").foregroundStyle(.secondary)
@@ -212,8 +223,9 @@ struct CastView: View {
                     .accessibilityLabel(Text("Volumen"))
                 Image(systemName: "speaker.wave.3.fill").foregroundStyle(.secondary)
             }
+            .disabled(cast.reconnecting)
 
-            Button("Detener", role: .destructive) { cast.stop(); dismiss() }
+            Button("Detener", role: .destructive) { if cast.stop() { dismiss() } }
                 .buttonStyle(.bordered)
         }
         .padding(.horizontal, 24)
